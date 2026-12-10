@@ -23,7 +23,7 @@ A second pass re-checked the plan's [Search] and [Unverified] claims against pri
 5. **New Tier A candidate: Phonon 31m** (Gradium, 2026-10-20). English, 37 voices, 64 MB, Apache-2.0, with WebGPU and WASM. Its 40m siblings are non-commercial and excluded.
 6. **sherpa-onnx WASM is confirmed to run seven TTS families**: VITS/Piper, Matcha, ZipVoice, Pocket, Kitten, Supertonic and Kokoro (multi-language). But its demo packs the model into the build. Runtime loading is the spike that decides whether one engine can replace several adapters (4.2, 7).
 7. **Pocket TTS voices are partly non-commercial.** The `expresso` and `ears` voice sets are CC-BY-NC. The others are CC0 or CC-BY. The best browser port is CPU-only and "several times slower" single-threaded.
-8. **The single-thread cost is real.** ONNX Runtime Web drops to 1 thread when the page is not cross-origin isolated. A new proposal: serve the playground on its own isolated path, with COOP/COEP headers and no ads, and keep ads on content pages (5.5, 16).
+8. **The single-thread cost is real.** ONNX Runtime Web drops to 1 thread when the page is not cross-origin isolated. **Decided:** no isolation anywhere, ads on every page; prefer models that run well single-threaded or on WebGPU (5.5).
 9. **Hosting numbers are confirmed.** Cloudflare caps a static asset at 25 MiB, and allows 20,000 files on the free plan or 100,000 on paid. R2 gives 10 GB-month, 1M Class A and 10M Class B operations free each month, and egress is free. Standard storage rises from $0.015 to $0.0185 per GB-month for new pay-as-you-go accounts from 2027-01-01. Storage cost is a minor risk, not a major one (8).
 10. **WebGPU now ships in all major engines**: Chrome/Edge, Safari 26 (including iOS and iPadOS), and Firefox 141 on Windows and 145 on Apple-silicon macOS. Firefox on Linux, Android and Intel Macs is still in progress [Search, late-2025 sources]. iPhones are now a WebGPU target (9.3).
 11. **MP3 export:** every practical browser MP3 encoder is LAME, which is LGPL. LGPL is compatible with GPL-3.0, so this is no obstacle (5.6).
@@ -171,6 +171,7 @@ Sources: model cards, repositories and web searches. Most rows were re-checked a
 | Model | Notes |
 |---|---|
 | **Piper voices** (VITS ONNX) | Hundreds of voices, 30+ languages [Search]. Engine now GPL-3.0-or-later (`OHF-Voice/piper1-gpl`); the original MIT repo was archived October 2025 [Search, consistent across sources]. Phonemizes with eSpeak NG (GPL), acceptable under our GPL decision. Browser ports: `@diffusionstudio/vits-web`, `piper-tts-web` and `@mintplex-labs/piper-tts-web` are MIT; `piper-plus` claims an all-MIT stack with no GPL dependencies [Search: npm pages]. **Voice licenses follow each voice's training dataset**: some are CC-BY (e.g. LibriTTS-based), some reportedly research/non-commercial (e.g. `en_US-lessac`, from Blizzard 2013) and some CC-BY-NC-SA [Search]. Store the license per voice from each voice's own model card and **exclude non-commercial ones**. sherpa-onnx publishes converted Piper models for all Piper voices [Search: sherpa-onnx README] |
+| **eSpeak NG** (new, 2026-12-10) | GPL-3.0, formant synthesis: robotic, tiny (a few MB), 100+ languages [Unverified: exact size and language count in its WASM build]. Two jobs: the **robot voice tool** ("robot voice generator" 6,600 US searches a month at difficulty 1, see `SITE-PLAN.md` §3.7) and a clearly labelled fallback for languages no neural model covers (e.g. Tamil, Telugu, Bengali, Marathi). Its phonemizer is already in the stack via Piper/sherpa-onnx; check whether a WASM build also exposes its synthesizer |
 | **sherpa-onnx (WASM)** | **Verified in the source on 2026-12-10:** the WASM TTS build supports `modelType` 0 VITS (Piper), 1–3 Matcha, 4 ZipVoice, 5 Pocket, 6 Kitten, 7 Supertonic and 8 Kokoro multi-language. Text frontend: either a `piper-phonemize` WASM bundle (eSpeak-based) or a lexicon; Pocket and Supertonic bring their own. **Caveats:** the demo build packs one model into the Emscripten `.data` file at build time (`--preload-file assets@.`) and starts with 512 MB of WASM memory (`INITIAL_MEMORY=512MB`, growth allowed). `FORCE_FILESYSTEM=1` suggests a model could be written into the virtual file system at runtime instead, which we need; **spike this**. WebGPU support in the WASM build is not established (assume CPU only) [Unverified]. Project license Apache-2.0 [Unverified: read LICENSE]. If runtime model loading works, one sherpa-onnx engine could cover Piper, Matcha, Kitten and possibly Pocket with one adapter, and the per-model ORT adapters are kept only where WebGPU matters (Kokoro, Supertonic, Phonon) |
 
 ### 4.3 Tier C: optional or to test
@@ -344,11 +345,10 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 3. After a WebGPU load, run the **self-check** on a fixed test sentence with a timeout (audiobook-tools used 45 s; calibrate our own). Score the audio generically: not silent, not NaN, not clipped, plausible length, not noise-like.
 4. On failure: terminate the worker, remember `gpu-failed:<model>:<revision>` in `localStorage`, and relaunch on the CPU.
 5. Let the visitor force "Use processor" and "Use graphics card again".
-6. **Threads and cross-origin isolation (revised 2026-12-10).** ONNX Runtime Web uses multiple WASM threads only when the page is `crossOriginIsolated`; otherwise it sets `numThreads` to 1 [Search: ORT docs and `backend-wasm.ts` source]. The leading Pocket TTS port reports single-threaded runs as "several times slower" (its one benchmark went from RTF about 1.7 to about 0.86 with 4 threads) [Search]. On CPU, then, threads decide whether Pocket, sherpa-onnx models and larger WASM fallbacks are usable at all.
-   - audiobook-tools forbids COOP/COEP [Verified], but that rule belongs to that project, not this one.
-   - Ad scripts and other third-party embeds usually break under `Cross-Origin-Embedder-Policy: require-corp`. `credentialless` is gentler but still not universally safe for ads [Unverified].
-   - **Proposal:** serve the playground at its own path (for example `/app/`) with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`, set per path, and **no ads on that path**. Content pages (`/models/…`, `/languages/…`, guides) carry ads and stay unisolated. Model files from R2 must then be served with CORS headers (and `Cross-Origin-Resource-Policy: cross-origin`) so they still load under COEP. Check in the Phase 0 spike that Cloudflare Workers static assets honour per-path headers (a `_headers` file) [Unverified].
-   - The decision is the owner's (section 16). Until then the code must work with **both** 1 thread and N threads, and the UI shows a "may be slow on your device" warning based on measured real-time factor.
+6. **Threads and cross-origin isolation: decided 2026-12-10, no isolation.** Display ads are the main source of revenue, and cross-origin isolation (COOP/COEP headers) breaks most ad scripts. So the whole site, the tool included, runs **without** isolation and shows ads, and WASM runs **single-threaded** (ONNX Runtime Web drops to 1 thread when the page is not `crossOriginIsolated` [Search: ORT docs and source]).
+   - Consequences: prefer models that are fast on one CPU thread or on WebGPU (Supertonic 3, KittenTTS, Phonon 31m, Kokoro with WebGPU); mark heavy CPU-only models (Pocket TTS in its current ports, which report single-threaded runs as "several times slower") as "best with a graphics card" or experimental.
+   - The speed lab (`SITE-PLAN.md` §1.1) measures every model single-threaded; the UI shows a "may be slow on your device" warning from measured real-time factor.
+   - A separate ad-free, cross-origin-isolated "fast mode" page was considered and **set aside for now**. It can be revisited later if measurements show a model we want is unusable single-threaded.
 
 ### 5.6 Text handling
 
@@ -396,7 +396,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 
 Deliverables:
 - Astro repo scaffold (TypeScript strict, React integration), GPL-3.0 `LICENSE`, `README`, CI (`astro check`, lint, unit tests, build).
-- Spike inside the scaffold: a module worker plus an `onnxruntime-web` WASM file bundled by Astro's build and served from the deployed Worker. Confirm that single-threaded WASM runs with no COOP/COEP headers, **and** that a path with per-path COOP/COEP headers (`_headers`) gets `crossOriginIsolated === true` and multi-threaded WASM while loading weights cross-origin from R2 (5.5).
+- Spike inside the scaffold: a module worker plus an `onnxruntime-web` WASM file bundled by Astro's build and served from the deployed Worker, confirming single-threaded WASM runs with no COOP/COEP headers (5.5).
 - **sherpa-onnx runtime-loading spike (half a day to a day).** Build the sherpa-onnx WASM TTS module **without** a preloaded model, write a Piper voice into its virtual file system at runtime and synthesize. If that works, Phases 3–4 shrink: one adapter covers Piper, Matcha, Kitten and possibly Pocket. Record the result in `docs/spikes/sherpa-onnx.md`.
 - Registry-driven static pages: `getStaticPaths()` emits a model page per registry entry (with the fake engine as the first entry).
 - Registry schema and `check-registry.ts`.
@@ -462,7 +462,7 @@ Cloudflare Workers static assets cap **one file at 25 MiB** on both free and pai
 
 ### 8.2 Plan
 
-- **Primary:** Cloudflare R2 behind a custom subdomain, public bucket, CORS set for our origin (plus `Cross-Origin-Resource-Policy: cross-origin` if the playground is cross-origin isolated, see 5.5). [Verified: R2 pricing page, 2026-12-10]:
+- **Primary:** Cloudflare R2 behind a custom subdomain, public bucket, CORS set for our origin . [Verified: R2 pricing page, 2026-12-10]:
   - Free each month: 10 GB-month of Standard storage, 1 million Class A (write) and 10 million Class B (read) operations. **Egress is free.**
   - Paid: Standard storage $0.015 per GB-month, **rising to $0.0185** for new pay-as-you-go subscriptions from 2027-01-01 (existing ones keep $0.015 until 2027-03-15). Class A $4.50 and Class B $0.36 per million.
   - Every weight download is one Class B operation (a few, if files are chunked), so 10 million free reads a month covers a lot of visitors. Put Cloudflare's cache in front of the custom domain so repeat downloads do not reach R2 at all.
@@ -544,7 +544,7 @@ Matrix (minimum): Chrome and Edge (Windows, with and without discrete GPU), Chro
 
 WebGPU status to test against [Search: web.dev and TechSpot, late-2025 sources; re-check the WebGPU implementation-status page before testing]: Chrome/Edge yes; **Safari 26 yes, including iOS 26 and iPadOS 26** (so iPhones now take the WebGPU path and need the self-check as much as desktops do); Firefox 141+ on Windows and 145+ on Apple-silicon macOS; Firefox on Linux, Android and Intel Macs is still in progress, so those fall back to WASM.
 
-Also test both thread modes (1 thread unisolated, N threads isolated) wherever 5.5's proposal is adopted. Compare our numbers with `ngelik/tts-bench` where the models overlap, as a sanity check.
+All CPU measurements are single-threaded (5.5). Compare our numbers with `ngelik/tts-bench` where the models overlap, as a sanity check.
 
 Budgets to set after the first spike, then enforce in CI where possible:
 - JavaScript shipped before any model loads: small and fixed (decide a number, e.g. under 300 KB gzipped).
@@ -565,35 +565,24 @@ Budgets to set after the first spike, then enforce in CI where possible:
 - **Worker isolation:** each engine in its own worker so a crash does not take down the page.
 - **Memory and failure handling:** out-of-memory and quota errors must surface as readable messages with a "try a smaller model" action, not a blank page.
 - **Abuse:** there is no server to abuse, which is the point. A future API would need rate limiting and abuse controls (section 14).
-- **Third-party scripts (ads):** they run in the same origin context unless isolated. Keep them away from any page that handles text input, or isolate them in a sandboxed iframe, once ads exist.
+- **Third-party scripts (ads), revised 2026-12-10:** ads now run on the tool page too (5.5). An ad network's loader script runs in our page and **can technically read the text box**, even though reputable networks do not. So:
+  - Word the privacy promise exactly: "Your text is processed on your device and never uploaded **by us**", and state on `/privacy/` that the page shows third-party ads and which network.
+  - Choose an ad network with a published policy against reading page content beyond the URL, and use the strictest settings (non-personalised ads where offered, especially for the EU).
+  - Keep ad slots outside the tool component; reserve their size to avoid layout shift.
+  - Re-run the privacy check (9.4) with ads enabled: no request may carry the typed text.
+  - Consider offering the tool on a no-ads page for sensitive text later (the "fast mode" idea in 5.5 would also give this).
 
 ---
 
 ## 11. SEO and content plan
 
-Data from DataForSEO (Google Ads estimates, US, last 12 months), plus web searches. **I could not get live SERP positions (the SERP API calls timed out)**, so competitor findings are from web searches, not rank tracking. [Search]
+**Superseded by [`SITE-PLAN.md`](SITE-PLAN.md) (2026-12-10)**, which has the full site map, page types, the research programme that produces all content, the launch sequence and the keyword data (DataForSEO, US plus Germany, Brazil, Spain, France and India).
 
-| Keyword | Monthly searches (US) | Note |
-|---|---|---|
-| free tts | 40,500 | "freetts" shows the same figure (grouped); much of this is people looking for the existing FreeTTS product |
-| free text to speech | 18,100 | generic |
-| free ai voice generator | 8,100 | |
-| text to speech online | 5,400 | |
-| open tts | about 9,900 average (6,600 in Nov 2026) | mixed intent, includes people typing it for OpenAI TTS |
-| open source tts / open source text to speech | about 320 each | small, exactly our audience |
-| free tts online | 1,000 | |
-| opentts | 70 | brand does not exist yet |
+Summary of the strategy:
 
-Competition observations [Search]: results for "free tts" are dominated by established players and listicles (FreeTTS, Narakeet, Murf, TechRadar, ttsfree.com, tts.ai, free.ai, AlternativeTo). Results for "open tts" are weaker and more technical (PyPI package, Open TTS Tracker on Hugging Face, Open WebUI docs, a Firefox add-on). **Added 2026-12-10:** `opentts.ai` is a live product with the exact brand "OpenTTS", and it will compete for the brand query and the "open tts" term. offlinetts.com targets the same "on-device / offline TTS" intent, has a voice library and comparison content, and publishes a landscape blog (1.5).
-
-Recommendations:
-
-1. **Domain:** `opentts.app` as the primary (reasoning in section 12).
-2. **Targets:** lead with "open source / open TTS" intent, and write the home page and titles so they also serve "free text to speech" honestly, for example "Free, open-source text to speech in your browser. No signup."
-3. **Content that can rank for the long tail:** one page per model (what it is, license, voices, sample audio, size, how fast), a "compare open-source TTS models" page, a language hub page per language, and "how it works: runs on your device". Two content angles a competitor is unlikely to copy: a **"can I use this voice commercially?" license table** generated from the registry, and **measured benchmarks** per device class (1.5).
-4. **Technical SEO:** static HTML for every model/voice page (not client-rendered only), sitemap, structured data where accurate, fast LCP (do not load model code on the landing view).
-5. **Do not expect the domain to do the ranking work.** Exact-match domains probably help a little via click-through and brand searches, but not against entrenched brands. The "free tts" head term is a long-term target at best.
-6. Track with Search Console from day one; use the existing Search_Data tooling for indexing checks.
+- **No blog.** Every page is a tool or a page of our own measurements (speed, accuracy, tricky-text handling, listener preference, license audit, voice measurements), generated from versioned datasets that we publish as open data.
+- **Where traffic will come from first:** localized tool pages in German, Spanish, Portuguese and French (native searches with difficulty 2–22), per-voice and per-model pages ("kokoro voices" +805% yoy), task tools with weak competition (robot voice generator 6,600/month at difficulty 1; read aloud pdf 3,600 at 13; pronunciation generator 2,900 at 24), and a measured leaderboard ("tts leaderboard", "best open source tts", "local tts", all growing).
+- **Head terms** ("text to speech", "free tts") are long-term targets for the homepage tool only.
 
 ---
 
@@ -648,7 +637,7 @@ Because the product's promise is "free for me and for users", an API is where re
 |---|---|---|
 | A model's license turns out to forbid ads or redistribution | Legal exposure, forced takedown | Spike checklist (9.1) before any adapter; per-voice license data enforced by CI; legal review before launch |
 | Upstream project disappears (**Supertonic confirmed archived 2026-09-09** [Verified]; synesthesiam OpenTTS and MIT Piper also archived) | Weights vanish; no bug or security fixes | Self-host pinned copies where license allows; keep the hash; treat archived engines' web code as ours to maintain; keep a second engine for each major language so no language depends on one archived model |
-| Single-threaded WASM too slow on many devices (confirmed "several times slower" for Pocket [Search]) | Poor experience, high bounce | Isolated, ad-free playground path for threads (5.5); prefer small models; show measured speed; WebGPU path; honest warnings |
+| Single-threaded WASM too slow on many devices (confirmed "several times slower" for Pocket [Search]) | Poor experience, high bounce | Prefer models that are fast single-threaded; WebGPU path; show measured speed; honest warnings; isolated fast mode kept as a later option (5.5) |
 | WebGPU produces garbage on some drivers | Users hear noise | Self-check on every WebGPU load; remembered fallback |
 | Large downloads on mobile data | Anger, quota failures | Show size first, require click, detect cellular, handle quota errors |
 | Storage costs exceed free tier | Small bills (downgraded: about 5 GB estimated vs 10 GB free; 50 GB is under $1 a month [Verified pricing]) | Budget table (8.3); set R2 usage alerts |
@@ -674,7 +663,8 @@ Because the product's promise is "free for me and for users", an API is where re
 8. Is voice cloning explicitly out for v1? Recommendation: yes, and say so as a trust position (6.4).
 9. Analytics: none, or privacy-respecting and text-free?
 10. When to enable ads relative to launch?
-11. **New: cross-origin isolation.** Accept an ad-free, cross-origin-isolated `/app/` path to get multi-threaded WASM (5.5)? Recommendation: yes, pending the Phase 0 spike.
+11. ~~Cross-origin isolation for multi-threaded WASM?~~ **Decided 2026-12-10: no.** Ads stay on every page; single-threaded WASM; fast mode set aside (5.5).
+13. **New: small backend** for on-site listening votes and opt-in device reports (no text stored). See `SITE-PLAN.md` §1.4, §1.7, §8.
 12. **New: Pocket TTS.** Is mirroring weights from a gated repo acceptable to you (and counsel), given CC-BY-4.0 plus the gate's prohibited-use terms? If not, Pocket is dropped, since the gated origin cannot be hot-linked.
 
 ---
@@ -682,7 +672,7 @@ Because the product's promise is "free for me and for users", an API is where re
 ## 17. First five concrete tasks
 
 0. **Settle the name** (16.2) before creating anything public that carries it (domain, npm scope, social handles). The repository name can stay as is for now.
-1. Create the Astro scaffold (TypeScript strict, React island, GPL-3.0 `LICENSE`, README with the privacy promise, CI). Prove that a module worker with a WASM asset builds and runs, both unisolated and on a per-path cross-origin-isolated route (5.5).
+1. Create the Astro scaffold (TypeScript strict, React island, GPL-3.0 `LICENSE`, README with the privacy promise, CI). Prove that a module worker with a WASM asset builds and runs without cross-origin isolation (5.5).
 2. Write `registry/schema.json` and `scripts/check-registry.ts`, with failing tests for missing license data **per variant and per voice**.
 3. Implement `Adapter`, `engine-client`, `device`, `selfcheck`, `chunker`, playback and WAV export, with the fake engine.
 4. Run two spikes and write them up in `docs/spikes/`: **Supertonic 3** (9.1) and **sherpa-onnx runtime model loading** (Phase 0). The second decides how many adapters Phases 3–4 need.

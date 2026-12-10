@@ -1,14 +1,33 @@
 # OpenTTS — Implementation Plan
 
-**Working name:** OpenTTS (domain candidate: `opentts.app`)
+**Working name:** OpenTTS (domain candidate: `opentts.app`). **The name is now in doubt:** a live product already trades as "OpenTTS" at `opentts.ai`. See section 12.
 **One line:** Every open-source text-to-speech model under one roof. Pick a model, pick a voice, tune the settings, hear it in your browser. Nothing is uploaded and nothing costs anything per use.
-**Status of this document:** planning, written 2026-12-10. Nothing is built yet. The repository `dencyclopedia/opentts` is empty.
+**Status of this document:** planning, written 2026-12-10 and revised the same day after a research pass (summary below). Nothing is built yet. The repository `dencyclopedia/opentts` holds only this plan.
 
 How to read the confidence tags used below:
 
 - **[Verified]** I read it in the audiobook-tools source, or on a primary page, in this session.
 - **[Search]** It came from a search snippet or a third-party page. Reasonable, but re-check before depending on it.
 - **[Unverified]** From memory or inference. Treat as a hypothesis and test it.
+
+---
+
+## 0. Research update (2026-12-10): what changed
+
+A second pass re-checked the plan's [Search] and [Unverified] claims against primary pages. The changes, most important first:
+
+1. **The name collides with a live product.** `opentts.ai` (registered 2025-03-21) is an active text-to-speech site branded "OpenTTS", offering Web Speech voices free and OpenAI TTS as premium, with an API "coming soon". The older `synesthesiam/opentts` project (MIT) was archived on 2025-10-06. `opentts.app`, `opentts.dev` and `opentts.io` returned "not found" from RDAP on 2026-12-10, so they look unregistered. The trademark risk is higher than assumed: see 12 and 16.
+2. **A direct competitor already exists.** offlinetts.com runs Kokoro, Kitten, Piper, Supertonic and Pocket in the browser: 117 voice entries in 32 languages, plus voice cloning and about 31 audio tools. TTSLab and a browser TTS benchmark (`ngelik/tts-bench`) also exist. Our edge has to be openness (GPL source), per-voice license transparency, independently measured quality and speed, and breadth. Being first is no longer one of them (new 1.5).
+3. **KittenTTS 2 was wrongly excluded.** Its small models (pico 7M, nano 17M, mini 82M) are **Apache-2.0, including voice packs and G2P files**, and cover 8 to 16 languages with up to 118 voices. Only the 1.7B full model uses the restrictive Stellon Labs license (4.1, 4.4).
+4. **Supertonic is now Supertonic 3, and upstream is archived.** It has 99M parameters and **31 languages**. The repository was archived on 2026-09-09 with no further updates or security patches. It is still the best Phase 1 proof (official web example), but we own it from now on (4.1, 15).
+5. **New Tier A candidate: Phonon 31m** (Gradium, 2026-10-20). English, 37 voices, 64 MB, Apache-2.0, with WebGPU and WASM. Its 40m siblings are non-commercial and excluded.
+6. **sherpa-onnx WASM is confirmed to run seven TTS families**: VITS/Piper, Matcha, ZipVoice, Pocket, Kitten, Supertonic and Kokoro (multi-language). But its demo packs the model into the build. Runtime loading is the spike that decides whether one engine can replace several adapters (4.2, 7).
+7. **Pocket TTS voices are partly non-commercial.** The `expresso` and `ears` voice sets are CC-BY-NC. The others are CC0 or CC-BY. The best browser port is CPU-only and "several times slower" single-threaded.
+8. **The single-thread cost is real.** ONNX Runtime Web drops to 1 thread when the page is not cross-origin isolated. A new proposal: serve the playground on its own isolated path, with COOP/COEP headers and no ads, and keep ads on content pages (5.5, 16).
+9. **Hosting numbers are confirmed.** Cloudflare caps a static asset at 25 MiB, and allows 20,000 files on the free plan or 100,000 on paid. R2 gives 10 GB-month, 1M Class A and 10M Class B operations free each month, and egress is free. Standard storage rises from $0.015 to $0.0185 per GB-month for new pay-as-you-go accounts from 2027-01-01. Storage cost is a minor risk, not a major one (8).
+10. **WebGPU now ships in all major engines**: Chrome/Edge, Safari 26 (including iOS and iPadOS), and Firefox 141 on Windows and 145 on Apple-silicon macOS. Firefox on Linux, Android and Intel Macs is still in progress [Search, late-2025 sources]. iPhones are now a WebGPU target (9.3).
+11. **MP3 export:** every practical browser MP3 encoder is LAME, which is LGPL. LGPL is compatible with GPL-3.0, so this is no obstacle (5.6).
+12. **Chatterbox was not "retired".** Resemble keeps it open under "Voice AI Research" but no longer sells it. An official ONNX release exists.
 
 ---
 
@@ -49,6 +68,24 @@ This is a **separate project and repository**, on purpose.
 - OpenTTS is planned as GPL-3.0 so that eSpeak NG and Piper become usable. See section 3.
 - The two projects must not share code in either direction. Reading audiobook-tools to understand a pattern is fine. Copying its files into this repo is a licensing decision to make deliberately, with the owner's authority over both code bases (see 3.4).
 - Linking between the two sites is fine.
+
+### 1.5 Competitive landscape (new, 2026-12-10)
+
+| Competitor | What it is | What it means for us |
+|---|---|---|
+| **offlinetts.com** | In-browser TTS with five engines (Kokoro, Kitten, Piper, Supertonic, Pocket): 117 voice entries (presets and styles, not distinct speakers) in 32 languages. Also a voice maker with blending and cloning, speech-to-text, and about 31 audio and document tools. "100% On-Device" [Verified: its voice library page] | The closest match to our concept, already live. We cannot win on "first" or on raw model count alone |
+| **opentts.ai** ("OpenTTS") | Web Speech API voices free, OpenAI `gpt-4o-mini-tts` as premium; API, batch and cloning "coming soon" [Verified: home page] | Not open source and not on-device, but **it uses our working name**. See 12 |
+| **TTSLab** | In-browser TTS lab and voice agent (Kokoro, Piper, SpeechT5), MIT [Search] | A developer-facing demo more than a product |
+| **`ngelik/tts-bench`** | Reproducible browser-only TTS benchmarks in Chrome, CPU/WASM and WebGPU [Search] | A possible partner or data source for our measured speed numbers; check its license before reusing data |
+
+**How we stand apart** (each must be true, not just claimed):
+
+1. **Fully open source (GPL-3.0)**, with a visible Source link. None of the products above publishes its source, as far as I could see. TTSLab is the exception, but it is not a consumer product.
+2. **License transparency per voice**: every model and voice shows its license, attribution and commercial-use status, generated from the registry. offlinetts has a "Sources and rights" section; compare its depth before claiming to be better.
+3. **Measured, not claimed**: our own time-to-first-audio and real-time-factor numbers per device class, plus round-trip word-error-rate per model, published on the model pages.
+4. **Breadth that is honest**: count distinct speakers and languages tested by a listener, not presets.
+5. **No accounts and no premium upsell** in the core product.
+
 
 ---
 
@@ -101,8 +138,8 @@ Why:
 ### 3.3 Model weights are separate from code licenses
 
 - The engine's license does not change the weights' license. Each model and each **voice** has its own terms.
-- Because we may run ads, **non-commercial** weights or voices must not be offered. Examples seen: XTTS-v2 (CPML, non-commercial), Fish Audio, VibeVoice, Higgs, Voxtral, F5-TTS, MMS-TTS. [Search / Unverified for MMS-TTS and F5]
-- Some licenses need attribution (Pocket TTS weights are CC-BY-4.0 [Verified: model card]). Some have use restrictions (Supertonic weights are OpenRAIL-M [Verified: model card]).
+- Because we may run ads, **non-commercial** weights or voices must not be offered. Examples seen: XTTS-v2 (CPML, non-commercial), Fish Audio, VibeVoice, Higgs, Voxtral, F5-TTS, MMS-TTS [Search / Unverified for MMS-TTS and F5]. Confirmed in the 2026-12-10 pass: Phonon 40m (CC BY-NC), Pocket TTS `expresso`/`ears` voices (CC-BY-NC) and KittenTTS 2 full (Stellon Labs Community License, with a USD 1M revenue/funding ceiling) [Verified]. The pattern is that **one family can mix permissive and non-commercial members**. License checks must therefore be per model variant and per voice, never per family.
+- Some licenses need attribution (Pocket TTS weights are CC-BY-4.0 [Verified: model card]). Some have use restrictions (Supertonic weights are OpenRAIL-M [Verified: model card]). Some sit behind a gate with its own terms (Pocket TTS's prohibited-use conditions [Verified]).
 - Every registry entry therefore carries: license id, license URL, attribution text, `commercialUse` flag, and a `restrictions` note. The UI shows these. A build step fails if a model has no license data.
 
 ### 3.4 Things to settle before writing code
@@ -116,32 +153,35 @@ Why:
 
 ## 4. Model catalogue
 
-Sources: web searches and model cards read in this session. Re-verify each row during its spike (section 10). Sizes are approximate.
+Sources: model cards, repositories and web searches. Most rows were re-checked against primary pages on 2026-12-10 (see the research update at the top). Re-verify each row during its spike (section 9.1). Sizes are approximate.
 
 ### 4.1 Tier A: build first
 
 | Model | Params / size | License | Browser path | Languages | Known conditions |
 |---|---|---|---|---|---|
-| **Kokoro-82M** | 82M; about 80 MB (q8) to 327 MB (fp32) [Verified: audiobook-tools comments] | Apache-2.0 [Search] | Transformers.js `StyleTextToSpeech2Model`, WebGPU/WASM [Verified] | v1.0: 8 languages, 54 voices [Search]; audiobook-tools uses 28 English voices | Other languages need a phonemizer per language (with GPL accepted, eSpeak can supply many [Unverified]); Japanese and Chinese need external adapters [Search] |
-| **Supertonic** | 66M [Verified: model card] | Code MIT, weights OpenRAIL-M [Verified: model card] | `onnxruntime-web`, WebGPU/WASM, repo has a `web/` directory [Verified: model card] | Card tags English only. "Supertonic 3" mirrors exist; multilingual claims **not verified** | Read the LICENSE for OpenRAIL-M restrictions. Third-party mirrors say Supertone is winding down [Search, unconfirmed]: **pin and self-host the files** |
-| **KittenTTS** (legacy v0.8 weights) | Nano 15M (25 MB int8 / 56 MB), Micro 40M (41 MB), Mini 80M (80 MB) [Search] | Apache-2.0 [Search] | `onnxruntime-web`; community WebGPU demo exists [Search]. Only nano fp32 confirmed on WebGPU; micro/mini are int8 and may fall back to WASM [Search] | English | The pip package phonemizes with eSpeak NG (GPL), now acceptable. **KittenTTS 2 is a different, non-permissive product: do not use** [Search] |
-| **Pocket TTS** (Kyutai) | 100M; about 300 MB in the browser [Search] | Code MIT; weights CC-BY-4.0 [Verified: model card]; **voices have their own licenses, some reportedly non-commercial** [Search] | Community ports only (ONNX Runtime Web, Rust/WASM, Candle/WASM, jax-js). No official browser support [Verified: model card]. The jax-js demo requires WebGPU [Search] | English, French, German, Portuguese, Italian, Spanish (6; one source says 7) [Verified: model card says 6] | HF repo is **gated** (users must accept terms and a "Prohibited use" section applies [Verified]): check whether we may redistribute and self-host. Voice cloning raises misuse concerns (6.4) |
+| **Kokoro-82M** (v1.0) | 82M; about 80 MB (q8) to 327 MB (fp32) [Verified: audiobook-tools comments] | Apache-2.0 [Verified: HF model card] | Transformers.js / `kokoro-js` (Apache-2.0), dtypes fp32, fp16, q8, q4, q4f16; WebGPU recommended with fp32 [Search: kokoro-js README] | **54 voices over 9 language codes**: US English 20, UK English 8, Mandarin 8, Japanese 5, Hindi 4, Spanish 3, Brazilian Portuguese 3, Italian 2, French 1 [Verified: `VOICES.md`] | Voices carry quality grades (A for `af_heart` down to F+); French has a single B- voice, and the card warns that non-English quality may be limited by weak G2P. Best at about 100–200 tokens per call. Japanese and Chinese need extra G2P [Search] |
+| **Supertonic 3** | about 99M [Verified: repo + model card] | Code MIT, weights OpenRAIL-M [Verified] | Official `web/` example, `onnxruntime-web`, WebGPU/WASM [Verified: archived repo]. sherpa-onnx WASM also supports it (`modelType` 7) [Verified: sherpa-onnx source] | **31 languages**: en, ko, ja, ar, bg, cs, da, de, el, es, et, fi, fr, hi, hr, hu, id, it, lt, lv, nl, pl, pt, ro, ru, sk, sl, sv, tr, uk, vi [Verified: model card] | **Upstream is archived (repo archived 2026-09-09): "No updates, bug fixes, security patches, or support will be provided."** [Verified]. Weights are frozen, which is fine for a static site, but we must pin, self-host and own any fixes. Fixed preset voice styles only (count not stated on the card). Attribution reportedly "Supertonic 3 © 2026 Supertone Inc." [Search]. OpenRAIL-M use restrictions (no non-consensual impersonation, no undisclosed synthetic content) carry over to us [Search: mirror cards] |
+| **KittenTTS 2** (pico / nano / mini) | Pico 7M (4–8 MB per language), Nano 17M (9–17 MB per language), Mini 82M (48–83 MB, one model for all languages) [Verified: model cards] | **Apache-2.0, "the models, voice packs and the bundled G2P files"** [Verified: each model card] | ONNX int8/int4. Official browser SDK `@kittentts/web` (Apache-2.0, ORT Web) lists the 0.8 models only [Verified: repo]; KittenTTS 2 in a browser is **not yet confirmed** | Pico and Nano: 8 languages (en, de, es, it, pt-BR, ru, hi, fr). Mini: 16 (adds da, fi, ja, ko, nl, sv, sw, tr) and 118 voices [Verified: model cards] | **Correction to the earlier plan:** only the 1.7B full `kitten-tts-2` is under the non-permissive Stellon Labs Community License; the small models are Apache-2.0. Spike: does the "bundled G2P" run in JS/WASM, or is it Python-only? |
+| **KittenTTS 0.8** (nano / micro / mini) | Nano 15M (25 MB int8 / 56 MB), Micro 40M (41 MB), Mini 80M (80 MB) [Verified: KittenML README] | Apache-2.0 [Search: port READMEs; KittenML says each model repo carries its own license, read it in the spike] | `@kittentts/web` (official) [Verified]; community WebGPU port `kitten-tts-webgpu` (Apache-2.0) [Search]; sherpa-onnx WASM (`modelType` 6) [Verified] | English | Community ports phonemize with eSpeak NG via `phonemizer.js` (GPL, acceptable here). Keep as the tiny English fallback if KittenTTS 2 cannot run in a browser |
+| **Phonon 31m** (Gradium), **new** | 31M; 64 MB (q8) [Verified: Gradium blog] | **Apache-2.0** for weights, tokenizer and voices of `phonon-31m-en` [Verified: blog; Search: details] | WebGPU and WASM backends, JS/WASM integration in its README; npm package `phonon-tts` [Search]. Released 2026-10-20 | English, 37 voices | Vendor claims: 1.70% WER vs Kokoro 3.50% on hard text, about 7 ms to first audio on an M5 CPU [Verified: blog, vendor numbers, not independent]. **Only the 31m is permissive**: the 40m models are CC BY-NC (see 4.4) |
+| **Pocket TTS** (Kyutai) | 100M; about 125 MB int8 graphs + 11 MB ORT WASM in the leading port, 400 MB fp32 [Search: `pocket-tts-fast` README] | Code MIT; weights CC-BY-4.0 [Verified: model card]. **Voices vary**: `voice-donations`, `voice-zero` CC0; `vctk`, `alba-mackenna`, `cml-tts/fr` CC-BY-4.0; **`expresso` and `ears` CC-BY-NC (non-commercial, exclude)** [Verified: `kyutai/tts-voices`] | Community ports only (no official browser support [Verified]). `pocket-tts-fast` (MIT): ORT Web, **CPU only, no WebGPU**; without cross-origin isolation "the runtime uses 1 thread, which is several times slower" [Search: README]. sherpa-onnx WASM supports it (`modelType` 5) [Verified] | English, French, German, Portuguese, Italian, Spanish; 26 pre-made voices [Verified: model card] | HF repo is **gated** with a prohibited-use section (no impersonation or cloning without consent, no fraud or misinformation) [Verified]. CC-BY permits redistribution with attribution, but the gate's terms are a contract layer: decide in the spike whether self-hosting a mirror honours them. Likely too slow single-threaded: see 5.5 |
 
 ### 4.2 Tier B: the large voice catalogue
 
 | Model | Notes |
 |---|---|
-| **Piper voices** (VITS ONNX) | Hundreds of voices, 30+ languages [Search]. Engine now GPL-3.0 (`piper1-gpl`); the original MIT repo was archived October 2025 [Search]. Phonemizes with eSpeak NG, which is acceptable under the GPL decision. **Voice licenses vary per voice** (CC-BY, CC0, some restricting commercial use) [Search]: store the license per voice and **hide non-commercial voices while ads are on**. Browser ports exist (`piper-tts-web`, `vits-web`, `webtts`) [Search]; **check each port's license** |
-| **sherpa-onnx (WASM)** | Apache-2.0 [Unverified]. Its docs navigation lists Piper, MMS, KittenTTS, PocketTTS, SupertonicTTS and ZipVoice pages [Verified: nav of docs page], but I could **not** confirm which of them run in WebAssembly. Spike first: if it works, one runtime could cover several models and cut maintenance |
+| **Piper voices** (VITS ONNX) | Hundreds of voices, 30+ languages [Search]. Engine now GPL-3.0-or-later (`OHF-Voice/piper1-gpl`); the original MIT repo was archived October 2025 [Search, consistent across sources]. Phonemizes with eSpeak NG (GPL), acceptable under our GPL decision. Browser ports: `@diffusionstudio/vits-web`, `piper-tts-web` and `@mintplex-labs/piper-tts-web` are MIT; `piper-plus` claims an all-MIT stack with no GPL dependencies [Search: npm pages]. **Voice licenses follow each voice's training dataset**: some are CC-BY (e.g. LibriTTS-based), some reportedly research/non-commercial (e.g. `en_US-lessac`, from Blizzard 2013) and some CC-BY-NC-SA [Search]. Store the license per voice from each voice's own model card and **exclude non-commercial ones**. sherpa-onnx publishes converted Piper models for all Piper voices [Search: sherpa-onnx README] |
+| **sherpa-onnx (WASM)** | **Verified in the source on 2026-12-10:** the WASM TTS build supports `modelType` 0 VITS (Piper), 1–3 Matcha, 4 ZipVoice, 5 Pocket, 6 Kitten, 7 Supertonic and 8 Kokoro multi-language. Text frontend: either a `piper-phonemize` WASM bundle (eSpeak-based) or a lexicon; Pocket and Supertonic bring their own. **Caveats:** the demo build packs one model into the Emscripten `.data` file at build time (`--preload-file assets@.`) and starts with 512 MB of WASM memory (`INITIAL_MEMORY=512MB`, growth allowed). `FORCE_FILESYSTEM=1` suggests a model could be written into the virtual file system at runtime instead, which we need; **spike this**. WebGPU support in the WASM build is not established (assume CPU only) [Unverified]. Project license Apache-2.0 [Unverified: read LICENSE]. If runtime model loading works, one sherpa-onnx engine could cover Piper, Matcha, Kitten and possibly Pocket with one adapter, and the per-model ORT adapters are kept only where WebGPU matters (Kokoro, Supertonic, Phonon) |
 
 ### 4.3 Tier C: optional or to test
 
 | Model | Status |
 |---|---|
-| **Chatterbox Turbo** | MIT; browser build about 539 MB at q4f16, WebGPU only, English [Search]. Output carries a watermark and one source says Resemble retired the project in August 2026 [Search]. Heavy: gate behind a GPU capability check, opt-in |
+| **Chatterbox Turbo** | MIT [Search: Resemble pages]. **Official ONNX release** with fp16, q8, q4 and q4f16 variants, English, 24 kHz [Search: HF `ResembleAI/chatterbox-turbo-ONNX`]. Browser build about 539 MB at q4f16, WebGPU only [Search, from the earlier pass]. Output carries a watermark [Search]. **Correction:** "retired" is too strong. Resemble now says Chatterbox stays "open and free to build on under Voice AI Research" but is no longer sold as a paid product [Search]. Heavy: gate behind a GPU capability check, opt-in. Chatterbox Nano has only a community ONNX port that ran on WebGPU on one tested machine [Search] |
+| **Matcha-TTS** | Available through sherpa-onnx WASM (`modelType` 1–3) [Verified]; existing demos are mainly Chinese and Chinese–English at 16 kHz [Search]. Could fill Chinese coverage |
 | **Soprano-80M** | Apache-2.0; community ONNX web build mentioned, **no confirmed browser demo** [Search] |
-| **Phonon 31M** | License differs by variant (one Apache variant; 40M models CC-BY-NC) [Search] |
-| **Ming-3.0-tts-tiny (31M)** | MIT per one ranking, **no independent benchmarks** [Search] |
+| **Ming-3.0-tts-tiny** | MIT per one ranking, no independent benchmarks [Search]. A 0.5B GGUF variant appears in a browser benchmark repo (`ngelik/tts-bench`) with WebGPU runs [Search] |
+| **MOSS-TTS-Nano** | Mentioned as built for mobile and embedded [Search]; license and browser path unknown |
 | **MeloTTS** | MIT, CPU real-time, few languages; browser feasibility unverified [Search] |
 | **Web Speech API** | Not a model. The browser's own voices: zero download, any language the OS provides. Useful as a fallback and a language-coverage filler |
 
@@ -154,6 +194,10 @@ Sources: web searches and model cards read in this session. Re-verify each row d
 | VibeVoice | Research and development only per model cards [Search] |
 | Higgs TTS 3, Voxtral TTS | Non-commercial [Search] |
 | F5-TTS, MMS-TTS | Flagged non-commercial [Search / Unverified] |
+| **Phonon 40m** (single-language and multilingual) | CC BY-NC [Verified: Gradium blog] |
+| **KittenTTS 2 full (1.7B)** | Stellon Labs Community License: free only below USD 1M annual revenue or total funding, attribution required [Verified: model card]. Also far too large (954 MB packed) |
+| **Pocket TTS `expresso` and `ears` voices** | CC-BY-NC [Verified] |
+| **Chrome's built-in "Google Natural" voices** (WasmTtsEngine) | Internal to Chrome's Reading mode, not exposed to websites; the voice packs are Google assets not licensed for redistribution [Search] |
 | Qwen3-TTS, Orpheus (3B), CosyVoice 3, Dia2 | Permissive or unclear licenses but **too heavy for browsers** (revisit if WebGPU capacity grows) |
 
 ---
@@ -300,7 +344,11 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 3. After a WebGPU load, run the **self-check** on a fixed test sentence with a timeout (audiobook-tools used 45 s; calibrate our own). Score the audio generically: not silent, not NaN, not clipped, plausible length, not noise-like.
 4. On failure: terminate the worker, remember `gpu-failed:<model>:<revision>` in `localStorage`, and relaunch on the CPU.
 5. Let the visitor force "Use processor" and "Use graphics card again".
-6. **No COOP/COEP headers.** audiobook-tools forbids them [Verified], and OpenTTS is also likely to embed third-party ad scripts, which cross-origin isolation breaks. So WASM runs **single-threaded**. Budget for that: measure real-time factor on a mid-range laptop and a mid-range phone and put an honest "may be slow on your device" warning in the UI when the predicted real-time factor is poor.
+6. **Threads and cross-origin isolation (revised 2026-12-10).** ONNX Runtime Web uses multiple WASM threads only when the page is `crossOriginIsolated`; otherwise it sets `numThreads` to 1 [Search: ORT docs and `backend-wasm.ts` source]. The leading Pocket TTS port reports single-threaded runs as "several times slower" (its one benchmark went from RTF about 1.7 to about 0.86 with 4 threads) [Search]. On CPU, then, threads decide whether Pocket, sherpa-onnx models and larger WASM fallbacks are usable at all.
+   - audiobook-tools forbids COOP/COEP [Verified], but that rule belongs to that project, not this one.
+   - Ad scripts and other third-party embeds usually break under `Cross-Origin-Embedder-Policy: require-corp`. `credentialless` is gentler but still not universally safe for ads [Unverified].
+   - **Proposal:** serve the playground at its own path (for example `/app/`) with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless`, set per path, and **no ads on that path**. Content pages (`/models/…`, `/languages/…`, guides) carry ads and stay unisolated. Model files from R2 must then be served with CORS headers (and `Cross-Origin-Resource-Policy: cross-origin`) so they still load under COEP. Check in the Phase 0 spike that Cloudflare Workers static assets honour per-path headers (a `_headers` file) [Unverified].
+   - The decision is the owner's (section 16). Until then the code must work with **both** 1 thread and N threads, and the UI shows a "may be slow on your device" warning based on measured real-time factor.
 
 ### 5.6 Text handling
 
@@ -308,7 +356,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 - Normalization (numbers, dates, abbreviations) is **per language**; start with English, document gaps for other languages.
 - Streaming playback: queue chunks into an `AudioContext`, start playing at the first chunk.
 - Long text: hard cap in v1 (for example 10,000 characters), lifted later with a progress UI and background-safe processing.
-- Export: WAV (trivial) and MP3 (JS encoder, check its license before choosing), stitched with a short crossfade or silence at chunk joins.
+- Export: WAV (trivial) and MP3, stitched with a short crossfade or silence at chunk joins. The practical browser MP3 encoders all wrap **LAME, which is LGPL**: `wasm-media-encoders` (MIT wrapper) and `@mediabunny/mp3-encoder` (MPL-2.0 wrapper, LAME 3.100) [Search]. LGPL and MPL-2.0 are both compatible with GPL-3.0, so either works. Pick by bundle size in Phase 0 and list LAME in `NOTICE.md`.
 
 ---
 
@@ -337,7 +385,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 
 ### 6.4 Responsible use
 
-- Voice cloning (Pocket TTS and others) can impersonate people. Do not ship cloning in v1. If added later: require an explicit consent statement, add a visible notice, and follow each model's "Prohibited use" terms.
+- Voice cloning (Pocket TTS and others) can impersonate people. Do not ship cloning in v1. Note that the main competitor (offlinetts.com) does offer cloning: refusing it is a deliberate trust position we can state, not a gap we apologise for. If added later: require an explicit consent statement, add a visible notice, and follow each model's "Prohibited use" terms.
 - OpenRAIL-M (Supertonic) bars impersonation and undisclosed synthetic content [Search]. The UI should say generated audio is synthetic where a license requires it.
 
 ---
@@ -348,7 +396,8 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 
 Deliverables:
 - Astro repo scaffold (TypeScript strict, React integration), GPL-3.0 `LICENSE`, `README`, CI (`astro check`, lint, unit tests, build).
-- Spike inside the scaffold: a module worker plus an `onnxruntime-web` WASM file bundled by Astro's build and served from the deployed Worker, confirming single-threaded WASM runs with no COOP/COEP headers.
+- Spike inside the scaffold: a module worker plus an `onnxruntime-web` WASM file bundled by Astro's build and served from the deployed Worker. Confirm that single-threaded WASM runs with no COOP/COEP headers, **and** that a path with per-path COOP/COEP headers (`_headers`) gets `crossOriginIsolated === true` and multi-threaded WASM while loading weights cross-origin from R2 (5.5).
+- **sherpa-onnx runtime-loading spike (half a day to a day).** Build the sherpa-onnx WASM TTS module **without** a preloaded model, write a Piper voice into its virtual file system at runtime and synthesize. If that works, Phases 3–4 shrink: one adapter covers Piper, Matcha, Kitten and possibly Pocket. Record the result in `docs/spikes/sherpa-onnx.md`.
 - Registry-driven static pages: `getStaticPaths()` emits a model page per registry entry (with the fake engine as the first entry).
 - Registry schema and `check-registry.ts`.
 - `Adapter` interface, `engine-client`, `device`, `selfcheck`, `chunker`, playback, WAV export.
@@ -358,9 +407,10 @@ Accept when: the shell plays a test tone through the full path (picker → worke
 
 ### Phase 1: First real engine (about 1 week)
 
-Supertonic is the proof, because it is small and ONNX with an official web path [Verified: model card].
+Supertonic 3 is the proof: it is ONNX, it has an official `web/` example (WebGPU/WASM), and it covers 31 languages in one model [Verified: archived repo and model card]. The upstream archive is acceptable for this role because the weights are frozen and we self-host them, but it means **no upstream fixes**: any bug in the web example is ours.
 
-- Spike (see 10): confirm the web build runs, real size, speed on CPU and GPU, audio quality, license text read in full.
+- Spike (see 9.1): confirm the web build runs, real size, speed on CPU and GPU, audio quality, license text (OpenRAIL-M) read in full, and the list of preset voices.
+- Fallback if the spike fails: Phonon 31m (Apache-2.0, WebGPU/WASM, English only) takes the Phase 1 slot.
 - Implement the adapter with load progress, self-check, cancellation.
 - Self-host and pin the weights (section 8).
 
@@ -370,21 +420,22 @@ Accept when: a visitor on desktop Chrome hears speech within one click after the
 
 - Re-implement the Kokoro engine against the generic interface, **with our own code** (see 3.4 on reusing audiobook-tools code).
 - With GPL accepted, evaluate using `kokoro-js` directly versus our own port of the audiobook-tools approach. Pick one and record why.
-- Add all Kokoro v1.0 languages one at a time. For each: phonemizer, 5 test sentences, native-speaker or at least careful listen test.
+- Add Kokoro v1.0 languages one at a time. For each: phonemizer, 5 test sentences, native-speaker or at least careful listen test. Kokoro has 3 or fewer voices for Spanish, Portuguese, Italian and French (French has one B- voice) [Verified: `VOICES.md`]. Those languages are better served by Supertonic 3 or KittenTTS 2. Do not spend effort polishing them in Kokoro.
 
-Accept when: English voices match the quality of audiobook-tools' Kokoro and at least Spanish, French and Italian are listen-tested.
+Accept when: English voices match the quality of audiobook-tools' Kokoro, and every non-English Kokoro voice we list has had a listen test.
 
-### Phase 3: KittenTTS and Pocket TTS (about 1–2 weeks)
+### Phase 3: KittenTTS, Phonon and Pocket TTS (about 1–2 weeks)
 
-- KittenTTS: Nano, Micro, Mini (legacy weights only). Confirm the phoneme set matches the model's expectation.
-- Pocket TTS: resolve the redistribution question first (gated repo, voice licenses). If self-hosting is not permitted, either load from the HF origin with the user's own acceptance or drop it. Choose a browser port by measured speed and size, not by popularity.
+- **KittenTTS 2** (pico, nano, mini; Apache-2.0): first prove that its "bundled G2P" runs in a browser. If it does, KittenTTS 2 mini (16 languages, 118 voices) becomes a major multilingual engine. If it does not, ship **KittenTTS 0.8** (English) through `@kittentts/web` or sherpa-onnx, and revisit KittenTTS 2 later.
+- **Phonon 31m** (Apache-2.0, English): adapter through its official JS/WASM package if its license and size check out, or through ORT Web directly.
+- **Pocket TTS**: resolve the gate question first. CC-BY-4.0 weights permit redistribution with attribution, but the HF gate's prohibited-use conditions are a separate agreement: record in the spike whether mirroring is acceptable and how we pass those conditions on to visitors. **Offer only the CC0 and CC-BY voices** (`voice-donations`, `voice-zero`, `vctk`, `alba-mackenna`, `cml-tts/fr`); never `expresso` or `ears`. Pocket is CPU-only in the current ports, so ship it only if it is usable at the thread count we actually get (5.5). Otherwise label it "experimental: slow on most devices".
 
 Accept when: each model passes the self-check on at least three different machines and the license/attribution panel is correct.
 
 ### Phase 4: Piper voices and sherpa-onnx (about 2 weeks)
 
-- Spike sherpa-onnx WASM first: which model types really run, what is the real bundle size, speed on CPU, does it need eSpeak data files (and is that acceptable under our license choice).
-- Choose the Piper runtime (sherpa-onnx versus a dedicated port) after the spike.
+- Build on the Phase 0 sherpa-onnx spike. Model types are confirmed in source (4.2); what remains is runtime model loading, bundle size and CPU speed. Its default text frontend is a `piper-phonemize` WASM bundle (eSpeak-based, GPL), which is acceptable under our license.
+- Choose the Piper runtime (sherpa-onnx versus an MIT port such as `vits-web` or `piper-plus`) after the spike. Prefer whichever also runs Matcha and Kitten, so that one runtime is maintained, not three.
 - Ingest the voice list with **per-voice license data**; auto-hide non-commercial voices. This is the highest-risk data-entry step: automate it and review it by hand.
 
 Accept when: at least 50 voices across at least 10 languages work, every one has license metadata, and none flagged non-commercial appears in the production build.
@@ -399,7 +450,7 @@ Accept when: at least 50 voices across at least 10 languages work, every one has
 
 ### Phase 6: Later
 
-Web Speech fallback (can come earlier; it is trivial), Chatterbox Turbo as opt-in, tests of Soprano, Phonon, Ming tiny and MeloTTS, then an optional hosted API (section 14).
+Web Speech fallback (can come earlier; it is trivial), Chatterbox Turbo as opt-in (official ONNX exists), Matcha for Chinese via sherpa-onnx, tests of Soprano, Ming tiny, MOSS-TTS-Nano and MeloTTS, then an optional hosted API (section 14).
 
 ---
 
@@ -407,12 +458,15 @@ Web Speech fallback (can come earlier; it is trivial), Chatterbox Turbo as opt-i
 
 ### 8.1 The constraint
 
-Cloudflare Pages and Workers static assets cap **one file at 25 MiB** [Search: Cloudflare Pages limits page]. Most model files exceed this. The site code, small JSON and samples are served from the Worker/Pages build; **weights live elsewhere**.
+Cloudflare Workers static assets cap **one file at 25 MiB** on both free and paid plans, with at most 20,000 files per Worker version on free and 100,000 on paid (the higher count needs Wrangler 4.34.0+) [Verified: Workers limits page, 2026-12-10]. Most model files exceed the size cap, and the per-voice sample files count against the file limit. The site code, small JSON and samples are served from the Worker/Pages build; **weights live elsewhere**.
 
 ### 8.2 Plan
 
-- **Primary:** Cloudflare R2 behind a custom subdomain, public bucket, CORS set for our origin. As I recall, R2 has no egress fees and a free storage tier of about 10 GB; **[Unverified] confirm current pricing and free-tier limits before relying on this**, including operation counts.
-- **Fallback origin:** Hugging Face at a pinned commit (what audiobook-tools does today [Verified]). Free, but with no uptime guarantee, and gated repos cannot be hot-linked.
+- **Primary:** Cloudflare R2 behind a custom subdomain, public bucket, CORS set for our origin (plus `Cross-Origin-Resource-Policy: cross-origin` if the playground is cross-origin isolated, see 5.5). [Verified: R2 pricing page, 2026-12-10]:
+  - Free each month: 10 GB-month of Standard storage, 1 million Class A (write) and 10 million Class B (read) operations. **Egress is free.**
+  - Paid: Standard storage $0.015 per GB-month, **rising to $0.0185** for new pay-as-you-go subscriptions from 2027-01-01 (existing ones keep $0.015 until 2027-03-15). Class A $4.50 and Class B $0.36 per million.
+  - Every weight download is one Class B operation (a few, if files are chunked), so 10 million free reads a month covers a lot of visitors. Put Cloudflare's cache in front of the custom domain so repeat downloads do not reach R2 at all.
+- **Fallback origin:** Hugging Face at a pinned commit (what audiobook-tools does today [Verified]). Free, but with no uptime guarantee, and gated repos (Pocket TTS) cannot be hot-linked. Archived upstreams (Supertonic) make self-hosting a necessity, not a choice.
 - **Files over any limit:** split into chunks and reassemble in the worker, or use range requests.
 - **Integrity:** the registry stores `sha256` per file. The worker verifies after download and refuses to load on mismatch.
 - **Immutability:** weights are published to content-addressed or versioned paths and never overwritten.
@@ -421,7 +475,20 @@ Cloudflare Pages and Workers static assets cap **one file at 25 MiB** [Search: C
 
 ### 8.3 Budget to calculate before launch
 
-Total weight storage ≈ sum of all variants offered. Rough first estimate, **to be replaced with measured values**: Kokoro (q8 + fp32) about 400 MB, Kitten about 200 MB, Supertonic and Pocket TTS a few hundred MB, Piper voices tens of MB each times the number offered. If Piper is offered broadly, storage could pass the free tier: decide a curated subset (for example 5–10 best voices per major language) and lazy-load the rest from a secondary origin.
+Total weight storage ≈ sum of all variants offered. Estimate from published sizes, **to be replaced with measured values**:
+
+| Item | Estimate |
+|---|---|
+| Kokoro q8 + fp32 | about 0.4 GB |
+| Supertonic 3 (one or two precisions) | about 0.2–0.4 GB [Unverified: file sizes not on the card] |
+| KittenTTS 2 (pico + nano for 8 languages, mini int8) | about 0.3 GB |
+| KittenTTS 0.8 (all three) | about 0.2 GB |
+| Phonon 31m | about 0.07 GB |
+| Pocket TTS (int8 + fp32) | about 0.5 GB |
+| Piper, curated 50 voices at about 60 MB | about 3 GB |
+| **Total** | **about 5 GB** |
+
+That fits inside R2's 10 GB free tier. Even 50 GB would cost under $1 a month at the 2027 rate. **Storage cost is not a real constraint**; the real limits are the curation and listen-testing work, and the visitor's download size. Curate Piper for quality reasons, not storage reasons.
 
 ---
 
@@ -475,6 +542,10 @@ For each candidate, record the answers in `docs/spikes/<model>.md`:
 
 Matrix (minimum): Chrome and Edge (Windows, with and without discrete GPU), Chrome on macOS, Safari on macOS and iOS, Firefox desktop, Chrome on a mid-range Android.
 
+WebGPU status to test against [Search: web.dev and TechSpot, late-2025 sources; re-check the WebGPU implementation-status page before testing]: Chrome/Edge yes; **Safari 26 yes, including iOS 26 and iPadOS 26** (so iPhones now take the WebGPU path and need the self-check as much as desktops do); Firefox 141+ on Windows and 145+ on Apple-silicon macOS; Firefox on Linux, Android and Intel Macs is still in progress, so those fall back to WASM.
+
+Also test both thread modes (1 thread unisolated, N threads isolated) wherever 5.5's proposal is adopted. Compare our numbers with `ngelik/tts-bench` where the models overlap, as a sanity check.
+
 Budgets to set after the first spike, then enforce in CI where possible:
 - JavaScript shipped before any model loads: small and fixed (decide a number, e.g. under 300 KB gzipped).
 - Peak memory per model and a refusal threshold below which we do not offer the model.
@@ -513,13 +584,13 @@ Data from DataForSEO (Google Ads estimates, US, last 12 months), plus web search
 | free tts online | 1,000 | |
 | opentts | 70 | brand does not exist yet |
 
-Competition observations [Search]: results for "free tts" are dominated by established players and listicles (FreeTTS, Narakeet, Murf, TechRadar, ttsfree.com, tts.ai, free.ai, AlternativeTo). Results for "open tts" are weaker and more technical (PyPI package, Open TTS Tracker on Hugging Face, Open WebUI docs, a Firefox add-on).
+Competition observations [Search]: results for "free tts" are dominated by established players and listicles (FreeTTS, Narakeet, Murf, TechRadar, ttsfree.com, tts.ai, free.ai, AlternativeTo). Results for "open tts" are weaker and more technical (PyPI package, Open TTS Tracker on Hugging Face, Open WebUI docs, a Firefox add-on). **Added 2026-12-10:** `opentts.ai` is a live product with the exact brand "OpenTTS", and it will compete for the brand query and the "open tts" term. offlinetts.com targets the same "on-device / offline TTS" intent, has a voice library and comparison content, and publishes a landscape blog (1.5).
 
 Recommendations:
 
 1. **Domain:** `opentts.app` as the primary (reasoning in section 12).
 2. **Targets:** lead with "open source / open TTS" intent, and write the home page and titles so they also serve "free text to speech" honestly, for example "Free, open-source text to speech in your browser. No signup."
-3. **Content that can rank for the long tail:** one page per model (what it is, license, voices, sample audio, size, how fast), a "compare open-source TTS models" page, a language hub page per language, and "how it works: runs on your device".
+3. **Content that can rank for the long tail:** one page per model (what it is, license, voices, sample audio, size, how fast), a "compare open-source TTS models" page, a language hub page per language, and "how it works: runs on your device". Two content angles a competitor is unlikely to copy: a **"can I use this voice commercially?" license table** generated from the registry, and **measured benchmarks** per device class (1.5).
 4. **Technical SEO:** static HTML for every model/voice page (not client-rendered only), sitemap, structured data where accurate, fast LCP (do not load model code on the landing view).
 5. **Do not expect the domain to do the ranking work.** Exact-match domains probably help a little via click-through and brand searches, but not against entrenched brands. The "free tts" head term is a long-term target at best.
 6. Track with Search Console from day one; use the existing Search_Data tooling for indexing checks.
@@ -528,15 +599,22 @@ Recommendations:
 
 ## 12. Naming and domain
 
-Decision recommended: **opentts.app**.
+~~Decision recommended: **opentts.app**.~~ **Revised 2026-12-10: reconsider the name before buying anything.**
 
-Reasons: it matches the product ("open" is the differentiator), it avoids sitting next to the existing **FreeTTS** brand (confusion and possible trademark trouble), it does not put "free" in the name when a paid API is a stated possibility, and `.app` suits a consumer web app better than `.dev`.
+The original reasons still hold: "open" is the differentiator, the name avoids the existing **FreeTTS** brand, and it keeps "free" out of a name that may later sell an API. But the research pass found:
+
+- **`opentts.ai` is a live TTS product branded "OpenTTS"** ("© 2026 Open TTS"; Web Speech free, OpenAI TTS premium, API and cloning "coming soon") [Verified: home page]. It was registered 2025-03-21 [Verified: RDAP]. Owning `opentts.app` would put us next to a commercial same-name product in the same category. That means confused users, split brand searches and a real chance of a trademark dispute in which they have the earlier use.
+- `opentts.org` has been registered since 2014 [Verified: RDAP]; its content could not be checked from this environment.
+- `synesthesiam/opentts` (MIT, archived 2025-10-06) and the older `razr/opentts` accessibility project also use the name [Search].
+- `opentts.app`, `opentts.dev` and `opentts.io` returned "not found" from RDAP on 2026-12-10, so they appear unregistered [Verified: RDAP; confirm at a registrar].
+
+**Recommendation:** pick a distinct name that keeps the "open" idea without the exact string "OpenTTS" (brainstorm, then run each candidate through RDAP, a USPTO/EUIPO search and a search-engine check). If the owner still prefers OpenTTS, buy `opentts.app` only after a trademark search and with a clear plan to differentiate from `opentts.ai`.
 
 To check before buying or launching:
 
-- [ ] Domain availability, history, and any blacklisting.
+- [ ] Domain availability, history, and any blacklisting. (RDAP snapshot 2026-12-10: `.app`, `.dev`, `.io` free; `.org`, `.ai` taken.)
 - [ ] Trademark search for "OpenTTS" and "FreeTTS" in the relevant jurisdictions.
-- [ ] The existing **OpenTTS** software project (an MIT-licensed Docker server by synesthesiam, with at least one archived mirror [Search]) and the **Open TTS Tracker**: confirm no confusion or conflict, and consider mentioning them respectfully in the About page.
+- [ ] The existing **OpenTTS** software project (MIT Docker server by synesthesiam, archived 2025-10-06 [Search]), the **opentts.ai** product [Verified], and the **Open TTS Tracker**: confirm no confusion or conflict, and consider mentioning the open-source ones respectfully in the About page.
 - [ ] Whether `freetts.dev` is related to the FreeTTS product. I could not confirm either way [Search]. Do not use it as a primary domain.
 - [ ] Social handles and the package/repo names.
 
@@ -569,13 +647,15 @@ Because the product's promise is "free for me and for users", an API is where re
 | Risk | Impact | Mitigation |
 |---|---|---|
 | A model's license turns out to forbid ads or redistribution | Legal exposure, forced takedown | Spike checklist (9.1) before any adapter; per-voice license data enforced by CI; legal review before launch |
-| Upstream project disappears (e.g. Supertonic wind-down claim [Search]) | Weights vanish | Self-host pinned copies where license allows; keep the hash |
-| Single-threaded WASM too slow on many devices | Poor experience, high bounce | Prefer small models; show measured speed; WebGPU path; honest warnings |
+| Upstream project disappears (**Supertonic confirmed archived 2026-09-09** [Verified]; synesthesiam OpenTTS and MIT Piper also archived) | Weights vanish; no bug or security fixes | Self-host pinned copies where license allows; keep the hash; treat archived engines' web code as ours to maintain; keep a second engine for each major language so no language depends on one archived model |
+| Single-threaded WASM too slow on many devices (confirmed "several times slower" for Pocket [Search]) | Poor experience, high bounce | Isolated, ad-free playground path for threads (5.5); prefer small models; show measured speed; WebGPU path; honest warnings |
 | WebGPU produces garbage on some drivers | Users hear noise | Self-check on every WebGPU load; remembered fallback |
 | Large downloads on mobile data | Anger, quota failures | Show size first, require click, detect cellular, handle quota errors |
-| Storage costs exceed free tier | Surprise bills | Compute budget (8.3); curate Piper voices; set R2 alerts; verify free-tier numbers first |
+| Storage costs exceed free tier | Small bills (downgraded: about 5 GB estimated vs 10 GB free; 50 GB is under $1 a month [Verified pricing]) | Budget table (8.3); set R2 usage alerts |
 | GPL/OpenRAIL-M interplay misjudged | Compliance problem | Counsel review; keep a LICENSES doc generated from the registry |
-| Name conflicts (FreeTTS, existing OpenTTS) | Confusion, trademark claim | Trademark search before launch (12) |
+| Name conflicts (**live `opentts.ai` product**, FreeTTS, archived OpenTTS projects) | Confusion, split brand searches, trademark claim with them as earlier user | Choose a distinct name before buying a domain (12) |
+| A competitor already offers the same concept (offlinetts.com) | Harder SEO, "why you?" problem | Differentiate on GPL source, per-voice license transparency, measured benchmarks (1.5); do not chase feature parity (no cloning) |
+| One family mixes permissive and non-commercial members (Phonon, Pocket voices, KittenTTS 2) | A non-commercial variant slips in by family name | Registry license is per variant and per voice; CI rejects any entry without its own license URL |
 | Voice-cloning misuse | Reputational and legal | No cloning in v1; consent flow and terms if added later |
 | Maintenance load grows with every engine | Project stalls | Hard cap on engines per phase; shared adapter contract tests; mark engines `experimental` until stable |
 | Quality varies and brand suffers | Weak first impression | Curate: label each model's strengths honestly; do not list weak models just to inflate counts |
@@ -585,27 +665,30 @@ Because the product's promise is "free for me and for users", an API is where re
 ## 16. Open questions (need an owner's decision)
 
 1. Final license: GPL-3.0 as planned? Any contributor agreement?
-2. Final name and domain, after the trademark checks in section 12.
-3. ~~Vite or Astro for the app shell?~~ **Decided: Astro** (React island for the playground; see 5.1). Still open: React versus Preact for the island.
-4. Hosting split: R2 primary and HF fallback, or R2 only?
-5. Piper scope: full catalogue or curated subset? Where to draw the line given storage?
-6. Languages at launch beyond English: which ones, and who can listen-test them?
-7. Text length cap for v1.
-8. Is voice cloning explicitly out for v1?
+2. **Final name and domain (now urgent).** `opentts.ai` is a live product called OpenTTS. Keep the name and accept the risk, or choose another one? Recommendation: choose another (section 12).
+3. ~~Vite or Astro for the app shell?~~ **Decided: Astro** (React island for the playground; see 5.1). Still open: React versus Preact for the island. Recommendation: React, which matches audiobook-tools and the existing islands knowledge. Switch to Preact only if the 9.3 JavaScript budget is missed.
+4. Hosting split: R2 primary and HF fallback, or R2 only? Recommendation: R2 only for production (archived and gated upstreams make HF unreliable), with HF links kept in the registry as provenance.
+5. Piper scope: full catalogue or curated subset? Storage is no longer the reason to limit it (8.3); quality and license review are. Recommendation: a curated 30–50 voices with commercial-use licenses confirmed, grown over time.
+6. Languages at launch beyond English. With Supertonic 3 (31 languages) and possibly KittenTTS 2 (8–16), **coverage is cheap; listen-testing is the bottleneck.** Which languages can you or your contacts listen-test? Recommendation: launch with English plus the languages that both Supertonic 3 and a second engine cover (Spanish, French, German, Italian, Portuguese), and mark the rest "untested" until reviewed.
+7. Text length cap for v1. Recommendation: 10,000 characters as planned.
+8. Is voice cloning explicitly out for v1? Recommendation: yes, and say so as a trust position (6.4).
 9. Analytics: none, or privacy-respecting and text-free?
 10. When to enable ads relative to launch?
+11. **New: cross-origin isolation.** Accept an ad-free, cross-origin-isolated `/app/` path to get multi-threaded WASM (5.5)? Recommendation: yes, pending the Phase 0 spike.
+12. **New: Pocket TTS.** Is mirroring weights from a gated repo acceptable to you (and counsel), given CC-BY-4.0 plus the gate's prohibited-use terms? If not, Pocket is dropped, since the gated origin cannot be hot-linked.
 
 ---
 
 ## 17. First five concrete tasks
 
-1. Create the Astro scaffold (TypeScript strict, React island, GPL-3.0 `LICENSE`, README with the privacy promise, CI), and prove that a module worker with a WASM asset builds and runs.
-2. Write `registry/schema.json` and `scripts/check-registry.ts`, with failing tests for missing license data.
+0. **Settle the name** (16.2) before creating anything public that carries it (domain, npm scope, social handles). The repository name can stay as is for now.
+1. Create the Astro scaffold (TypeScript strict, React island, GPL-3.0 `LICENSE`, README with the privacy promise, CI). Prove that a module worker with a WASM asset builds and runs, both unisolated and on a per-path cross-origin-isolated route (5.5).
+2. Write `registry/schema.json` and `scripts/check-registry.ts`, with failing tests for missing license data **per variant and per voice**.
 3. Implement `Adapter`, `engine-client`, `device`, `selfcheck`, `chunker`, playback and WAV export, with the fake engine.
-4. Run the Supertonic spike (9.1) and write `docs/spikes/supertonic.md`.
-5. Implement the Supertonic adapter end to end, behind the registry.
+4. Run two spikes and write them up in `docs/spikes/`: **Supertonic 3** (9.1) and **sherpa-onnx runtime model loading** (Phase 0). The second decides how many adapters Phases 3–4 need.
+5. Implement the Supertonic 3 adapter end to end, behind the registry.
 
-After these five, the architecture is proven and every later model is an incremental addition.
+After these, the architecture is proven and every later model is an incremental addition.
 
 ---
 
@@ -613,16 +696,28 @@ After these five, the architecture is proven and every later model is an increme
 
 - audiobook-tools files read: `CLAUDE.md`, `src/workers/kokoro.worker.ts`, `src/engine/kokoro-client.ts`, `src/engine/voices.ts` (first 60 lines), `wrangler.jsonc`, and parts of `docs/STATUS.md`.
 - Model facts come from: the Supertonic and Pocket TTS Hugging Face model cards (read directly), search results for KittenTTS, Soprano, Chatterbox, Piper, Kokoro languages, and a third-party license roundup (cekura.ai, which is an aggregator: treat its license statements as pointers, not authority).
-- Cloudflare limits from Cloudflare's Pages documentation (via search result).
+- **Read directly in the 2026-12-10 research pass:**
+  - Models: `supertone-oss-archive/supertonic` (archive notice), `Supertone/supertonic-3` model card, `KittenML/KittenTTS` README, the model cards of `KittenML/kitten-tts-2`, `-2-mini`, `-2-nano` and `-2-pico`, `KittenML/KittenTTS-web`, `hexgrad/Kokoro-82M` `VOICES.md`, `kyutai/pocket-tts` model card, `kyutai/tts-voices` (per-folder licenses), `ahk-d/pocket-tts-fast` README, and Gradium's Phonon release post.
+  - sherpa-onnx source: `wasm/tts/assets/README.md`, `wasm/tts/CMakeLists.txt` and `sherpa-onnx-wasm-main-tts.cc`.
+  - Cloudflare: the Workers limits page and the R2 pricing page.
+  - Competitors and naming: the offlinetts.com voice library and landscape blog, the opentts.ai home page, and RDAP records for the opentts.* domains.
+- Search snippets only (re-check): Piper browser port licenses, Piper per-voice licenses, Chatterbox status and ONNX release, ONNX Runtime Web threading defaults, LAME/MP3 encoder licenses, WebGPU browser status, synesthesiam OpenTTS archive date, the Chrome built-in TTS engine article (mer.vin).
+- Cloudflare limits: originally from Cloudflare's Pages documentation via a search result; now confirmed on the Workers limits page.
 - Search volumes from DataForSEO's Google Ads search-volume endpoint (US, English); they are estimates, and DataForSEO SERP endpoints timed out so no live ranking data was obtained.
 
 ## Appendix B: What I did not verify
 
 - The contents of `g2p.ts`, `voice-check.ts`, the narrator code, and how `kokoro-js` compares to the custom Kokoro code.
-- Which sherpa-onnx models actually run in WASM.
-- Whether any Piper browser port's license is compatible with GPL-3.0.
-- Exact R2 free-tier limits and current pricing.
-- Pocket TTS's full voice license list and whether redistribution is permitted.
-- Soprano, Phonon, Ming and MeloTTS in a browser.
-- Trademark status of "OpenTTS" and "FreeTTS", and domain availability.
+- ~~Which sherpa-onnx models actually run in WASM.~~ Resolved from source (4.2). Still unverified: loading a model at runtime instead of at build time, WebGPU in that build, and its LICENSE file.
+- Whether any Piper browser port's license is compatible with GPL-3.0. Partly resolved: the main ports state MIT, which is GPL-compatible [Search]; read each LICENSE file before use.
+- ~~Exact R2 free-tier limits and current pricing.~~ Resolved (8.2).
+- ~~Pocket TTS's full voice license list.~~ Resolved (4.1). Still open: whether mirroring a gated repo honours its conditions (16.12).
+- Whether KittenTTS 2's bundled G2P runs in a browser.
+- Supertonic 3's exact file sizes and preset voice count.
+- Phonon's npm package license, and its real speed on our device matrix (vendor numbers only so far).
+- Each Piper voice's license (needs the automated ingest in Phase 4).
+- Soprano, Ming, MOSS-TTS-Nano and MeloTTS in a browser.
+- Trademark status of "OpenTTS" and "FreeTTS" in USPTO/EUIPO. Domain status is known from RDAP; who runs `opentts.ai` and `opentts.org` is not.
+- Whether Cloudflare Workers static assets support per-path COOP/COEP headers through `_headers`.
+- How deep offlinetts.com's license disclosure goes (its "Sources and rights" section was not captured).
 - Live Google rankings for any keyword.

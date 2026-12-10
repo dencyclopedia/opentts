@@ -1,7 +1,7 @@
 # Site plan: pages, data and search strategy
 
 **Companion to `PLAN.md`** (which covers engines, architecture and licensing). This file covers what pages the site has, what each page contains, where its data comes from, and which searches it targets.
-**Written:** 2026-12-10. **Name:** undecided (see `PLAN.md` §12), so this file says "the site".
+**Written:** 2026-12-10. **Name:** OpenTTS at `opentts.app` (decided 2026-12-10, `PLAN.md` §12).
 **Implementation specs:** `docs/SEO.md` (titles, structured data, hreflang, budgets), `docs/DESIGN.md` (page layouts and interactions), `docs/ADS.md` (ad slots), `docs/BUILD.md` (build steps).
 
 ---
@@ -275,7 +275,7 @@ All 28 pages ship together, with every engine that passed its spike (`PLAN.md` �
 
 ## 8. Open items and decisions
 
-1. **Name and domain** (`PLAN.md` §16.2). Localized pages, titles and the brand all depend on it.
+1. ~~Name and domain.~~ Decided: OpenTTS, `opentts.app` (`PLAN.md` §12).
 2. ~~Small backend for votes and device reports?~~ **Decided: build from the start** (`PLAN.md` §5.7).
 3. **eSpeak NG as an engine** (for the robot voice tool and as the labelled fallback for languages with no neural model). GPL-3.0, compatible with our license; tiny; 100+ languages. Recommendation: add to `PLAN.md` §4 Tier B.
 4. **Indic languages beyond Hindi** (Tamil, Telugu, Bengali, Marathi: about 7,000 searches a month combined in India): research a permissively licensed, browser-sized model. Unknown whether one exists.

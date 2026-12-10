@@ -57,7 +57,7 @@ docs/                     DESIGN.md SEO.md ADS.md BUILD.md spikes/<model>.md
 ## Step 1. Name and domain
 
 **Goal:** the brand exists in one place so nothing else depends on the decision.
-- Ask the owner for the decided name and domain (`PLAN.md` §12). If still undecided, continue with `SITE_NAME = "OpenTTS (working name)"`, `DOMAIN = "example.com"` and keep this step open in `STATUS.md`; it must be closed before step 21.
+- Decided: `SITE_NAME = "OpenTTS"`, `DOMAIN = "opentts.app"`, `SITE_URL = "https://opentts.app"` (`PLAN.md` §12). Before step 22, confirm the domain is registered and the trademark search is done.
 - Create `src/site.config.ts` exporting `SITE_NAME`, `DOMAIN`, `SITE_URL`, `ADS_ENABLED = false`, `R2_BASE`, `API_BASE = "/api"`, `LOCALES = ["en","de","es","pt","fr"]`, `REPO_URL`.
 
 **Done when:** no other file in `src/` contains the brand or domain as a literal (a test greps for it once the scaffold exists).

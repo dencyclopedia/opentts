@@ -3,7 +3,7 @@
 **Read with:** `CLAUDE.md` (rules), `SITE-PLAN.md` (pages and content), `docs/SEO.md`, `docs/ADS.md`, `docs/BUILD.md` (step-by-step build).
 **Goal:** a site that makes people say "wow" the first time they press Play, and still loads fast, ranks in search, works without a GPU, and leaves room for ads without irritating anyone.
 
-Brand name is undecided. Everywhere in code it comes from `src/site.config.ts` (`SITE_NAME`, `DOMAIN`). In this document it is written **{Brand}**.
+Brand: **OpenTTS** (`opentts.app`). Everywhere in code it comes from `src/site.config.ts` (`SITE_NAME`, `DOMAIN`). In this document it is written **{Brand}**.
 
 ---
 

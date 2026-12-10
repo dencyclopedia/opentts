@@ -1,6 +1,6 @@
 # OpenTTS — Implementation Plan
 
-**Working name:** OpenTTS (domain candidate: `opentts.app`). **The name is now in doubt:** a live product already trades as "OpenTTS" at `opentts.ai`. See section 12.
+**Name: OpenTTS, domain `opentts.app`** (decided by the owner 2026-12-10, aware of the `opentts.ai` product; see section 12).
 **One line:** Every open-source text-to-speech model under one roof. Pick a model, pick a voice, tune the settings, hear it in your browser. Nothing is uploaded and nothing costs anything per use.
 **Status of this document:** planning, written 2026-12-10 and revised the same day after a research pass (summary below). Nothing is built yet. The repository `dencyclopedia/opentts` holds only the plans.
 **Building it:** start with `CLAUDE.md`, then `STATUS.md` and the step-by-step `docs/BUILD.md`. Design, SEO and ads specs: `docs/DESIGN.md`, `docs/SEO.md`, `docs/ADS.md`.
@@ -605,7 +605,15 @@ Summary of the strategy:
 
 ## 12. Naming and domain
 
-~~Decision recommended: **opentts.app**.~~ **Revised 2026-12-10: reconsider the name before buying anything.**
+**Decided 2026-12-10 by the owner: OpenTTS at `opentts.app`.** The owner chose to keep the name after reading the risks below. RDAP still showed `opentts.app` unregistered on 2026-12-10: register it now.
+
+How we reduce the risk of the `opentts.ai` overlap:
+- Register `opentts.app` immediately (and `opentts.dev` as a redirect if cheap).
+- Brand visibly as an **open-source** project: the header and titles use "OpenTTS" with the tagline "open-source voices in your browser"; the About page states we are not affiliated with opentts.ai, and credits the archived open-source OpenTTS project.
+- Never use their logo, colours or wording; never bid on or target their brand searches.
+- Run a trademark search (USPTO, EUIPO) before launch; if a registered "OpenTTS" mark exists in our class, the owner decides again before launch. Because the name lives only in `src/site.config.ts`, a rename later is a config change plus a domain redirect.
+
+Background (the risks the owner accepted):
 
 The original reasons still hold: "open" is the differentiator, the name avoids the existing **FreeTTS** brand, and it keeps "free" out of a name that may later sell an API. But the research pass found:
 
@@ -613,8 +621,6 @@ The original reasons still hold: "open" is the differentiator, the name avoids t
 - `opentts.org` has been registered since 2014 [Verified: RDAP]; its content could not be checked from this environment.
 - `synesthesiam/opentts` (MIT, archived 2025-10-06) and the older `razr/opentts` accessibility project also use the name [Search].
 - `opentts.app`, `opentts.dev` and `opentts.io` returned "not found" from RDAP on 2026-12-10, so they appear unregistered [Verified: RDAP; confirm at a registrar].
-
-**Recommendation:** pick a distinct name that keeps the "open" idea without the exact string "OpenTTS" (brainstorm, then run each candidate through RDAP, a USPTO/EUIPO search and a search-engine check). If the owner still prefers OpenTTS, buy `opentts.app` only after a trademark search and with a clear plan to differentiate from `opentts.ai`.
 
 To check before buying or launching:
 
@@ -671,7 +677,7 @@ Because the product's promise is "free for me and for users", an API is where re
 ## 16. Open questions (need an owner's decision)
 
 1. Final license: GPL-3.0 as planned? Any contributor agreement?
-2. **Final name and domain (now urgent).** `opentts.ai` is a live product called OpenTTS. Keep the name and accept the risk, or choose another one? Recommendation: choose another (section 12).
+2. ~~Final name and domain.~~ **Decided 2026-12-10: OpenTTS, `opentts.app`** (section 12).
 3. ~~Vite or Astro for the app shell?~~ **Decided: Astro** (React island for the playground; see 5.1). Still open: React versus Preact for the island. Recommendation: React, which matches audiobook-tools and the existing islands knowledge. Switch to Preact only if the 9.3 JavaScript budget is missed.
 4. Hosting split: R2 primary and HF fallback, or R2 only? Recommendation: R2 only for production (archived and gated upstreams make HF unreliable), with HF links kept in the registry as provenance.
 5. Piper scope: full catalogue or curated subset? Storage is no longer the reason to limit it (8.3); quality and license review are. Recommendation: a curated 30–50 voices with commercial-use licenses confirmed, grown over time.
@@ -692,7 +698,7 @@ Because the product's promise is "free for me and for users", an API is where re
 
 ## 17. First five concrete tasks
 
-0. **Settle the name** (16.2) before creating anything public that carries it (domain, npm scope, social handles). The repository name can stay as is for now.
+0. **Register `opentts.app`** (name decided, 16.2) and reserve matching social handles.
 1. Create the Astro scaffold (TypeScript strict, React island, GPL-3.0 `LICENSE`, README with the privacy promise, CI). Prove that a module worker with a WASM asset builds and runs without cross-origin isolation (5.5).
 2. Write `registry/schema.json` and `scripts/check-registry.ts`, with failing tests for missing license data **per variant and per voice**.
 3. Implement `Adapter`, `engine-client`, `device`, `selfcheck`, `chunker`, playback and WAV export, with the fake engine.

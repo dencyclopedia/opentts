@@ -2,7 +2,7 @@
 
 **Read with:** `SITE-PLAN.md` (pages, keyword data, research programme), `docs/DESIGN.md` (layout), `docs/ADS.md` (ad slots), `docs/BUILD.md` (where each item is built).
 **Main goal of the site:** as much organic search traffic as possible, earned with useful tools and our own measured data, not with blog posts.
-**Brand:** written as `{Brand}` / `{Domain}` below. In code these come from `src/site.config.ts` (`SITE_NAME`, `DOMAIN`). The name is not decided yet (`PLAN.md` §12).
+**Brand:** written as `{Brand}` / `{Domain}` below. In code these come from `src/site.config.ts` (`SITE_NAME`, `DOMAIN`). Decided values: `{Brand}` = OpenTTS, `{Domain}` = opentts.app (`PLAN.md` §12). Never target the brand searches of opentts.ai.
 
 Facts about search engines that may have changed are marked [Verify]; check them against Google Search Central / Bing Webmaster docs when implementing.
 

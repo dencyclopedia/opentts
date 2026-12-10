@@ -7,7 +7,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [x] Design, SEO, ads and build specs: `docs/DESIGN.md`, `docs/SEO.md`, `docs/ADS.md`, `docs/BUILD.md` (2026-12-10)
 
 ## Open owner decisions (see `PLAN.md` §16)
-- [ ] Name and domain (blocks step 21; build can start with a working name)
+- [x] Name and domain: OpenTTS, opentts.app (2026-12-10). Still to do by owner: register the domain; trademark search before launch
 - [x] Pocket TTS: include with safeguards (`PLAN.md` §16.12); owner still to paste the full Hugging Face gate text before step 10g
 - [ ] Native reviewers for de/es/pt/fr
 - [ ] Ad network choice (only when switching ads on)

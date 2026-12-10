@@ -2,7 +2,7 @@
 
 ## What this is
 A static website that runs open-source text-to-speech models **in the visitor's browser** (WebGPU or WASM). No speech is generated or stored on a server. Revenue later comes from display ads; traffic comes from organic search, earned with tools and our own measured data (no blog).
-Brand is undecided: always use `SITE_NAME` / `DOMAIN` from `src/site.config.ts`; docs write `{Brand}`.
+Name: **OpenTTS**, domain **opentts.app** (decided). In code always use `SITE_NAME` / `DOMAIN` from `src/site.config.ts`, never literals; docs write `{Brand}` / `{Domain}`. We are not affiliated with opentts.ai; never imitate it.
 
 ## How to work in a new session
 1. Read `STATUS.md`. Do the **first unchecked step** of `docs/BUILD.md` (or what the owner asks).

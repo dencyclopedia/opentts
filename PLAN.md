@@ -356,7 +356,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 ### 5.7 Backend for votes and device reports (decided 2026-12-10: build from the start)
 
 - **Stack:** a Cloudflare Worker (same deployment as the static site) with a D1 database. Two write endpoints and read endpoints for aggregates:
-  - `POST /api/vote`: a blind A/B listening result: `{pairId, sentenceId, language, winner, modelA, modelB, voiceA, voiceB}`. Audio for votes is pre-rendered (no model download needed to vote).
+  - `POST /api/vote`: a blind A/B listening result: `{pairId, sentenceId, language, winner, modelA, modelB, voiceA, voiceB, context}` where `context` is `duel` (leaderboard) or `match` (Voice Match, `docs/DESIGN.md` §6.13); a round against the visitor's current voice is not sent. Audio for votes is pre-rendered (no model download needed to vote).
   - `POST /api/run-report` (opt-in only): `{model, revision, backend, selfcheckPassed, timeToFirstAudioMs, realTimeFactor, browserFamily, osFamily, deviceClass}`.
   - `GET /api/stats/...`: aggregates only, cached; the build also snapshots them into `data/` so pages stay static.
 - **Never stored:** typed text, generated audio, IP addresses, user agents in full, persistent identifiers. A random per-session token in `sessionStorage` limits one vote per pair per session.

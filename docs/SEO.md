@@ -193,7 +193,7 @@ Anchor text describes the target ("Kokoro TTS voices", not "click here"). Every 
 ## 12. Analytics and search tools
 
 - **Cloudflare Web Analytics** (cookieless, no consent banner needed for it [Verify for EU]): page views, referrers, Core Web Vitals.
-- **Product events** (own, via the backend or Web Analytics custom events if available [Verify]): `model_loaded`, `audio_generated` (with model, voice, char-count bucket), `download`, `vote`. **Never** text, never audio.
+- **Product events** (own, via the backend or Web Analytics custom events if available [Verify]): `model_loaded`, `audio_generated` (with model, voice, char-count bucket), `download`, `vote`, `match_completed`, `match_voice_adopted` (whether the visitor switched to their match: the measure of whether Voice Match is useful). **Never** text, never audio. `audio_generated` counts per voice also feed the "Most used" popularity column (`SITE-PLAN.md` §1.4).
 - **Google Search Console:** Domain property (DNS TXT verification), plus URL-prefix properties for `/de/ /es/ /pt/ /fr/` for per-country reporting. Submit the sitemap.
 - **Bing Webmaster Tools:** import from Search Console; submit sitemap; IndexNow key.
 - The owner also has a Search Data tool (Search Console, GA4 and Bing reports via MCP) available to Claude sessions: use it after launch for audits, indexing checks and monthly reviews.

@@ -49,6 +49,10 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 
 - **Seed panel (before launch):** the owner plus recruited native speakers run blind A/B tests per language with a fixed protocol: 20 sentence pairs, randomized order, loudness-matched audio, so the leaderboard is not empty on day one. Labelled with its panel size.
 - **Public voting (from launch; backend decided 2026-12-10, `PLAN.md` §5.7):** an on-site "Which sounds better?" vote, the TTS-Arena approach but limited to browser-runnable models and broken down **per language**. Votes go to a Cloudflare Worker + D1 database; one vote per session; no text, no IP storage. TTS Arena (Hugging Face) is mainly English and includes cloud models, so a per-language, browser-only ranking does not exist yet.
+- **Where votes are collected (decided 2026-12-10):** most votes come from **Voice Match** (`docs/DESIGN.md` §6.13), a short blind test that finds the visitor's best voice; every round is a blind vote. It is offered after the first generation on every tool page (in the space below the tool), from the voice picker, and as a section on `/leaderboard/`, model pages (this model vs rivals), language pages and localized homepages (voices in that language). The plain duel on `/leaderboard/` stays for people who just want to vote.
+- **Device reports:** one opt-in question per visitor, remembered site-wide, asked after their first successful generation on any tool page; never per page.
+- **Popularity (separate from quality):** anonymous counts of `audio_generated` per voice (no text) give a "Most used" column on `/leaderboard/` and `/voices/`, clearly labelled as popularity, not quality, and shown only above a minimum count.
+- **Not collected:** thumbs up/down on the visitor's own generations. They rate a voice they chose, on different text, so results cannot be compared fairly.
 
 ### 1.5 License audit
 

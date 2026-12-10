@@ -162,7 +162,12 @@ Sources: web searches and model cards read in this session. Re-verify each row d
 
 ### 5.1 Shape
 
-- **Static site only.** No back end. Built with Vite and TypeScript (Astro is also fine; pick one in Phase 0 and record the reason).
+- **Static site only, built with Astro** (decided by the owner; TypeScript throughout). No back end. Astro's static output gives us pre-rendered HTML for every model, voice and language page (the SEO plan in section 11 depends on this), while the interactive playground is a single client-side **island**.
+  - **Island framework:** React, matching audiobook-tools (Astro + React islands, per its `CLAUDE.md` [Verified]). Preact via an alias is an option if the bundle budget demands it. Record the final choice in Phase 0.
+  - **Pages generated from the registry:** `getStaticPaths()` reads `registry/models.json` at build time to emit `/models/<id>/`, `/languages/<code>/` and `/voices/<id>/` pages, so a new registry entry produces its own SEO page automatically.
+  - **Workers:** each engine worker is created with `new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' })`, the same pattern audiobook-tools uses in `kokoro-client.ts` [Verified]. Check in the Phase 0 spike that Astro's Vite build bundles module workers and WASM assets correctly (including `onnxruntime-web` WASM files) before relying on it.
+  - **Load only when needed:** the playground island uses `client:only="react"` (or `client:visible`) and imports engine code dynamically, so landing and content pages ship almost no JavaScript and the model code loads only after the visitor picks a model.
+  - **Deploy:** Cloudflare Workers static assets serving `./dist`, configured the way audiobook-tools does it (`wrangler.jsonc` with `assets.directory: ./dist`, `html_handling: auto-trailing-slash`, `not_found_handling: 404-page`) [Verified]. This is a repository pattern to copy, not code to import.
 - **One Web Worker per engine.** Workers are created on demand and terminated on model switch.
 - **A model registry** (`models.json`, validated by a schema) drives the entire UI.
 - **A thin adapter per engine** implements one TypeScript interface.
@@ -181,8 +186,14 @@ opentts/
   registry/
     models.json            the registry (source of truth)
     schema.json            JSON Schema for the registry
+  astro.config.mjs
   src/
-    app/                   UI (model picker, voice picker, settings, player)
+    pages/                 Astro pages: index, /models/[id], /languages/[code], /voices/[id],
+                           /licenses, /about, /privacy (static, generated from the registry)
+    layouts/ components/   static Astro components (cards, license badges, sample players)
+    islands/
+      Playground.tsx       the one interactive island (model picker, voice picker,
+                           settings, text area, player); loaded client-side only
     core/
       adapter.ts           the Adapter interface and message types
       engine-client.ts     main-thread wrapper: worker lifecycle, promises, abort
@@ -336,7 +347,9 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 ### Phase 0: Foundations (about 3–5 days)
 
 Deliverables:
-- Repo scaffold, GPL-3.0 `LICENSE`, `README`, CI (typecheck, lint, unit tests, build).
+- Astro repo scaffold (TypeScript strict, React integration), GPL-3.0 `LICENSE`, `README`, CI (`astro check`, lint, unit tests, build).
+- Spike inside the scaffold: a module worker plus an `onnxruntime-web` WASM file bundled by Astro's build and served from the deployed Worker, confirming single-threaded WASM runs with no COOP/COEP headers.
+- Registry-driven static pages: `getStaticPaths()` emits a model page per registry entry (with the fake engine as the first entry).
 - Registry schema and `check-registry.ts`.
 - `Adapter` interface, `engine-client`, `device`, `selfcheck`, `chunker`, playback, WAV export.
 - A fake "sine-wave" engine used for tests, so the app shell is testable without any model.
@@ -573,7 +586,7 @@ Because the product's promise is "free for me and for users", an API is where re
 
 1. Final license: GPL-3.0 as planned? Any contributor agreement?
 2. Final name and domain, after the trademark checks in section 12.
-3. Vite or Astro for the app shell?
+3. ~~Vite or Astro for the app shell?~~ **Decided: Astro** (React island for the playground; see 5.1). Still open: React versus Preact for the island.
 4. Hosting split: R2 primary and HF fallback, or R2 only?
 5. Piper scope: full catalogue or curated subset? Where to draw the line given storage?
 6. Languages at launch beyond English: which ones, and who can listen-test them?
@@ -586,7 +599,7 @@ Because the product's promise is "free for me and for users", an API is where re
 
 ## 17. First five concrete tasks
 
-1. Create the scaffold (Vite + TS, GPL-3.0 `LICENSE`, README with the privacy promise, CI).
+1. Create the Astro scaffold (TypeScript strict, React island, GPL-3.0 `LICENSE`, README with the privacy promise, CI), and prove that a module worker with a WASM asset builds and runs.
 2. Write `registry/schema.json` and `scripts/check-registry.ts`, with failing tests for missing license data.
 3. Implement `Adapter`, `engine-client`, `device`, `selfcheck`, `chunker`, playback and WAV export, with the fake engine.
 4. Run the Supertonic spike (9.1) and write `docs/spikes/supertonic.md`.

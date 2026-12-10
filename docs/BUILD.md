@@ -147,7 +147,7 @@ Read `PLAN.md` §4, §9.1, §5.5. For each engine, first fill `docs/spikes/<mode
 - **10d KittenTTS 2** (pico/nano/mini; Apache-2.0 only; not the 1.7B).
 - **10e Phonon 31m** (Apache-2.0 only; not the 40m variants). Use its word timings for highlight.
 - **10f Piper voices** (curated list: only voices whose dataset license allows commercial use; one per language minimum for the 5 language pages + localized pages).
-- **10g Pocket TTS** (weights gate terms; exclude non-commercial voice sets; CPU-only: mark "best with a fast CPU" if slow).
+- **10g Pocket TTS** (decision and safeguards in `PLAN.md` §16 item 12: first ask the owner for the full gate text from Hugging Face and record it in the spike file; drop Pocket if it forbids re-hosting or commercial use; only CC0/CC-BY voices; CPU-only: mark "best with a fast CPU" if slow).
 - **10h eSpeak NG** (WASM; robot voice tool and labelled fallback).
 
 For each adapter: weights uploaded to R2 via `scripts/fetch-models.ts` (hash, size, registry update); GPU self-check + CPU fallback; contract tests pass; Playwright privacy test (no request carries the text) passes; nightly real-model job added.

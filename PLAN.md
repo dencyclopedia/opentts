@@ -682,7 +682,11 @@ Because the product's promise is "free for me and for users", an API is where re
 10. When to enable ads relative to launch?
 11. ~~Cross-origin isolation for multi-threaded WASM?~~ **Decided 2026-12-10: no.** Ads stay on every page; single-threaded WASM; fast mode set aside (5.5).
 13. ~~Small backend?~~ **Decided 2026-12-10: build it from the start** (5.7).
-12. **New: Pocket TTS.** Is mirroring weights from a gated repo acceptable to you (and counsel), given CC-BY-4.0 plus the gate's prohibited-use terms? If not, Pocket is dropped, since the gated origin cannot be hot-linked.
+12. ~~Pocket TTS gate.~~ **Decided 2026-12-10 (owner: "if it is safe, do it"): include, with safeguards.** Checked 2026-12-10: the weights are tagged CC-BY-4.0 (redistribution allowed with attribution); the visible gate conditions forbid voice impersonation/cloning without consent, presenting output as real recordings, fraud, misinformation and harmful use; no commercial-use ban was visible; the full gate text is behind a Hugging Face login and was not read. Safeguards, all required in step 10g of `docs/BUILD.md`:
+    - The owner logs in to Hugging Face once, accepts the gate, and pastes the full conditions text into `docs/spikes/pocket-tts.md`. **If that text forbids re-hosting or commercial use, Pocket is dropped** (its model page is removed, 27 pages).
+    - Ship only the CC0 and CC-BY-4.0 voices (`voice-donations`, `voice-zero`, `vctk`, `alba-mackenna`, `cml-tts/fr`, and `estelle` only if its source clip is confirmed CC0). Never `expresso` ("cosette"), `ears` ("jean"), the CC-NC clip in `unmute-prod-website`, or voices with no stated license ("giovanni", "lola", "juergen", "rafael" on an undocumented branch).
+    - No voice cloning (already our rule, 6.4). Show CC-BY attribution on the model page and in `NOTICE.md`; our terms page repeats the prohibited uses.
+    - CPU-only and slow single-threaded: label it honestly from the speed lab.
 
 ---
 
@@ -718,7 +722,7 @@ After these, the architecture is proven and every later model is an incremental 
 - ~~Which sherpa-onnx models actually run in WASM.~~ Resolved from source (4.2). Still unverified: loading a model at runtime instead of at build time, WebGPU in that build, and its LICENSE file.
 - Whether any Piper browser port's license is compatible with GPL-3.0. Partly resolved: the main ports state MIT, which is GPL-compatible [Search]; read each LICENSE file before use.
 - ~~Exact R2 free-tier limits and current pricing.~~ Resolved (8.2).
-- ~~Pocket TTS's full voice license list.~~ Resolved (4.1). Still open: whether mirroring a gated repo honours its conditions (16.12).
+- ~~Pocket TTS's full voice license list.~~ Resolved (4.1). Gate decision: 16.12 (include with safeguards; full gate text still to be read by the owner).
 - Whether KittenTTS 2's bundled G2P runs in a browser.
 - Supertonic 3's exact file sizes and preset voice count.
 - Phonon's npm package license, and its real speed on our device matrix (vendor numbers only so far).

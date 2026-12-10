@@ -8,7 +8,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 
 ## Open owner decisions (see `PLAN.md` §16)
 - [ ] Name and domain (blocks step 21; build can start with a working name)
-- [ ] Pocket TTS weights gate terms acceptable?
+- [x] Pocket TTS: include with safeguards (`PLAN.md` §16.12); owner still to paste the full Hugging Face gate text before step 10g
 - [ ] Native reviewers for de/es/pt/fr
 - [ ] Ad network choice (only when switching ads on)
 

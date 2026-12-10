@@ -46,8 +46,8 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 
 ### 1.4 Listener preference (our own blind tests)
 
-- **Phase A (launch, no backend):** a small panel (the owner plus recruited native speakers) does blind A/B tests per language with a fixed protocol: 20 sentence pairs, randomized order, loudness-matched audio. Results published with the panel size, honestly labelled as small.
-- **Phase B (later, needs a small backend; owner decision):** an on-site "Which sounds better?" vote, the TTS-Arena approach but limited to browser-runnable models and broken down **per language**. Votes go to a Cloudflare Worker + D1 database; one vote per session; no text, no IP storage. TTS Arena (Hugging Face) is mainly English and includes cloud models, so a per-language, browser-only ranking does not exist yet.
+- **Seed panel (before launch):** the owner plus recruited native speakers run blind A/B tests per language with a fixed protocol: 20 sentence pairs, randomized order, loudness-matched audio, so the leaderboard is not empty on day one. Labelled with its panel size.
+- **Public voting (from launch; backend decided 2026-12-10, `PLAN.md` §5.7):** an on-site "Which sounds better?" vote, the TTS-Arena approach but limited to browser-runnable models and broken down **per language**. Votes go to a Cloudflare Worker + D1 database; one vote per session; no text, no IP storage. TTS Arena (Hugging Face) is mainly English and includes cloud models, so a per-language, browser-only ranking does not exist yet.
 
 ### 1.5 License audit
 
@@ -62,8 +62,8 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 
 ### 1.7 Device compatibility (field data)
 
-- **Phase A:** our lab devices only.
-- **Phase B (owner decision, same small backend as 1.4):** opt-in anonymous reports from real visitors' runs: model, backend chosen, GPU self-check pass/fail, browser and OS family, measured real-time factor. Never text, never audio. This yields "WebGPU worked on 94% of Chrome-on-Windows runs" type facts that no one else has.
+- **Lab devices** give the baseline before launch.
+- **From launch (backend in `PLAN.md` §5.7):** opt-in anonymous reports from real visitors' runs: model, backend chosen, GPU self-check pass/fail, browser and OS family, measured real-time factor. Never text, never audio. This yields "WebGPU worked on 94% of Chrome-on-Windows runs" type facts that no one else has.
 
 ### 1.8 Freshness rules
 
@@ -88,6 +88,8 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 /leaderboard/                       Measured ranking: speed, accuracy, size, listener preference
 /leaderboard/<language>/            Same, per language
 /tricky-text/                       Stress-test grid (1.3)
+/vote/                              Blind "which sounds better?" listening test (1.4)
+/devices/                           Device and browser compatibility from lab + opt-in reports (1.7)
 /licenses/                          "Can I use it commercially?" table + per-license explainers
 /tools/robot-voice/                 Task tools: same engine, a UI built for one job
 /tools/pronunciation/               (+ /tools/pronunciation/<language>/)
@@ -98,8 +100,33 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 /developers/                        How to run these models in your own web app (code, sizes)
 /methodology/                       How every number was measured (versioned)
 /data/                              Download raw datasets (CSV/JSON, CC-BY-4.0)
-/changelog/   /about/   /privacy/   /source/
+/changelog/   /about/   /privacy/   /terms/   /source/
 ```
+
+### 2.1 Page inventory and counts
+
+Voice pages depend on which engines pass their spikes. "KittenTTS 2" means its 118-voice mini model works in a browser (`PLAN.md` §4.1, not yet confirmed).
+
+| Section | Launch | Phase 2 adds | Phase 3 adds | Total |
+|---|---|---|---|---|
+| Home tool | 1 | | | 1 |
+| Localized tool pages | | 4 (de, es, pt-BR, fr) | 3 (it, hi, ja) | 7 |
+| Model directory + model pages | 1 + 5 (Kokoro, Supertonic 3, KittenTTS, Phonon, eSpeak NG) | | 2 (Piper, Pocket TTS) | 8 |
+| Voice directory + voice pages | 1 + about 110 (Kokoro 54, Phonon 37, Supertonic presets about 10, KittenTTS 0.8: 8) | +118 if KittenTTS 2 works | about 65 (Piper about 50, Pocket permissive voices about 15) | 176, or 294 with KittenTTS 2 |
+| Language directory + language pages | | 1 + 8 | 12 | 21 |
+| Leaderboard (overall + per language) | 1 | 5 | 5 | 11 |
+| Tricky-text grid | | 1 | | 1 |
+| Listening test + device guide | 2 | | | 2 |
+| Licenses (table + license explainers) | 1 + 6 | | | 7 |
+| Task tools | 1 (robot voice) | 8 (read PDF aloud, text to MP3, pronunciation hub + 5 languages) | 5 (pronunciation +3, audiobook, voice-over) | 14 |
+| Developers (hub + per model) | | | 1 + 8 | 9 |
+| Trust and legal (methodology, data, about, privacy, terms, source, changelog) | 7 | | | 7 |
+| **Total** | **136** | **+27** (163), or **+145** with KittenTTS 2 (281) | **+101** | **264**, or **382** with KittenTTS 2 |
+
+Notes:
+- **About two thirds of all pages are voice pages.** Each has its own pre-rendered audio and measurements, so they are not thin, but they are the section to watch in Search Console for indexing problems.
+- **Only tool pages are translated.** Model, voice and data pages stay in English, at least until the localized tools prove themselves. Translating everything would multiply the site by 7 with mostly duplicated tables.
+- Not counted: the 404 page, sitemaps, `/api/` endpoints, and per-page audio sample files (about 2,000 static MP3s, `§4`).
 
 **Not in the site map on purpose:** blog, "best X" listicles, "what is TTS" explainers, celebrity or character voices (Microsoft Sam, Stephen Hawking, GoAnimate: trademark and impersonation risk, and against OpenRAIL-M terms), Discord and Twitch TTS guides (navigational searches for those platforms' own features).
 
@@ -238,7 +265,6 @@ Also considered, lower priority: "british voice generator" (210, difficulty 1) a
 - Italian, Hindi, Japanese localized tools.
 - Audiobook and Voice-over tools.
 - Developers section.
-- Owner decision on the small backend (votes and opt-in device reports, §1.4 and §1.7).
 
 ---
 
@@ -266,7 +292,7 @@ Also considered, lower priority: "british voice generator" (210, difficulty 1) a
 ## 8. Open items and decisions
 
 1. **Name and domain** (`PLAN.md` §16.2). Localized pages, titles and the brand all depend on it.
-2. **Small backend for votes and opt-in device reports** (§1.4 Phase B, §1.7 Phase B). It breaks "no back end at all" but stores no text; Cloudflare Worker + D1. Recommendation: yes, after launch, opt-in for device reports.
+2. ~~Small backend for votes and device reports?~~ **Decided: build from the start** (`PLAN.md` §5.7).
 3. **eSpeak NG as an engine** (for the robot voice tool and as the labelled fallback for languages with no neural model). GPL-3.0, compatible with our license; tiny; 100+ languages. Recommendation: add to `PLAN.md` §4 Tier B.
 4. **Indic languages beyond Hindi** (Tamil, Telugu, Bengali, Marathi: about 7,000 searches a month combined in India): research a permissively licensed, browser-sized model. Unknown whether one exists.
 5. **Native reviewers** for German, Spanish, Portuguese, French UI and listen tests: who?

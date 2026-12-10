@@ -57,7 +57,7 @@ All inference runs on the visitor's device (WebGPU, falling back to WASM). There
 - Server-side or hosted inference in the core product.
 - Voice cloning as a headline feature (some models support it; see 6.4 on the risks before exposing it).
 - Models too heavy for a typical visitor's device. They may become an opt-in tier later, not a launch goal.
-- Accounts, sync, or a back end of any kind.
+- Accounts or sync. (A small backend **is** in scope from the start, but only for listening votes and opt-in device reports, never for text or audio: see 5.7.)
 - A paid API. Mentioned as a later option in section 14, not planned work.
 
 ### 1.4 Relationship to audiobook.tools
@@ -207,7 +207,7 @@ Sources: model cards, repositories and web searches. Most rows were re-checked a
 
 ### 5.1 Shape
 
-- **Static site only, built with Astro** (decided by the owner; TypeScript throughout). No back end. Astro's static output gives us pre-rendered HTML for every model, voice and language page (the SEO plan in section 11 depends on this), while the interactive playground is a single client-side **island**.
+- **Static site, built with Astro** (decided by the owner; TypeScript throughout), plus a small API for votes and device reports (5.7). No speech is ever generated or stored on a server. Astro's static output gives us pre-rendered HTML for every model, voice and language page (the SEO plan in section 11 depends on this), while the interactive playground is a single client-side **island**.
   - **Island framework:** React, matching audiobook-tools (Astro + React islands, per its `CLAUDE.md` [Verified]). Preact via an alias is an option if the bundle budget demands it. Record the final choice in Phase 0.
   - **Pages generated from the registry:** `getStaticPaths()` reads `registry/models.json` at build time to emit `/models/<id>/`, `/languages/<code>/` and `/voices/<id>/` pages, so a new registry entry produces its own SEO page automatically.
   - **Workers:** each engine worker is created with `new Worker(new URL('./engine.worker.ts', import.meta.url), { type: 'module' })`, the same pattern audiobook-tools uses in `kokoro-client.ts` [Verified]. Check in the Phase 0 spike that Astro's Vite build bundles module workers and WASM assets correctly (including `onnxruntime-web` WASM files) before relying on it.
@@ -349,6 +349,18 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
    - Consequences: prefer models that are fast on one CPU thread or on WebGPU (Supertonic 3, KittenTTS, Phonon 31m, Kokoro with WebGPU); mark heavy CPU-only models (Pocket TTS in its current ports, which report single-threaded runs as "several times slower") as "best with a graphics card" or experimental.
    - The speed lab (`SITE-PLAN.md` §1.1) measures every model single-threaded; the UI shows a "may be slow on your device" warning from measured real-time factor.
    - A separate ad-free, cross-origin-isolated "fast mode" page was considered and **set aside for now**. It can be revisited later if measurements show a model we want is unusable single-threaded.
+
+### 5.7 Backend for votes and device reports (decided 2026-12-10: build from the start)
+
+- **Stack:** a Cloudflare Worker (same deployment as the static site) with a D1 database. Two write endpoints and read endpoints for aggregates:
+  - `POST /api/vote`: a blind A/B listening result: `{pairId, sentenceId, language, winner, modelA, modelB, voiceA, voiceB}`. Audio for votes is pre-rendered (no model download needed to vote).
+  - `POST /api/run-report` (opt-in only): `{model, revision, backend, selfcheckPassed, timeToFirstAudioMs, realTimeFactor, browserFamily, osFamily, deviceClass}`.
+  - `GET /api/stats/...`: aggregates only, cached; the build also snapshots them into `data/` so pages stay static.
+- **Never stored:** typed text, generated audio, IP addresses, user agents in full, persistent identifiers. A random per-session token in `sessionStorage` limits one vote per pair per session.
+- **Abuse control:** Cloudflare Turnstile on the vote form [Unverified: free-tier terms], per-session and per-IP rate limits applied in memory and not logged, and outlier filtering before publishing (e.g. drop sessions that always pick position A).
+- **Consent:** run reports are off until the visitor ticks "Share anonymous speed results to improve the device guide". Votes are an explicit action and say what is recorded.
+- **Publishing:** results appear on `/leaderboard/` and `/devices/` only after a minimum sample size per cell (for example 200 votes per language pair, 50 runs per browser/model); below that the page shows "not enough data yet" rather than a noisy number.
+- **Privacy page** lists every field stored. The privacy test (9.4) also asserts that no request to `/api/` carries text.
 
 ### 5.6 Text handling
 
@@ -664,7 +676,7 @@ Because the product's promise is "free for me and for users", an API is where re
 9. Analytics: none, or privacy-respecting and text-free?
 10. When to enable ads relative to launch?
 11. ~~Cross-origin isolation for multi-threaded WASM?~~ **Decided 2026-12-10: no.** Ads stay on every page; single-threaded WASM; fast mode set aside (5.5).
-13. **New: small backend** for on-site listening votes and opt-in device reports (no text stored). See `SITE-PLAN.md` §1.4, §1.7, §8.
+13. ~~Small backend?~~ **Decided 2026-12-10: build it from the start** (5.7).
 12. **New: Pocket TTS.** Is mirroring weights from a gated repo acceptable to you (and counsel), given CC-BY-4.0 plus the gate's prohibited-use terms? If not, Pocket is dropped, since the gated origin cannot be hot-linked.
 
 ---

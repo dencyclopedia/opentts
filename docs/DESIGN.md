@@ -272,9 +272,21 @@ Used by home, localized pages, language pages, model pages ("Try it") and as the
 
 Mobile: Voice Field compact above the card; card full width; a **sticky mini-player** appears at the bottom only while audio is playing or generating (Play/Pause, progress, Download). The mini-player is never shared with an ad.
 
-### 7.2 Voice picker
+### 7.2 Choosing a voice (voice-first, model visible)
 
-A popover (desktop) or bottom sheet (mobile) with: search box; filter chips (language, accent, gender as published, "Commercial use OK", "Small download"); voice rows with a colour dot, name, model, language, size, a hover/tap preview button (pre-rendered sample, no model download). Recently used voices pinned on top. Keyboard navigable (listbox pattern).
+**Decision:** visitors choose a **voice**; the model is a property of the voice, always visible, never a separate first step. Most visitors do not know what "Kokoro" or "Piper" is; they want "a natural British female voice". Developers and model-curious visitors can still choose by model in one tap.
+
+**The voice chip** (top of the tool): `● Heart · Kokoro · English (US)`. Tapping it opens the picker (popover on desktop, bottom sheet on mobile).
+
+**The picker:**
+- **Search box** (matches voice name, model, language, accent).
+- **Language** select at the top (defaults to the page language: English on `/`, German on `/de/` …). Only voices that speak it are listed.
+- **Model tabs** under it: `All · Kokoro · Supertonic · KittenTTS · Phonon · Piper · Pocket TTS`, showing only models that have voices in the chosen language. "All" is the default; choosing a tab is the "pick a model first" path.
+- **Filter chips:** gender as published, accent, "Commercial use OK", "Small download", "Fast on this device" (from the speed lab + device detection).
+- **List, grouped by model** (group header: model name, download size, a speed hint for this device such as "Fast here" / "Slow here", and "Downloaded ✓" once cached). Rows: colour dot, voice name, accent, a preview ▶ (pre-rendered sample: no model download needed), commercial-use badge.
+- **Top of the list:** "Recently used" and "Recommended for {language}" (best-rated by our listener panel).
+- **Download cost is per model, not per voice:** once a model is cached, all its voices are instant; the picker makes this visible ("Downloaded ✓"), which nudges people toward voices they already have.
+- Pages preset the picker: model pages open on their model's tab; language pages on their language; `?voice=<model>:<voiceId>` selects a voice (used by "Use this voice" links).
 
 ### 7.3 States (all must be designed and built)
 
@@ -294,11 +306,35 @@ A popover (desktop) or bottom sheet (mobile) with: search box; filter chips (lan
 | Offline without model | "Connect to download this voice once" |
 | Error (unknown) | Message, "Try again", "Use another voice"; error code for bug reports |
 
-### 7.4 "More" panel
+### 7.4 Settings that differ by model
 
-Model-specific settings rendered from the registry `settings` schema (`PLAN.md` §5.3): sliders, selects, toggles. Plus: output format (MP3 bitrate, WAV), pause between sentences, "Downloaded voices" manager (sizes, delete), device info ("Using WebGPU on Apple M2").
+Every model has different controls. The tool never hard-codes them: it renders what the **registry** says each model supports (`settings` in `registry/models.json`, `PLAN.md` §5.3). Each setting has `key`, `label` (i18n key), `type` (`range` | `select` | `toggle`), limits, `default`, `tier` (`main` or `advanced`) and an optional `help` line.
 
----
+**Two places for settings:**
+1. **Main bar (always visible):** at most two `main` settings, normally **Speed**, plus **Language/accent** where a voice speaks several (e.g. Supertonic, Kokoro's British vs American voices are separate voices, so not needed there). Speed is offered by almost every engine; if a model lacks it, the slider is hidden, not disabled.
+2. **"More" panel** (collapsed by default): all `advanced` settings of the **current model only**, with a header "Kokoro settings" and a "Reset to defaults" link. Then the general options that apply to every model: output format (MP3 bitrate / WAV), pause between sentences, "Downloaded voices" manager (sizes, delete), device info ("Using WebGPU on Apple M2") and "Use processor instead of graphics card".
+
+**Expected settings per engine** (confirm in each spike, `docs/spikes/<model>.md`, and record exact ranges in the registry) [Unverified until the spikes]:
+
+| Engine | Main | Advanced |
+|---|---|---|
+| Kokoro | Speed | – (voice blend could come later) |
+| Supertonic 3 | Speed, Language | Quality steps (more steps = better, slower) |
+| KittenTTS 2 | Speed | – |
+| Phonon 31m | Speed | – |
+| Piper | Speed (`length_scale`) | Expressiveness (`noise_scale`), Rhythm variation (`noise_w`) |
+| Pocket TTS | – (speed only if supported) | Variation (temperature) |
+| eSpeak NG (robot tool) | Speed, Pitch | Effects live in the robot tool's own panel (DESIGN §6.6) |
+
+Settings use plain-language labels ("Expressiveness"), never raw parameter names; the raw name appears in the help line for developers.
+
+**When the visitor switches to a voice of a different model:**
+- Settings are **remembered per model** (`localStorage`, key `settings:<modelId>`), so going back restores them.
+- **Speed carries over** when both models support it (clamped to the new model's range); other settings do not carry over.
+- The "More" panel animates its contents (`layout` transition) to the new model's controls; a small one-line note appears for 3 s if a setting the visitor had changed does not exist in the new model ("Pitch isn't available for Kokoro").
+- If the new model is not downloaded yet, the Speak button shows its size ("Download 82 MB and speak"), see §7.3.
+
+**Tests:** a unit test renders the panel for every model in the registry and checks that every setting key the adapter accepts is in the registry and vice versa (the adapter contract suite rejects unknown keys).
 
 ## 8. Page-by-page design
 

@@ -356,13 +356,13 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 ### 5.7 Backend for votes and device reports (decided 2026-12-10: build from the start)
 
 - **Stack:** a Cloudflare Worker (same deployment as the static site) with a D1 database. Two write endpoints and read endpoints for aggregates:
-  - `POST /api/vote`: a blind A/B listening result: `{pairId, sentenceId, language, winner, modelA, modelB, voiceA, voiceB, context}` where `context` is `duel` (leaderboard), `match-recorded` or `match-own` (Voice Match on the visitor's own text, generated in their browser; `sentenceId` is null and only a text-length bucket is sent, never the text; `docs/DESIGN.md` §6.13); a round against the visitor's current voice is not sent. Audio for votes is pre-rendered (no model download needed to vote).
+  - `POST /api/vote`: a blind A/B listening result: `{pairId, sentenceId, language, winner, modelA, modelB, voiceA, voiceB, context}` where `context` is `arena-quick`, `arena-own` (arena, `docs/DESIGN.md` §6.4), `match-recorded` or `match-own` (Voice Match on the visitor's own text, generated in their browser; `sentenceId` is null and only a text-length bucket is sent, never the text; `docs/DESIGN.md` §6.13); a round against the visitor's current voice is not sent. Audio for votes is pre-rendered (no model download needed to vote).
   - `POST /api/run-report` (opt-in only): `{model, revision, backend, selfcheckPassed, timeToFirstAudioMs, realTimeFactor, browserFamily, osFamily, deviceClass}`.
   - `GET /api/stats/...`: aggregates only, cached; the build also snapshots them into `data/` so pages stay static.
 - **Never stored:** typed text, generated audio, IP addresses, user agents in full, persistent identifiers. A random per-session token in `sessionStorage` limits one vote per pair per session.
 - **Abuse control:** Cloudflare Turnstile on the vote form [Unverified: free-tier terms], per-session and per-IP rate limits applied in memory and not logged, and outlier filtering before publishing (e.g. drop sessions that always pick position A).
 - **Consent:** run reports are off until the visitor ticks "Share anonymous speed results to improve the device guide". Votes are an explicit action and say what is recorded.
-- **Publishing:** results appear on `/leaderboard/` and `/devices/` only after a minimum sample size per cell (for example 200 votes per language pair, 50 runs per browser/model); below that the page shows "not enough data yet" rather than a noisy number.
+- **Publishing:** results appear on `/arena/` and `/devices/` only after a minimum sample size per cell (for example 200 votes per language pair, 50 runs per browser/model); below that the page shows "not enough data yet" rather than a noisy number.
 - **Privacy page** lists every field stored. The privacy test (9.4) also asserts that no request to `/api/` carries text.
 
 ### 5.6 Text handling

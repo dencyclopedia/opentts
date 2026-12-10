@@ -37,7 +37,7 @@ Facts about ad networks' rules below are marked [Verify] where they come from me
 | Language pages | ✓ | ✓ (after "best voices") | – | ✓ | – |
 | Model pages | ✓ | ✓ (after voices grid) | ✓ (after accuracy) | ✓ | – |
 | Voices | ✓ | – | – | ✓ | ✓ |
-| Leaderboard | ✓ | ✓ (after ranking table) | ✓ (after tricky text) | ✓ | ✓ |
+| Arena | ✓ | ✓ (after the ratings table, never between battle and vote buttons) | ✓ (after tricky text) | ✓ (hidden while a battle clip plays) | ✓ |
 | Licenses | ✓ | ✓ (between table and explainers) | – | ✓ | ✓ |
 | Robot voice, pronunciation | ✓ | ✓ (below output) | – | ✓ | – |
 | Read PDF aloud, audiobook, voice-over | ✓ | ✓ (below the work surface, only before a file is loaded) | – | ✗ while working | – |
@@ -55,7 +55,7 @@ Same dimensions as the ad they stand in for; useful, never fake ads.
 | `Z-RAIL` | "Your device" card (detected backend, a recommended fast voice for this device, cached voices and sizes); or "Fastest voices on your kind of device" from the speed lab |
 | `Z-INLINE-*` | A measured fact card ("Kokoro reads dates correctly 92% of the time; Supertonic 98%"); a vote prompt linking to the duel; "New: voice added" from the changelog |
 | `Z-ANCHOR` | Not rendered until ads are on (no house content; it would just be clutter) |
-| `Z-TABLE` | "Compare these in the leaderboard" card |
+| `Z-TABLE` | "Compare these in the arena" card |
 
 House panels are also what shows when an ad does not fill (no-fill) or when an ad blocker is active, so the layout never collapses and the page still looks designed.
 
@@ -109,7 +109,7 @@ Revenue per visit = pages per visit × viewable ad impressions per page × price
 
 - **Price (RPM) depends on visitor country.** German, French and US visitors earn roughly 2–6× Indian visitors (CPC data: DE about $1.40, FR $1.20, ES $0.80, BR $0.50, IN $0.25; `SITE-PLAN.md` §3.2). The localized pages for Germany and France are therefore worth extra care.
 - **Viewability:** the sticky rail and mobile anchor are visible for most of a session; tools keep people on the page for minutes. These two zones should carry most revenue.
-- **Pages per visit:** strong internal links (every model page → voices, leaderboard, related tools; tools → best voices) and the duel ("vote on another pair") raise pages per visit naturally.
+- **Pages per visit:** strong internal links (every model page → voices, leaderboard, related tools; tools → best voices) and the arena ("New battle") raise pages per visit naturally.
 - **Do not chase density.** More slots lower each slot's viewability and price, and hurt Core Web Vitals. Add a slot only if data shows the page's viewability stays above about 70%.
 - **Measure per zone and page type** once live: RPM, viewability, CLS from field data. Remove any zone with low viewability rather than adding more.
 

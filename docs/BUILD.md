@@ -42,7 +42,7 @@ src/
                           normalize/, timing.ts, storage.ts, audio/ (player.ts, wav.ts, mp3.ts, analyser.ts)
   engines/                fake/, supertonic/, kokoro/, kitten/, phonon/, piper/, pocket/, espeak/, (sherpa/ shared runtime)
   pages/                  index.astro, [locale]/index.astro, models/[id].astro, voices.astro,
-                          [lang]-text-to-speech.astro (or 5 files), leaderboard.astro, licenses.astro,
+                          [lang]-text-to-speech.astro (or 5 files), arena.astro, licenses.astro,
                           robot-voice-generator.astro, read-pdf-aloud.astro, pronunciation.astro,
                           audiobook-maker.astro, voice-over-generator.astro, methodology.astro,
                           about.astro, privacy.astro, terms.astro, 404.astro, _dev/index.astro, og/[slug].png.ts
@@ -167,13 +167,13 @@ Read `PLAN.md` §5.7.
 ## Step 12. Labs (the site's own data)
 
 Read `SITE-PLAN.md` §1 (all) and §4. Each lab is a script that writes versioned files to `data/` with method notes; run with Playwright on real browsers where it measures the browser.
-- **12a Samples:** `scripts/render-samples.ts` renders a sample per voice (about 1,100 files), MP3, uploaded to R2, plus peaks JSON for waveforms; registry `sample` fields filled.
+- **12a Samples:** `scripts/render-samples.ts` renders preview samples (3 shared sentences per language per voice) and arena Quick-battle clips (about 30 sentences per language for the best 3 voices per model; `docs/DESIGN.md` §6.4, §6.13), MP3, uploaded to R2, plus peaks JSON for waveforms; registry `sample` fields filled.
 - **12b Speed lab:** time to first audio and real-time factor per model × backend × device class; desktop runs automated; phones measured manually with a dedicated `/_dev/bench` page and the results committed.
 - **12c Accuracy lab:** ASR round-trip WER per model × category (numbers, dates, names, abbreviations, long sentences). Choose an open ASR (e.g. Whisper large-v3 via a local Python script) and record the choice.
 - **12d Tricky text:** fixed inputs × models audio + transcripts + flags.
 - **12e Voice measurements:** median pitch and words per minute per voice (for the Galaxy axes and filters).
 - **12f License audit:** human-checked table for `/licenses/` from each spike file; links to source license text.
-- **12g Seed listening panel:** a private page or the duel with an invite token to collect the first votes before launch so the leaderboard is not empty (PLAN §5.7 thresholds apply; below threshold show "not enough data yet").
+- **12g Seed listening panel:** the arena with an invite token to collect the first votes before launch so the leaderboard is not empty (PLAN §5.7 thresholds apply; below threshold show "not enough data yet").
 
 **Done when:** each `data/` folder has files with a `method.md`, dates and sample sizes; `/_dev/` charts render from them.
 
@@ -185,7 +185,7 @@ Read `SITE-PLAN.md` §3, DESIGN §6 and §8, SEO §3, §10, §11, ADS §2. Build
 3. Model pages (one template, six instances, only engines that passed step 10).
 4. `/voices/` with the Galaxy island and full table.
 5. Five language pages.
-6. `/leaderboard/` (race, duel, tricky grid, device guide, per-language filters).
+6. `/arena/` (race, duel, tricky grid, device guide, per-language filters).
 7. `/licenses/`.
 8. Task tools: robot voice (6.6), read PDF aloud (6.7; pdf.js), pronunciation (6.8; IPA from the engine's phonemizer or eSpeak), audiobook maker (6.9; EPUB parsing, queue in IndexedDB), voice-over (6.10).
 9. `/methodology/` (methods, downloads, changelog), `/about/`, `/privacy/` (lists every stored field), `/terms/`, `404`.

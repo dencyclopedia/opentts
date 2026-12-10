@@ -49,9 +49,9 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 
 - **Seed panel (before launch):** the owner plus recruited native speakers run blind A/B tests per language with a fixed protocol: 20 sentence pairs, randomized order, loudness-matched audio, so the leaderboard is not empty on day one. Labelled with its panel size.
 - **Public voting (from launch; backend decided 2026-12-10, `PLAN.md` §5.7):** an on-site "Which sounds better?" vote, the TTS-Arena approach but limited to browser-runnable models and broken down **per language**. Votes go to a Cloudflare Worker + D1 database; one vote per session; no text, no IP storage. TTS Arena (Hugging Face) is mainly English and includes cloud models, so a per-language, browser-only ranking does not exist yet.
-- **Where votes are collected (decided 2026-12-10):** most votes come from **Voice Match** (`docs/DESIGN.md` §6.13), a short blind test that finds the visitor's best voice; every round is a blind vote. It is offered after the first generation on every tool page (in the space below the tool), from the voice picker, and as a section on `/leaderboard/`, model pages (this model vs rivals), language pages and localized homepages (voices in that language). The plain duel on `/leaderboard/` stays for people who just want to vote.
+- **Where votes are collected (decided 2026-12-10):** most votes come from **Voice Match** (`docs/DESIGN.md` §6.13), a short blind test that finds the visitor's best voice; every round is a blind vote. It is offered after the first generation on every tool page (in the space below the tool), from the voice picker, and as a section on `/arena/`, model pages (this model vs rivals), language pages and localized homepages (voices in that language). The plain duel on `/arena/` stays for people who just want to vote.
 - **Device reports:** one opt-in question per visitor, remembered site-wide, asked after their first successful generation on any tool page; never per page.
-- **Popularity (separate from quality):** anonymous counts of `audio_generated` per voice (no text) give a "Most used" column on `/leaderboard/` and `/voices/`, clearly labelled as popularity, not quality, and shown only above a minimum count.
+- **Popularity (separate from quality):** anonymous counts of `audio_generated` per voice (no text) give a "Most used" column on `/arena/` and `/voices/`, clearly labelled as popularity, not quality, and shown only above a minimum count.
 - **Not collected:** thumbs up/down on the visitor's own generations. They rate a voice they chose, on different text, so results cannot be compared fairly.
 
 ### 1.5 License audit
@@ -97,7 +97,7 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 /chinese-text-to-speech/
 /french-text-to-speech/
 /hindi-text-to-speech/
-/leaderboard/                      Rankings + vote + tricky text + device guide    1
+/arena/                      Rankings + vote + tricky text + device guide    1
 /licenses/                         "Can I use it commercially?"                    1
 /robot-voice-generator/            Task tools                                      5
 /read-pdf-aloud/
@@ -116,7 +116,7 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | Was planned | Now | Reason |
 |---|---|---|
 | ~175–295 individual voice pages | **Voices listed on each model page** (with an anchor per voice, e.g. `/models/kokoro/#af_heart`) **plus one `/voices/` directory** | Per-voice demand is small and often not ours: "adam voice" (720) mostly means the ElevenLabs voice; "text to speech eric" is 260. "kokoro voices" (1,300) and "tts voices" (2,900) are each one search, best answered by one page with every voice playable. 170+ near-identical pages would also risk being judged thin. If Search Console later shows real demand for a single voice, give that voice its own page then |
-| Per-language leaderboards (10), `/vote/`, `/devices/`, `/tricky-text/` | **Sections and filters of `/leaderboard/`** | None has its own search demand; together they make the leaderboard the one strong, linkable page for "tts leaderboard", "best open source tts", "open source tts", "local tts", "tts arena" |
+| Per-language leaderboards (10), `/vote/`, `/devices/`, `/tricky-text/` | **Sections and filters of `/arena/`** | None has its own search demand; together they make the leaderboard the one strong, linkable page for "tts leaderboard", "best open source tts", "open source tts", "local tts", "tts arena" |
 | 7 license explainer pages | **Sections of `/licenses/`** | No measured demand per license |
 | Text to MP3 tool | **Homepage** (MP3/WAV download is a homepage feature; title mentions MP3) | Same job as the homepage; "text to speech mp3" (1,300) and "download" (1,600) fit there |
 | Pronunciation per language (8) | **One `/pronunciation/` with a language picker** | Per-language demand is 320–480 each; the main term is "pronunciation generator" (2,900) |
@@ -147,7 +147,7 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/chinese-text-to-speech/` | chinese tts 720 (US) | chinese to speech 590 |
 | `/french-text-to-speech/` | french text to speech 480 (US) | |
 | `/hindi-text-to-speech/` | text to speech hindi 9,900 · hindi text to speech 5,400 · hindi voice generator 1,600 (IN) | ai voice generator hindi 1,000 |
-| `/leaderboard/` | tts leaderboard 210 (+86%) · tts arena 320 · open source tts 320 · open source text to speech 320 | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
+| `/arena/` | tts arena 320 · tts leaderboard 210 (+86%) · open source tts 320 · open source text to speech 320 | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
 | `/licenses/` | text to speech commercial use | royalty free text to speech, "can I use … on YouTube" |
 | `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | text to speech robot voice 720 · robotic voice text to speech 1,300 · text to robot speech online 1,300 |
 | `/read-pdf-aloud/` | read aloud pdf 3,600 | pdf to audio 1,000 · read pdf text to speech 1,000 · text to speech pdf reader 720 |
@@ -197,11 +197,12 @@ One page with every voice from every model: filters (language, accent, gender as
 
 Spanish, Japanese, Chinese, French, Hindi. Each: the tool preset to the language; which models and voices cover it, ranked by our accuracy and listener data; known weaknesses (e.g. "model X reads numbers in English"); tricky-text examples in that language; dialects and accents covered. Only published if at least one model passes the language's listen test; otherwise the page waits.
 
-### 3.6 Leaderboard (`/leaderboard/`)
+### 3.6 Arena and leaderboard (`/arena/`)
 
-The single home for all comparison and community data:
+Decided 2026-12-10 (replaces `/arena/`; same page count). The single home for all comparison and community data, built as a **TTS arena**: blind battles at the top, rankings below. Design: `docs/DESIGN.md` §6.4.
+- **Battle (top of page):** two anonymous voices from different models read the same text; the visitor votes (A better / Tie / Both bad / B better); identities are revealed after the vote; "New battle". Modes: **Quick battle** (default: pre-recorded clips of about 30 curated sentences per language across categories, instant, no download) and **Your text** (visitor's own text generated live in their browser; shows the download needed first, e.g. "needs 2 models, 340 MB, once"; prefers models already downloaded). **Side by side** (visitor picks both models) is available but not counted. No server-side generation (privacy promise, cost, and it is our difference from the Hugging Face TTS Arena).
+- **Ratings:** Bradley-Terry (Elo-style) scores with 95% confidence intervals from bootstrapping, per language and per text category; vote counts; a model appears only above the publishing threshold (`PLAN.md` §5.7). Votes from Voice Match (`docs/DESIGN.md` §6.13) feed the same ratings. Live total vote counter.
 - **Ranking table:** model, languages, download size, time to first audio and real-time factor (low-end and mid-range devices), WER overall and by category, listener preference, license. Filters: language, "runs on phones", "commercial use OK". This replaces per-language leaderboard pages.
-- **Vote:** "Which sounds better?" blind A/B widget (§1.4, backend `PLAN.md` §5.7).
 - **Tricky text:** the side-by-side audio grid (§1.3).
 - **Device guide:** which models work on which browsers and devices (§1.7).
 - `Dataset` structured data; CSV download link to `/methodology/#data`.

@@ -5,6 +5,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 ## Planning (done)
 - [x] Research and plan: `PLAN.md`, `SITE-PLAN.md` (2026-12-10)
 - [x] Design, SEO, ads and build specs: `docs/DESIGN.md`, `docs/SEO.md`, `docs/ADS.md`, `docs/BUILD.md` (2026-12-10)
+- [x] Arena replaces leaderboard at `/arena/` (2026-12-10; `docs/DESIGN.md` §6.4, `SITE-PLAN.md` §3.6)
 
 ## Open owner decisions (see `PLAN.md` §16)
 - [x] Name and domain: OpenTTS, opentts.app (2026-12-10). Still to do by owner: register the domain; trademark search before launch
@@ -38,7 +39,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [ ] 12e. Voice measurements
 - [ ] 12f. License audit
 - [ ] 12g. Seed listening panel
-- [ ] 13. Pages (home · localized · models · voices · languages · leaderboard · licenses · 5 tools · trust pages)
+- [ ] 13. Pages (home · localized · models · voices · languages · arena · licenses · 5 tools · trust pages)
 - [ ] 14. SEO implementation
 - [ ] 15. Ads readiness
 - [ ] 16. Analytics and search tools

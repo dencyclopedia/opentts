@@ -165,7 +165,7 @@ The single "wow" engine, reused across pages with presets.
 - `src/visual/VoiceField.ts`: a plain class owning a `THREE.WebGLRenderer`, one `THREE.Points` with a custom `ShaderMaterial` (vertex shader does all motion; CPU only updates uniforms each frame: `uTime`, `uCohesion`, `uLow`, `uMid`, `uHigh`, `uColorA`, `uColorB`, `uPointer`).
 - `src/visual/VoiceFieldIsland.tsx`: React wrapper; subscribes to the app's audio and engine state store (`src/core/store.ts`) and forwards values to the class.
 - `src/visual/poster/voice-field-{dark,light}.webp`: pre-rendered posters (one per theme, about 30 KB) shown instantly and used as fallback.
-- Presets: `hero` (home, localized), `compact` (tool pages, small, top of the tool card), `vote` (two side-by-side fields on the leaderboard), `galaxy` (see 6.3; different geometry, same material code).
+- Presets: `hero` (home, localized), `compact` (tool pages, small, top of the tool card), `vote` (two side-by-side fields in the arena and Voice Match), `galaxy` (see 6.3; different geometry, same material code).
 
 ### 5.3 Performance rules (mandatory)
 
@@ -205,10 +205,16 @@ Every voice as a star in a 3D space: **x = median pitch, y = speaking rate, z = 
 - Camera: slow orbit when idle; drag to rotate; scroll-wheel zoom only when the pointer is over the canvas and the user clicked into it (never capture page scroll).
 - **The full HTML table of voices is always rendered below the galaxy** (it is the SEO and accessibility version); on mobile the table is the primary view and the galaxy is a smaller 2D scatter.
 
-### 6.4 Leaderboard: race and duel (`/leaderboard/`)
+### 6.4 Arena: battle, ratings, race (`/arena/`)
+
+- **Battle (hero of the page):** two compact Voice Fields (preset `vote`) labelled **A** and **B**, each with a Play button; both must be played (or 3 s of each) before voting is enabled. Vote bar: `A is better · Tie · Both bad · B is better` (keys 1–4). On vote: the chosen field pulses, then both flip to reveal model + voice in their colours, with "+1 for Kokoro · Heart" and the pair's running score; "⚔ New battle" (key N) preloads the next pair during the reveal.
+- **Mode switch** above the battle: `Quick battle` (recorded, instant; a category chip shows the sentence type, e.g. "Numbers") · `Your text` (text box; before generating, a line states what must be downloaded and its size, with models already on the device preferred) · `Side by side` (choose both models; banner "Not counted in the rankings").
+- **Language** select (defaults to page/browser language); battles only within one language.
+- **Live counter** in mono: "12,481 votes · 7 models · 9 languages", ticking up via the stats endpoint (polled at most every 60 s, cached).
+- **Ratings table** directly under the battle: rank, model (colour dot), rating with confidence-interval whisker, votes, then speed/accuracy columns (below). Tabs per language and text category. Rows below the vote threshold show "Not enough votes yet (n/200)".
 
 - **Speed race:** pick a device class (chips: "Budget laptop", "MacBook", "Mid-range Android", "iPhone"); bars for each model race to their measured time-to-first-audio, with a tiny waveform starting at the finish line. Replays when the device changes. The numbers are in the HTML table underneath.
-- **Duel (voting):** two compact Voice Fields side by side, labelled A and B. Press Play on each (pre-rendered audio of the same sentence), then choose "A sounds better", "B sounds better" or "Can't tell". After voting, the identities flip in with their colours and the running score for that pair. Backend: `PLAN.md` §5.7.
+- Votes go to `POST /api/vote` with `context: "arena-quick"`, `"arena-own"` (own text: length bucket only, never the text); side-by-side votes are not sent. Backend: `PLAN.md` §5.7.
 - **Tricky-text grid:** rows = tricky inputs ("$1,250.50", "Dr. Smith", "03/04/2025"…), columns = models; each cell is a small waveform; hover scrubs, click plays. Cells with a detected misreading (from the accuracy lab) carry a small warning dot with the transcript on hover.
 - **Device guide:** a matrix of browsers × models with pass rates from opt-in reports, coloured cells, "not enough data yet" where below the threshold.
 
@@ -244,18 +250,18 @@ With Astro's `<ClientRouter />`, the site logo mark (a mini Voice Field ring), t
 
 The way we collect most listener votes, framed as a service to the visitor, not a favour to us. Never "help us rank voices".
 
-- **Offer:** a card in the space below the tool after the visitor's first generation finishes (never a pop-up, never during playback): "**Not sure this is the best voice for you? Find your match in 30 seconds.**" Also a button in the voice picker ("Find my voice") and a section on `/leaderboard/`, model pages, language pages and localized homepages.
-- **How it works:** 4–5 quick rounds. Each round plays the **same sentence** in two voices labelled only A and B (loudness-matched, random sides).
+- **Offer:** a card in the space below the tool after the visitor's first generation finishes (never a pop-up, never during playback): "**Not sure this is the best voice for you? Find your match in 30 seconds.**" Also a button in the voice picker ("Find my voice") and a section on `/arena/`, model pages, language pages and localized homepages.
+- **How it works:** 4–5 quick rounds. Each round plays the **same sentence** in two voices labelled only A and B (loudness-matched, random sides). The visitor taps the one they prefer (or "Can't tell"). Winner stays, a new challenger comes in. Candidates are voices in the current language, narrowed by optional chips the visitor sets first ("Female / Male / Either", "Calm / Lively", "Commercial use OK").
 - **Which sentence: the visitor's own text by default.** Match takes the first sentence of what they typed (up to about 200 characters) and generates it **live in their browser** with each candidate voice. Nothing leaves the device.
   - Candidates come first from **models already downloaded** (switching voice within a model costs nothing: Kokoro alone has 54 voices), so the common case needs no download.
   - "Include other models" adds voices from models not yet downloaded, each showing its size ("+ Supertonic · 260 MB"); off by default on mobile data (`navigator.connection.saveData` or cellular).
   - Next round's two clips are generated while the visitor listens to the current one, so rounds feel instant. Models that are slow on this device (speed lab + measured RTF) are skipped or offered only as recorded samples.
-- **Recorded fallback:** when nothing is downloaded yet, or Match is started outside the tool (leaderboard, model and language pages), rounds use pre-recorded clips of a shared sentence instead, so it still works instantly with no download. The visitor taps the one they prefer (or "Can't tell"). Winner stays, a new challenger comes in. Candidates are voices in the current language, narrowed by optional chips the visitor sets first ("Female / Male / Either", "Calm / Lively", "Commercial use OK").
+- **Recorded fallback:** when nothing is downloaded yet, or Match is started outside the tool (arena, model and language pages), rounds use pre-recorded clips of a shared sentence instead, so it still works instantly with no download.
 - **The payoff (why it feels useful):** a result card: "**Your match: Emma · Kokoro · British**. You chose it in 4 of 5 rounds." with the voices' colours, the reveal of every round's identities, a "Use this voice" button that switches the tool (and shows the download size if needed), and "Runner-up: …". Optional last round: "Your match vs the voice you used" so they can confirm the switch.
 - **Visuals:** two compact Voice Fields (preset `vote`) side by side; the chosen one pulses, the other fades; the result card reveals with the winner's colour bloom.
 - **Honest disclosure** under the card: "Your picks are saved anonymously (voices and sentence only) and improve the public ranking." Link to `/privacy/`.
-- **Data rules:** every round is a blind vote and is stored like a leaderboard vote, with `context: "match-own"` (visitor's text: we store only a length bucket, never the text) or `"match-recorded"`. The optional final round against the visitor's current voice is **not** counted (they may recognise their own voice). Votes from Match and from the leaderboard duel are reported together and separately in `/methodology/`.
-- **Audio needed for the recorded fallback and the leaderboard duel:** every voice's preview sample uses the **same 3 sentences per language** (instead of a different sentence per voice), so previews double as duel clips: about 3 × number of voices short MP3s (≈ 1–2 k files, ≈ 50 MB on R2; samples lab, `docs/BUILD.md` step 12a).
+- **Data rules:** every round is a blind vote and is stored like an arena vote, with `context: "match-own"` (visitor's text: we store only a length bucket, never the text) or `"match-recorded"`. The optional final round against the visitor's current voice is **not** counted (they may recognise their own voice). Votes from Match and from arena battles are reported together and separately in `/methodology/`.
+- **Audio needed:** (1) every voice's preview sample uses the **same 3 sentences per language**, so previews double as Match fallback clips: about 3 × number of voices (≈ 1–2 k short MP3s, ≈ 50 MB); (2) arena Quick battles use **about 30 sentences per language across categories**, rendered for a curated subset (the 3 best-rated voices per model per language, refreshed as ratings change): at most about 6 k clips, ≈ 180 MB. Both on R2 (free tier is 10 GB), generated by the samples lab (`docs/BUILD.md` step 12a).
 
 ### 6.12 Small delights (cheap, optional)
 
@@ -364,7 +370,7 @@ For each page: hero, sections in order, interactive elements, and slot zones (`Z
 3. **Meet the voices:** horizontal strip of 12 featured voice tiles (colour, name, accent, play preview); "See all voices" → `/voices/`.
 4. `Z-INLINE-1`
 5. **How it works (visual, 3 steps):** "Pick a voice → it downloads once → speech is made on your device", each with a tiny animated diagram; links to methodology.
-6. **Leaderboard teaser:** top 5 rows of the live leaderboard + mini duel ("Which sounds better? Vote").
+6. **Arena teaser:** a mini Quick battle (one round, then "Keep battling → /arena/") next to the top 5 rows of the ratings.
 7. **Tools grid:** 5 tool cards with micro-animations on hover (oscilloscope wiggle, PDF page flip, IPA chips, bookshelf, timeline).
 8. `Z-INLINE-2`
 9. **Languages:** chips for languages with tested voices, linking to language pages and localized tools.
@@ -398,9 +404,9 @@ Hero (H1 "Every free TTS voice, measured"), filter bar (sticky under the header)
 
 Tool layout with the tool preset to the language, then: "Best voices for Spanish" ranked list with previews, accuracy table for the language, tricky-text examples in Spanish, dialect notes, links to the localized tool (`/es/`) and pronunciation tool. Slots: `Z-RAIL`, `Z-INLINE-1` after the ranked list.
 
-### 8.6 Leaderboard `/leaderboard/`
+### 8.6 Arena `/arena/`
 
-Data layout. Hero with the speed race (6.4). Sections: main ranking table (filters: language, device, commercial use, runs on phones) → `Z-INLINE-1` → duel/vote → tricky-text grid → `Z-INLINE-2` → device guide → methodology summary and CSV download.
+Hero: the battle (6.4) with mode switch and live counter. Then: ratings table (tabs: language, category) → main ranking table (filters: language, device, commercial use, runs on phones) → `Z-INLINE-1` → duel/vote → tricky-text grid → `Z-INLINE-2` → device guide → methodology summary and CSV download.
 
 ### 8.7 Licenses `/licenses/`
 
@@ -418,7 +424,7 @@ Reading layout, no 3D. Methodology has collapsible protocol sections, data downl
 
 ## 9. Global components
 
-- **Header:** logo (mini ring that pulses with audio), nav: Voices · Models ▾ · Leaderboard · Tools ▾ · Languages ▾; language switcher (only links to localized tool pages); theme toggle. Becomes compact on scroll. Mobile: menu sheet.
+- **Header:** logo (mini ring that pulses with audio), nav: Voices · Models ▾ · Arena · Tools ▾ · Languages ▾; language switcher (only links to localized tool pages); theme toggle. Becomes compact on scroll. Mobile: menu sheet.
 - **Footer:** columns (Product, Models, Tools, Languages, Data, About), "Runs on your device" statement, source code link (GPL), licenses link, privacy, terms.
 - **AudioPlayer** (for pre-rendered samples): round play button with progress ring, waveform thumbnail (pre-computed peaks JSON), duration in mono.
 - **DataTable:** server-rendered `<table>` with sticky header, client-side sort/filter enhancement, mobile card view.

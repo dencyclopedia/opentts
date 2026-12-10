@@ -2,6 +2,7 @@
 
 **Companion to `PLAN.md`** (which covers engines, architecture and licensing). This file covers what pages the site has, what each page contains, where its data comes from, and which searches it targets.
 **Written:** 2026-12-10. **Name:** undecided (see `PLAN.md` §12), so this file says "the site".
+**Implementation specs:** `docs/SEO.md` (titles, structured data, hreflang, budgets), `docs/DESIGN.md` (page layouts and interactions), `docs/ADS.md` (ad slots), `docs/BUILD.md` (build steps).
 
 ---
 

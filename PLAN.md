@@ -2,7 +2,8 @@
 
 **Working name:** OpenTTS (domain candidate: `opentts.app`). **The name is now in doubt:** a live product already trades as "OpenTTS" at `opentts.ai`. See section 12.
 **One line:** Every open-source text-to-speech model under one roof. Pick a model, pick a voice, tune the settings, hear it in your browser. Nothing is uploaded and nothing costs anything per use.
-**Status of this document:** planning, written 2026-12-10 and revised the same day after a research pass (summary below). Nothing is built yet. The repository `dencyclopedia/opentts` holds only this plan.
+**Status of this document:** planning, written 2026-12-10 and revised the same day after a research pass (summary below). Nothing is built yet. The repository `dencyclopedia/opentts` holds only the plans.
+**Building it:** start with `CLAUDE.md`, then `STATUS.md` and the step-by-step `docs/BUILD.md`. Design, SEO and ads specs: `docs/DESIGN.md`, `docs/SEO.md`, `docs/ADS.md`.
 
 How to read the confidence tags used below:
 
@@ -220,6 +221,8 @@ Sources: model cards, repositories and web searches. Most rows were re-checked a
 
 ### 5.2 Repository layout (proposed)
 
+**Superseded by the authoritative layout in `docs/BUILD.md`** (no per-voice or `/languages/` pages; see `SITE-PLAN.md` §2).
+
 ```
 opentts/
   LICENSE                  GPL-3.0 text
@@ -404,7 +407,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 
 ## 7. Phases, with acceptance criteria
 
-**Revised 2026-12-10: one launch.** The phases below are the **build order**, not release dates. Nothing ships until the full site in `SITE-PLAN.md` §2 is ready (launch checklist in `SITE-PLAN.md` §5).
+**Revised 2026-12-10: one launch.** The phases below are the **build order**, not release dates. Nothing ships until the full site in `SITE-PLAN.md` §2 is ready (launch checklist in `SITE-PLAN.md` §5). **The ordered, executable version of this section is `docs/BUILD.md`; follow that, not the durations below.**
 
 ### Phase 0: Foundations (about 3–5 days)
 
@@ -590,7 +593,7 @@ Budgets to set after the first spike, then enforce in CI where possible:
 
 ## 11. SEO and content plan
 
-**Superseded by [`SITE-PLAN.md`](SITE-PLAN.md) (2026-12-10)**, which has the full site map, page types, the research programme that produces all content, the launch sequence and the keyword data (DataForSEO, US plus Germany, Brazil, Spain, France and India).
+**Superseded by [`SITE-PLAN.md`](SITE-PLAN.md) and [`docs/SEO.md`](docs/SEO.md) (2026-12-10)**, which has the full site map, page types, the research programme that produces all content, the launch sequence and the keyword data (DataForSEO, US plus Germany, Brazil, Spain, France and India).
 
 Summary of the strategy:
 

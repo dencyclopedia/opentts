@@ -1,0 +1,54 @@
+# Status
+
+Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step, tick it, add a one-line note (date · commit · anything surprising or decided), commit and push.
+
+## Planning (done)
+- [x] Research and plan: `PLAN.md`, `SITE-PLAN.md` (2026-12-10)
+- [x] Design, SEO, ads and build specs: `docs/DESIGN.md`, `docs/SEO.md`, `docs/ADS.md`, `docs/BUILD.md` (2026-12-10)
+
+## Open owner decisions (see `PLAN.md` §16)
+- [ ] Name and domain (blocks step 21; build can start with a working name)
+- [ ] Pocket TTS weights gate terms acceptable?
+- [ ] Native reviewers for de/es/pt/fr
+- [ ] Ad network choice (only when switching ads on)
+
+## Build steps
+- [ ] 1. Name and domain config (`src/site.config.ts`)
+- [ ] 2. Scaffold and CI
+- [ ] 3. Design tokens, fonts, themes
+- [ ] 4. Layouts and component library (`/_dev/`)
+- [ ] 5. Registry and checks
+- [ ] 6. Core engine layer with fake engine
+- [ ] 7. Tool UI (all states)
+- [ ] 8. Voice Field and fallbacks
+- [ ] 9. Word timing and highlight
+- [ ] 10a. Spike + adapter: Supertonic 3
+- [ ] 10b. Spike: sherpa-onnx runtime model loading
+- [ ] 10c. Spike + adapter: Kokoro
+- [ ] 10d. Spike + adapter: KittenTTS 2
+- [ ] 10e. Spike + adapter: Phonon 31m
+- [ ] 10f. Spike + adapter: Piper voices
+- [ ] 10g. Spike + adapter: Pocket TTS
+- [ ] 10h. Spike + adapter: eSpeak NG
+- [ ] 11. Backend (votes, run reports)
+- [ ] 12a. Samples
+- [ ] 12b. Speed lab
+- [ ] 12c. Accuracy lab
+- [ ] 12d. Tricky text
+- [ ] 12e. Voice measurements
+- [ ] 12f. License audit
+- [ ] 12g. Seed listening panel
+- [ ] 13. Pages (home · localized · models · voices · languages · leaderboard · licenses · 5 tools · trust pages)
+- [ ] 14. SEO implementation
+- [ ] 15. Ads readiness
+- [ ] 16. Analytics and search tools
+- [ ] 17. Performance hardening
+- [ ] 18. Accessibility hardening
+- [ ] 19. Privacy and security
+- [ ] 20. Content and translation review
+- [ ] 21. Deploy infrastructure
+- [ ] 22. Launch
+- [ ] 23. After launch (recurring) / ads switch-on
+
+## Notes
+<!-- newest first: YYYY-MM-DD · step · commit · note -->

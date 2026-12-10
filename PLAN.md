@@ -404,6 +404,8 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 
 ## 7. Phases, with acceptance criteria
 
+**Revised 2026-12-10: one launch.** The phases below are the **build order**, not release dates. Nothing ships until the full site in `SITE-PLAN.md` §2 is ready (launch checklist in `SITE-PLAN.md` §5).
+
 ### Phase 0: Foundations (about 3–5 days)
 
 Deliverables:
@@ -658,7 +660,7 @@ Because the product's promise is "free for me and for users", an API is where re
 | A competitor already offers the same concept (offlinetts.com) | Harder SEO, "why you?" problem | Differentiate on GPL source, per-voice license transparency, measured benchmarks (1.5); do not chase feature parity (no cloning) |
 | One family mixes permissive and non-commercial members (Phonon, Pocket voices, KittenTTS 2) | A non-commercial variant slips in by family name | Registry license is per variant and per voice; CI rejects any entry without its own license URL |
 | Voice-cloning misuse | Reputational and legal | No cloning in v1; consent flow and terms if added later |
-| Maintenance load grows with every engine | Project stalls | Hard cap on engines per phase; shared adapter contract tests; mark engines `experimental` until stable |
+| Maintenance load grows with every engine | Project stalls | Hard cap on engines at launch (6 neural + eSpeak NG); shared adapter contract tests; mark engines `experimental` until stable |
 | Quality varies and brand suffers | Weak first impression | Curate: label each model's strengths honestly; do not list weak models just to inflate counts |
 
 ---

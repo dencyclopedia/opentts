@@ -52,13 +52,13 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 ### 1.5 License audit
 
 - **What:** for every model and every voice: license, source dataset, attribution text, commercial use (yes/no/conditions), redistribution, use restrictions (OpenRAIL-M, gate terms), with a link to the primary source and the date we checked.
-- **Output:** the "Can I use this voice commercially?" table, a license section on every voice and model page, and a CI check (`PLAN.md` §5.3).
+- **Output:** the "Can I use this voice commercially?" table, a license section on every model page and in the voice directory, and a CI check (`PLAN.md` §5.3).
 - **Unique because:** this information is scattered across model cards, dataset licenses and voice folders (e.g. Pocket TTS mixes CC0, CC-BY and CC-BY-NC voices; Phonon mixes Apache-2.0 and CC-BY-NC models). Nobody presents it per voice.
 
 ### 1.6 Voice measurements
 
 - **What:** per voice, computed by script from standard passages: speaking rate (words per minute at speed 1.0), median pitch and pitch range, loudness, plus the source's own labels (language, accent, gender as published). No invented adjectives ("warm", "deep") unless they come from a listener panel and are labelled as such.
-- **Output:** voice directory filters ("slow speakers for learners", "low-pitched voices") and voice page stats.
+- **Output:** voice directory filters ("slow speakers for learners", "low-pitched voices") and the voice grids on model pages.
 
 ### 1.7 Device compatibility (field data)
 
@@ -69,202 +69,185 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 
 - Every data block shows "Measured on <date> · method v<n> · raw data".
 - Re-run the speed and accuracy labs when a model, runtime (ONNX Runtime, Transformers.js) or browser major version changes; at least every 3 months otherwise.
-- A public `/changelog/` lists model additions, data refreshes and method changes. It is a release log, not a blog.
+- A changelog section on `/methodology/` lists model additions, data refreshes and method changes. It is a release log, not a blog.
 
 ---
 
-## 2. Site map
+## 2. Site map (revised 2026-12-10: one launch, minimum pages)
+
+**Rule:** a page exists only if it has its own search intent with real demand (Appendix A) **and** a different job from every other page. Everything else becomes a section, a filter or an anchor on an existing page. The whole site launches at once; there are no phases.
 
 ```
-/                                   The tool (English). Homepage = product.
-/es/  /pt/  /de/  /fr/  /hi/  /it/  /ja/ ...
-                                    Localized tool (full UI translation, local default voices)
-/voices/                            Voice directory (filters, play buttons)
-/voices/<model>-<voice>/            One page per voice
-/models/                            Model directory (cards + key measured numbers)
-/models/<model>/                    One page per model (hub)
-/languages/                         Coverage map: which models and voices per language
-/languages/<language>/              English page about TTS in that language ("japanese text to speech")
-/leaderboard/                       Measured ranking: speed, accuracy, size, listener preference
-/leaderboard/<language>/            Same, per language
-/tricky-text/                       Stress-test grid (1.3)
-/vote/                              Blind "which sounds better?" listening test (1.4)
-/devices/                           Device and browser compatibility from lab + opt-in reports (1.7)
-/licenses/                          "Can I use it commercially?" table + per-license explainers
-/tools/robot-voice/                 Task tools: same engine, a UI built for one job
-/tools/pronunciation/               (+ /tools/pronunciation/<language>/)
-/tools/read-pdf-aloud/
-/tools/text-to-mp3/
-/tools/audiobook/                   EPUB/long text → chaptered audio
-/tools/voice-over/
-/developers/                        How to run these models in your own web app (code, sizes)
-/methodology/                       How every number was measured (versioned)
-/data/                              Download raw datasets (CSV/JSON, CC-BY-4.0)
-/changelog/   /about/   /privacy/   /terms/   /source/
+/                                  Tool (English)                                  1
+/de/ /es/ /pt/ /fr/                Tool, fully localized                           4
+/models/kokoro/                    Model pages (voices listed and playable here)   6
+/models/piper/
+/models/pocket-tts/
+/models/kittentts/
+/models/supertonic/
+/models/phonon/
+/voices/                           Every voice, filterable, playable               1
+/spanish-text-to-speech/           Language pages, in English                      5
+/japanese-text-to-speech/
+/chinese-text-to-speech/
+/french-text-to-speech/
+/hindi-text-to-speech/
+/leaderboard/                      Rankings + vote + tricky text + device guide    1
+/licenses/                         "Can I use it commercially?"                    1
+/robot-voice-generator/            Task tools                                      5
+/read-pdf-aloud/
+/pronunciation/
+/audiobook-maker/
+/voice-over-generator/
+/methodology/                      Methods + raw data downloads + changelog        1
+/about/  /privacy/  /terms/        Trust and legal                                 3
+                                                                          Total: 28
 ```
 
-### 2.1 Page inventory and counts
+Source code: linked to the repository from the footer, no page needed. Not counted: 404 page, sitemap, `/api/` endpoints, audio sample files.
 
-Voice pages depend on which engines pass their spikes. "KittenTTS 2" means its 118-voice mini model works in a browser (`PLAN.md` §4.1, not yet confirmed).
+### 2.1 What was merged, and why
 
-| Section | Launch | Phase 2 adds | Phase 3 adds | Total |
-|---|---|---|---|---|
-| Home tool | 1 | | | 1 |
-| Localized tool pages | | 4 (de, es, pt-BR, fr) | 3 (it, hi, ja) | 7 |
-| Model directory + model pages | 1 + 5 (Kokoro, Supertonic 3, KittenTTS, Phonon, eSpeak NG) | | 2 (Piper, Pocket TTS) | 8 |
-| Voice directory + voice pages | 1 + about 110 (Kokoro 54, Phonon 37, Supertonic presets about 10, KittenTTS 0.8: 8) | +118 if KittenTTS 2 works | about 65 (Piper about 50, Pocket permissive voices about 15) | 176, or 294 with KittenTTS 2 |
-| Language directory + language pages | | 1 + 8 | 12 | 21 |
-| Leaderboard (overall + per language) | 1 | 5 | 5 | 11 |
-| Tricky-text grid | | 1 | | 1 |
-| Listening test + device guide | 2 | | | 2 |
-| Licenses (table + license explainers) | 1 + 6 | | | 7 |
-| Task tools | 1 (robot voice) | 8 (read PDF aloud, text to MP3, pronunciation hub + 5 languages) | 5 (pronunciation +3, audiobook, voice-over) | 14 |
-| Developers (hub + per model) | | | 1 + 8 | 9 |
-| Trust and legal (methodology, data, about, privacy, terms, source, changelog) | 7 | | | 7 |
-| **Total** | **136** | **+27** (163), or **+145** with KittenTTS 2 (281) | **+101** | **264**, or **382** with KittenTTS 2 |
+| Was planned | Now | Reason |
+|---|---|---|
+| ~175–295 individual voice pages | **Voices listed on each model page** (with an anchor per voice, e.g. `/models/kokoro/#af_heart`) **plus one `/voices/` directory** | Per-voice demand is small and often not ours: "adam voice" (720) mostly means the ElevenLabs voice; "text to speech eric" is 260. "kokoro voices" (1,300) and "tts voices" (2,900) are each one search, best answered by one page with every voice playable. 170+ near-identical pages would also risk being judged thin. If Search Console later shows real demand for a single voice, give that voice its own page then |
+| Per-language leaderboards (10), `/vote/`, `/devices/`, `/tricky-text/` | **Sections and filters of `/leaderboard/`** | None has its own search demand; together they make the leaderboard the one strong, linkable page for "tts leaderboard", "best open source tts", "open source tts", "local tts", "tts arena" |
+| 7 license explainer pages | **Sections of `/licenses/`** | No measured demand per license |
+| Text to MP3 tool | **Homepage** (MP3/WAV download is a homepage feature; title mentions MP3) | Same job as the homepage; "text to speech mp3" (1,300) and "download" (1,600) fit there |
+| Pronunciation per language (8) | **One `/pronunciation/` with a language picker** | Per-language demand is 320–480 each; the main term is "pronunciation generator" (2,900) |
+| Developers hub + 8 pages | **"Run it yourself" section on each model page** | No measured demand |
+| Language hub + 20 language pages | **5 English language pages** where demand is at least about 500/month **and** a model passes the listen test | Below that, the homepage language picker serves the need |
+| Localized `/hi/`, `/it/`, `/ja/` | **Hindi as an English page**; Italian and Japanese localized pages dropped | India searches in English ("text to speech hindi" 9,900, "hindi text to speech" 5,400), so a Hindi-script UI page would miss them. Italian and Japanese native searches were not measured; add only if data supports it |
+| eSpeak NG model page | **`/robot-voice-generator/`** | Nobody searches for eSpeak by name in volume; the robot voice tool is its page |
+| `/data/`, `/changelog/`, `/source/` | **Sections of `/methodology/`**, footer link to the repository | Trust content, no search demand |
 
-Notes:
-- **About two thirds of all pages are voice pages.** Each has its own pre-rendered audio and measurements, so they are not thin, but they are the section to watch in Search Console for indexing problems.
-- **Only tool pages are translated.** Model, voice and data pages stay in English, at least until the localized tools prove themselves. Translating everything would multiply the site by 7 with mostly duplicated tables.
-- Not counted: the 404 page, sitemaps, `/api/` endpoints, and per-page audio sample files (about 2,000 static MP3s, `§4`).
+### 2.2 Keyword map (every major search, one owner page)
 
-**Not in the site map on purpose:** blog, "best X" listicles, "what is TTS" explainers, celebrity or character voices (Microsoft Sam, Stephen Hawking, GoAnimate: trademark and impersonation risk, and against OpenRAIL-M terms), Discord and Twitch TTS guides (navigational searches for those platforms' own features).
+| Page | Primary searches (monthly volume, country) | Also covers |
+|---|---|---|
+| `/` | text to speech free online / free tts 40,500 · free text to speech 18,100 · text to speech online 5,400 (US) | text to speech mp3 1,300 · download 1,600 · no sign up 110 (+143%) · unlimited 210 · no limit 140 · male/female/british voice (filters) |
+| `/de/` | text vorlesen lassen 6,600 · ki stimme generator 3,600 · text zu sprache 1,900 (DE) | text to speech deutsch 880 · sprachausgabe 590 · vorlesefunktion 590 · text in sprache umwandeln 590 |
+| `/es/` | texto a voz 5,400 · texto a audio 1,300 · leer texto en voz alta 1,300 (ES) | generador de voz ia 1,000 · texto a voz gratis 880 · pasar texto a voz 720 · voz ia gratis 720 |
+| `/pt/` | texto para voz 5,400 · texto em voz 5,400 · gerador de voz ia 3,600 (BR) | texto para audio 1,900 · converter texto em audio 1,600 · narrador de texto 1,600 |
+| `/fr/` | synthèse vocale 1,300 · générateur de voix ia 880 (FR) | texte en audio 590 · texte en voix 390 · lire un texte à voix haute 210 |
+| `/models/kokoro/` | kokoro tts 2,900 (US) + 2,400 (IN) · kokoro voices 1,300 (+805%) | kokoro 82m, kokoro tts online |
+| `/models/piper/` | piper tts 1,900 | piper voices, piper text to speech 210 |
+| `/models/pocket-tts/` | pocket tts 720 | kyutai tts |
+| `/models/kittentts/` | kitten tts 390 | kittentts |
+| `/models/supertonic/` | supertonic tts 140 | supertonic 3 |
+| `/models/phonon/` | phonon tts (not measured; new model) | |
+| `/voices/` | tts voices 2,900 | ai voices, voice names, male voice tts 110 |
+| `/spanish-text-to-speech/` | spanish text to speech 1,300 · text to speech in spanish 880 (US) | spanish pronunciation 480 (links to `/pronunciation/`) |
+| `/japanese-text-to-speech/` | japanese text to speech / japanese tts 1,000 (US) | japanese text to voice |
+| `/chinese-text-to-speech/` | chinese tts 720 (US) | chinese to speech 590 |
+| `/french-text-to-speech/` | french text to speech 480 (US) | |
+| `/hindi-text-to-speech/` | text to speech hindi 9,900 · hindi text to speech 5,400 · hindi voice generator 1,600 (IN) | ai voice generator hindi 1,000 |
+| `/leaderboard/` | tts leaderboard 210 (+86%) · tts arena 320 · open source tts 320 · open source text to speech 320 | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
+| `/licenses/` | text to speech commercial use | royalty free text to speech, "can I use … on YouTube" |
+| `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | text to speech robot voice 720 · robotic voice text to speech 1,300 · text to robot speech online 1,300 |
+| `/read-pdf-aloud/` | read aloud pdf 3,600 | pdf to audio 1,000 · read pdf text to speech 1,000 · text to speech pdf reader 720 |
+| `/pronunciation/` | pronunciation generator 2,900 | spanish/french pronunciation generator 480/320 |
+| `/audiobook-maker/` | audiobook maker 480 | ebook to audiobook 110 · epub to mp3 90 |
+| `/voice-over-generator/` | free voice over 1,000 · voice over generator 880 | ai narrator |
+
+**Deliberately not targeted:** brand searches for other products (speechify, natural reader, ttsmaker, elevenlabs: no "alternative" pages at launch), character voices (Microsoft Sam, Stephen Hawking, GoAnimate), platform features (Discord, Twitch, TikTok, CapCut TTS), speech-to-text searches, Tamil/Telugu/Bengali/Marathi (no model that passes a listen test; robotic eSpeak only, see §8), Chatterbox/XTTS/Orpheus/Coqui (not offered on the site, so a page would be thin).
 
 ---
 
-## 3. Page types in detail
-
-For each type: purpose, target searches with data, what is on the page, and where the data comes from. "Template" means the page is generated from the registry and datasets at build time (`getStaticPaths()`), so adding a model or voice adds its pages automatically.
+## 3. Page contents
 
 ### 3.1 Home (`/`): the tool
 
-- **Targets:** "text to speech free online" (40,500, difficulty 54), "free tts" (40,500), "free text to speech" (18,100), "text to speech online" (5,400), "text to speech no sign up" (110, +143% yoy), "unlimited text to speech" (210), "text to speech mp3" (1,300), "text to speech download" (1,600). These are long-term targets; the homepage must be built for them from day one even if rankings come late.
-- **Above the fold:** text box with sample text pre-filled, voice picker (defaults chosen by detected browser language), Play, Download MP3/WAV. No signup, no character limit beyond the v1 cap, stated in one line: "Runs on your device. Your text is never uploaded."
-- **Below the tool (short, factual):** three measured facts from §1.1–1.2, for example "N voices tested across M languages; median time to first audio X s on a mid-range laptop" (fill in real numbers only; no placeholder numbers go live), links to voices, languages, leaderboard, licenses.
-- **Ads:** below the tool and in the sidebar on desktop; never inside the text box or between the text box and the Play button.
+- **Above the fold:** text box with sample text, voice picker (default chosen from browser language), Play, Download MP3/WAV. One line: "Runs on your device. Your text is never uploaded by us."
+- **Voice picker filters** (language, accent, male/female as published, commercial use OK) cover "male voice", "british voice" style searches without separate pages.
+- **Below the tool:** three measured facts from §1 (real numbers only), links to leaderboard, voices, licenses, tools.
+- **Ads:** below the tool and in the sidebar on desktop; never between the text box and Play.
 
-### 3.2 Localized tool pages (`/es/`, `/pt/`, …): highest return on effort
+### 3.2 Localized tools (`/de/`, `/es/`, `/pt/`, `/fr/`)
 
-- **Why first:** native searches combine real volume with very low difficulty:
+- Whole UI translated and reviewed by a native speaker; title and H1 use the main native search (e.g. Brazil: "Texto para voz grátis, sem cadastro, no seu navegador").
+- Default voices: the ones our listener panel rated best for that language.
+- Below the tool: the language's coverage and accuracy table (§1.2, §1.4) and its tricky-text examples (§1.3), in that language.
+- `hreflang` between `/`, `/de/`, `/es/`, `/pt/`, `/fr/` (`x-default` → `/`).
+- Spanish defaults: check Mexico and other Latin American volumes before choosing a dialect (§8).
 
-| Market | Searches (monthly, that country) | Difficulty | Ad value (CPC) |
-|---|---|---|---|
-| Germany | text vorlesen lassen 6,600 · ki stimme generator 3,600 · text zu sprache 1,900 · text to speech deutsch 880 · sprachausgabe 590 · vorlesefunktion 590 (+175%) | 4–18 | about $1.40 |
-| Brazil | texto para voz 5,400 · texto em voz 5,400 · gerador de voz ia 3,600 · texto para audio 1,900 · converter texto em audio 1,600 · narrador de texto 1,600 | 2–8 | about $0.50 |
-| Spain | texto a voz 5,400 · texto a audio 1,300 · leer texto en voz alta 1,300 · generador de voz ia 1,000 · texto a voz gratis 880 · voz ia gratis 720 | 2–22 | about $0.80 |
-| France | synthèse vocale 1,300 · générateur de voix ia 880 · texte en audio 590 · texte en voix 390 | 3–20 | about $1.20 |
-| India | text to speech hindi 9,900 · hindi text to speech 5,400 · hindi voice generator 1,600 · ai voice generator hindi 1,000 | 3 (where known) | about $0.25 |
+### 3.3 Model pages (`/models/<model>/`)
 
-  Spanish figures are Spain only; Mexico, Argentina, Colombia and the US Hispanic market add more (not yet pulled). Low difficulty does not mean empty results pages: ElevenLabs, Canva and CapCut hold top spots in Brazil, but ttsmaker's localized page sits at #3, which shows a free localized tool can get there.
-- **On the page:** the whole UI in that language (not just a translated intro), default voices that our listener panel rated best for that language, a coverage box ("4 models, 31 voices speak Portuguese; here is how they compare", from 1.2 and 1.4), and the language's tricky-text examples.
-- **Rule:** only launch a language page when at least one engine passed that language's listen test. Native-speaker review of UI strings is required; machine translation is a draft only.
-- **Technical:** `hreflang` between all localized homepages; each localized page targets its native query in title and H1 (e.g. Brazil: "Texto para voz grátis, sem cadastro, no seu navegador").
-- **Priority order by revenue × ease:** German, Spanish, French, Portuguese (Brazil), Italian, then Hindi (high volume, low ad value), then Japanese (only Kokoro, Supertonic 3 and KittenTTS 2 mini cover it; quality unproven).
+In order:
+1. **Try it:** the tool, preset to this model.
+2. **Verdict** (3 lines, from the data): best for, not for, runs well on.
+3. **All voices of this model:** a grid with a play button per voice (pre-rendered samples), language, accent, speaking rate and pitch (§1.6), quality grade where the author publishes one (Kokoro's A–F, labelled as the author's), commercial-use badge; each voice has an anchor (`#af_heart`) so it can be linked and searched within the page. This section is what ranks for "kokoro voices".
+4. **Speed** by device and backend (§1.1).
+5. **Accuracy** by category and the tricky-text row (§1.2–1.3).
+6. **Languages**, size per variant, memory, browser support, device reports (§1.7).
+7. **License** box (§1.5).
+8. **Status:** upstream maintained or archived, version and pinned revision, date checked.
+9. **Run it yourself:** minimal code for developers, package versions, link to our GPL adapter source.
 
-### 3.3 Voice pages (`/voices/<model>-<voice>/`) and directory (`/voices/`)
+### 3.4 Voices (`/voices/`)
 
-- **Targets:** "kokoro voices" (1,300, +805% yoy), "tts voices" (2,900, difficulty 63), and per-voice name searches. offlinetts ranks #4–#13 for "text to speech eric" (260), "adam voice" (720), "daniel uk tts" (90) with exactly this page type.
-- **Caution on names:** some voice names collide with commercial voices (e.g. "Adam" is also an ElevenLabs voice). Title format "<Voice> — <Model> voice (<accent>)", never implying it is the commercial voice.
-- **On each voice page:** play buttons for 3 standard passages and 3 tricky-text lines (pre-rendered files, no model download needed); measured stats (1.6); quality grade where the source publishes one (Kokoro's A–F grades, labelled as the author's); our listener-panel result where available; license block with commercial-use answer and attribution text to copy; "Use this voice" button that opens the tool preset; 4–6 similar voices (same language, nearby pitch and rate).
-- **Directory:** filters for language, accent, gender (as published), model, commercial use allowed, download size, speaking rate, pitch. Sorting by listener preference once 1.4 has data.
-- **Scale:** Kokoro 54 + KittenTTS 2 mini 118 + Phonon 37 + Supertonic 3 presets + curated Piper about 50 + Pocket (permissive voices only) ≈ 250–300 voice pages, each with unique audio and measurements, not thin boilerplate.
+One page with every voice from every model: filters (language, accent, gender as published, model, commercial use, speaking rate, pitch, download size), play buttons, sort by listener preference (§1.4). Each row links to the voice's anchor on its model page and to "Use this voice" in the tool. Voice names that collide with commercial voices (e.g. "Adam") are shown as "<Voice> (<Model>)", never implying they are the commercial voice.
 
-### 3.4 Model pages (`/models/<model>/`)
+### 3.5 Language pages (5, in English)
 
-- **Targets (US):** kokoro tts 2,900 · piper tts 1,900 · chatterbox tts 1,300 · pocket tts 720 · kitten tts 390 · supertonic tts 140, plus the same searches in other countries (kokoro tts: 2,400 in India alone). GitHub, Hugging Face and Reddit hold #1–#4 for these, but third-party pages reach #4–#10 (offlinetts #5–#9, SourceForge #4–#8). A page with a working in-browser demo and measured data is a real reason to rank there.
-- **On the page, in this order:**
-  1. Try it: the tool, preset to this model.
-  2. Verdict box (3 lines, measured): "Best for: … Not for: … Runs well on: …"
-  3. Speed table by device and backend (1.1).
-  4. Accuracy by category (1.2) and the tricky-text row (1.3).
-  5. Languages and voices (links to voice pages).
-  6. Size per variant, memory, browser support.
-  7. License box (1.5).
-  8. Status: upstream maintained or archived (Supertonic is archived), version we ship, pinned revision, date checked.
-  9. For developers: how to run it yourself (links to `/developers/<model>/`).
-- **Comparison pages:** only for pairs people actually search (check volume before building; "kokoro vs piper" style terms were not measured yet). Otherwise, the leaderboard covers comparison.
+Spanish, Japanese, Chinese, French, Hindi. Each: the tool preset to the language; which models and voices cover it, ranked by our accuracy and listener data; known weaknesses (e.g. "model X reads numbers in English"); tricky-text examples in that language; dialects and accents covered. Only published if at least one model passes the language's listen test; otherwise the page waits.
 
-### 3.5 Language pages (`/languages/<language>/`, English)
+### 3.6 Leaderboard (`/leaderboard/`)
 
-- **Targets (US):** japanese text to speech 1,000 · spanish text to speech 1,300 / text to speech in spanish 880 (difficulty 5) · farsi text to speech 720 · chinese tts 720 · french text to speech 480 · french/spanish pronunciation generator 320/480. offlinetts ranks #9–#25 here with thin pages, so a page with real measurements should beat it.
-- **On the page:** tool preset to the language; which models and voices cover it, ranked by our accuracy and listener data; known weaknesses ("numbers are read in English by model X"); tricky-text examples in that language; dialect and accent coverage.
-- **Honesty rule:** if no model passes our listen test for a language, the page says so and offers the robotic eSpeak NG voice (see 3.7) as the fallback, labelled as robotic.
-- **Coverage gap to note:** Tamil (1,600/month in India, difficulty 8), Telugu (1,900), Bengali (2,400), Marathi (1,300) have demand, but no Tier A model covers them (`PLAN.md` §4). Only eSpeak NG speaks them, robotically. Researching an Indic-capable, permissively licensed, browser-sized model is an open item (§8).
+The single home for all comparison and community data:
+- **Ranking table:** model, languages, download size, time to first audio and real-time factor (low-end and mid-range devices), WER overall and by category, listener preference, license. Filters: language, "runs on phones", "commercial use OK". This replaces per-language leaderboard pages.
+- **Vote:** "Which sounds better?" blind A/B widget (§1.4, backend `PLAN.md` §5.7).
+- **Tricky text:** the side-by-side audio grid (§1.3).
+- **Device guide:** which models work on which browsers and devices (§1.7).
+- `Dataset` structured data; CSV download link to `/methodology/#data`.
 
-### 3.6 Leaderboard (`/leaderboard/` and `/leaderboard/<language>/`)
+### 3.7 Licenses (`/licenses/`)
 
-- **Targets:** tts leaderboard 210 (+86% yoy, CPC $29: advertisers value it), tts arena 320, best open source tts 90 (+180%), open source tts / open source text to speech 320 each, local tts 170 (+191%). Reddit and GitHub hold #1 for some; a regularly updated measured leaderboard is the asset that earns links from those threads.
-- **On the page:** sortable table: model, languages, download size, time to first audio and real-time factor (on low-end and mid-range devices), WER overall and by category, listener preference (when available), license and commercial use. Filters: "runs on phones", "commercial use OK", language. Download the data (CSV).
-- **Schema:** `Dataset` structured data pointing to `/data/`.
+One row per voice (commercial use yes/no/conditions, attribution text to copy, source, date checked), then short plain-language sections per license (Apache-2.0, CC-BY-4.0, CC0, OpenRAIL-M, MIT, GPL-3.0 for our code), each "not legal advice" with a link to the primary text.
 
-### 3.7 Task tools (`/tools/…`)
+### 3.8 Task tools (5)
 
-Each is the same engine with a UI built for one job. Each must do something the homepage does not, otherwise it is a doorway page and is not built.
+Each must do a job the homepage cannot.
 
-| Tool | Target searches (US) | What makes it a real tool |
-|---|---|---|
-| **Robot voice** `/tools/robot-voice/` | robot voice generator 6,600 (difficulty **1**), text to speech robot voice 720 (8), robotic voice text to speech 1,300 (1), text to robot speech online 1,300 | **eSpeak NG** (GPL, tiny, 100+ languages) plus pitch, speed and simple effects (ring modulation, bit-crush) in Web Audio. Cheap to build, large demand, near-zero competition. Never named after a real person's voice |
-| **Pronunciation** `/tools/pronunciation/<language>/` | pronunciation generator 2,900 (24), spanish 480, french 320 (9) | Type a word, hear it slowly and at normal speed, in several voices and accents; show the phonemes (IPA) our phonemizer produced; repeat and slow-down buttons |
-| **Read PDF aloud** `/tools/read-pdf-aloud/` | read aloud pdf 3,600 (13), pdf to audio 1,000 (**2**), read pdf text to speech 1,000, text to speech pdf reader 720 | PDF text extraction in the browser (pdf.js, Apache-2.0); highlight the sentence being read; skip headers and footers; export MP3. The file never leaves the device: a real privacy advantage over upload-based competitors |
-| **Text to MP3** `/tools/text-to-mp3/` | text to speech download 1,600, text to speech mp3 1,300, text to speech wav 90 | Batch: one line → one file, ZIP download; choose bitrate; silence between sentences |
-| **Audiobook** `/tools/audiobook/` | audiobook maker 480 (6), ebook to audiobook 110 (11), epub to mp3 90 | EPUB import, chapter detection, one file per chapter, resumable long jobs. Needs the long-text work in `PLAN.md` §5.6; phase 3 |
-| **Voice-over** `/tools/voice-over/` | free voice over 1,000 (40), voice over generator 880 (46) | Script with per-line voice and pause control, timing preview, export for video editors. Commercial-use filter on by default |
+| Page | What makes it a real tool |
+|---|---|
+| `/robot-voice-generator/` | eSpeak NG (GPL, tiny, 100+ languages) plus pitch, speed and Web Audio effects (ring modulation, bit-crush, echo). Never named after a real person's voice |
+| `/read-pdf-aloud/` | PDF text extraction in the browser (pdf.js, Apache-2.0), sentence highlighting while reading, skip headers and footers, MP3 export; the file never leaves the device |
+| `/pronunciation/` | Type a word, hear it slow and normal in several voices and accents, see the phonemes (IPA), repeat button; language picker |
+| `/audiobook-maker/` | EPUB and long text import, chapter detection, one MP3 per chapter, resumable long jobs |
+| `/voice-over-generator/` | Script with per-line voice and pauses, timing preview, export for video editors; commercial-use filter on by default |
 
-Also considered, lower priority: "british voice generator" (210, difficulty 1) and male/female voice landing pages, which can be filtered views of the voice directory rather than separate tools; "text to speech for dyslexia" (320), worth a page only with an accessibility feature set (sentence highlighting, dyslexia-friendly font, adjustable spacing).
+### 3.9 Trust pages
 
-### 3.8 Licenses (`/licenses/`)
-
-- **Targets:** low direct volume ("text to speech commercial use" 10, but commercial-intent CPC), high value as a linkable reference and trust signal for creators asking "can I use this on YouTube?"
-- **On the page:** one row per voice: commercial use yes/no/conditions, attribution text, source, date checked. Plain-language explainers per license (Apache-2.0, CC-BY-4.0, CC0, OpenRAIL-M, GPL for the code), each "not legal advice" and linking the primary text.
-
-### 3.9 Developers (`/developers/` and `/developers/<model>/`)
-
-- **Targets:** model-name searches with developer intent ("kokoro js", "piper wasm", "run tts in browser", not yet measured), backlinks from developers.
-- **On the page:** minimal working code to run the model in a web page, exact package versions, file sizes, threading and WebGPU notes, common errors, our measured speeds. Since the site is GPL, link to our adapter source.
-
-### 3.10 Trust pages
-
-`/methodology/` (versioned, every lab's protocol, devices, test sets, scripts), `/data/` (downloads, CC-BY-4.0), `/about/` (who runs it, why, independence statement: no payment from model authors), `/privacy/` (on-device processing, what analytics exist, no text ever collected), `/source/` (GPL code), `/changelog/`.
+- `/methodology/`: every lab's protocol, device panel, test sets, scripts, method versions, **raw data downloads (CC-BY-4.0)** and the changelog of data refreshes and model additions.
+- `/about/`: who runs it, why, independence (no payments from model authors), link to the source code.
+- `/privacy/`: on-device processing, every field the backend stores (`PLAN.md` §5.7), the ad network used, analytics events (never text).
+- `/terms/`: use of the site and generated audio; points to each voice's license.
 
 ---
 
 ## 4. How each page is built (no hand-written filler)
 
-- **Generated from data:** model, voice, language, leaderboard and license pages render from `registry/models.json` plus `data/**.json` at build time. Adding a model or rerunning a lab updates every affected page.
-- **Hand-written parts are short and specific:** the 3-line verdict per model and per language, written after looking at the data and listened to by a person; method notes; tool instructions. No intros, no "In today's world…", no padding to reach a word count.
-- **Pre-rendered audio:** every sample on voice, model, language and tricky-text pages is a static MP3 rendered by a CI script (`scripts/render-samples.ts`), so pages are useful without downloading any model. Mind the 20,000-file limit on Cloudflare's free plan (`PLAN.md` §8.1): about 300 voices × 6 samples = 1,800 files; tricky-text grid adds about 30 lines × 10 models = 300; fine. Host samples on R2 if counts grow.
-- **Quality gate per page (CI where possible):** at least one measured data block or one working tool; license block present where a model or voice appears; "measured on" date not older than the refresh rule (§1.8); no page without its own primary search target.
+- **Generated from data:** model, voices, language, leaderboard and license pages render from `registry/models.json` plus `data/**.json` at build time; rerunning a lab updates every affected page.
+- **Hand-written parts are short and specific:** 3-line verdicts per model and language, tool instructions, method notes. No intros, no padding.
+- **Pre-rendered audio:** every sample is a static MP3 from `scripts/render-samples.ts`, so pages are useful without downloading a model. About 300 voices × 3 samples + about 30 tricky-text lines × 6 models ≈ 1,100 files, well within Cloudflare's 20,000-file limit; host on R2 if it grows.
+- **Quality gate (CI):** every page has a measured data block or a working tool; license block wherever a model or voice appears; "measured on" dates within the refresh rule (§1.8); every page has its own primary search in the keyword map (§2.2).
 
 ---
 
-## 5. Launch sequence
+## 5. Launch: everything at once
 
-### Launch (with `PLAN.md` Phase 5)
+All 28 pages ship together, with every engine that passed its spike (`PLAN.md` §7 phases become build order, not release dates). Launch checklist:
 
-| Pages | Count | Main targets |
-|---|---|---|
-| Home tool (English) | 1 | free tts / text to speech free online (long term), text to speech mp3/download |
-| Model pages | 4–6 | kokoro tts, supertonic tts, kitten tts, pocket tts, phonon |
-| Voice directory + voice pages | 1 + about 150 | kokoro voices, voice-name searches |
-| Leaderboard (all languages) | 1 | tts leaderboard, best open source tts, local tts |
-| Licenses | 1 | trust, links |
-| Robot voice tool | 1 | robot voice generator (6,600, difficulty 1) |
-| Methodology, data, about, privacy, source | 5 | trust |
+- [ ] All 6 model pages: engine working, voices pre-rendered, speed and accuracy labs run on the full device panel.
+- [ ] Seed listener panel done for English, German, Spanish, Portuguese, French, Japanese, Chinese, Hindi, so the leaderboard and language pages have preference data on day one.
+- [ ] Native review of `/de/`, `/es/`, `/pt/`, `/fr/`.
+- [ ] Backend (votes, opt-in reports) live with publishing thresholds (`PLAN.md` §5.7).
+- [ ] All 5 task tools working end to end on the device panel.
+- [ ] Privacy test passing with ads enabled (`PLAN.md` §9.4, §10).
+- [ ] Search Console verified, sitemaps submitted, `hreflang` validated.
 
-### Phase 2 (launch + 1–2 months)
-
-- Localized tools: German, Spanish, Portuguese (Brazil), French (after native review).
-- Language pages (English): Spanish, Japanese, French, German, Portuguese, Italian, Hindi, Chinese.
-- Read PDF aloud, Text to MP3, Pronunciation (English plus the launched languages).
-- Tricky-text grid.
-- Per-language leaderboards for languages with listen-test data.
-
-### Phase 3 (launch + 3–6 months)
-
-- Piper voices (curated) → about 50 more voice pages, more languages.
-- Italian, Hindi, Japanese localized tools.
-- Audiobook and Voice-over tools.
-- Developers section.
+**If an engine fails its spike**, its model page is dropped and the rest of the launch is unchanged (pages are generated from the registry). If no model passes a language's listen test, that language page waits; the launch does not.
 
 ---
 
@@ -272,10 +255,10 @@ Also considered, lower priority: "british voice generator" (210, difficulty 1) a
 
 - Static HTML for every page; the tool island loads after first paint (`PLAN.md` §5.1). Largest Contentful Paint target under 2.0 s on mid-range mobile.
 - One canonical per page; `hreflang` across localized tool pages (`x-default` → `/`).
-- Structured data: `WebApplication` (tool pages), `Dataset` (leaderboard and `/data/`), `AudioObject` (samples). FAQ markup only for questions users actually ask (Search Console queries), never invented.
-- Sitemaps split by type (tools, models, voices, languages, data) so indexing problems show per type.
+- Structured data: `WebApplication` (tool pages), `Dataset` (leaderboard and the data downloads on `/methodology/`), `AudioObject` (samples). FAQ markup only for questions users actually ask (Search Console queries), never invented.
+- One sitemap is enough for 28 pages; submit it in Search Console and check each URL is indexed.
 - Titles state the concrete promise and the number: "Kokoro TTS: 54 voices, tested in your browser (speed, accuracy, license)".
-- Internal links: every voice page → its model and language; every model page → its voices, languages and leaderboard row; tools → the voices best suited to them (e.g. pronunciation → slowest clear voices per language).
+- Internal links: every model page → its languages, the voices directory filtered to that model, and its leaderboard row; language pages → the models and voices that speak them; tools → the voices best suited to them (e.g. pronunciation → the slowest clear voices per language); every page → `/licenses/` where voices appear.
 - Ads must not push the tool below the fold on mobile, and must not cause layout shift (reserve slot sizes).
 
 ---
@@ -284,7 +267,7 @@ Also considered, lower priority: "british voice generator" (210, difficulty 1) a
 
 - Search Console from day one, with a property per localized folder for clean reporting. Track: impressions and clicks per page type; indexing per sitemap.
 - Analytics (if any, `PLAN.md` §16.9): page views and tool events only (model loaded, audio generated, download), **never the text**. Checked by the privacy test in `PLAN.md` §9.4.
-- 3-month targets (set after launch, from real baselines): voice and model pages indexed ≥ 90%; top-10 positions for at least 3 model-name searches; robot voice tool top-10; first localized page top-10 in its country.
+- 3-month targets (set after launch, from real baselines): all 28 pages indexed; top-10 positions for at least 3 model-name searches; robot voice tool top-10; first localized page top-10 in its country.
 - Monthly review: which page types earn impressions; double down on the type that works, prune pages with no impressions after 6 months (merge or improve, do not leave them).
 
 ---

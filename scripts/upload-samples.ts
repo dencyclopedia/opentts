@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
 
 const base = process.argv[2];
 if (!base) throw new Error("usage: upload-samples.ts <site url>");
-const clips = JSON.parse(
-  readFileSync("data/samples/manifest.json", "utf8"),
-) as { model: string; voice: string; n: number; file: string }[];
+const clips = (
+  ["data/samples/manifest.json", "data/tricky/clips.json"] as const
+).flatMap((f) => JSON.parse(readFileSync(f, "utf8")) as { file: string }[]);
 let done = 0,
   failed = 0;
 const queue = [...clips];

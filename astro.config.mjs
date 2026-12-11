@@ -2,6 +2,8 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { readdir, rm } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./src/site.config.ts";
 
 // Astro does not route folders that start with "_", so the dev pages live in
@@ -32,6 +34,22 @@ function devRoutes() {
   };
 }
 
+// ONNX Runtime's .wasm files (15 and 29 MB) are served from the models bucket, not from the
+// site: Cloudflare Workers assets are limited to 25 MiB, and the files are only needed when a
+// visitor loads a model. Bundling emits them anyway, so drop them after the build.
+function dropOrtWasm() {
+  return {
+    name: "drop-ort-wasm",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        const assets = fileURLToPath(new URL("_astro/", dir));
+        for (const f of await readdir(assets))
+          if (/^ort-wasm.*\.wasm$/.test(f)) await rm(assets + f);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE_URL,
   output: "static",
@@ -41,6 +59,7 @@ export default defineConfig({
     react(),
     sitemap({ filter: (page) => !page.includes("/_dev/") }),
     devRoutes(),
+    dropOrtWasm(),
   ],
   vite: { plugins: [tailwindcss()] },
 });

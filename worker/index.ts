@@ -84,8 +84,22 @@ async function serveModel(
   return new Response(req.method === "HEAD" ? null : body, { headers: h });
 }
 
-export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+/** Headers for responses this Worker makes itself (static files get theirs from public/_headers). */
+export const SECURITY_HEADERS: Record<string, string> = {
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy":
+    "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()",
+  "strict-transport-security": "max-age=31536000",
+};
+
+// JSON responses are never a page: nothing may load or run from them. Not applied to /models/:
+// the engine's scripts and workers are served from there and a response CSP would bind them.
+const API_CSP = "default-src 'none'; frame-ancestors 'none'";
+
+async function route(req: Request, env: Env): Promise<Response> {
+  {
     const url = new URL(req.url);
     // /models/<slug>/ are pages of the site; R2 keys never end with a slash.
     if (url.pathname.startsWith("/models/") && url.pathname.endsWith("/"))
@@ -104,5 +118,19 @@ export default {
     if (url.pathname === "/api/ingest" && req.method === "POST")
       return ingest(env, url.searchParams.get("key") ?? "", req);
     return json({ error: "not_implemented" }, 501);
+  }
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const res = await route(req, env);
+    // Pages passed through from the static assets keep the headers of _headers.
+    if (res.headers.get("content-type")?.startsWith("text/html")) return res;
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS))
+      out.headers.set(k, v);
+    if (new URL(req.url).pathname.startsWith("/api/"))
+      out.headers.set("content-security-policy", API_CSP);
+    return out;
   },
 };

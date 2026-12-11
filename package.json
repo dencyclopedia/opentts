@@ -20,6 +20,7 @@
     "lint": "eslint . && prettier --check .",
     "check": "astro check && tsc --noEmit && node scripts/check-registry.ts",
     "check:registry": "node scripts/check-registry.ts",
+    "licenses:check": "node scripts/dep-licenses.ts",
     "prebuild": "node scripts/check-registry.ts"
   },
   "dependencies": {

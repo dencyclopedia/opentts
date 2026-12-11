@@ -20,6 +20,7 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm test:seo
+      - run: pnpm licenses:check
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec playwright test --trace off
       - run: pnpm exec wrangler deploy --dry-run

@@ -166,3 +166,19 @@ test("product events add to a daily counter and expose only counts", async ({
     n: expect.any(Number),
   });
 });
+
+test("Worker responses carry the security headers; the API cannot be framed or sniffed", async ({
+  request,
+}) => {
+  const res = await request.get(`${base}/api/stats/events`);
+  const h = res.headers();
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["x-frame-options"]).toBe("DENY");
+  expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(h["permissions-policy"]).toContain("microphone=()");
+  expect(h["content-security-policy"]).toContain("default-src 'none'");
+  // Model files are bytes loaded by the engine; a response CSP would bind the engine's own workers.
+  const model = await request.get(`${base}/models/nothing-here.bin`);
+  expect(model.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(model.headers()["content-security-policy"]).toBeUndefined();
+});

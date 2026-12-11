@@ -17,7 +17,7 @@ test.afterAll(() => server?.close());
 function watch(page: Page, secrets: string[]) {
   const bad: string[] = [];
   page.on("request", (r) => {
-    const origin = new URL(page.url()).origin;
+    const origin = "http://localhost:4321";
     const u = r.url();
     if (!(
       u.startsWith(origin) ||
@@ -51,6 +51,7 @@ test("robot voice: speaks, applies effects, downloads a WAV", async ({
   const bad = watch(page, ["Greetings, human"]);
   await routeModels(page, server.port);
   await page.goto("/robot-voice-generator/");
+  await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Speak", exact: true }).click();
   const play = page.getByRole("button", { name: "Play with effects" });
   await expect(play).toBeEnabled({ timeout: 60_000 });
@@ -71,6 +72,7 @@ test("pronunciation: shows IPA for each accent and speaks", async ({
   const bad = watch(page, ["hello"]);
   await routeModels(page, server.port);
   await page.goto("/pronunciation/");
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Word or short phrase").fill("hello");
   await page.getByRole("button", { name: "Show pronunciation" }).click();
   await expect(page.getByText("/həlˈoʊ/")).toBeVisible({ timeout: 60_000 });
@@ -87,6 +89,7 @@ test("audiobook: makes chapters, downloads an MP3, and remembers finished chapte
   const bad = watch(page, ["first chapter is short"]);
   await routeModels(page, server.port);
   await page.goto("/audiobook-maker/");
+  await page.waitForLoadState("networkidle");
   const load = async () => {
     await page.getByLabel("Text to turn into an audiobook").fill(text);
     await page.getByRole("button", { name: "Use this text" }).click();
@@ -119,6 +122,7 @@ test("voice-over: generates two lines and exports SRT timing", async ({
   const bad = watch(page, ["Welcome to the show"]);
   await routeModels(page, server.port);
   await page.goto("/voice-over-generator/");
+  await page.waitForLoadState("networkidle");
   for (const sel of await page.getByLabel("Voice for this line").all()) {
     const value = await sel.evaluate((el) => {
       const g = [
@@ -171,6 +175,7 @@ test("read PDF aloud: extracts text without headers and footers, fills the tool,
   const bad = watch(page, ["Annual Report", "Body line of page"]);
   await routeModels(page, server.port);
   await page.goto("/read-pdf-aloud/");
+  await page.waitForLoadState("networkidle");
   const pages = [1, 2, 3, 4].map((n) => [
     `H:Annual Report 2025`,
     `Body line of page ${n} says something useful.`,

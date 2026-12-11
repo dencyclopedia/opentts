@@ -7,7 +7,7 @@ import HomeBody from "./HomeBody.astro";
 import { catalogFromRegistry } from "../../tool/catalog";
 import { STRINGS } from "../../i18n";
 import { PAGES } from "../../content/seo";
-import { SITE_NAME } from "../../site.config";
+import { SITE_NAME, TOOL_TEXT_LIMIT } from "../../site.config";
 import type { Locale } from "../../site.config";
 
 interface Props {
@@ -17,10 +17,16 @@ const { locale } = Astro.props;
 const t = STRINGS[locale];
 const models = catalogFromRegistry();
 const title = locale === "en" ? PAGES.home.title : `${t.title} · ${SITE_NAME}`;
+const limit = new Intl.NumberFormat(locale).format(TOOL_TEXT_LIMIT);
 const description = locale === "en" ? PAGES.home.description : t.description;
 ---
 
-<ToolLayout title={title} description={description} lang={locale}>
+<ToolLayout
+  title={title}
+  description={description}
+  lang={locale}
+  faq={t.faq.map((f) => ({ q: f.q, a: f.a.replace("{limit}", limit) }))}
+>
   <Fragment slot="tool">
     <header class="page-head">
       <h1>{t.h1}</h1>

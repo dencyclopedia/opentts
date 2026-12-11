@@ -113,6 +113,8 @@ test("audiobook: makes chapters, downloads an MP3, and remembers finished chapte
   expect(mp3[0] === 0xff || mp3.subarray(0, 3).toString() === "ID3").toBe(true);
   // Resumable: a reload finds the chapters again.
   await page.reload();
+  // Typing before the island hydrates is lost, so wait for the page to settle first.
+  await page.waitForLoadState("networkidle");
   await load();
   await expect(page.getByText(/2 of 2 chapters done/)).toBeVisible({
     timeout: 15_000,

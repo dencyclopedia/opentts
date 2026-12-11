@@ -8,6 +8,7 @@ interface Props {
   title: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
+  faq?: { q: string; a: string }[] | undefined;
   lang?: string;
 }
 const { lang, ...head } = Astro.props;

@@ -98,7 +98,20 @@ export const STRINGS: Record<Locale, Strings> = {
     coverageText: "",
     noVoices: "",
     faqTitle: "Questions",
-    faq: [],
+    faq: [
+      {
+        q: "Is it really free and unlimited?",
+        a: "Yes: no sign-up and no account. Each run takes up to {limit} characters; longer texts can be read one after another.",
+      },
+      {
+        q: "Is my text uploaded?",
+        a: "Not by us. The speech is made in your browser, so the text and the audio stay on your device.",
+      },
+      {
+        q: "Can I download MP3?",
+        a: "Yes, as MP3 or WAV.",
+      },
+    ],
     switchTitle: "Other languages",
     railTitle: "Your device",
     railText:

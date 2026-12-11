@@ -8,6 +8,7 @@ interface Props {
   title: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
+  faq?: { q: string; a: string }[] | undefined;
   /** Pages with no ad zones at all (about, privacy, terms, 404) set this to false. */
   rail?: boolean;
   lang?: string;

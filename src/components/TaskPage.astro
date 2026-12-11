@@ -20,7 +20,7 @@ const { meta, lead, steps, faq = [], path, adId } = Astro.props;
 const related = TOOLS.filter((t) => t.href !== path);
 ---
 
-<ToolLayout title={meta.title} description={meta.description}>
+<ToolLayout title={meta.title} description={meta.description} faq={faq}>
   <Fragment slot="tool">
     <header class="page-head">
       <h1>{meta.h1}</h1>

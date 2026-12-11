@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -64,11 +63,6 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   build: { format: "directory" },
-  integrations: [
-    react(),
-    sitemap({ filter: (page) => !page.includes("/_dev/") }),
-    devRoutes(),
-    dropOrtWasm(),
-  ],
+  integrations: [react(), devRoutes(), dropOrtWasm()],
   vite: { plugins: [tailwindcss()] },
 });

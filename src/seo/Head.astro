@@ -1,16 +1,85 @@
 ---
-// Minimal head for now; step 14 adds canonical, hreflang, Open Graph, Twitter and JSON-LD.
+// Everything in <head> that search engines and share previews read (docs/SEO.md §3, §4, §6, §9):
+// title, description, canonical, hreflang, Open Graph, Twitter, JSON-LD, favicons and manifest.
 import BaseHead from "../components/BaseHead.astro";
+import { DEFAULT_LOCALE, SITE_NAME, SITE_URL } from "../site.config";
+import { graph, type Faq } from "./jsonld";
+import { hreflangPaths, routeFor } from "./routes";
 
 interface Props {
   title: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
+  faq?: Faq[] | undefined;
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, faq = [] } = Astro.props;
+const path = Astro.url.pathname;
+const route = noindex ? undefined : routeFor(path);
+const canonical = `${SITE_URL}${path}`;
+const alternates = route?.kind === "home" ? hreflangPaths() : [];
+const ogImage = route ? `${SITE_URL}/og/${route.slug}.png` : "";
+const OG_LOCALE: Record<string, string> = {
+  en: "en_US",
+  de: "de_DE",
+  es: "es_ES",
+  pt: "pt_BR",
+  fr: "fr_FR",
+};
 ---
 
 <BaseHead />
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
+<meta
+  name="theme-color"
+  content="#0a0c10"
+  media="(prefers-color-scheme: dark)"
+/>
+<meta
+  name="theme-color"
+  content="#f7f6f2"
+  media="(prefers-color-scheme: light)"
+/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 {noindex && <meta name="robots" content="noindex" />}
+{route && (
+  <>
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.lang} href={`${SITE_URL}${a.path}`} />
+    ))}
+    {alternates.length > 0 && (
+      <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[route.locale]} />
+    {alternates
+      .filter((a) => a.lang !== route.locale)
+      .map((a) => (
+        <meta property="og:locale:alternate" content={OG_LOCALE[a.lang]} />
+      ))}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={`${route.h1}: ${route.figure.value} ${route.figure.label}`}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(graph(route, faq))}
+    />
+  </>
+)}
+{DEFAULT_LOCALE === "en" && null}

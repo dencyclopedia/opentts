@@ -23,7 +23,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [x] 7. Tool UI (all states)
 - [x] 8. Voice Field and fallbacks
 - [x] 9. Word timing and highlight
-- [ ] 10a. Spike + adapter: Supertonic 3
+- [ ] 10a. Spike + adapter: Supertonic 3 (2026-12-11: spike done, decision ship, adapter + unit tests + real-weights WASM run in Node pass; still open: weights upload to the models bucket, browser matrix, e2e privacy test; see `docs/spikes/supertonic-3.md`)
 - [ ] 10b. Spike: sherpa-onnx runtime model loading
 - [ ] 10c. Spike + adapter: Kokoro
 - [ ] 10d. Spike + adapter: KittenTTS 2

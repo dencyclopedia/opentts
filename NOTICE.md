@@ -21,3 +21,8 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 ## Visuals
 
 - **three** (MIT) draws the Voice Field. It is loaded lazily and only on devices that qualify (`docs/DESIGN.md` §5.3).
+
+## Supertonic 3 (model weights and inference code)
+- Weights: © 2026 Supertone Inc., BigScience OpenRAIL-M. The licence text and its use-based restrictions are reproduced on the licenses page and passed on in the terms; the weights are served unmodified from our storage at the pinned revision.
+- The text preprocessing and the inference loop in `src/engines/supertonic/` are a TypeScript port of Supertone's sample code (MIT, © Supertone Inc.).
+- ONNX Runtime Web (MIT, © Microsoft) runs the models; its files are self-hosted.

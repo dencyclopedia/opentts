@@ -1,5 +1,6 @@
 // Real browser dependencies for the controller (storage, audio, files). Everything here is
 // guarded so that importing it on the server does not touch browser globals.
+import { createSupertonicClient } from "../engines/supertonic";
 import {
   StreamingPlayer,
   type AudioContextLike,
@@ -29,7 +30,9 @@ export function browserKv(): KeyValueStore | null {
 }
 
 /** Engines by model id. Real engines register here as their steps land (docs/BUILD.md step 10). */
-const ENGINE_FACTORIES: Record<string, () => EngineClient> = {};
+const ENGINE_FACTORIES: Record<string, () => EngineClient> = {
+  "supertonic-3": () => createSupertonicClient(),
+};
 
 export function engineFor(model: ToolModel, fake: FakeOptions): EngineClient {
   if (model.fake) return createFakeClient({ ...fake, modelBytes: model.bytes });

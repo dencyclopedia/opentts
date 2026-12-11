@@ -1040,7 +1040,7 @@
       "engine": "supertonic",
       "version": "3",
       "status": "hidden",
-      "hiddenReason": "Candidate: hidden until its spike in docs/BUILD.md step 10 passes.",
+      "hiddenReason": "Spike passed (docs/spikes/supertonic-3.md). Hidden until the weights are uploaded to the models bucket and the browser matrix is run.",
       "upstreamStatus": "archived",
       "source": {
         "homepage": "https://github.com/supertone-inc/supertonic",
@@ -1048,7 +1048,7 @@
         "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323"
       },
       "weights": [],
-      "sampleRate": null,
+      "sampleRate": 44100,
       "device": {
         "webgpu": "supported",
         "wasm": "supported",
@@ -1092,17 +1092,162 @@
         "url": "https://huggingface.co/Supertone/supertonic-3",
         "commercialUse": true,
         "attribution": null,
-        "restrictions": "OpenRAIL-M use restrictions apply (no non-consensual impersonation, no undisclosed synthetic content). Attribution wording to be confirmed from the model card in the spike."
+        "restrictions": "BigScience OpenRAIL-M. The use-based restrictions (Attachment A: no unlawful use, no harming minors, no false information to harm, no defamation or harassment, no impersonation or deepfakes without consent, no fully automated decisions that adversely affect legal rights, and others) must be passed on to users in the terms, with a copy of the licence. Source: LICENSE in the pinned revision."
       },
       "settings": [
         {
           "key": "speed",
           "label": "Speed",
           "type": "range",
-          "min": 0.5,
-          "max": 2,
+          "min": 0.8,
+          "max": 1.3,
           "step": 0.05,
           "default": 1
+        },
+        {
+          "key": "language",
+          "label": "Language",
+          "type": "select",
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ko",
+              "label": "Korean"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "ar",
+              "label": "Arabic"
+            },
+            {
+              "value": "bg",
+              "label": "Bulgarian"
+            },
+            {
+              "value": "cs",
+              "label": "Czech"
+            },
+            {
+              "value": "da",
+              "label": "Danish"
+            },
+            {
+              "value": "de",
+              "label": "German"
+            },
+            {
+              "value": "el",
+              "label": "Greek"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "et",
+              "label": "Estonian"
+            },
+            {
+              "value": "fi",
+              "label": "Finnish"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "hi",
+              "label": "Hindi"
+            },
+            {
+              "value": "hr",
+              "label": "Croatian"
+            },
+            {
+              "value": "hu",
+              "label": "Hungarian"
+            },
+            {
+              "value": "id",
+              "label": "Indonesian"
+            },
+            {
+              "value": "it",
+              "label": "Italian"
+            },
+            {
+              "value": "lt",
+              "label": "Lithuanian"
+            },
+            {
+              "value": "lv",
+              "label": "Latvian"
+            },
+            {
+              "value": "nl",
+              "label": "Dutch"
+            },
+            {
+              "value": "pl",
+              "label": "Polish"
+            },
+            {
+              "value": "pt",
+              "label": "Portuguese"
+            },
+            {
+              "value": "ro",
+              "label": "Romanian"
+            },
+            {
+              "value": "ru",
+              "label": "Russian"
+            },
+            {
+              "value": "sk",
+              "label": "Slovak"
+            },
+            {
+              "value": "sl",
+              "label": "Slovenian"
+            },
+            {
+              "value": "sv",
+              "label": "Swedish"
+            },
+            {
+              "value": "tr",
+              "label": "Turkish"
+            },
+            {
+              "value": "uk",
+              "label": "Ukrainian"
+            },
+            {
+              "value": "vi",
+              "label": "Vietnamese"
+            }
+          ],
+          "default": "en",
+          "tier": "main",
+          "help": "The language the text is written in; the voices work in all of them."
+        },
+        {
+          "key": "steps",
+          "label": "Quality steps",
+          "type": "range",
+          "min": 2,
+          "max": 16,
+          "step": 1,
+          "default": 5,
+          "tier": "advanced",
+          "help": "More steps sound cleaner but take longer. 2 to 5 keeps up with playback on a modest processor."
         }
       ],
       "voices": [

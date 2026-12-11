@@ -299,7 +299,7 @@ Mobile: Voice Field compact above the card; card full width; a **sticky mini-pla
 
 **Decision:** visitors choose a **voice**; the model is a property of the voice, always visible, never a separate first step. Most visitors do not know what "Kokoro" or "Piper" is; they want "a natural British female voice". Developers and model-curious visitors can still choose by model in one tap.
 
-**The voice chip** (top of the tool): `● Heart · Kokoro · English (US)`. Tapping it opens the picker (popover on desktop, bottom sheet on mobile).
+**The voice chip** (top of the tool): `● Heart · Kokoro · English (US)`. Tapping it opens the picker (a modal side sheet on desktop and mobile: one component, native focus trap; a popover can replace it later if testing shows a need).
 
 **The picker:**
 - **Search box** (matches voice name, model, language, accent).
@@ -307,7 +307,7 @@ Mobile: Voice Field compact above the card; card full width; a **sticky mini-pla
 - **Model tabs** under it: `All · Kokoro · Supertonic · KittenTTS · Phonon · Piper · Pocket TTS`, showing only models that have voices in the chosen language. "All" is the default; choosing a tab is the "pick a model first" path.
 - **Filter chips:** gender as published, accent, "Commercial use OK", "Small download", "Fast on this device" (from the speed lab + device detection).
 - **List, grouped by model** (group header: model name, download size, a speed hint for this device such as "Fast here" / "Slow here", and "Downloaded ✓" once cached). Rows: colour dot, voice name, accent, a preview ▶ (pre-rendered sample: no model download needed), commercial-use badge.
-- **Top of the list:** "Recently used" and "Recommended for {language}" (best-rated by our listener panel).
+- **Top of the list:** "Recently used" (built, step 7) and "Recommended for {language}" (best-rated by our listener panel; added when the Arena has ratings). The "Fast on this device" filter also waits for the speed lab data.
 - **Download cost is per model, not per voice:** once a model is cached, all its voices are instant; the picker makes this visible ("Downloaded ✓"), which nudges people toward voices they already have.
 - Pages preset the picker: model pages open on their model's tab; language pages on their language; `?voice=<model>:<voiceId>` selects a voice (used by "Use this voice" links).
 

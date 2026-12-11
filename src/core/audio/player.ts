@@ -137,6 +137,9 @@ export class StreamingPlayer {
   finish(): void {
     this.finished = true;
     if (this.entries.length === 0) this.set("ended");
+    // The last chunk may already have ended before generation finished (slow engine).
+    else if (this._state === "playing" && this.ctx.currentTime >= this.nextAt)
+      this.set("ended");
   }
 
   async pause(): Promise<void> {

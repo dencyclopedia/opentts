@@ -291,8 +291,8 @@ opentts/
     "id": "Apache-2.0", "url": "...", "commercialUse": true,
     "attribution": "...", "restrictions": null
   },
-  "settings": [
-    { "key": "speed", "label": "Speed", "type": "range", "min": 0.5, "max": 2, "step": 0.05, "default": 1 }
+  "settings": [  // optional per setting: "tier": "main" | "advanced" (speed defaults to main), "help": one-line text
+    { "key": "speed", "label": "Speed", "type": "range", "min": 0.5, "max": 2, "step": 0.05, "default": 1, "tier": "main" }
   ],
   "voices": [
     {

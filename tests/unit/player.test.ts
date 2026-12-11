@@ -132,6 +132,16 @@ describe("StreamingPlayer", () => {
     expect(states).toEqual(["playing", "ended"]);
   });
 
+  it("ends right away when finish() comes after the last chunk already played out", () => {
+    const { ctx, sources } = fakeContext();
+    const p = new StreamingPlayer(ctx);
+    p.enqueue(chunk(0.5));
+    ctx.currentTime = 2;
+    sources[0]!.onended?.(); // ended before finish(): nothing else will fire
+    p.finish();
+    expect(p.state).toBe("ended");
+  });
+
   it("is already ended when finished with nothing queued", () => {
     const { ctx } = fakeContext();
     const p = new StreamingPlayer(ctx);

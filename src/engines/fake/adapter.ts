@@ -109,7 +109,12 @@ export class FakeAdapter implements Adapter {
         };
       onProgress(Math.round((total * i) / steps), total);
     }
-    if (this.opts.failLoad) return { ok: false, reason: this.opts.failLoad };
+    // A GPU self-check can only fail on the GPU path; the processor path then works.
+    if (
+      this.opts.failLoad &&
+      !(this.opts.failLoad === "gpu-selfcheck-failed" && device === "wasm")
+    )
+      return { ok: false, reason: this.opts.failLoad };
     this.loaded = true;
     return { ok: true, device };
   }

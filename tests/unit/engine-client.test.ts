@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ClientMessage, WorkerLike } from "../../src/core/adapter";
 import { EngineClient } from "../../src/core/engine-client";
-import { loopback } from "../contract/fake-over-worker.contract.test";
+import { loopback } from "../helpers/loopback";
 
 /** A worker that records what the client sends and lets the test answer by hand. */
 function manualWorker() {

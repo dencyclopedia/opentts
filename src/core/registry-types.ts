@@ -37,6 +37,10 @@ export interface Setting {
   step?: number;
   default?: unknown;
   options?: { value: unknown; label: string }[];
+  /** Where the tool shows it; speed defaults to main, everything else to advanced. */
+  tier?: "main" | "advanced";
+  /** One-line help; the raw engine parameter name goes here for developers. */
+  help?: string;
 }
 
 export interface Voice {

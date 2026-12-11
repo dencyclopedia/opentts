@@ -21,3 +21,6 @@ export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
 export const REPO_URL = "https://github.com/dencyclopedia/opentts";
+
+/** Longest text the tool accepts, in characters. */
+export const TOOL_TEXT_LIMIT = 10_000;

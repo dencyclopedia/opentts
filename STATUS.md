@@ -24,7 +24,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [x] 8. Voice Field and fallbacks
 - [x] 9. Word timing and highlight
 - [ ] 10a. Spike + adapter: Supertonic 3 (2026-12-11: decision ship; adapter, unit tests, real-weights runs in Node and in Chromium WASM, privacy assertion pass; weights hosted in R2 via the site Worker; verified end to end on the live preview (3 steps: 0.69x real time, 21 s first load); the `/api/ingest` route in `worker/index.ts` stays until the last engine's files are uploaded, then remove it; open: Chrome WebGPU, Safari, Firefox runs and a listening check, then un-hide in the registry; see `docs/spikes/supertonic-3.md`)
-- [ ] 10b. Spike: sherpa-onnx runtime model loading
+- [x] 10b. Spike: sherpa-onnx runtime model loading (2026-12-11: works; Piper voice loaded into the virtual file system at runtime in a browser worker, RTF 0.17, self-check passes; npm package is Node-only, 2.x dropped espeak so Piper needs the 1.x line or our own phonemizer; see `docs/spikes/sherpa-onnx.md`)
 - [ ] 10c. Spike + adapter: Kokoro
 - [ ] 10d. Spike + adapter: KittenTTS 2
 - [ ] 10e. Spike + adapter: Phonon 31m

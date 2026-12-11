@@ -725,7 +725,7 @@ After these, the architecture is proven and every later model is an incremental 
 ## Appendix B: What I did not verify
 
 - The contents of `g2p.ts`, `voice-check.ts`, the narrator code, and how `kokoro-js` compares to the custom Kokoro code.
-- ~~Which sherpa-onnx models actually run in WASM.~~ Resolved from source (4.2). Still unverified: loading a model at runtime instead of at build time, WebGPU in that build, and its LICENSE file.
+- ~~Which sherpa-onnx models actually run in WASM.~~ Resolved from source (4.2). Runtime loading is verified (`docs/spikes/sherpa-onnx.md`, 2026-12-11). Still unverified: WebGPU in that build and its LICENSE file at our pinned tag.
 - Whether any Piper browser port's license is compatible with GPL-3.0. Partly resolved: the main ports state MIT, which is GPL-compatible [Search]; read each LICENSE file before use.
 - ~~Exact R2 free-tier limits and current pricing.~~ Resolved (8.2).
 - ~~Pocket TTS's full voice license list.~~ Resolved (4.1). Gate decision: 16.12 (include with safeguards; full gate text still to be read by the owner).

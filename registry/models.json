@@ -471,9 +471,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_alloy/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 140,
+            "wordsPerMinute": 172
+          },
           "hidden": false
         },
         {
@@ -490,9 +493,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_aoede/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 180,
+            "wordsPerMinute": 172
+          },
           "hidden": false
         },
         {
@@ -509,9 +515,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_bella/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 195,
+            "wordsPerMinute": 166
+          },
           "hidden": false
         },
         {
@@ -528,9 +537,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_heart/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 195,
+            "wordsPerMinute": 179
+          },
           "hidden": false
         },
         {
@@ -547,9 +559,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_jessica/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 205,
+            "wordsPerMinute": 194
+          },
           "hidden": false
         },
         {
@@ -566,9 +581,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_kore/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 152,
+            "wordsPerMinute": 164
+          },
           "hidden": false
         },
         {
@@ -585,9 +603,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_nicole/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 143,
+            "wordsPerMinute": 117
+          },
           "hidden": false
         },
         {
@@ -604,9 +625,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_nova/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 154,
+            "wordsPerMinute": 178
+          },
           "hidden": false
         },
         {
@@ -623,9 +647,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_river/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 174,
+            "wordsPerMinute": 191
+          },
           "hidden": false
         },
         {
@@ -642,9 +669,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_sarah/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 190,
+            "wordsPerMinute": 165
+          },
           "hidden": false
         },
         {
@@ -661,9 +691,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/af_sky/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 154,
+            "wordsPerMinute": 176
+          },
           "hidden": false
         },
         {
@@ -680,9 +713,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_adam/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 117,
+            "wordsPerMinute": 174
+          },
           "hidden": false
         },
         {
@@ -699,9 +735,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_echo/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 105,
+            "wordsPerMinute": 174
+          },
           "hidden": false
         },
         {
@@ -718,9 +757,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_eric/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 157,
+            "wordsPerMinute": 190
+          },
           "hidden": false
         },
         {
@@ -737,9 +779,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_fenrir/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 134,
+            "wordsPerMinute": 170
+          },
           "hidden": false
         },
         {
@@ -756,9 +801,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_liam/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 126,
+            "wordsPerMinute": 186
+          },
           "hidden": false
         },
         {
@@ -775,9 +823,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_michael/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 113,
+            "wordsPerMinute": 156
+          },
           "hidden": false
         },
         {
@@ -794,9 +845,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_onyx/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 84,
+            "wordsPerMinute": 174
+          },
           "hidden": false
         },
         {
@@ -813,9 +867,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_puck/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 110,
+            "wordsPerMinute": 174
+          },
           "hidden": false
         },
         {
@@ -832,9 +889,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/am_santa/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 163,
+            "wordsPerMinute": 166
+          },
           "hidden": false
         },
         {
@@ -851,9 +911,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bf_alice/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 171
+          },
           "hidden": false
         },
         {
@@ -870,9 +933,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bf_emma/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 178,
+            "wordsPerMinute": 179
+          },
           "hidden": false
         },
         {
@@ -889,9 +955,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bf_isabella/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 200,
+            "wordsPerMinute": 175
+          },
           "hidden": false
         },
         {
@@ -908,9 +977,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bf_lily/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 186,
+            "wordsPerMinute": 176
+          },
           "hidden": false
         },
         {
@@ -927,9 +999,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bm_daniel/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 125,
+            "wordsPerMinute": 183
+          },
           "hidden": false
         },
         {
@@ -946,9 +1021,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bm_fable/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 114,
+            "wordsPerMinute": 177
+          },
           "hidden": false
         },
         {
@@ -965,9 +1043,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bm_george/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 140,
+            "wordsPerMinute": 155
+          },
           "hidden": false
         },
         {
@@ -984,9 +1065,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null,
+          "sample": "samples/kokoro-82m/bm_lewis/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 95,
+            "wordsPerMinute": 157
+          },
           "hidden": false
         },
         {
@@ -1003,9 +1087,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/ef_dora/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 168,
+            "wordsPerMinute": 196
+          }
         },
         {
           "id": "em_alex",
@@ -1021,9 +1108,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/em_alex/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 126,
+            "wordsPerMinute": 195
+          }
         },
         {
           "id": "em_santa",
@@ -1039,9 +1129,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/em_santa/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 128,
+            "wordsPerMinute": 194
+          }
         },
         {
           "id": "ff_siwis",
@@ -1057,9 +1150,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/ff_siwis/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 203,
+            "wordsPerMinute": 182
+          }
         },
         {
           "id": "hf_alpha",
@@ -1075,9 +1171,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/hf_alpha/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 198,
+            "wordsPerMinute": 140
+          }
         },
         {
           "id": "hf_beta",
@@ -1093,9 +1192,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/hf_beta/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 176,
+            "wordsPerMinute": 153
+          }
         },
         {
           "id": "hm_omega",
@@ -1111,9 +1213,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/hm_omega/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 124,
+            "wordsPerMinute": 133
+          }
         },
         {
           "id": "hm_psi",
@@ -1129,9 +1234,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/hm_psi/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 132,
+            "wordsPerMinute": 131
+          }
         },
         {
           "id": "if_sara",
@@ -1147,9 +1255,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/if_sara/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 179
+          }
         },
         {
           "id": "im_nicola",
@@ -1165,9 +1276,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/im_nicola/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 85,
+            "wordsPerMinute": 165
+          }
         },
         {
           "id": "jf_alpha",
@@ -1278,9 +1392,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/pf_dora/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 170,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "pm_alex",
@@ -1296,9 +1413,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/pm_alex/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 130,
+            "wordsPerMinute": 185
+          }
         },
         {
           "id": "pm_santa",
@@ -1314,9 +1434,12 @@
             "commercialUse": true,
             "attribution": "Kokoro-82M by hexgrad, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kokoro-82m/pm_santa/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 138,
+            "wordsPerMinute": 182
+          }
         },
         {
           "id": "zf_xiaobei",
@@ -1737,9 +1860,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/F1/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 184,
+            "wordsPerMinute": 169
+          }
         },
         {
           "id": "F2",
@@ -1786,9 +1912,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/F2/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 208,
+            "wordsPerMinute": 181
+          }
         },
         {
           "id": "F3",
@@ -1835,9 +1964,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/F3/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 167,
+            "wordsPerMinute": 164
+          }
         },
         {
           "id": "F4",
@@ -1884,9 +2016,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/F4/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 195,
+            "wordsPerMinute": 198
+          }
         },
         {
           "id": "F5",
@@ -1933,9 +2068,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/F5/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 160,
+            "wordsPerMinute": 175
+          }
         },
         {
           "id": "M1",
@@ -1982,9 +2120,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/M1/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 127,
+            "wordsPerMinute": 169
+          }
         },
         {
           "id": "M2",
@@ -2031,9 +2172,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/M2/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 91,
+            "wordsPerMinute": 173
+          }
         },
         {
           "id": "M3",
@@ -2080,9 +2224,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/M3/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 95,
+            "wordsPerMinute": 206
+          }
         },
         {
           "id": "M4",
@@ -2129,9 +2276,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/M4/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 116,
+            "wordsPerMinute": 181
+          }
         },
         {
           "id": "M5",
@@ -2178,9 +2328,12 @@
             "commercialUse": true,
             "attribution": null
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/supertonic-3/M5/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 87,
+            "wordsPerMinute": 170
+          }
         }
       ],
       "notes": "Upstream repo archived 2026-09-09: no fixes or support, so pin, self-host and own any fixes. Ten preset voice styles (F1-F5, M1-M5, from voice_styles/ in the pinned revision); they work for all 31 languages."
@@ -2404,9 +2557,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-eleanor/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 152
+          }
         },
         {
           "id": "en-martha",
@@ -2421,9 +2577,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-martha/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 155,
+            "wordsPerMinute": 163
+          }
         },
         {
           "id": "en-serena",
@@ -2438,9 +2597,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-serena/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 267,
+            "wordsPerMinute": 157
+          }
         },
         {
           "id": "en-iris",
@@ -2455,9 +2617,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-iris/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 180,
+            "wordsPerMinute": 151
+          }
         },
         {
           "id": "en-grace",
@@ -2472,9 +2637,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-grace/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 203,
+            "wordsPerMinute": 162
+          }
         },
         {
           "id": "en-edith",
@@ -2489,9 +2657,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-edith/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 165,
+            "wordsPerMinute": 151
+          }
         },
         {
           "id": "en-otis",
@@ -2506,9 +2677,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-otis/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 94,
+            "wordsPerMinute": 149
+          }
         },
         {
           "id": "en-vincent",
@@ -2523,9 +2697,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-vincent/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 136,
+            "wordsPerMinute": 157
+          }
         },
         {
           "id": "en-max",
@@ -2540,9 +2717,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-max/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 134,
+            "wordsPerMinute": 139
+          }
         },
         {
           "id": "en-danny",
@@ -2557,9 +2737,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/en-danny/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 136,
+            "wordsPerMinute": 147
+          }
         },
         {
           "id": "de-anna",
@@ -2574,9 +2757,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/de-anna/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 182,
+            "wordsPerMinute": 164
+          }
         },
         {
           "id": "de-mia",
@@ -2591,9 +2777,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/de-mia/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 165
+          }
         },
         {
           "id": "de-lukas",
@@ -2608,9 +2797,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/de-lukas/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 113,
+            "wordsPerMinute": 163
+          }
         },
         {
           "id": "de-paul",
@@ -2625,9 +2817,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/de-paul/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 105,
+            "wordsPerMinute": 165
+          }
         },
         {
           "id": "es-sofia",
@@ -2642,9 +2837,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/es-sofia/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 182
+          }
         },
         {
           "id": "es-elena",
@@ -2659,9 +2857,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/es-elena/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 198,
+            "wordsPerMinute": 177
+          }
         },
         {
           "id": "es-pablo",
@@ -2676,9 +2877,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/es-pablo/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 117,
+            "wordsPerMinute": 192
+          }
         },
         {
           "id": "es-mateo",
@@ -2693,9 +2897,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/es-mateo/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 120,
+            "wordsPerMinute": 182
+          }
         },
         {
           "id": "it-francesca",
@@ -2710,9 +2917,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/it-francesca/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 178,
+            "wordsPerMinute": 159
+          }
         },
         {
           "id": "it-alessandro",
@@ -2727,9 +2937,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/it-alessandro/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 107,
+            "wordsPerMinute": 159
+          }
         },
         {
           "id": "it-giorgio",
@@ -2744,9 +2957,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/it-giorgio/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 111,
+            "wordsPerMinute": 159
+          }
         },
         {
           "id": "it-davide",
@@ -2761,9 +2977,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/it-davide/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 130,
+            "wordsPerMinute": 153
+          }
         },
         {
           "id": "pt-juliana",
@@ -2778,9 +2997,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/pt-juliana/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 178,
+            "wordsPerMinute": 135
+          }
         },
         {
           "id": "pt-larissa",
@@ -2795,9 +3017,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/pt-larissa/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 174,
+            "wordsPerMinute": 140
+          }
         },
         {
           "id": "pt-gustavo",
@@ -2812,9 +3037,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/pt-gustavo/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 111,
+            "wordsPerMinute": 149
+          }
         },
         {
           "id": "pt-caio",
@@ -2829,9 +3057,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/pt-caio/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 126,
+            "wordsPerMinute": 160
+          }
         },
         {
           "id": "ru-olga",
@@ -2846,9 +3077,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/ru-olga/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 216,
+            "wordsPerMinute": 112
+          }
         },
         {
           "id": "ru-tatiana",
@@ -2863,9 +3097,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/ru-tatiana/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 108
+          }
         },
         {
           "id": "ru-sergei",
@@ -2880,9 +3117,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/ru-sergei/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 96,
+            "wordsPerMinute": 122
+          }
         },
         {
           "id": "ru-alexei",
@@ -2897,9 +3137,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/ru-alexei/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 107,
+            "wordsPerMinute": 113
+          }
         },
         {
           "id": "hi-priya",
@@ -2914,9 +3157,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/hi-priya/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 219,
+            "wordsPerMinute": 145
+          }
         },
         {
           "id": "hi-ananya",
@@ -2931,9 +3177,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/hi-ananya/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 193,
+            "wordsPerMinute": 154
+          }
         },
         {
           "id": "hi-arjun",
@@ -2948,9 +3197,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/hi-arjun/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 134,
+            "wordsPerMinute": 151
+          }
         },
         {
           "id": "hi-vikram",
@@ -2965,9 +3217,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/hi-vikram/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 161
+          }
         },
         {
           "id": "fr-juliette",
@@ -2982,9 +3237,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/fr-juliette/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 213,
+            "wordsPerMinute": 170
+          }
         },
         {
           "id": "fr-gabriel",
@@ -2999,9 +3257,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/fr-gabriel/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 151,
+            "wordsPerMinute": 171
+          }
         },
         {
           "id": "fr-nicolas",
@@ -3016,9 +3277,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-nano/fr-nicolas/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 103,
+            "wordsPerMinute": 173
+          }
         }
       ],
       "notes": "Nano 17M parameters, one int8 model of 17.4 MB per language, 37 voices in 8 languages. Only English is shown for now: the front end is eSpeak NG through the phonemizer package, which bundles English data only; the other 27 voices are hidden until the multilingual eSpeak NG build exists (step 10h). The English phonemes come from eSpeak NG, not the vendor's misaki+BART path, so some words may differ from the training data (docs/spikes/kitten.md). Pico (same architecture, smaller) and Mini (82M, 16 languages, phonemizer v2) are not built yet. All eight languages run through our own eSpeak NG build (step 10h) and pass the audio self-check; [Unverified] by a native listener."
@@ -3424,9 +3688,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/NbpkqMVS3CJeq2j8/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 193,
+            "wordsPerMinute": 199
+          }
         },
         {
           "id": "NIWIOv5vTi5eRMj8",
@@ -3441,9 +3708,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/NIWIOv5vTi5eRMj8/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 162,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "vjFyp2BcCyTlUmYb",
@@ -3458,9 +3728,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/vjFyp2BcCyTlUmYb/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 176,
+            "wordsPerMinute": 186
+          }
         },
         {
           "id": "4SZHfMpw-p46Ywgs",
@@ -3475,9 +3748,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/4SZHfMpw-p46Ywgs/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 197
+          }
         },
         {
           "id": "bXwrkHhURL1VFJdG",
@@ -3492,9 +3768,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/bXwrkHhURL1VFJdG/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 172,
+            "wordsPerMinute": 187
+          }
         },
         {
           "id": "nGzMHMPAWGaJFHOo",
@@ -3509,9 +3788,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/nGzMHMPAWGaJFHOo/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 172,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "LMDIYE0Oa377Qh6Z",
@@ -3526,9 +3808,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/LMDIYE0Oa377Qh6Z/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 131,
+            "wordsPerMinute": 209
+          }
         },
         {
           "id": "40QrMVgAxFiUnP9f",
@@ -3543,9 +3828,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/40QrMVgAxFiUnP9f/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 121,
+            "wordsPerMinute": 197
+          }
         },
         {
           "id": "0zLApsZfVLLNaEGl",
@@ -3560,9 +3848,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/0zLApsZfVLLNaEGl/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 124,
+            "wordsPerMinute": 188
+          }
         },
         {
           "id": "_6Aslh2DxfmnRLmP",
@@ -3577,9 +3868,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/_6Aslh2DxfmnRLmP/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 120,
+            "wordsPerMinute": 204
+          }
         },
         {
           "id": "qIxlZ7Ei8KvWlyQH",
@@ -3594,9 +3888,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/qIxlZ7Ei8KvWlyQH/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 105,
+            "wordsPerMinute": 188
+          }
         },
         {
           "id": "d9XCyhjo4JhkHF1d",
@@ -3611,9 +3908,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/d9XCyhjo4JhkHF1d/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 134,
+            "wordsPerMinute": 194
+          }
         },
         {
           "id": "6PWnV0Nq4wu7RVBT",
@@ -3628,9 +3928,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/6PWnV0Nq4wu7RVBT/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 174,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "GgfEkEJtxZR7gnpy",
@@ -3645,9 +3948,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/GgfEkEJtxZR7gnpy/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 198
+          }
         },
         {
           "id": "uem82D50GRv2Dwma",
@@ -3662,9 +3968,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/uem82D50GRv2Dwma/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 216,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "y9bQqIDnyxwqK01t",
@@ -3679,9 +3988,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/y9bQqIDnyxwqK01t/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 190,
+            "wordsPerMinute": 187
+          }
         },
         {
           "id": "gDT1nz7Ie36ZhL-C",
@@ -3696,9 +4008,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/gDT1nz7Ie36ZhL-C/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 195
+          }
         },
         {
           "id": "m9MxpY6IUGXtWp76",
@@ -3713,9 +4028,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/m9MxpY6IUGXtWp76/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 208,
+            "wordsPerMinute": 197
+          }
         },
         {
           "id": "X6NceqF285Gr04gb",
@@ -3730,9 +4048,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/X6NceqF285Gr04gb/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 138,
+            "wordsPerMinute": 201
+          }
         },
         {
           "id": "YyKcxPG7iIgS3jsK",
@@ -3747,9 +4068,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/YyKcxPG7iIgS3jsK/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 129,
+            "wordsPerMinute": 188
+          }
         },
         {
           "id": "zUCxzrOrugTSis03",
@@ -3764,9 +4088,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/zUCxzrOrugTSis03/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 132,
+            "wordsPerMinute": 192
+          }
         },
         {
           "id": "JOW0vchyswkQUMDS",
@@ -3781,9 +4108,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/JOW0vchyswkQUMDS/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 123,
+            "wordsPerMinute": 192
+          }
         },
         {
           "id": "dME3IWyZBvmh1n1q",
@@ -3798,9 +4128,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/dME3IWyZBvmh1n1q/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 143,
+            "wordsPerMinute": 195
+          }
         },
         {
           "id": "Zn7g6NxLqXlJb7Qi",
@@ -3815,9 +4148,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/Zn7g6NxLqXlJb7Qi/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 143,
+            "wordsPerMinute": 191
+          }
         },
         {
           "id": "gfP44RlHwr2kEwk7",
@@ -3832,9 +4168,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/gfP44RlHwr2kEwk7/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 180,
+            "wordsPerMinute": 195
+          }
         },
         {
           "id": "xPDpsV3F592srkjA",
@@ -4271,9 +4610,12 @@
             "commercialUse": true,
             "attribution": "LJ Speech dataset by Keith Ito (public domain)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/en_US-ljspeech-medium/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 191
+          }
         },
         {
           "id": "en_GB-alba-medium",
@@ -4288,9 +4630,12 @@
             "commercialUse": true,
             "attribution": "Alba voice: dataset by the University of Edinburgh (CC BY 4.0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/en_GB-alba-medium/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 195
+          }
         },
         {
           "id": "en_GB-cori-medium",
@@ -4305,9 +4650,12 @@
             "commercialUse": true,
             "attribution": "Hi-Fi Multi-Speaker English TTS Dataset by NVIDIA (CC BY 4.0), voice of Cori Samuel"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/en_GB-cori-medium/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 202
+          }
         },
         {
           "id": "de_DE-thorsten-medium",
@@ -4322,9 +4670,12 @@
             "commercialUse": true,
             "attribution": "Thorsten-Voice dataset by Thorsten Mueller (CC0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/de_DE-thorsten-medium/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 128,
+            "wordsPerMinute": 209
+          }
         },
         {
           "id": "es_ES-davefx-medium",
@@ -4339,9 +4690,12 @@
             "commercialUse": true,
             "attribution": "Davefx dataset (CC0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/es_ES-davefx-medium/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 125,
+            "wordsPerMinute": 208
+          }
         },
         {
           "id": "fr_FR-siwis-medium",
@@ -4356,9 +4710,12 @@
             "commercialUse": true,
             "attribution": "SIWIS French Speech Synthesis Database, University of Edinburgh (CC BY 4.0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/fr_FR-siwis-medium/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 203,
+            "wordsPerMinute": 220
+          }
         },
         {
           "id": "it_IT-paola-medium",
@@ -4373,9 +4730,12 @@
             "commercialUse": true,
             "attribution": "Paola dataset (CC0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/it_IT-paola-medium/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 193,
+            "wordsPerMinute": 227
+          }
         },
         {
           "id": "pt_BR-faber-medium",
@@ -4390,9 +4750,12 @@
             "commercialUse": true,
             "attribution": "Faber dataset (CC0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/pt_BR-faber-medium/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 178,
+            "wordsPerMinute": 206
+          }
         },
         {
           "id": "ru_RU-denis-medium",
@@ -4407,9 +4770,12 @@
             "commercialUse": true,
             "attribution": "Denis dataset (CC0)"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/piper/ru_RU-denis-medium/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 140,
+            "wordsPerMinute": 138
+          }
         }
       ],
       "notes": "Own adapter: our eSpeak NG build for phonemes, ONNX Runtime Web (WASM) for the VITS voices; no sherpa-onnx. Only voices whose training data licence allows commercial use are listed (CC0, CC BY, public domain); see docs/spikes/piper.md for the ones left out and why. Each medium voice is a 63 MB download on first use."
@@ -4559,9 +4925,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/en-us/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 101,
+            "wordsPerMinute": 206
+          }
         },
         {
           "id": "en-gb",
@@ -4576,9 +4945,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/en-gb/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 102,
+            "wordsPerMinute": 208
+          }
         },
         {
           "id": "de",
@@ -4593,9 +4965,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/de/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 100,
+            "wordsPerMinute": 197
+          }
         },
         {
           "id": "es",
@@ -4610,9 +4985,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/es/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 101,
+            "wordsPerMinute": 213
+          }
         },
         {
           "id": "fr",
@@ -4627,9 +5005,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/fr/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 99,
+            "wordsPerMinute": 248
+          }
         },
         {
           "id": "hi",
@@ -4644,9 +5025,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/hi/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 103,
+            "wordsPerMinute": 185
+          }
         },
         {
           "id": "it",
@@ -4661,9 +5045,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/it/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 99,
+            "wordsPerMinute": 211
+          }
         },
         {
           "id": "pt-br",
@@ -4678,9 +5065,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/pt-br/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 102,
+            "wordsPerMinute": 196
+          }
         },
         {
           "id": "ru",
@@ -4695,9 +5085,12 @@
             "commercialUse": true,
             "attribution": "eSpeak NG, GPL-3.0-or-later"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/espeak-ng/ru/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 102,
+            "wordsPerMinute": 157
+          }
         }
       ],
       "notes": "Our own WebAssembly build of eSpeak NG (vendor/espeak, scripts/build-espeak.sh), 0.4 MB module plus 0.8 MB shared data and one small dictionary per language (Russian 9.2 MB). Also the phonemizer for Kokoro, Kitten and (later) Piper. 9 voices ship: one per language; more eSpeak languages need only their dictionary added to scripts/pack-espeak-data.ts."

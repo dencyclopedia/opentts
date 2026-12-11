@@ -30,6 +30,10 @@ function devRoutes() {
           entrypoint: "./src/dev/tool.astro",
         });
         injectRoute({
+          pattern: "/_dev/labs",
+          entrypoint: "./src/dev/labs.astro",
+        });
+        injectRoute({
           pattern: "/_dev/tokens",
           entrypoint: "./src/dev/tokens.astro",
         });

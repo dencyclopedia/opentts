@@ -1,0 +1,922 @@
+{
+  "measured": "2026-12-11",
+  "voices": [
+    {
+      "model": "espeak-ng",
+      "voice": "en-us",
+      "medianPitchHz": 101,
+      "wordsPerMinute": 206,
+      "voicedFrames": 465
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "en-gb",
+      "medianPitchHz": 102,
+      "wordsPerMinute": 208,
+      "voicedFrames": 451
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "de",
+      "medianPitchHz": 100,
+      "wordsPerMinute": 197,
+      "voicedFrames": 382
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "es",
+      "medianPitchHz": 101,
+      "wordsPerMinute": 213,
+      "voicedFrames": 446
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "fr",
+      "medianPitchHz": 99,
+      "wordsPerMinute": 248,
+      "voicedFrames": 405
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "hi",
+      "medianPitchHz": 103,
+      "wordsPerMinute": 185,
+      "voicedFrames": 541
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "it",
+      "medianPitchHz": 99,
+      "wordsPerMinute": 211,
+      "voicedFrames": 434
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "pt-br",
+      "medianPitchHz": 102,
+      "wordsPerMinute": 196,
+      "voicedFrames": 520
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "ru",
+      "medianPitchHz": 102,
+      "wordsPerMinute": 157,
+      "voicedFrames": 339
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-eleanor",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 152,
+      "voicedFrames": 593
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_alloy",
+      "medianPitchHz": 140,
+      "wordsPerMinute": 172,
+      "voicedFrames": 412
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-martha",
+      "medianPitchHz": 155,
+      "wordsPerMinute": 163,
+      "voicedFrames": 631
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "medianPitchHz": 184,
+      "wordsPerMinute": 169,
+      "voicedFrames": 459
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-serena",
+      "medianPitchHz": 267,
+      "wordsPerMinute": 157,
+      "voicedFrames": 598
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-iris",
+      "medianPitchHz": 180,
+      "wordsPerMinute": 151,
+      "voicedFrames": 521
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-grace",
+      "medianPitchHz": 203,
+      "wordsPerMinute": 162,
+      "voicedFrames": 541
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_aoede",
+      "medianPitchHz": 180,
+      "wordsPerMinute": 172,
+      "voicedFrames": 463
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-edith",
+      "medianPitchHz": 165,
+      "wordsPerMinute": 151,
+      "voicedFrames": 549
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "F2",
+      "medianPitchHz": 208,
+      "wordsPerMinute": 181,
+      "voicedFrames": 388
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-otis",
+      "medianPitchHz": 94,
+      "wordsPerMinute": 149,
+      "voicedFrames": 401
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-vincent",
+      "medianPitchHz": 136,
+      "wordsPerMinute": 157,
+      "voicedFrames": 620
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-max",
+      "medianPitchHz": 134,
+      "wordsPerMinute": 139,
+      "voicedFrames": 564
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_bella",
+      "medianPitchHz": 195,
+      "wordsPerMinute": 166,
+      "voicedFrames": 433
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "en-danny",
+      "medianPitchHz": 136,
+      "wordsPerMinute": 147,
+      "voicedFrames": 673
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "F3",
+      "medianPitchHz": 167,
+      "wordsPerMinute": 164,
+      "voicedFrames": 520
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "de-anna",
+      "medianPitchHz": 182,
+      "wordsPerMinute": 164,
+      "voicedFrames": 381
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "de-mia",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 165,
+      "voicedFrames": 424
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_heart",
+      "medianPitchHz": 195,
+      "wordsPerMinute": 179,
+      "voicedFrames": 375
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "de-lukas",
+      "medianPitchHz": 113,
+      "wordsPerMinute": 163,
+      "voicedFrames": 261
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "de-paul",
+      "medianPitchHz": 105,
+      "wordsPerMinute": 165,
+      "voicedFrames": 219
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "F4",
+      "medianPitchHz": 195,
+      "wordsPerMinute": 198,
+      "voicedFrames": 423
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "es-sofia",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 182,
+      "voicedFrames": 507
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_jessica",
+      "medianPitchHz": 205,
+      "wordsPerMinute": 194,
+      "voicedFrames": 408
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "es-elena",
+      "medianPitchHz": 198,
+      "wordsPerMinute": 177,
+      "voicedFrames": 474
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "es-pablo",
+      "medianPitchHz": 117,
+      "wordsPerMinute": 192,
+      "voicedFrames": 396
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "F5",
+      "medianPitchHz": 160,
+      "wordsPerMinute": 175,
+      "voicedFrames": 448
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "es-mateo",
+      "medianPitchHz": 120,
+      "wordsPerMinute": 182,
+      "voicedFrames": 392
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_kore",
+      "medianPitchHz": 152,
+      "wordsPerMinute": 164,
+      "voicedFrames": 498
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "it-francesca",
+      "medianPitchHz": 178,
+      "wordsPerMinute": 159,
+      "voicedFrames": 590
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "it-alessandro",
+      "medianPitchHz": 107,
+      "wordsPerMinute": 159,
+      "voicedFrames": 528
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "M1",
+      "medianPitchHz": 127,
+      "wordsPerMinute": 169,
+      "voicedFrames": 358
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "it-giorgio",
+      "medianPitchHz": 111,
+      "wordsPerMinute": 159,
+      "voicedFrames": 481
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "it-davide",
+      "medianPitchHz": 130,
+      "wordsPerMinute": 153,
+      "voicedFrames": 498
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_nicole",
+      "medianPitchHz": 143,
+      "wordsPerMinute": 117,
+      "voicedFrames": 233
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "pt-juliana",
+      "medianPitchHz": 178,
+      "wordsPerMinute": 135,
+      "voicedFrames": 651
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "M2",
+      "medianPitchHz": 91,
+      "wordsPerMinute": 173,
+      "voicedFrames": 327
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "pt-larissa",
+      "medianPitchHz": 174,
+      "wordsPerMinute": 140,
+      "voicedFrames": 683
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "pt-gustavo",
+      "medianPitchHz": 111,
+      "wordsPerMinute": 149,
+      "voicedFrames": 509
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "pt-caio",
+      "medianPitchHz": 126,
+      "wordsPerMinute": 160,
+      "voicedFrames": 492
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_nova",
+      "medianPitchHz": 154,
+      "wordsPerMinute": 178,
+      "voicedFrames": 390
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "M3",
+      "medianPitchHz": 95,
+      "wordsPerMinute": 206,
+      "voicedFrames": 332
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "ru-olga",
+      "medianPitchHz": 216,
+      "wordsPerMinute": 112,
+      "voicedFrames": 601
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "ru-tatiana",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 108,
+      "voicedFrames": 632
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_river",
+      "medianPitchHz": 174,
+      "wordsPerMinute": 191,
+      "voicedFrames": 396
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "ru-sergei",
+      "medianPitchHz": 96,
+      "wordsPerMinute": 122,
+      "voicedFrames": 319
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "M4",
+      "medianPitchHz": 116,
+      "wordsPerMinute": 181,
+      "voicedFrames": 452
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "ru-alexei",
+      "medianPitchHz": 107,
+      "wordsPerMinute": 113,
+      "voicedFrames": 373
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "hi-priya",
+      "medianPitchHz": 219,
+      "wordsPerMinute": 145,
+      "voicedFrames": 765
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_sarah",
+      "medianPitchHz": 190,
+      "wordsPerMinute": 165,
+      "voicedFrames": 397
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "hi-ananya",
+      "medianPitchHz": 193,
+      "wordsPerMinute": 154,
+      "voicedFrames": 671
+    },
+    {
+      "model": "supertonic-3",
+      "voice": "M5",
+      "medianPitchHz": 87,
+      "wordsPerMinute": 170,
+      "voicedFrames": 387
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "hi-arjun",
+      "medianPitchHz": 134,
+      "wordsPerMinute": 151,
+      "voicedFrames": 749
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "hi-vikram",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 161,
+      "voicedFrames": 668
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "af_sky",
+      "medianPitchHz": 154,
+      "wordsPerMinute": 176,
+      "voicedFrames": 381
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "fr-juliette",
+      "medianPitchHz": 213,
+      "wordsPerMinute": 170,
+      "voicedFrames": 531
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "NbpkqMVS3CJeq2j8",
+      "medianPitchHz": 193,
+      "wordsPerMinute": 199,
+      "voicedFrames": 404
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "fr-gabriel",
+      "medianPitchHz": 151,
+      "wordsPerMinute": 171,
+      "voicedFrames": 488
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "NIWIOv5vTi5eRMj8",
+      "medianPitchHz": 162,
+      "wordsPerMinute": 189,
+      "voicedFrames": 433
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "fr-nicolas",
+      "medianPitchHz": 103,
+      "wordsPerMinute": 173,
+      "voicedFrames": 459
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_adam",
+      "medianPitchHz": 117,
+      "wordsPerMinute": 174,
+      "voicedFrames": 292
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "vjFyp2BcCyTlUmYb",
+      "medianPitchHz": 176,
+      "wordsPerMinute": 186,
+      "voicedFrames": 419
+    },
+    {
+      "model": "piper",
+      "voice": "en_US-ljspeech-medium",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 191,
+      "voicedFrames": 452
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "4SZHfMpw-p46Ywgs",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 197,
+      "voicedFrames": 416
+    },
+    {
+      "model": "piper",
+      "voice": "en_GB-alba-medium",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 195,
+      "voicedFrames": 385
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "bXwrkHhURL1VFJdG",
+      "medianPitchHz": 172,
+      "wordsPerMinute": 187,
+      "voicedFrames": 447
+    },
+    {
+      "model": "piper",
+      "voice": "en_GB-cori-medium",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 202,
+      "voicedFrames": 436
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_echo",
+      "medianPitchHz": 105,
+      "wordsPerMinute": 174,
+      "voicedFrames": 351
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "nGzMHMPAWGaJFHOo",
+      "medianPitchHz": 172,
+      "wordsPerMinute": 189,
+      "voicedFrames": 421
+    },
+    {
+      "model": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "medianPitchHz": 128,
+      "wordsPerMinute": 209,
+      "voicedFrames": 345
+    },
+    {
+      "model": "piper",
+      "voice": "es_ES-davefx-medium",
+      "medianPitchHz": 125,
+      "wordsPerMinute": 208,
+      "voicedFrames": 234
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "LMDIYE0Oa377Qh6Z",
+      "medianPitchHz": 131,
+      "wordsPerMinute": 209,
+      "voicedFrames": 389
+    },
+    {
+      "model": "piper",
+      "voice": "fr_FR-siwis-medium",
+      "medianPitchHz": 203,
+      "wordsPerMinute": 220,
+      "voicedFrames": 461
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "40QrMVgAxFiUnP9f",
+      "medianPitchHz": 121,
+      "wordsPerMinute": 197,
+      "voicedFrames": 314
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_eric",
+      "medianPitchHz": 157,
+      "wordsPerMinute": 190,
+      "voicedFrames": 464
+    },
+    {
+      "model": "piper",
+      "voice": "it_IT-paola-medium",
+      "medianPitchHz": 193,
+      "wordsPerMinute": 227,
+      "voicedFrames": 491
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "0zLApsZfVLLNaEGl",
+      "medianPitchHz": 124,
+      "wordsPerMinute": 188,
+      "voicedFrames": 352
+    },
+    {
+      "model": "piper",
+      "voice": "pt_BR-faber-medium",
+      "medianPitchHz": 178,
+      "wordsPerMinute": 206,
+      "voicedFrames": 468
+    },
+    {
+      "model": "piper",
+      "voice": "ru_RU-denis-medium",
+      "medianPitchHz": 140,
+      "wordsPerMinute": 138,
+      "voicedFrames": 501
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "_6Aslh2DxfmnRLmP",
+      "medianPitchHz": 120,
+      "wordsPerMinute": 204,
+      "voicedFrames": 372
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_fenrir",
+      "medianPitchHz": 134,
+      "wordsPerMinute": 170,
+      "voicedFrames": 428
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "qIxlZ7Ei8KvWlyQH",
+      "medianPitchHz": 105,
+      "wordsPerMinute": 188,
+      "voicedFrames": 385
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "d9XCyhjo4JhkHF1d",
+      "medianPitchHz": 134,
+      "wordsPerMinute": 194,
+      "voicedFrames": 335
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "6PWnV0Nq4wu7RVBT",
+      "medianPitchHz": 174,
+      "wordsPerMinute": 189,
+      "voicedFrames": 419
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_liam",
+      "medianPitchHz": 126,
+      "wordsPerMinute": 186,
+      "voicedFrames": 338
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "GgfEkEJtxZR7gnpy",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 198,
+      "voicedFrames": 418
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "uem82D50GRv2Dwma",
+      "medianPitchHz": 216,
+      "wordsPerMinute": 189,
+      "voicedFrames": 412
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "y9bQqIDnyxwqK01t",
+      "medianPitchHz": 190,
+      "wordsPerMinute": 187,
+      "voicedFrames": 401
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_michael",
+      "medianPitchHz": 113,
+      "wordsPerMinute": 156,
+      "voicedFrames": 371
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "gDT1nz7Ie36ZhL-C",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 195,
+      "voicedFrames": 405
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "m9MxpY6IUGXtWp76",
+      "medianPitchHz": 208,
+      "wordsPerMinute": 197,
+      "voicedFrames": 385
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "X6NceqF285Gr04gb",
+      "medianPitchHz": 138,
+      "wordsPerMinute": 201,
+      "voicedFrames": 321
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_onyx",
+      "medianPitchHz": 84,
+      "wordsPerMinute": 174,
+      "voicedFrames": 343
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "YyKcxPG7iIgS3jsK",
+      "medianPitchHz": 129,
+      "wordsPerMinute": 188,
+      "voicedFrames": 379
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "zUCxzrOrugTSis03",
+      "medianPitchHz": 132,
+      "wordsPerMinute": 192,
+      "voicedFrames": 336
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "JOW0vchyswkQUMDS",
+      "medianPitchHz": 123,
+      "wordsPerMinute": 192,
+      "voicedFrames": 359
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_puck",
+      "medianPitchHz": 110,
+      "wordsPerMinute": 174,
+      "voicedFrames": 399
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "dME3IWyZBvmh1n1q",
+      "medianPitchHz": 143,
+      "wordsPerMinute": 195,
+      "voicedFrames": 371
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "Zn7g6NxLqXlJb7Qi",
+      "medianPitchHz": 143,
+      "wordsPerMinute": 191,
+      "voicedFrames": 317
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "gfP44RlHwr2kEwk7",
+      "medianPitchHz": 180,
+      "wordsPerMinute": 195,
+      "voicedFrames": 399
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "am_santa",
+      "medianPitchHz": 163,
+      "wordsPerMinute": 166,
+      "voicedFrames": 271
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bf_alice",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 171,
+      "voicedFrames": 424
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bf_emma",
+      "medianPitchHz": 178,
+      "wordsPerMinute": 179,
+      "voicedFrames": 377
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bf_isabella",
+      "medianPitchHz": 200,
+      "wordsPerMinute": 175,
+      "voicedFrames": 404
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bf_lily",
+      "medianPitchHz": 186,
+      "wordsPerMinute": 176,
+      "voicedFrames": 416
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bm_daniel",
+      "medianPitchHz": 125,
+      "wordsPerMinute": 183,
+      "voicedFrames": 369
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bm_fable",
+      "medianPitchHz": 114,
+      "wordsPerMinute": 177,
+      "voicedFrames": 279
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bm_george",
+      "medianPitchHz": 140,
+      "wordsPerMinute": 155,
+      "voicedFrames": 529
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "bm_lewis",
+      "medianPitchHz": 95,
+      "wordsPerMinute": 157,
+      "voicedFrames": 193
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "ef_dora",
+      "medianPitchHz": 168,
+      "wordsPerMinute": 196,
+      "voicedFrames": 430
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "em_alex",
+      "medianPitchHz": 126,
+      "wordsPerMinute": 195,
+      "voicedFrames": 355
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "em_santa",
+      "medianPitchHz": 128,
+      "wordsPerMinute": 194,
+      "voicedFrames": 269
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "ff_siwis",
+      "medianPitchHz": 203,
+      "wordsPerMinute": 182,
+      "voicedFrames": 500
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "hf_alpha",
+      "medianPitchHz": 198,
+      "wordsPerMinute": 140,
+      "voicedFrames": 650
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "hf_beta",
+      "medianPitchHz": 176,
+      "wordsPerMinute": 153,
+      "voicedFrames": 629
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "hm_omega",
+      "medianPitchHz": 124,
+      "wordsPerMinute": 133,
+      "voicedFrames": 588
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "hm_psi",
+      "medianPitchHz": 132,
+      "wordsPerMinute": 131,
+      "voicedFrames": 515
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "if_sara",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 179,
+      "voicedFrames": 538
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "im_nicola",
+      "medianPitchHz": 85,
+      "wordsPerMinute": 165,
+      "voicedFrames": 422
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "pf_dora",
+      "medianPitchHz": 170,
+      "wordsPerMinute": 189,
+      "voicedFrames": 413
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "pm_alex",
+      "medianPitchHz": 130,
+      "wordsPerMinute": 185,
+      "voicedFrames": 370
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "pm_santa",
+      "medianPitchHz": 138,
+      "wordsPerMinute": 182,
+      "voicedFrames": 276
+    }
+  ]
+}

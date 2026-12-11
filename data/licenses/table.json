@@ -1,0 +1,230 @@
+{
+  "generated": "2026-12-11",
+  "models": [
+    {
+      "model": "kokoro-82m",
+      "name": "Kokoro",
+      "status": "hidden",
+      "repo": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "modelLicence": "Apache-2.0",
+      "modelLicenceUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "commercialUse": true,
+      "spikeFile": "docs/spikes/kokoro.md",
+      "voicesShown": 41,
+      "voicesHidden": 13,
+      "voiceLicences": [
+        {
+          "licence": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "attribution": "Kokoro-82M by hexgrad, Apache-2.0",
+          "voices": 41
+        }
+      ],
+      "humanChecked": false
+    },
+    {
+      "model": "supertonic-3",
+      "name": "Supertonic 3",
+      "status": "hidden",
+      "repo": "https://huggingface.co/Supertone/supertonic-3",
+      "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+      "modelLicence": "OpenRAIL-M",
+      "modelLicenceUrl": "https://huggingface.co/Supertone/supertonic-3",
+      "commercialUse": true,
+      "spikeFile": "docs/spikes/supertonic-3.md",
+      "voicesShown": 10,
+      "voicesHidden": 0,
+      "voiceLicences": [
+        {
+          "licence": "OpenRAIL-M",
+          "url": "https://huggingface.co/Supertone/supertonic-3",
+          "attribution": null,
+          "voices": 10
+        }
+      ],
+      "humanChecked": false
+    },
+    {
+      "model": "kitten-tts-2-pico",
+      "name": "KittenTTS 2 Pico",
+      "status": "hidden",
+      "repo": "https://huggingface.co/KittenML/kitten-tts-2-pico",
+      "revision": "a5632deac7d92f6178db814d933eba746a97f2dc",
+      "modelLicence": "Apache-2.0",
+      "modelLicenceUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "commercialUse": true,
+      "spikeFile": null,
+      "voicesShown": 0,
+      "voicesHidden": 0,
+      "voiceLicences": [],
+      "humanChecked": false
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "name": "KittenTTS 2 Nano",
+      "status": "hidden",
+      "repo": "https://huggingface.co/KittenML/kitten-tts-2-nano",
+      "revision": "0843ae614780b04e4260c91b601e374c4b81250d",
+      "modelLicence": "Apache-2.0",
+      "modelLicenceUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "commercialUse": true,
+      "spikeFile": "docs/spikes/kitten.md",
+      "voicesShown": 37,
+      "voicesHidden": 0,
+      "voiceLicences": [
+        {
+          "licence": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0",
+          "voices": 37
+        }
+      ],
+      "humanChecked": false
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "name": "KittenTTS 2 Mini",
+      "status": "hidden",
+      "repo": "https://huggingface.co/KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "modelLicence": "Apache-2.0",
+      "modelLicenceUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "commercialUse": true,
+      "spikeFile": null,
+      "voicesShown": 0,
+      "voicesHidden": 0,
+      "voiceLicences": [],
+      "humanChecked": false
+    },
+    {
+      "model": "phonon-31m-en",
+      "name": "Phonon 31m",
+      "status": "hidden",
+      "repo": "https://huggingface.co/gradium/phonon-31m-en",
+      "revision": "0a1604157a6c659480e779361a61f809451d0d49",
+      "modelLicence": "Apache-2.0",
+      "modelLicenceUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "commercialUse": true,
+      "spikeFile": "docs/spikes/phonon.md",
+      "voicesShown": 25,
+      "voicesHidden": 12,
+      "voiceLicences": [
+        {
+          "licence": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "attribution": "Phonon 31m by Gradium, Apache-2.0",
+          "voices": 25
+        }
+      ],
+      "humanChecked": false
+    },
+    {
+      "model": "pocket-tts",
+      "name": "Pocket TTS",
+      "status": "hidden",
+      "repo": "https://huggingface.co/kyutai/pocket-tts",
+      "revision": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602",
+      "modelLicence": "CC-BY-4.0",
+      "modelLicenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUse": true,
+      "spikeFile": null,
+      "voicesShown": 0,
+      "voicesHidden": 0,
+      "voiceLicences": [],
+      "humanChecked": false
+    },
+    {
+      "model": "piper",
+      "name": "Piper",
+      "status": "hidden",
+      "repo": "https://huggingface.co/rhasspy/piper-voices",
+      "revision": "b955d4c0b44d917ff51af8cd5710545f874ccc54",
+      "modelLicence": "per-voice",
+      "modelLicenceUrl": "https://huggingface.co/rhasspy/piper-voices",
+      "commercialUse": null,
+      "spikeFile": "docs/spikes/piper.md",
+      "voicesShown": 9,
+      "voicesHidden": 0,
+      "voiceLicences": [
+        {
+          "licence": "public domain",
+          "url": "https://keithito.com/LJ-Speech-Dataset/",
+          "attribution": "LJ Speech dataset by Keith Ito (public domain)",
+          "voices": 1
+        },
+        {
+          "licence": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Alba voice: dataset by the University of Edinburgh (CC BY 4.0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)",
+          "voices": 1
+        },
+        {
+          "licence": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Hi-Fi Multi-Speaker English TTS Dataset by NVIDIA (CC BY 4.0), voice of Cori Samuel",
+          "voices": 1
+        },
+        {
+          "licence": "CC0-1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Thorsten-Voice dataset by Thorsten Mueller (CC0)",
+          "voices": 1
+        },
+        {
+          "licence": "CC0-1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Davefx dataset (CC0)",
+          "voices": 1
+        },
+        {
+          "licence": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "SIWIS French Speech Synthesis Database, University of Edinburgh (CC BY 4.0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)",
+          "voices": 1
+        },
+        {
+          "licence": "CC0-1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Paola dataset (CC0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)",
+          "voices": 1
+        },
+        {
+          "licence": "CC0-1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Faber dataset (CC0), fine-tuned from the Hi-Fi TTS voice by NVIDIA (CC BY 4.0)",
+          "voices": 1
+        },
+        {
+          "licence": "CC0-1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Denis dataset (CC0)",
+          "voices": 1
+        }
+      ],
+      "humanChecked": false
+    },
+    {
+      "model": "espeak-ng",
+      "name": "eSpeak NG",
+      "status": "hidden",
+      "repo": "https://github.com/espeak-ng/espeak-ng",
+      "revision": "5790a03d44774e3dcc7f6c4bff81ed2e663cece4",
+      "modelLicence": "GPL-3.0-or-later",
+      "modelLicenceUrl": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+      "commercialUse": true,
+      "spikeFile": "docs/spikes/espeak-ng.md",
+      "voicesShown": 9,
+      "voicesHidden": 0,
+      "voiceLicences": [
+        {
+          "licence": "GPL-3.0-or-later",
+          "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+          "attribution": "eSpeak NG, GPL-3.0-or-later",
+          "voices": 9
+        }
+      ],
+      "humanChecked": false
+    }
+  ]
+}

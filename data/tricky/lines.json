@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "note": "Tricky English lines for the accuracy lab and /arena/ tricky-text grid. Written for this site (CC0). `text` is what the model receives; `expected` is the plain spoken form a listener would accept (our choice of one reading; other valid readings count as errors, which the method notes say).",
+  "lines": [
+    {
+      "id": "num-1",
+      "category": "numbers",
+      "text": "The invoice total is $1,250.75, due in 30 days.",
+      "expected": "the invoice total is one thousand two hundred fifty dollars and seventy five cents due in thirty days"
+    },
+    {
+      "id": "num-2",
+      "category": "numbers",
+      "text": "Room 404 is on the 4th floor, and it seats 12.",
+      "expected": "room four oh four is on the fourth floor and it seats twelve"
+    },
+    {
+      "id": "num-3",
+      "category": "numbers",
+      "text": "About 3.5 million people live within 20 miles.",
+      "expected": "about three point five million people live within twenty miles"
+    },
+    {
+      "id": "num-4",
+      "category": "numbers",
+      "text": "The score was 98 to 87 after 2 overtimes.",
+      "expected": "the score was ninety eight to eighty seven after two overtimes"
+    },
+    {
+      "id": "date-1",
+      "category": "dates",
+      "text": "The launch is on 03/14/2027 at 9:45 a.m.",
+      "expected": "the launch is on march fourteenth twenty twenty seven at nine forty five a m"
+    },
+    {
+      "id": "date-2",
+      "category": "dates",
+      "text": "We met on December 1st, 1999, in Paris.",
+      "expected": "we met on december first nineteen ninety nine in paris"
+    },
+    {
+      "id": "date-3",
+      "category": "dates",
+      "text": "The shop opens Mon–Fri from 8:00 to 17:30.",
+      "expected": "the shop opens monday to friday from eight to five thirty"
+    },
+    {
+      "id": "date-4",
+      "category": "dates",
+      "text": "In the 1980s, prices rose by 12% a year.",
+      "expected": "in the nineteen eighties prices rose by twelve percent a year"
+    },
+    {
+      "id": "name-1",
+      "category": "names",
+      "text": "Dr. Siobhan Nguyen met Mr. Wojciech Szczęsny in Reykjavík.",
+      "expected": "doctor siobhan nguyen met mister wojciech szczesny in reykjavik"
+    },
+    {
+      "id": "name-2",
+      "category": "names",
+      "text": "Leicester and Worcester are pronounced differently from how they look.",
+      "expected": "leicester and worcester are pronounced differently from how they look"
+    },
+    {
+      "id": "name-3",
+      "category": "names",
+      "text": "Ms. Anastasia Papadopoulos flew from Athens to Edinburgh.",
+      "expected": "miss anastasia papadopoulos flew from athens to edinburgh"
+    },
+    {
+      "id": "name-4",
+      "category": "names",
+      "text": "The Xiaomi and Huawei phones were made in Shenzhen.",
+      "expected": "the xiaomi and huawei phones were made in shenzhen"
+    },
+    {
+      "id": "abbr-1",
+      "category": "abbreviations",
+      "text": "NASA and the U.S. FDA e.g. met at 5 p.m. EST.",
+      "expected": "nasa and the u s f d a for example met at five p m e s t"
+    },
+    {
+      "id": "abbr-2",
+      "category": "abbreviations",
+      "text": "Send the PDF to HR, etc., by Fri.",
+      "expected": "send the p d f to h r et cetera by friday"
+    },
+    {
+      "id": "abbr-3",
+      "category": "abbreviations",
+      "text": "St. James St. is 2 mi. from the CEO's HQ.",
+      "expected": "saint james street is two miles from the c e o s h q"
+    },
+    {
+      "id": "abbr-4",
+      "category": "abbreviations",
+      "text": "The API returns JSON over HTTP, not FTP.",
+      "expected": "the a p i returns jason over h t t p not f t p"
+    },
+    {
+      "id": "long-1",
+      "category": "long sentences",
+      "text": "When the committee finally reached a decision after three long weeks of debate, the chairman, who had barely slept, announced that the new library would open in spring.",
+      "expected": "when the committee finally reached a decision after three long weeks of debate the chairman who had barely slept announced that the new library would open in spring"
+    },
+    {
+      "id": "long-2",
+      "category": "long sentences",
+      "text": "Although the forecast promised sunshine, the hikers packed rain jackets, extra socks, a small stove, and enough food for two days, just in case the weather changed.",
+      "expected": "although the forecast promised sunshine the hikers packed rain jackets extra socks a small stove and enough food for two days just in case the weather changed"
+    },
+    {
+      "id": "long-3",
+      "category": "long sentences",
+      "text": "The museum, which was built in 1890 and restored twice since, holds paintings, maps, letters, and a clock that still keeps perfect time.",
+      "expected": "the museum which was built in eighteen ninety and restored twice since holds paintings maps letters and a clock that still keeps perfect time"
+    },
+    {
+      "id": "long-4",
+      "category": "long sentences",
+      "text": "If you can read this sentence aloud without stopping, tripping over a word, or losing the thread halfway through, you are doing very well indeed.",
+      "expected": "if you can read this sentence aloud without stopping tripping over a word or losing the thread halfway through you are doing very well indeed"
+    }
+  ]
+}

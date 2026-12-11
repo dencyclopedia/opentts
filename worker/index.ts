@@ -4,6 +4,7 @@
 // differs. Votes and run reports arrive in step 11.
 import { handleApi, type ApiEnv } from "./api";
 import { INGEST } from "./ingest-manifest";
+import { INGEST_SAMPLES } from "./ingest-samples";
 
 interface Env extends ApiEnv {
   MODELS: R2Bucket;
@@ -16,7 +17,7 @@ const json = (body: unknown, status = 200) =>
   });
 
 async function ingest(env: Env, key: string, req: Request): Promise<Response> {
-  const f = INGEST.find((x) => x.key === key);
+  const f = [...INGEST, ...INGEST_SAMPLES].find((x) => x.key === key);
   if (!f) return json({ error: "unknown_key" }, 400);
   const have = await env.MODELS.head(f.key);
   if (have && have.size === f.bytes) return json({ key, status: "exists" });

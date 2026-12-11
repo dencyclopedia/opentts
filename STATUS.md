@@ -32,13 +32,13 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [ ] 10g. Spike + adapter: Pocket TTS
 - [x] 10h. Spike + adapter: eSpeak NG (2026-12-11: own WebAssembly build, 9 languages, serves as the phonemizer for Kokoro and Kitten and as a speech engine (RTF 0.011); files uploaded and live preview run passes; Safari/Firefox open; the robot voice page is step 13; see `docs/spikes/espeak-ng.md`)
 - [x] 11. Backend (votes, run reports) (2026-12-11: Worker routes `POST /api/vote`, `POST /api/run-report`, `GET /api/stats/{votes,devices}` in `worker/api.ts`; D1 `opentts-db` (id in `wrangler.jsonc`) created and `schema.sql` applied; hand-written validation against the registry, Turnstile verification that fails closed, in-memory rate limits, same-origin only, no CORS headers; unit tests on real SQLite (12) and `scripts/e2e-api.sh` against `wrangler dev --local` with a local D1 (vote, duplicate, report, column check, invalid input, missing token, other origin) pass; `scripts/build-data.ts` snapshots published cells into `data/`. **Open for the owner:** create a Turnstile widget (Cloudflare dashboard, Turnstile) and set the Worker secret `TURNSTILE_SECRET` plus the public site key for the vote form (step 13); until then every vote is refused. The stats thresholds are 200 votes / 50 runs per cell and the always-A outlier filter is in the SQL.)
-- [ ] 12a. Samples
-- [ ] 12b. Speed lab
-- [ ] 12c. Accuracy lab
-- [ ] 12d. Tricky text
-- [ ] 12e. Voice measurements
-- [ ] 12f. License audit
-- [ ] 12g. Seed listening panel
+- [x] 12a. Samples (2026-12-11: 393 MP3 clips = 131 shown voices × 3 shared sentences in 8 languages, all self-check ok, `data/samples/` with manifest, peaks and method; registry `sample`/`sampleText` filled with clip 1; uploaded to the bucket under `samples/`. Not heard by a person; Supertonic is English-only; arena quick-battle clips wait for step 13/12g)
+- [x] 12b. Speed lab (2026-12-11: `data/speed/` for 6 engines, WASM, 3 runs each, one shared server CPU; WebGPU, Safari, Firefox and phones not measured, `/_dev/bench` for phones not built)
+- [x] 12c. Accuracy lab (2026-12-11: `data/accuracy/`, ASR = faster-whisper `small.en`, 20 English lines × 6 models; 4 lines per cell so only large differences mean anything; abbreviations marked unreliable; English only)
+- [x] 12d. Tricky text (2026-12-11: `data/tricky/` 20 lines × 6 models with audio (uploaded under `tricky/`), transcripts and flags (47 of 120 flagged WER > 0.3, mostly abbreviations, dates and names); English only)
+- [x] 12e. Voice measurements (2026-12-11: `data/voices/`, median pitch and words per minute for 131 voices, registry `measured` filled; simple autocorrelation tracker, octave errors possible)
+- [x] 12f. License audit (2026-12-11: `data/licenses/table.json` generated, fails on non-commercial shown voices; **`humanChecked` is false for every row: the owner or counsel must compare each with the licence text before /licenses/ claims a human check**)
+- [ ] 12g. Seed listening panel (blocked: needs the arena page (step 13) and invited human listeners; also the first human listening check of all samples)
 - [ ] 13. Pages (home · localized · models · voices · languages · arena · licenses · 5 tools · trust pages)
 - [ ] 14. SEO implementation
 - [ ] 15. Ads readiness

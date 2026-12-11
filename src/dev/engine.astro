@@ -28,19 +28,20 @@ import Page from "../layouts/Page.astro";
       settings?: Record<string, unknown>;
     }
     const status = document.getElementById("engine-status")!;
+    const makeClient = (o: { engine?: RunOptions["engine"] | undefined }) =>
+      o.engine === "kokoro"
+        ? createKokoroClient()
+        : o.engine === "kitten"
+          ? createKittenClient()
+          : o.engine === "phonon"
+            ? createPhononClient()
+            : o.engine === "espeak"
+              ? createEspeakClient()
+              : o.engine === "piper"
+                ? createPiperClient()
+                : createSupertonicClient();
     const run = async (o: RunOptions) => {
-      const client =
-        o.engine === "kokoro"
-          ? createKokoroClient()
-          : o.engine === "kitten"
-            ? createKittenClient()
-            : o.engine === "phonon"
-              ? createPhononClient()
-              : o.engine === "espeak"
-                ? createEspeakClient()
-                : o.engine === "piper"
-                  ? createPiperClient()
-                  : createSupertonicClient();
+      const client = makeClient(o);
       try {
         const t0 = performance.now();
         status.textContent = "loading";
@@ -91,6 +92,61 @@ import Page from "../layouts/Page.astro";
         client.dispose();
       }
     };
+    // Batch API for scripts/render-samples.ts: load an engine once, speak many times.
+    const open = new Map<number, ReturnType<typeof makeClient>>();
+    let nextId = 1;
+    const openEngine = async (
+      engine: RunOptions["engine"],
+      device: RunOptions["device"],
+    ) => {
+      const client = makeClient({ engine });
+      const r = await client.load({ device, onProgress: () => undefined });
+      if (!r.ok) {
+        client.dispose();
+        return { ok: false as const, load: r };
+      }
+      open.set(nextId, client);
+      return { ok: true as const, id: nextId++ };
+    };
+    const speakOn = async (
+      id: number,
+      voice: string,
+      text: string,
+      settings: Record<string, unknown> = {},
+    ) => {
+      const client = open.get(id)!;
+      const parts: Float32Array[] = [];
+      let sr = 0;
+      const t0 = performance.now();
+      await client.speak({ text, voiceId: voice, settings }, (c) => {
+        parts.push(c.audio);
+        sr = c.sampleRate;
+      });
+      const ms = performance.now() - t0;
+      const all = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
+      let at = 0;
+      for (const p of parts) {
+        all.set(p, at);
+        at += p.length;
+      }
+      const pcm = new Int16Array(all.length);
+      for (let i = 0; i < all.length; i++)
+        pcm[i] = Math.max(-1, Math.min(1, all[i]!)) * 32767;
+      let bin = "";
+      const u8 = new Uint8Array(pcm.buffer);
+      for (let i = 0; i < u8.length; i += 8192)
+        bin += String.fromCharCode(...u8.subarray(i, i + 8192));
+      return {
+        sampleRate: sr,
+        ms,
+        check: selfCheck(all, sr, { chars: text.length }),
+        pcm16: btoa(bin),
+      };
+    };
+    const closeEngine = (id: number) => {
+      open.get(id)?.dispose();
+      open.delete(id);
+    };
     let phonemizer: ReturnType<typeof loadEspeakPhonemizer> | null = null;
     const runPhonemize = async (language: string, text: string) =>
       (await (phonemizer ??= loadEspeakPhonemizer()))(text, language);
@@ -98,6 +154,9 @@ import Page from "../layouts/Page.astro";
       runEngine: run,
       runSupertonic: run,
       runPhonemize,
+      openEngine,
+      speakOn,
+      closeEngine,
     });
   </script>
 </Page>

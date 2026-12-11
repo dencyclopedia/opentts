@@ -1,7 +1,7 @@
 // MP3 export via LAME compiled to WASM (wasm-media-encoders: MIT wrapper, LAME is LGPL; both are
 // GPL-3.0 compatible). Chosen over @mediabunny/mp3-encoder because it needs no peer library and
 // ships one inline ~177 KB (base64) module. It is imported lazily: never in the initial bundle.
-import { resample } from "./wav";
+import { resample } from "./wav.ts";
 
 const MP3_RATES = [
   8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000,

@@ -1,0 +1,78 @@
+{
+  "environment": {
+    "device": "headless Chromium on a shared cloud VM",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 4,
+    "memoryGB": 16,
+    "measured": "2026-12-11"
+  },
+  "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news. Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
+  "results": [
+    {
+      "model": "supertonic-3",
+      "backend": "wasm",
+      "voice": "F1",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 4290.7,
+      "medianTimeToFirstAudioMs": 6292.8,
+      "medianRealTimeFactor": 1.133,
+      "medianAudioSec": 12.015
+    },
+    {
+      "model": "kokoro-82m",
+      "backend": "wasm",
+      "voice": "af_heart",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 1631.2,
+      "medianTimeToFirstAudioMs": 6188.4,
+      "medianRealTimeFactor": 1.091,
+      "medianAudioSec": 11.55
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "backend": "wasm",
+      "voice": "en-eleanor",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 2105,
+      "medianTimeToFirstAudioMs": 1954.2,
+      "medianRealTimeFactor": 0.287,
+      "medianAudioSec": 13.2
+    },
+    {
+      "model": "phonon-31m-en",
+      "backend": "wasm",
+      "voice": "NbpkqMVS3CJeq2j8",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 783.5,
+      "medianTimeToFirstAudioMs": 2384.8,
+      "medianRealTimeFactor": 0.437,
+      "medianAudioSec": 10.32
+    },
+    {
+      "model": "piper",
+      "backend": "wasm",
+      "voice": "en_US-ljspeech-medium",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 44.5,
+      "medianTimeToFirstAudioMs": 3419.4,
+      "medianRealTimeFactor": 0.409,
+      "medianAudioSec": 10.96
+    },
+    {
+      "model": "espeak-ng",
+      "backend": "wasm",
+      "voice": "en-us",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 39.7,
+      "medianTimeToFirstAudioMs": 32.3,
+      "medianRealTimeFactor": 0.004,
+      "medianAudioSec": 10.225
+    }
+  ]
+}

@@ -1,0 +1,1418 @@
+{
+  "measured": "2026-12-11",
+  "asr": "small.en",
+  "cells": [
+    {
+      "model": "espeak-ng",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.653,
+      "reliable": false
+    },
+    {
+      "model": "espeak-ng",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.34,
+      "reliable": true
+    },
+    {
+      "model": "espeak-ng",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.011,
+      "reliable": true
+    },
+    {
+      "model": "espeak-ng",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.251,
+      "reliable": true
+    },
+    {
+      "model": "espeak-ng",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.052,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.817,
+      "reliable": false
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.546,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.312,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.471,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.294,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.546,
+      "reliable": false
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.262,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.164,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.098,
+      "reliable": true
+    },
+    {
+      "model": "phonon-31m-en",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.583,
+      "reliable": false
+    },
+    {
+      "model": "phonon-31m-en",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.262,
+      "reliable": true
+    },
+    {
+      "model": "phonon-31m-en",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "phonon-31m-en",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.3,
+      "reliable": true
+    },
+    {
+      "model": "phonon-31m-en",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.052,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.612,
+      "reliable": false
+    },
+    {
+      "model": "piper",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.33,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.167,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.052,
+      "reliable": true
+    },
+    {
+      "model": "supertonic-3",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.639,
+      "reliable": false
+    },
+    {
+      "model": "supertonic-3",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.278,
+      "reliable": true
+    },
+    {
+      "model": "supertonic-3",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "supertonic-3",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.192,
+      "reliable": true
+    },
+    {
+      "model": "supertonic-3",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.052,
+      "reliable": true
+    }
+  ],
+  "lines": [
+    {
+      "model": "espeak-ng",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice total is $1,250.75, due in 30 days.",
+      "wer": 0.056,
+      "flag": false,
+      "file": "tricky/espeak-ng/num-1.mp3",
+      "seconds": 5.61
+    },
+    {
+      "model": "espeak-ng",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room 400 for is on the 4th floor, and it seats 12.",
+      "wer": 0.154,
+      "flag": false,
+      "file": "tricky/espeak-ng/num-2.mp3",
+      "seconds": 3.68
+    },
+    {
+      "model": "espeak-ng",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people live within 20 miles.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/espeak-ng/num-3.mp3",
+      "seconds": 3.47
+    },
+    {
+      "model": "espeak-ng",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The score was 98 to 87 after two overtimes.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/espeak-ng/num-4.mp3",
+      "seconds": 3.08
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on 0.3-14-2027 at 9.45am.",
+      "wer": 0.533,
+      "flag": true,
+      "file": "tricky/espeak-ng/date-1.mp3",
+      "seconds": 5.29
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We met on December 1, 1999, in Paris.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/espeak-ng/date-2.mp3",
+      "seconds": 3.51
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop opens month right from 8 colon 00 to 17 colon 30",
+      "wer": 0.636,
+      "flag": true,
+      "file": "tricky/espeak-ng/date-3.mp3",
+      "seconds": 4.26
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1980s, prices rose by 12% a year.",
+      "wer": 0.091,
+      "flag": false,
+      "file": "tricky/espeak-ng/date-4.mp3",
+      "seconds": 3.77
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Siobhan Liu and met Mr. Wang such chess in Reykjavik.",
+      "wer": 0.778,
+      "flag": true,
+      "file": "tricky/espeak-ng/name-1.mp3",
+      "seconds": 3.49
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lester and Worcester are pronounced differently from how they look.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/espeak-ng/name-2.mp3",
+      "seconds": 2.92
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Miss Anastasia Peppadoodles flew from Athens to Edinburgh.",
+      "wer": 0.125,
+      "flag": false,
+      "file": "tricky/espeak-ng/name-3.mp3",
+      "seconds": 3.01
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Xiaomi and Huawei phones were made in Shenzhen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/espeak-ng/name-4.mp3",
+      "seconds": 2.7
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "NASA and the U.S. FDA, for example, met at 5 p.m. EST.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky/espeak-ng/abbr-1.mp3",
+      "seconds": 4.04
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "And the PDF to HR, etc. I thrive.",
+      "wer": 0.833,
+      "flag": true,
+      "file": "tricky/espeak-ng/abbr-2.mp3",
+      "seconds": 2.98
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "Saint James sent his to my from the CD on HQ.",
+      "wer": 0.714,
+      "flag": true,
+      "file": "tricky/espeak-ng/abbr-3.mp3",
+      "seconds": 2.84
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The API returns JSON over HTTP, not FTP.",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/espeak-ng/abbr-4.mp3",
+      "seconds": 3.41
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of debate, the chairman, who had barely slept, announced that the new library would open in spring.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/espeak-ng/long-1.mp3",
+      "seconds": 8.37
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Although the forecast promised sunshine, the hikers packed rain jackets, extra socks, a small stove, and enough food for two days, just in case the weather changed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/espeak-ng/long-2.mp3",
+      "seconds": 9.57
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in 1890, and restored twice since. Folds, paintings, maps, letters, and a clock that still keeps perfect time.",
+      "wer": 0.042,
+      "flag": false,
+      "file": "tricky/espeak-ng/long-3.mp3",
+      "seconds": 9.13
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can read this sentence aloud without stopping, tripping over a word, or losing the thread halfway through, you are doing very well indeed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/espeak-ng/long-4.mp3",
+      "seconds": 7.29
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice total is $1,250.75 due in 30 days.",
+      "wer": 0.056,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/num-1.mp3",
+      "seconds": 6.16
+    },
+    {
+      "model": "piper",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice total is $1,250.75 due in 30 days.",
+      "wer": 0.056,
+      "flag": false,
+      "file": "tricky/piper/num-1.mp3",
+      "seconds": 6.3
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice tool is $1,250.75, duked in 30 dollars.",
+      "wer": 0.222,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/num-1.mp3",
+      "seconds": 6.35
+    },
+    {
+      "model": "piper",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room 404 is on the fourth floor, and it seats 12.",
+      "wer": 0.154,
+      "flag": false,
+      "file": "tricky/piper/num-2.mp3",
+      "seconds": 4.03
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room Farhundvar is on the farth floor and it seats 12.",
+      "wer": 0.308,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/num-2.mp3",
+      "seconds": 4.65
+    },
+    {
+      "model": "piper",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people live within 20 miles.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/piper/num-3.mp3",
+      "seconds": 4.34
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room 404 is on the fourth floor and it seats 12.",
+      "wer": 0.154,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/num-2.mp3",
+      "seconds": 4.16
+    },
+    {
+      "model": "piper",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The score was 98 to 87 after two overtimes.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/piper/num-4.mp3",
+      "seconds": 4.1
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people live within 20 males.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/num-3.mp3",
+      "seconds": 4.65
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people live within 20 miles.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/num-3.mp3",
+      "seconds": 3.84
+    },
+    {
+      "model": "piper",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on 03-14-2027 at 9.45am.",
+      "wer": 0.4,
+      "flag": true,
+      "file": "tricky/piper/date-1.mp3",
+      "seconds": 6.21
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The scar was nandialit to oedi-7 after tooth udavatims.",
+      "wer": 0.545,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/num-4.mp3",
+      "seconds": 4.58
+    },
+    {
+      "model": "piper",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We met on December 1, 1999, in Paris.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/piper/date-2.mp3",
+      "seconds": 4.19
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice total is $1,250.75, due in 30 days.",
+      "wer": 0.056,
+      "flag": false,
+      "file": "tricky/kokoro-82m/num-1.mp3",
+      "seconds": 6.4
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The score was 98 to 87 after two overtimes.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/num-4.mp3",
+      "seconds": 3.6
+    },
+    {
+      "model": "piper",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop opens Monn fry from 8th and 0-0 to 1730.",
+      "wer": 0.727,
+      "flag": true,
+      "file": "tricky/piper/date-3.mp3",
+      "seconds": 5.06
+    },
+    {
+      "model": "piper",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1980s, prices rose by 12% a year.",
+      "wer": 0.091,
+      "flag": false,
+      "file": "tricky/piper/date-4.mp3",
+      "seconds": 4.83
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on zero three slash far tien slash two thousand twenty-seven at noon Farifa of am",
+      "wer": 0.867,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/date-1.mp3",
+      "seconds": 6.2
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on 03-14-2027 at 945 AM.",
+      "wer": 0.4,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/date-1.mp3",
+      "seconds": 5.04
+    },
+    {
+      "model": "piper",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Siobhan Nguyen met Mr. Wojciech Chesney in Reykjavik.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky/piper/name-1.mp3",
+      "seconds": 3.8
+    },
+    {
+      "model": "supertonic-3",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice total is $1,250.75, due in 30 days.",
+      "wer": 0.056,
+      "flag": false,
+      "file": "tricky/supertonic-3/num-1.mp3",
+      "seconds": 6.61
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We've met on December 1st, Nainty and Nainty Nain in Paris.",
+      "wer": 0.5,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/date-2.mp3",
+      "seconds": 4.65
+    },
+    {
+      "model": "piper",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lester and Worcester are pronounced differently from how they look.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/piper/name-2.mp3",
+      "seconds": 3.2
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We met on December 1, 1999, in Paris.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/date-2.mp3",
+      "seconds": 4.08
+    },
+    {
+      "model": "piper",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Miss Anastasia Papadropoulos flew from Athens to Edinburgh.",
+      "wer": 0.125,
+      "flag": false,
+      "file": "tricky/piper/name-3.mp3",
+      "seconds": 3.82
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop-up opens Mon Frere from Olit 00 to 1730.",
+      "wer": 0.636,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/date-3.mp3",
+      "seconds": 5.33
+    },
+    {
+      "model": "piper",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Zaireomi and Huawei phones were made in Shenzhen.",
+      "wer": 0.111,
+      "flag": false,
+      "file": "tricky/piper/name-4.mp3",
+      "seconds": 3.04
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room 404 is on the fourth floor, and it seats 12.",
+      "wer": 0.154,
+      "flag": false,
+      "file": "tricky/kokoro-82m/num-2.mp3",
+      "seconds": 4.3
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop opens mon free from 800 to 1730.",
+      "wer": 0.455,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/date-3.mp3",
+      "seconds": 3.92
+    },
+    {
+      "model": "piper",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "NASA and the U.S. FTA, for example, met at 5 p.m. EST.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky/piper/abbr-1.mp3",
+      "seconds": 5.14
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1900s, prices rose by a 12% a year.",
+      "wer": 0.182,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/date-4.mp3",
+      "seconds": 4.78
+    },
+    {
+      "model": "piper",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Send the PDF to HR etc. by Fry.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky/piper/abbr-2.mp3",
+      "seconds": 3.58
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1980s, prices rose by 12% a year.",
+      "wer": 0.091,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/date-4.mp3",
+      "seconds": 4.08
+    },
+    {
+      "model": "piper",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "Zit. James Sint is to my from the CEOs HQ.",
+      "wer": 0.714,
+      "flag": true,
+      "file": "tricky/piper/abbr-3.mp3",
+      "seconds": 3.64
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Siobhan Nuyen met Mr. Wodzit Shesni in Rilakjevik.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/name-1.mp3",
+      "seconds": 5.1
+    },
+    {
+      "model": "piper",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The API returns JSON over HTTP, not FTP.",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/piper/abbr-4.mp3",
+      "seconds": 4.39
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lester and Worcester are prenoons differently from who they look.",
+      "wer": 0.3,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/name-2.mp3",
+      "seconds": 4.47
+    },
+    {
+      "model": "supertonic-3",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room 404 is on the fourth floor and it seats 12.",
+      "wer": 0.154,
+      "flag": false,
+      "file": "tricky/supertonic-3/num-2.mp3",
+      "seconds": 4.74
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Shubhan Anguian met Mr. Wojci X. Sezi and she in Reykjavik",
+      "wer": 1.0,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/name-1.mp3",
+      "seconds": 5.68
+    },
+    {
+      "model": "piper",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of debate, the chairman, who had barely slept, announced that the new library would open in spring.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/piper/long-1.mp3",
+      "seconds": 9.16
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Miss Anastasia Papadopoul was flew from Athens to Edinburgh.",
+      "wer": 0.25,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/name-3.mp3",
+      "seconds": 4.83
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people, live within 20 miles.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/num-3.mp3",
+      "seconds": 4.35
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lester and Worsister are pronounced differently from how they look.",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/name-2.mp3",
+      "seconds": 3.84
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Zey, Rumi, and Huta were ferns were milled in Shenzhen.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/name-4.mp3",
+      "seconds": 4.08
+    },
+    {
+      "model": "piper",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Although the forecast promised sunshine, the hikers packed rain jackets extra socks, a small stove, and enough food for two days, just in case the weather changed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/piper/long-2.mp3",
+      "seconds": 10.91
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Miss Anastasia Papadopoulos flew from Athens to Edinburgh.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/name-3.mp3",
+      "seconds": 4.08
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "You",
+      "wer": 1.0,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/abbr-1.mp3",
+      "seconds": 5.7
+    },
+    {
+      "model": "piper",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in 1890 and restored twice since, holds paintings, maps, letters, and a clock that still keeps perfect time.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/piper/long-3.mp3",
+      "seconds": 9.17
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Xiaomi and Huawei phones were made in Shenzhen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/name-4.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Send the PTHDF to Alichar-Etsebra-Befre.",
+      "wer": 0.75,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/abbr-2.mp3",
+      "seconds": 4.1
+    },
+    {
+      "model": "supertonic-3",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people live within 20 miles.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/num-3.mp3",
+      "seconds": 4.15
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The score was 98 to 87 after 2 over times.",
+      "wer": 0.182,
+      "flag": false,
+      "file": "tricky/kokoro-82m/num-4.mp3",
+      "seconds": 4.38
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "Sint jolim sint is tuf mea from the seedy ittuz of ich kyuf.",
+      "wer": 0.786,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/abbr-3.mp3",
+      "seconds": 4.63
+    },
+    {
+      "model": "piper",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can read this sentence aloud without stopping, tripping over a word or losing the thread halfway through, you are doing very well indeed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/piper/long-4.mp3",
+      "seconds": 7.55
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "NASA and the USFDA for example met at 5 p.m. EST.",
+      "wer": 0.444,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/abbr-1.mp3",
+      "seconds": 4.4
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The olipithi returns jolison over owichttp not at ftpth",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/abbr-4.mp3",
+      "seconds": 5.38
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Send the PDF to HR, etc. by Friday.",
+      "wer": 0.583,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/abbr-2.mp3",
+      "seconds": 3.52
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "St. James St. is two miles from the CEO's HQ.",
+      "wer": 0.571,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/abbr-3.mp3",
+      "seconds": 3.76
+    },
+    {
+      "model": "supertonic-3",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The score was 98 to 87 after two overtimes.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/num-4.mp3",
+      "seconds": 4.24
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of de Boit, the chairman who had barely slept announced that the new library would open in spring.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/long-1.mp3",
+      "seconds": 10.23
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The API returns JSON over HTTP, not FTP.",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/phonon-31m-en/abbr-4.mp3",
+      "seconds": 4.32
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "All due to the far-caste-prose-missed sunshine, the Hittikas packed ruined jackets, extra socks, a small stotov, and enough food for toot-doers, just in Cois the weather challenged.",
+      "wer": 0.519,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/long-2.mp3",
+      "seconds": 11.05
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on 03 slash 14 slash 2027 at 9.45 a.m.",
+      "wer": 0.4,
+      "flag": true,
+      "file": "tricky/kokoro-82m/date-1.mp3",
+      "seconds": 7.03
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of debate, the chairman, who had barely slept, announced that the new library would open in spring.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/long-1.mp3",
+      "seconds": 9.04
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in Ohitian Nandi and restored Toya's sense, hoodleds, paintings, maps, leados, and a clock that still Keetops puff-fect him.",
+      "wer": 0.417,
+      "flag": true,
+      "file": "tricky/kitten-tts-2-nano/long-3.mp3",
+      "seconds": 9.48
+    },
+    {
+      "model": "supertonic-3",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on 03-14-2027 at 0945M.",
+      "wer": 0.467,
+      "flag": true,
+      "file": "tricky/supertonic-3/date-1.mp3",
+      "seconds": 5.63
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We met on December 1, 1999, in Paris.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/kokoro-82m/date-2.mp3",
+      "seconds": 4.15
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can reach this sentence alone with it stopping, tripping over a wood, or losing the thread halfway through, you are duking very well indeed.",
+      "wer": 0.24,
+      "flag": false,
+      "file": "tricky/kitten-tts-2-nano/long-4.mp3",
+      "seconds": 9.4
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Although the forecast promised sunshine, the hikers packed rain jackets, extra socks, a small stove, and enough food for two days, just in case the weather changed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/long-2.mp3",
+      "seconds": 10.4
+    },
+    {
+      "model": "supertonic-3",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We met on December 1, 1999 in Paris.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/supertonic-3/date-2.mp3",
+      "seconds": 3.95
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in 1890 and restored twice since, holds paintings, maps, letters, and a clock that still keeps perfect time.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/long-3.mp3",
+      "seconds": 9.28
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop opens Monfry from 8, 00 to 17, 30.",
+      "wer": 0.455,
+      "flag": true,
+      "file": "tricky/kokoro-82m/date-3.mp3",
+      "seconds": 5.28
+    },
+    {
+      "model": "phonon-31m-en",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can read this sentence aloud without stopping, tripping over a word, or losing the thread halfway through, you are doing very well indeed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/phonon-31m-en/long-4.mp3",
+      "seconds": 8.56
+    },
+    {
+      "model": "supertonic-3",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop opens Montfray from 800 to 1730.",
+      "wer": 0.455,
+      "flag": true,
+      "file": "tricky/supertonic-3/date-3.mp3",
+      "seconds": 4.69
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1980s, prices rose by 12% a year.",
+      "wer": 0.091,
+      "flag": false,
+      "file": "tricky/kokoro-82m/date-4.mp3",
+      "seconds": 4.53
+    },
+    {
+      "model": "supertonic-3",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1980s, prices rose by 12% a year.",
+      "wer": 0.091,
+      "flag": false,
+      "file": "tricky/supertonic-3/date-4.mp3",
+      "seconds": 4.28
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Siobhan Nuyen met Mr. Wojciecz Czestny in Reykjavik.",
+      "wer": 0.556,
+      "flag": true,
+      "file": "tricky/kokoro-82m/name-1.mp3",
+      "seconds": 4.58
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lester and Worcester are pronounced differently from how they look.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/kokoro-82m/name-2.mp3",
+      "seconds": 4.03
+    },
+    {
+      "model": "supertonic-3",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Siobhan Guyen met Mr. Wojciech Czestny in Reykjavik.",
+      "wer": 0.444,
+      "flag": true,
+      "file": "tricky/supertonic-3/name-1.mp3",
+      "seconds": 4.66
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Miss Anastasia Papadopoulos flew from Athens to Edinburgh.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/name-3.mp3",
+      "seconds": 4.35
+    },
+    {
+      "model": "supertonic-3",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lysister and Worsister are pronounced differently from how they look.",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky/supertonic-3/name-2.mp3",
+      "seconds": 4.84
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Xiaomi and Huawei phones were made in Shenzhen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/name-4.mp3",
+      "seconds": 3.85
+    },
+    {
+      "model": "supertonic-3",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Ms. Anastasia Papadopoulos flew from Athens to Edinburgh.",
+      "wer": 0.125,
+      "flag": false,
+      "file": "tricky/supertonic-3/name-3.mp3",
+      "seconds": 4.17
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "NASA and the U.S. F.D.A. for example met at 5 p.m. EST.",
+      "wer": 0.167,
+      "flag": false,
+      "file": "tricky/kokoro-82m/abbr-1.mp3",
+      "seconds": 5.6
+    },
+    {
+      "model": "supertonic-3",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Xiaomi and Huawei phones were made in Shenzhen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/name-4.mp3",
+      "seconds": 3.68
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Send the PDF to HR, et cetera, by Fry.",
+      "wer": 0.5,
+      "flag": true,
+      "file": "tricky/kokoro-82m/abbr-2.mp3",
+      "seconds": 3.78
+    },
+    {
+      "model": "supertonic-3",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "NASA and the USFDA, for example, met at 5 p.m. EST.",
+      "wer": 0.444,
+      "flag": true,
+      "file": "tricky/supertonic-3/abbr-1.mp3",
+      "seconds": 4.82
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "Scent Jamescent is to my from the CEOs HQ",
+      "wer": 0.786,
+      "flag": true,
+      "file": "tricky/kokoro-82m/abbr-3.mp3",
+      "seconds": 4.1
+    },
+    {
+      "model": "supertonic-3",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Send the PDF to HR, etc. by free.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky/supertonic-3/abbr-2.mp3",
+      "seconds": 3.19
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The API returns JSON over HTTP, not FTP.",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/kokoro-82m/abbr-4.mp3",
+      "seconds": 5.05
+    },
+    {
+      "model": "supertonic-3",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "St. James Sen is to me from the CEO's HQ",
+      "wer": 0.714,
+      "flag": true,
+      "file": "tricky/supertonic-3/abbr-3.mp3",
+      "seconds": 3.79
+    },
+    {
+      "model": "supertonic-3",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The API returns JSON over HTTP, not FTP.",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/supertonic-3/abbr-4.mp3",
+      "seconds": 3.69
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of debate, the chairman, who had barely slept, announced that the new library would open in spring.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/long-1.mp3",
+      "seconds": 10.38
+    },
+    {
+      "model": "supertonic-3",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of debate the chairman who had barely slept Announced that the new library would open in spring",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/long-1.mp3",
+      "seconds": 10.56
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Although the forecast promised sunshine, the hikers packed rain jackets, extra socks, a small stove and enough food for two days, just in case the weather changed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/long-2.mp3",
+      "seconds": 10.73
+    },
+    {
+      "model": "supertonic-3",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Although the forecast promised sunshine, the hikers packed rain jackets, extra socks, a small stove, and enough food for two days, just in case the weather changed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/long-2.mp3",
+      "seconds": 10.55
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in 1890 and restored twice since, holds paintings, maps, letters, and a clock that still keeps perfect time.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/long-3.mp3",
+      "seconds": 9.25
+    },
+    {
+      "model": "supertonic-3",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in 1890 and restored twice since, holds paintings, maps, letters, and a clock that still keeps perfect time.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/long-3.mp3",
+      "seconds": 9.51
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can read this sentence aloud without stopping, tripping over a word, or losing the thread halfway through, you are doing very well indeed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/kokoro-82m/long-4.mp3",
+      "seconds": 8.82
+    },
+    {
+      "model": "supertonic-3",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can read this sentence aloud without stopping, tripping over a word, or losing the thread halfway through, you are doing very well indeed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/supertonic-3/long-4.mp3",
+      "seconds": 9.08
+    }
+  ]
+}

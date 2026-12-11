@@ -18,6 +18,10 @@ function devRoutes() {
           entrypoint: "./src/dev/index.astro",
         });
         injectRoute({
+          pattern: "/_dev/engine",
+          entrypoint: "./src/dev/engine.astro",
+        });
+        injectRoute({
           pattern: "/_dev/field",
           entrypoint: "./src/dev/field.astro",
         });

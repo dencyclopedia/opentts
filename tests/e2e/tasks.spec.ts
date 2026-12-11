@@ -151,8 +151,6 @@ function pdf(pages: string[][]): Buffer {
   objs.push("PAGES");
   objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
   pages.forEach((lines, i) => {
-    const content = lines.map(([_, __]) => "").length ? "" : "";
-    void content;
     const stream = `BT /F1 12 Tf ${lines.map((l, j) => `1 0 0 1 72 ${l.startsWith("#") ? 40 : l.startsWith("H:") ? 760 : 700 - j * 16} Tm (${l.replace(/^(#|H:)/, "")}) Tj`).join(" ")} ET`;
     objs.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
     objs.push(

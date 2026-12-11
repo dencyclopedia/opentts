@@ -5,6 +5,7 @@ import {
   type AudioContextLike,
   type PlayerEvents,
 } from "../core/audio/player";
+import { startAnalyserLoop, type AnalyserLike } from "../core/audio/analyser";
 import { probeDevice, type KeyValueStore } from "../core/device";
 import type { EngineClient } from "../core/engine-client";
 import { ModelStore } from "../core/storage";
@@ -66,7 +67,24 @@ export function browserDeps({
     createClient: (m) => engineFor(m, fake),
     createPlayer: (events: PlayerEvents) => {
       ctx ??= new AudioContext() as unknown as AudioContextLike;
-      return new StreamingPlayer(ctx, events);
+      let stopLoop: (() => void) | null = null;
+      const end = () => {
+        stopLoop?.();
+        stopLoop = null;
+      };
+      const player = new StreamingPlayer(ctx, {
+        ...events,
+        // The visuals read the analyser only while sound plays (docs/DESIGN.md §5.1).
+        onState: (st) => {
+          if (st === "playing" && !stopLoop)
+            stopLoop = startAnalyserLoop(analyser);
+          else if (st === "idle" || st === "ended") end();
+          events.onState?.(st);
+        },
+      });
+      const analyser = player.analyser as AnalyserLike;
+      analyser.fftSize = 512;
+      return player;
     },
     // The fake engine can simulate the browser's WebGPU support (tests and the dev page).
     probe: async () => {

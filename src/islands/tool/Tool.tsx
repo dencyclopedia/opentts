@@ -11,6 +11,12 @@ import {
 } from "../../tool/catalog";
 import { isBusy } from "../../tool/controller";
 import { TOOL_TEXT_LIMIT } from "../../site.config";
+import {
+  LevelMeter,
+  VoiceFieldView,
+  type FieldHandle,
+} from "../../visual/VoiceFieldView";
+import type { RendererKind } from "../../visual/logic";
 import { MorePanel, SettingControl } from "./MorePanel";
 import { Manager } from "./Manager";
 import { Dot, VoicePicker } from "./VoicePicker";
@@ -80,6 +86,15 @@ function ToolInner({
   const [downloaded, setDownloaded] = useState<Set<string>>(new Set());
   const [gpu, setGpu] = useState(true);
   const area = useRef<HTMLTextAreaElement>(null);
+  const fieldRef = useRef<FieldHandle>(null);
+  const [fieldKind, setFieldKind] = useState<RendererKind | "loading">(
+    "loading",
+  );
+  const forceRenderer = allowFake
+    ? (new URLSearchParams(location.search).get(
+        "renderer",
+      ) as RendererKind | null)
+    : null;
 
   const refreshDownloaded = useCallback(async () => {
     setDownloaded(
@@ -180,6 +195,12 @@ function ToolInner({
 
   return (
     <div className="tool" data-phase={s.phase} data-testid="tool">
+      <VoiceFieldView
+        ref={fieldRef}
+        state={s}
+        onKind={setFieldKind}
+        {...(forceRenderer ? { force: forceRenderer } : {})}
+      />
       <div className="tool__top">
         <button
           type="button"
@@ -219,7 +240,10 @@ function ToolInner({
           maxLength={controller.textLimit}
           rows={7}
           placeholder="Type or paste the text you want to hear."
-          onChange={(e) => controller.setText(e.target.value)}
+          onChange={(e) => {
+            controller.setText(e.target.value);
+            fieldRef.current?.ripple();
+          }}
         />
       </div>
 
@@ -298,6 +322,9 @@ function ToolInner({
         >
           WAV
         </button>
+        {fieldKind === "poster" && (
+          <LevelMeter active={s.phase === "playing"} />
+        )}
         <span className="tool__private">Runs on your device</span>
       </div>
 

@@ -19,7 +19,14 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
         launchOptions: {
           ...(executablePath ? { executablePath } : {}),
-          args: ["--no-sandbox"],
+          // Software WebGL so the Voice Field can render on machines without a GPU (CI).
+          args: [
+            "--no-sandbox",
+            "--use-gl=angle",
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
+            "--ignore-gpu-blocklist",
+          ],
         },
       },
     },

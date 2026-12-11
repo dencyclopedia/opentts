@@ -163,9 +163,11 @@ The single "wow" engine, reused across pages with presets.
 ### 5.2 How it is built
 
 - `src/visual/VoiceField.ts`: a plain class owning a `THREE.WebGLRenderer`, one `THREE.Points` with a custom `ShaderMaterial` (vertex shader does all motion; CPU only updates uniforms each frame: `uTime`, `uCohesion`, `uLow`, `uMid`, `uHigh`, `uColorA`, `uColorB`, `uPointer`).
-- `src/visual/VoiceFieldIsland.tsx`: React wrapper; subscribes to the app's audio and engine state store (`src/core/store.ts`) and forwards values to the class.
+- `src/visual/VoiceFieldView.tsx` (named `VoiceFieldIsland` in earlier drafts): React wrapper that receives the tool state as props; subscribes to the app's audio and engine state store (`src/core/store.ts`) and forwards values to the class.
 - `src/visual/poster/voice-field-{dark,light}.webp`: pre-rendered posters (one per theme, about 30 KB) shown instantly and used as fallback.
 - Presets: `hero` (home, localized), `compact` (tool pages, small, top of the tool card), `vote` (two side-by-side fields in the arena and Voice Match), `galaxy` (see 6.3; different geometry, same material code).
+
+On light pages the cloud uses normal blending and darker shades (additive blending is invisible on a light background); posters are rendered by `scripts/make-posters.ts` (headless Chromium, needs `pnpm build` first) and committed.
 
 ### 5.3 Performance rules (mandatory)
 

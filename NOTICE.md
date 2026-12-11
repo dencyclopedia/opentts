@@ -17,3 +17,7 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 
 - **LAME** (MP3 encoder, LGPL-2.1+) via **wasm-media-encoders** (MIT wrapper). Loaded lazily only when a visitor exports MP3. LGPL is compatible with GPL-3.0.
 - `tests/fixtures/speech-16k.wav` is a short speech clip synthesized locally with the flite voice from ffmpeg for the self-check tests; it contains no third-party recording.
+
+## Visuals
+
+- **three** (MIT) draws the Voice Field. It is loaded lazily and only on devices that qualify (`docs/DESIGN.md` §5.3).

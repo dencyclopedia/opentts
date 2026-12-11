@@ -29,3 +29,18 @@ declare class FixedLengthStream extends TransformStream<
 > {
   constructor(length: number);
 }
+
+interface D1Result<T = unknown> {
+  results: T[];
+  success: boolean;
+  meta: { changes?: number };
+}
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  run(): Promise<D1Result>;
+  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+}
+interface D1Database {
+  prepare(sql: string): D1PreparedStatement;
+}

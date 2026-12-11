@@ -9,5 +9,12 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/models/*"],
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "opentts-db",
+      "database_id": "5b5d6829-706e-4b95-9ab4-dad308ae6cee",
+    },
+  ],
   "r2_buckets": [{ "binding": "MODELS", "bucket_name": "opentts-models" }],
 }

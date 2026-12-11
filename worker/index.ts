@@ -2,9 +2,10 @@
 // extra domain is needed for the preview). /api/ingest copies pinned model files into the bucket
 // once; it only accepts keys in ingest-manifest.ts and rejects anything whose size or SHA-256
 // differs. Votes and run reports arrive in step 11.
+import { handleApi, type ApiEnv } from "./api";
 import { INGEST } from "./ingest-manifest";
 
-interface Env {
+interface Env extends ApiEnv {
   MODELS: R2Bucket;
 }
 
@@ -92,6 +93,8 @@ export default {
         req,
         decodeURIComponent(url.pathname.slice("/models/".length)),
       );
+    const api = await handleApi(req, env);
+    if (api) return api;
     if (url.pathname === "/api/ingest" && req.method === "POST")
       return ingest(env, url.searchParams.get("key") ?? "", req);
     return json({ error: "not_implemented" }, 501);

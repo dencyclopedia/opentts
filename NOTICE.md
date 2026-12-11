@@ -12,3 +12,8 @@ Subset to Latin and Latin-Ext and served from `public/fonts/`. License texts are
 - **Instrument Serif**: Copyright 2022 The Instrument Serif Project Authors (`OFL-Instrument-Serif.txt`)
 
 Subsetting was done with fonttools from the Fontsource packages `@fontsource-variable/geist`, `@fontsource-variable/geist-mono` and `@fontsource/instrument-serif`. The copyright notices declare no Reserved Font Name, so the subset files keep the original family names.
+
+## Audio export
+
+- **LAME** (MP3 encoder, LGPL-2.1+) via **wasm-media-encoders** (MIT wrapper). Loaded lazily only when a visitor exports MP3. LGPL is compatible with GPL-3.0.
+- `tests/fixtures/speech-16k.wav` is a short speech clip synthesized locally with the flite voice from ffmpeg for the self-check tests; it contains no third-party recording.

@@ -371,7 +371,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 - Normalization (numbers, dates, abbreviations) is **per language**; start with English, document gaps for other languages.
 - Streaming playback: queue chunks into an `AudioContext`, start playing at the first chunk.
 - Long text: hard cap in v1 (for example 10,000 characters), lifted later with a progress UI and background-safe processing.
-- Export: WAV (trivial) and MP3, stitched with a short crossfade or silence at chunk joins. The practical browser MP3 encoders all wrap **LAME, which is LGPL**: `wasm-media-encoders` (MIT wrapper) and `@mediabunny/mp3-encoder` (MPL-2.0 wrapper, LAME 3.100) [Search]. LGPL and MPL-2.0 are both compatible with GPL-3.0, so either works. Pick by bundle size in Phase 0 and list LAME in `NOTICE.md`.
+- Export: WAV (trivial) and MP3, stitched with a short crossfade or silence at chunk joins. The practical browser MP3 encoders all wrap **LAME, which is LGPL**: `wasm-media-encoders` (MIT wrapper) and `@mediabunny/mp3-encoder` (MPL-2.0 wrapper, LAME 3.100) [Search]. LGPL and MPL-2.0 are both compatible with GPL-3.0, so either works. **Decision (step 6): `wasm-media-encoders`**: no peer dependency, about 133 KB of wasm, imported lazily on first MP3 export. LAME is listed in `NOTICE.md`.
 
 ---
 

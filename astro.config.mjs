@@ -12,6 +12,10 @@ function devRoutes() {
     hooks: {
       "astro:config:setup": ({ injectRoute }) => {
         injectRoute({
+          pattern: "/_dev",
+          entrypoint: "./src/dev/index.astro",
+        });
+        injectRoute({
           pattern: "/_dev/tokens",
           entrypoint: "./src/dev/tokens.astro",
         });

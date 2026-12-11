@@ -80,6 +80,6 @@
       });
     sync();
   }
-  bind();
-  document.addEventListener("astro:after-swap", bind);
+  bind(); // pages without the ClientRouter never fire astro:page-load
+  document.addEventListener("astro:page-load", bind);
 </script>

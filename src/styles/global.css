@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./fonts.css";
 @import "./tokens.css";
+@import "./components.css";
 
 /* Map tokens to Tailwind utilities (bg-bg, text-muted, border-line, font-display ...). */
 @theme inline {

@@ -24,7 +24,7 @@ Facts about ad networks' rules below are marked [Verify] where they come from me
 | Zone | Where | Desktop size | Mobile size | Behaviour |
 |---|---|---|---|---|
 | `Z-RAIL` | Right rail (300 px column), from 1280 px wide | 300×600 (fallback 300×250) | not shown | **Sticky** within the rail (`position: sticky; top: 96px`), so it stays visible while the user works. The best earner on desktop |
-| `Z-INLINE-1` | Between two content sections, after the first major block below the tool or hero | 728×90 or responsive up to 970×250 | 300×250 or 336×280 | Lazy; never directly under the tool's buttons (≥ 160 px gap or a section heading in between) |
+| `Z-INLINE-1` | Between two content sections, after the first major block below the tool or hero | 728×90 only (reserved 90 px; 970×250 is not reserved because it would cause layout shift, decided in build step 4) | 300×250 or 336×280 | Lazy; never directly under the tool's buttons (≥ 160 px gap or a section heading in between) |
 | `Z-INLINE-2` | Further down long pages (home, model pages, leaderboard) | same as above | same | Lazy; only on pages taller than about 3 viewports |
 | `Z-ANCHOR` | Bottom of the viewport, mobile only | – | 320×50 / 320×100 anchor | Dismissible; **hidden while the mini-player is visible** (they never stack); hidden on the PDF reader and voice-over timeline while they are active |
 | `Z-TABLE` | Inside long tables (voices, licenses, leaderboard) on mobile, after row 30 | – | 300×250 | Full-width row; never between a row and its expanded details |

@@ -2,7 +2,7 @@ import {
   createEngineClient,
   type EngineClient,
 } from "../../core/engine-client";
-import { R2_BASE } from "../../site.config";
+import { MODELS_BASE } from "../../site.config";
 import { SUPERTONIC_REVISION } from "./manifest";
 
 export interface SupertonicLocations {
@@ -16,8 +16,8 @@ export function createSupertonicClient(
 ): EngineClient {
   const name = JSON.stringify({
     weightsBase:
-      loc.weightsBase ?? `${R2_BASE}/supertonic-3/${SUPERTONIC_REVISION}`,
-    runtimeBase: loc.runtimeBase ?? `${R2_BASE}/runtime/ort-1.31.1`,
+      loc.weightsBase ?? `${MODELS_BASE()}/supertonic-3/${SUPERTONIC_REVISION}`,
+    runtimeBase: loc.runtimeBase ?? `${MODELS_BASE()}/runtime/ort-1.31.1`,
   });
   return createEngineClient(
     () =>

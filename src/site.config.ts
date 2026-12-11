@@ -13,6 +13,13 @@ export const ADS_ENABLED = false;
 /** Public R2 bucket (model weights and pre-rendered samples) on a custom domain. */
 export const R2_BASE = `https://models.${DOMAIN}`;
 
+/**
+ * Where the browser downloads model files from. Until the custom models domain is attached to the
+ * bucket, the site's own Worker serves them from the same bucket at /models/ (same origin, no CORS).
+ */
+export const MODELS_BASE = (): string =>
+  typeof location !== "undefined" ? `${location.origin}/models` : R2_BASE;
+
 /** Same-origin API Worker (votes, run reports). */
 export const API_BASE = "/api";
 

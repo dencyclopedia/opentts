@@ -57,7 +57,10 @@ function zip(entries: Record<string, Uint8Array>): ArrayBuffer {
   const all = [...parts, ...central, end];
   const buf = new Uint8Array(all.reduce((a, b) => a + b.length, 0));
   let p = 0;
-  for (const a of all) (buf.set(a, p), (p += a.length));
+  for (const a of all) {
+    buf.set(a, p);
+    p += a.length;
+  }
   return buf.buffer;
 }
 

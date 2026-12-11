@@ -11,7 +11,9 @@ export function localFile(pathname: string): string {
   const path = pathname.replace(/^\/models\//, "");
   if (path.startsWith("runtime/ort-1.31.1/"))
     return `${ORT}/${path.split("/").pop()}`;
-  return `.models/${path.replace(/^([^/]+)\/[0-9a-f]{40}\//, "$1/")}`;
+  if (path.startsWith("runtime/phonon-tts-0.8.5/"))
+    return `node_modules/phonon-tts/wasm/${path.split("/").pop()}`;
+  return `.models/${path.replace(/^([^/]+)\/[0-9a-f]{40}(-[0-9a-f]{8})?\//, "$1/")}`;
 }
 
 export interface ModelServer {
@@ -23,7 +25,9 @@ export async function startModelServer(): Promise<ModelServer> {
   const server: Server = createServer((req, res) => {
     const file = decodeURIComponent((req.url ?? "").slice(1));
     const ok =
-      /^(\.models|node_modules\/onnxruntime-web\/dist)\//.test(file) &&
+      /^(\.models|node_modules\/onnxruntime-web\/dist|node_modules\/phonon-tts\/wasm)\//.test(
+        file,
+      ) &&
       !file.includes("..") &&
       existsSync(file);
     const type = file.endsWith(".wasm")

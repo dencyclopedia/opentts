@@ -11,6 +11,10 @@ import {
   KOKORO_REVISION,
 } from "../src/engines/kokoro/manifest.ts";
 import {
+  PHONON_FILES,
+  PHONON_REVISION,
+} from "../src/engines/phonon/manifest.ts";
+import {
   SUPERTONIC_FILES,
   SUPERTONIC_REVISION,
 } from "../src/engines/supertonic/manifest.ts";
@@ -19,6 +23,7 @@ const sets = [
   { dir: "supertonic-3", rev: SUPERTONIC_REVISION, files: SUPERTONIC_FILES },
   { dir: "kokoro-82m", rev: KOKORO_REVISION, files: KOKORO_FILES },
   { dir: "kitten-tts-2-nano", rev: KITTEN_REVISION, files: KITTEN_FILES },
+  { dir: "phonon-31m-en", rev: PHONON_REVISION, files: PHONON_FILES },
 ];
 
 let bad = 0;

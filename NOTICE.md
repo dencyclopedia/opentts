@@ -34,3 +34,6 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 
 ## KittenTTS 2 Nano
 - Weights and voice packs: KittenML (Stellon Labs), Apache-2.0, served unmodified at the pinned revision. The model format and phoneme vocabulary were learned from the Apache-2.0 `kittenml` package; no code was copied.
+
+## Phonon 31m
+- Weights and voices: Gradium, Apache-2.0, served unmodified at the pinned revisions. Runtime: `phonon-tts` (MIT or Apache-2.0), including its WebAssembly files.

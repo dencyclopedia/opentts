@@ -48,7 +48,7 @@ function dropOrtWasm() {
       "astro:build:done": async ({ dir }) => {
         const assets = fileURLToPath(new URL("_astro/", dir));
         for (const f of await readdir(assets))
-          if (/^ort-wasm.*\.wasm$/.test(f)) await rm(assets + f);
+          if (/^(ort-wasm|phonon_tts).*\.wasm$/.test(f)) await rm(assets + f);
       },
     },
   };

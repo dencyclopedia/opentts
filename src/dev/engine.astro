@@ -11,10 +11,11 @@ import Page from "../layouts/Page.astro";
     import { createSupertonicClient } from "../engines/supertonic";
     import { createKokoroClient } from "../engines/kokoro";
     import { createKittenClient } from "../engines/kitten";
+    import { createPhononClient } from "../engines/phonon";
     import { selfCheck } from "../core/selfcheck";
 
     interface RunOptions {
-      engine?: "supertonic" | "kokoro" | "kitten";
+      engine?: "supertonic" | "kokoro" | "kitten" | "phonon";
       device: "webgpu" | "wasm";
       text: string;
       voice?: string;
@@ -27,7 +28,9 @@ import Page from "../layouts/Page.astro";
           ? createKokoroClient()
           : o.engine === "kitten"
             ? createKittenClient()
-            : createSupertonicClient();
+            : o.engine === "phonon"
+              ? createPhononClient()
+              : createSupertonicClient();
       try {
         const t0 = performance.now();
         status.textContent = "loading";

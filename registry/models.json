@@ -3132,7 +3132,7 @@
       "engine": "phonon",
       "version": "31m-en",
       "status": "hidden",
-      "hiddenReason": "Candidate: hidden until its spike in docs/BUILD.md step 10 passes.",
+      "hiddenReason": "Spike passed on CPU/WASM for English (docs/spikes/phonon.md). Hidden until the browser matrix (WebGPU, Safari, Firefox) is run and a person has listened.",
       "upstreamStatus": "maintained",
       "source": {
         "homepage": "https://huggingface.co/gradium/phonon-31m-en",
@@ -3143,11 +3143,292 @@
           "revision": "bedb08b99d9e5470eb17fc0005b0049c7e54f748"
         }
       },
-      "weights": [],
-      "sampleRate": null,
+      "weights": [
+        {
+          "file": "model.q8.gguf",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/model.q8.gguf",
+          "bytes": 64512352,
+          "sha256": "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae",
+          "variant": "q8"
+        },
+        {
+          "file": "tokenizer.json",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/tokenizer.json",
+          "bytes": 277967,
+          "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936",
+          "variant": "config"
+        },
+        {
+          "file": "config.json",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/config.json",
+          "bytes": 4634,
+          "sha256": "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85",
+          "variant": "config"
+        },
+        {
+          "file": "voices/NbpkqMVS3CJeq2j8.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/NbpkqMVS3CJeq2j8.safetensors",
+          "bytes": 256136,
+          "sha256": "97c7f8c253413574406ab80dd23f49c3ebb2517163b00a9bf86b9c4cf43e7e23",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/NIWIOv5vTi5eRMj8.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/NIWIOv5vTi5eRMj8.safetensors",
+          "bytes": 256136,
+          "sha256": "444378eb06b7c492b86e8fc7d13e4db1a3c0cf3e68891a960bf6f0a41a13ef35",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/vjFyp2BcCyTlUmYb.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/vjFyp2BcCyTlUmYb.safetensors",
+          "bytes": 256136,
+          "sha256": "958ea94da14f46dd48c7f64adac11ed2ad2aa45f7ccd165dfebab5272664402e",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/4SZHfMpw-p46Ywgs.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/4SZHfMpw-p46Ywgs.safetensors",
+          "bytes": 256136,
+          "sha256": "6b3da6e2d796a20c51af892c482bd6509fb88267a221aff83c870843dee2a123",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/bXwrkHhURL1VFJdG.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/bXwrkHhURL1VFJdG.safetensors",
+          "bytes": 256136,
+          "sha256": "a879938aa9a2df0a8220bdadef88137929f71e887bd91e7db205bd5fa11661d2",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/nGzMHMPAWGaJFHOo.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/nGzMHMPAWGaJFHOo.safetensors",
+          "bytes": 256136,
+          "sha256": "a0c3dcb91b2247eca56536be9ae8e8becc1c807b1136c5fe101552d6a155b24a",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/LMDIYE0Oa377Qh6Z.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/LMDIYE0Oa377Qh6Z.safetensors",
+          "bytes": 256136,
+          "sha256": "45c582673cb20edb04ddcca2b5a8865ddfb0a82599efadb269021e87d20fbdd4",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/40QrMVgAxFiUnP9f.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/40QrMVgAxFiUnP9f.safetensors",
+          "bytes": 256136,
+          "sha256": "0de1098d1051686a138d068e83ff09deb5053328bc74ec9541a1fdb90bfc24da",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/0zLApsZfVLLNaEGl.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/0zLApsZfVLLNaEGl.safetensors",
+          "bytes": 256136,
+          "sha256": "dc1341c8937af5534e6bbcc5c0fc5e7c10312229b59061228074f93683fe2261",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/_6Aslh2DxfmnRLmP.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/_6Aslh2DxfmnRLmP.safetensors",
+          "bytes": 256136,
+          "sha256": "beae9e4030efce0a935fcb0f807dc0784d598bcaa87ad4aacb047436b1eaa411",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/qIxlZ7Ei8KvWlyQH.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/qIxlZ7Ei8KvWlyQH.safetensors",
+          "bytes": 256136,
+          "sha256": "6e04b84d3ae8751b22bca0a4f63936f9cb648f4f2182b2d0788071ea1c0b68a1",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/d9XCyhjo4JhkHF1d.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/d9XCyhjo4JhkHF1d.safetensors",
+          "bytes": 256136,
+          "sha256": "eab20e4f159b48cfbc01b1885804e24f681f80e7a64f909182763a4e3361bee8",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/6PWnV0Nq4wu7RVBT.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/6PWnV0Nq4wu7RVBT.safetensors",
+          "bytes": 256136,
+          "sha256": "56494ee67d533ad227ff0dfd0b1c13ff5aa91f1ad6e596e66c2986ba3005e844",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/GgfEkEJtxZR7gnpy.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/GgfEkEJtxZR7gnpy.safetensors",
+          "bytes": 256136,
+          "sha256": "eb3cd47418349e618408c16bea7153988b3ad04b41a6033039dd474a9a4dcd23",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/uem82D50GRv2Dwma.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/uem82D50GRv2Dwma.safetensors",
+          "bytes": 256136,
+          "sha256": "d41a8f01d6e33450f1ce062d332914da10beee99e585dab531750706f187c48a",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/y9bQqIDnyxwqK01t.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/y9bQqIDnyxwqK01t.safetensors",
+          "bytes": 256136,
+          "sha256": "21eade9d83b2e66b9364e1b6cd999a3a6704c000a71f27f34e05ace5cdfd58bb",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/gDT1nz7Ie36ZhL-C.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/gDT1nz7Ie36ZhL-C.safetensors",
+          "bytes": 256136,
+          "sha256": "1980ab3c35fa98a25b5f3b5e643fd852e14ca8a12a4a26b06aaf1abf2a8c68b1",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/m9MxpY6IUGXtWp76.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/m9MxpY6IUGXtWp76.safetensors",
+          "bytes": 256136,
+          "sha256": "a906ebf17e43fded12b3d6bd077abb2df33bc86eff51c1beeb82e5d416527db3",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/X6NceqF285Gr04gb.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/X6NceqF285Gr04gb.safetensors",
+          "bytes": 256136,
+          "sha256": "4de75497fff3030168e8aa6dca23ffeb332b1bc8c25d0bf3507ceadac953ae9c",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/YyKcxPG7iIgS3jsK.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/YyKcxPG7iIgS3jsK.safetensors",
+          "bytes": 256136,
+          "sha256": "3169d74b47a54d1eb15e4c243f56393abe9fe90c7e1c308ecf96ee67618b152a",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/zUCxzrOrugTSis03.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/zUCxzrOrugTSis03.safetensors",
+          "bytes": 256136,
+          "sha256": "ff1d0735b8b45710462b1d1f846da040f970c6eb62c7c2f36dbfb8e5bde74f1e",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/JOW0vchyswkQUMDS.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/JOW0vchyswkQUMDS.safetensors",
+          "bytes": 256136,
+          "sha256": "cc9ac1107b0ffce282374a19beb7bfa95847724e6b7afbac991b4ae4277d5e6d",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/dME3IWyZBvmh1n1q.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/dME3IWyZBvmh1n1q.safetensors",
+          "bytes": 256136,
+          "sha256": "09ab315c7f4b72b4d71e66cb756184cedfb1f14d222d096e115bf95bfe7b29dc",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/Zn7g6NxLqXlJb7Qi.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/Zn7g6NxLqXlJb7Qi.safetensors",
+          "bytes": 256136,
+          "sha256": "baea0ea9506f3237a5ebfc61afb7c72dbd189c5603b199ef42fbb00dbda379e0",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/gfP44RlHwr2kEwk7.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/gfP44RlHwr2kEwk7.safetensors",
+          "bytes": 256136,
+          "sha256": "bcc207a73b7885e45b49ab633d3377a10158292e3a7cef9cd6764ad107f1cb9b",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/xPDpsV3F592srkjA.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/xPDpsV3F592srkjA.safetensors",
+          "bytes": 256136,
+          "sha256": "a09f615b0084980ebc4076d71550bf73ccd8d4df076bbbee4a9beb523a1379d9",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/nOykTmcH9ydsGGIc.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/nOykTmcH9ydsGGIc.safetensors",
+          "bytes": 256136,
+          "sha256": "2ff2db91e70648623df8d42c0dcd7c336b2f14cb4362d602a20f292a4d862154",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/lX3LavMNdlIbgEHH.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/lX3LavMNdlIbgEHH.safetensors",
+          "bytes": 256136,
+          "sha256": "d3f9429205e5906dcd3c78edaf7c9d5148c7e389e34c82c86f72f154adb5d923",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/dGyGDKo2osj7h3s7.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/dGyGDKo2osj7h3s7.safetensors",
+          "bytes": 256136,
+          "sha256": "83900e020c14946426614c6553c5a138ba6277e1aaa69832223bd0f0f8b73893",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/cXoIXJ2llS8S0WOW.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/cXoIXJ2llS8S0WOW.safetensors",
+          "bytes": 256136,
+          "sha256": "a05944e4c69d61d10d66f689175ba0b081930df2d77b22f04d00ac40d3d69ecb",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/GXaSqMEmOg12OIYb.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/GXaSqMEmOg12OIYb.safetensors",
+          "bytes": 256136,
+          "sha256": "bfa37bac98aefbb9de80f792c47d01a0f9e3b94e73776169040c249c8b722759",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/xO8xQo3BrB8FuI6J.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/xO8xQo3BrB8FuI6J.safetensors",
+          "bytes": 256136,
+          "sha256": "63ab4b15427844a804480a1603774262e8903dee33cb279e2749860dbfaedd10",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/cYtsRSxV5q9IMehn.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/cYtsRSxV5q9IMehn.safetensors",
+          "bytes": 256136,
+          "sha256": "b30fa847686ec1eb6be8c5bea4b6a5c5076ea66c3ff053cf98210a155d8aad1e",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/gSgG5Tor0GPEnqzC.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/gSgG5Tor0GPEnqzC.safetensors",
+          "bytes": 256136,
+          "sha256": "a83430cc022b85c83753f859f9e44f406651646dab994fced8ef7a9a88005971",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/NIWoEurJHMJjyUTe.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/NIWoEurJHMJjyUTe.safetensors",
+          "bytes": 256136,
+          "sha256": "bc8a8fcb95bb4f32d2d4376aa69d81b186b3ba2f8e9b6cb6a403b2b194590e85",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/y2eiKxtQo2B67deU.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/y2eiKxtQo2B67deU.safetensors",
+          "bytes": 256136,
+          "sha256": "b3cea6789aeb58822af16ba08c4e5105d7febb840dcb67b47f426c19d1a8f209",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/QXNr0SvkukLB4wPq.safetensors",
+          "url": "https://models.opentts.app/phonon-31m-en/0a1604157a6c659480e779361a61f809451d0d49/voices/QXNr0SvkukLB4wPq.safetensors",
+          "bytes": 256136,
+          "sha256": "f390c09f5e279c0f2171995a534b92f5ca5c83443906879da68fc27445f89d89",
+          "variant": "voice"
+        }
+      ],
+      "sampleRate": 24000,
       "device": {
         "webgpu": "unknown",
-        "wasm": "unknown",
+        "wasm": "supported",
         "minMemoryMB": null
       },
       "languages": ["en"],
@@ -3160,17 +3441,659 @@
       },
       "settings": [
         {
-          "key": "speed",
-          "label": "Speed",
+          "key": "temperature",
+          "label": "Variation",
           "type": "range",
-          "min": 0.5,
-          "max": 2,
+          "min": 0,
+          "max": 1,
           "step": 0.05,
-          "default": 1
+          "default": 0.3
         }
       ],
-      "voices": [],
-      "notes": "Only the 31m English model is Apache-2.0. The 40m models (single-language and multilingual) are CC BY-NC and excluded. Files: model.q8.gguf 64.5 MB, model.q4k.gguf 55.1 MB. The voices repo (apache-2.0 tag) is large; pick and license-check the voices in the spike."
+      "voices": [
+        {
+          "id": "NbpkqMVS3CJeq2j8",
+          "name": "Zoey",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "NIWIOv5vTi5eRMj8",
+          "name": "Juniper",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "vjFyp2BcCyTlUmYb",
+          "name": "Everly",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "4SZHfMpw-p46Ywgs",
+          "name": "Harper",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "bXwrkHhURL1VFJdG",
+          "name": "Hadley",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "nGzMHMPAWGaJFHOo",
+          "name": "Delia",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "LMDIYE0Oa377Qh6Z",
+          "name": "Easton",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "40QrMVgAxFiUnP9f",
+          "name": "Micah",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "0zLApsZfVLLNaEGl",
+          "name": "Trevor",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "_6Aslh2DxfmnRLmP",
+          "name": "Russell",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "qIxlZ7Ei8KvWlyQH",
+          "name": "Preston",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "d9XCyhjo4JhkHF1d",
+          "name": "Miles",
+          "languages": ["en"],
+          "accent": "American",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "6PWnV0Nq4wu7RVBT",
+          "name": "Maeve",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "GgfEkEJtxZR7gnpy",
+          "name": "Freya",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "uem82D50GRv2Dwma",
+          "name": "Pippa",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "y9bQqIDnyxwqK01t",
+          "name": "Elodie-Rose",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "gDT1nz7Ie36ZhL-C",
+          "name": "Imogen",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "m9MxpY6IUGXtWp76",
+          "name": "Lottie",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "X6NceqF285Gr04gb",
+          "name": "Alfie",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "YyKcxPG7iIgS3jsK",
+          "name": "Hugh",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "zUCxzrOrugTSis03",
+          "name": "Edwin",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "JOW0vchyswkQUMDS",
+          "name": "Spencer",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "dME3IWyZBvmh1n1q",
+          "name": "Toby",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "Zn7g6NxLqXlJb7Qi",
+          "name": "Teddy",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "male",
+          "genderAsPublished": "male",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "gfP44RlHwr2kEwk7",
+          "name": "Bryony",
+          "languages": ["en"],
+          "accent": "British",
+          "gender": "female",
+          "genderAsPublished": "female",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "xPDpsV3F592srkjA",
+          "name": "Captain Silas Blackwater",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "nOykTmcH9ydsGGIc",
+          "name": "Morwenna of the Deep",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "lX3LavMNdlIbgEHH",
+          "name": "Old Mortlake",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "dGyGDKo2osj7h3s7",
+          "name": "Azgorath",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "cXoIXJ2llS8S0WOW",
+          "name": "Fennick the Young Elf",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "GXaSqMEmOg12OIYb",
+          "name": "The Thing Under the Stairs",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "xO8xQo3BrB8FuI6J",
+          "name": "Vyrmathrax the Ancient",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "cYtsRSxV5q9IMehn",
+          "name": "Grub the Ogre",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "gSgG5Tor0GPEnqzC",
+          "name": "Master Aldric",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "NIWoEurJHMJjyUTe",
+          "name": "The Snow Queen",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "y2eiKxtQo2B67deU",
+          "name": "Sir Bramwell",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "QXNr0SvkukLB4wPq",
+          "name": "Fairy Godmother",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "Phonon 31m by Gradium, Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        }
+      ],
+      "notes": "Only the 31m English model is Apache-2.0; the 40m models are CC BY-NC and excluded. The weights are the q8 GGUF (64.5 MB). Voices come from gradium/phonon-voices (apache-2.0 tag); 37 English voices, the 12 'characters' voices stay hidden until their licence and likeness are confirmed [Verify]. Run through the phonon-tts package (Rust WASM, single thread). No word timing is exposed, so the estimated timing is used."
     },
     {
       "id": "pocket-tts",

@@ -27,7 +27,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [x] 10b. Spike: sherpa-onnx runtime model loading (2026-12-11: works; Piper voice loaded into the virtual file system at runtime in a browser worker, RTF 0.17, self-check passes; npm package is Node-only, 2.x dropped espeak so Piper needs the 1.x line or our own phonemizer; see `docs/spikes/sherpa-onnx.md`)
 - [ ] 10c. Spike + adapter: Kokoro (2026-12-11: decision ship; adapter, unit tests, real-browser WASM int8 run and privacy assertion pass, RTF 1.07 on this CPU; files uploaded and a live preview run passes (British voice, RTF 1.24); open: WebGPU/Safari/Firefox, listening; non-English voices need the multilingual eSpeak NG build (10h) and Japanese/Mandarin a separate G2P; see `docs/spikes/kokoro.md`)
 - [ ] 10d. Spike + adapter: KittenTTS 2 (2026-12-11: Nano built; English runs in a browser at RTF 0.33, privacy assertion passes, decision ship; other languages built but hidden until the multilingual eSpeak NG build (10h); files uploaded and live preview run passes; Pico and Mini not built; see `docs/spikes/kitten.md`)
-- [ ] 10e. Spike + adapter: Phonon 31m
+- [ ] 10e. Spike + adapter: Phonon 31m (2026-12-11: English runs in a browser on WASM at RTF 0.47, privacy assertion passes; 25 voices listed, 12 character voices hidden pending licence check; no word timing available; files uploaded and live preview run: see below; WebGPU/Safari/Firefox and listening open; see `docs/spikes/phonon.md`)
 - [ ] 10f. Spike + adapter: Piper voices
 - [ ] 10g. Spike + adapter: Pocket TTS
 - [ ] 10h. Spike + adapter: eSpeak NG

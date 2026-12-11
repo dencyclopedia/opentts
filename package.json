@@ -22,6 +22,7 @@
     "check:registry": "node scripts/check-registry.ts",
     "licenses:check": "node scripts/dep-licenses.ts",
     "launch:gate": "node scripts/launch-gate.ts",
+    "verify:deploy": "node scripts/verify-deploy.ts",
     "prebuild": "node scripts/check-registry.ts"
   },
   "dependencies": {

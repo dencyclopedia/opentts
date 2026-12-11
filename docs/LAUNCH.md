@@ -27,7 +27,7 @@ One list for `SITE-PLAN.md` §5, `docs/SEO.md` §14, the device matrix (`PLAN.md
 ## B. Owner actions (open until `pnpm launch:gate` is green)
 
 1. **Domain** registered; trademark search for the brand. (`DOMAIN_REGISTERED=yes` for the gate.)
-2. **Cloudflare**: attach the domain to the Worker; add `www` and `http` redirects (301, one hop); attach `models.{Domain}` to the R2 bucket with CORS for the site origin; confirm preview hosts send `X-Robots-Tag: noindex` (`docs/DEPLOY.md`).
+2. **Cloudflare**: attach the domain to the Worker; add `www` and `http` redirects (301, one hop); attach `models.{Domain}` to the R2 bucket with CORS for the site origin; confirm preview hosts send `X-Robots-Tag: noindex` (`docs/DEPLOY.md`; `pnpm verify:deploy`).
 3. **Turnstile**: create the widget; `PUBLIC_TURNSTILE_SITE_KEY` at build, `TURNSTILE_SECRET` as a Worker secret. Votes are refused without it.
 4. **Web Analytics**: create the site; set `PUBLIC_CF_ANALYTICS_TOKEN` at build.
 5. **Search Console** (DNS TXT) and **Bing** verification; submit `/sitemap-index.xml`; check `hreflang` with a crawler.

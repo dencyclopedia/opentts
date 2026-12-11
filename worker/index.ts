@@ -14,9 +14,6 @@ const json = (body: unknown, status = 200) =>
     headers: { "content-type": "application/json" },
   });
 
-const hex = (b: ArrayBuffer) =>
-  [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-
 async function ingest(env: Env, key: string): Promise<Response> {
   const f = INGEST.find((x) => x.key === key);
   if (!f) return json({ error: "unknown_key" }, 400);
@@ -26,11 +23,10 @@ async function ingest(env: Env, key: string): Promise<Response> {
   const res = await fetch(f.url);
   if (!res.ok || !res.body)
     return json({ error: "source_failed", status: res.status }, 502);
-  const [toBucket, toHash] = res.body.tee();
-  const digest = new crypto.DigestStream("SHA-256");
+  // R2 checks the SHA-256 itself and refuses the object when it differs; FixedLengthStream makes
+  // the size exact. No second pass over the data is needed.
   const fixed = new FixedLengthStream(f.bytes);
-  const hashed = toHash.pipeTo(digest);
-  const piped = toBucket.pipeTo(fixed.writable);
+  const piped = res.body.pipeTo(fixed.writable);
   const stored = env.MODELS.put(f.key, fixed.readable, {
     httpMetadata: {
       contentType: f.key.endsWith(".wasm")
@@ -42,15 +38,10 @@ async function ingest(env: Env, key: string): Promise<Response> {
     sha256: f.sha256,
   });
   try {
-    await Promise.all([hashed, piped, stored]);
+    await Promise.all([piped, stored]);
   } catch (e) {
     await env.MODELS.delete(f.key);
     return json({ error: "store_failed", detail: String(e) }, 502);
-  }
-  const got = hex(await digest.digest);
-  if (got !== f.sha256) {
-    await env.MODELS.delete(f.key);
-    return json({ error: "hash_mismatch", got }, 502);
   }
   return json({ key, status: "stored", bytes: f.bytes });
 }

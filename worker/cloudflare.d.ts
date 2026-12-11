@@ -29,10 +29,3 @@ declare class FixedLengthStream extends TransformStream<
 > {
   constructor(length: number);
 }
-declare class DigestStream extends WritableStream<BufferSource> {
-  constructor(algorithm: string);
-  readonly digest: Promise<ArrayBuffer>;
-}
-interface Crypto {
-  DigestStream: typeof DigestStream;
-}

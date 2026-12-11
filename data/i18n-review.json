@@ -1,0 +1,9 @@
+{
+  "note": "Native-speaker review of the localized pages (SITE-PLAN.md §8 item 5, BUILD.md step 20). A locale is approved only when a named reviewer and a date are filled in. `pnpm launch:gate` fails while any is missing. Do not fill these in without a real review.",
+  "locales": {
+    "de": { "reviewer": null, "date": null },
+    "es": { "reviewer": null, "date": null },
+    "pt": { "reviewer": null, "date": null },
+    "fr": { "reviewer": null, "date": null }
+  }
+}

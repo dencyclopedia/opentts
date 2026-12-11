@@ -8,7 +8,9 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/models/*"],
+    // The Worker sees every page request (www and http redirects, noindex on preview hosts) but not the
+    // hashed build files, fonts, images or OG cards: those go straight to the static assets.
+    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*", "!/og/*"],
   },
   "d1_databases": [
     {

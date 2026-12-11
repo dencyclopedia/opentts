@@ -1,0 +1,68 @@
+// The Worker in front of the static site: one-hop canonical redirects, noindex off production,
+// security headers on its own responses, and pass-through of pages to the assets binding.
+import { describe, expect, it } from "vitest";
+import worker, { canonicalRedirect } from "../../worker/index";
+import { DOMAIN } from "../../src/site.config";
+
+const assets = (html = "<!doctype html><title>x</title>") => ({
+  fetch: async (req: Request) =>
+    new Response(new URL(req.url).pathname === "/missing/" ? "nope" : html, {
+      status: new URL(req.url).pathname === "/missing/" ? 404 : 200,
+      headers: {
+        "content-type": new URL(req.url).pathname.endsWith(".js")
+          ? "text/javascript"
+          : "text/html; charset=utf-8",
+      },
+    }),
+});
+const call = (url: string, extra: Record<string, unknown> = {}) =>
+  worker.fetch(new Request(url), {
+    ASSETS: assets(),
+    MODELS: {},
+    DB: {},
+    ...extra,
+  } as never);
+
+describe("canonical redirects", () => {
+  it("sends www to the bare domain with a single 301, keeping path and query", () => {
+    const r = canonicalRedirect(new URL(`https://www.${DOMAIN}/arena/?x=1`));
+    expect(r?.status).toBe(301);
+    expect(r?.headers.get("location")).toBe(`https://${DOMAIN}/arena/?x=1`);
+  });
+  it("sends http straight to https on the bare domain (not two hops)", () => {
+    const r = canonicalRedirect(new URL(`http://www.${DOMAIN}/`));
+    expect(r?.headers.get("location")).toBe(`https://${DOMAIN}/`);
+  });
+  it("leaves the bare https domain and local development alone", () => {
+    expect(canonicalRedirect(new URL(`https://${DOMAIN}/`))).toBeNull();
+    expect(canonicalRedirect(new URL("http://localhost:8787/"))).toBeNull();
+    expect(canonicalRedirect(new URL("http://127.0.0.1:8787/"))).toBeNull();
+  });
+});
+
+describe("noindex off production", () => {
+  it("marks workers.dev previews noindex", async () => {
+    const r = await call("https://opentts.example.workers.dev/");
+    expect(r.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+  it("does not mark the production host", async () => {
+    const r = await call(`https://${DOMAIN}/`);
+    expect(r.headers.get("x-robots-tag")).toBeNull();
+    expect(r.status).toBe(200);
+  });
+  it("passes a missing page through with its 404 status", async () => {
+    const r = await call(`https://${DOMAIN}/missing/`);
+    expect(r.status).toBe(404);
+  });
+});
+
+describe("headers on the Worker's own responses", () => {
+  it("API errors are nosniff, unframeable and carry default-src 'none'", async () => {
+    const r = await call(`https://${DOMAIN}/api/unknown`);
+    expect(r.status).toBe(501);
+    expect(r.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(r.headers.get("content-security-policy")).toContain(
+      "default-src 'none'",
+    );
+  });
+});

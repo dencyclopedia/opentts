@@ -5,6 +5,7 @@
 import { handleApi, type ApiEnv } from "./api";
 import { INGEST } from "./ingest-manifest";
 import { INGEST_SAMPLES } from "./ingest-samples";
+import { DOMAIN } from "../src/site.config";
 
 interface Env extends ApiEnv {
   MODELS: R2Bucket;
@@ -117,16 +118,41 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (api) return api;
     if (url.pathname === "/api/ingest" && req.method === "POST")
       return ingest(env, url.searchParams.get("key") ?? "", req);
-    return json({ error: "not_implemented" }, 501);
+    if (url.pathname.startsWith("/api/"))
+      return json({ error: "not_implemented" }, 501);
+    // Everything else is the static site.
+    return env.ASSETS.fetch(req);
   }
+}
+
+/** Hosts that search engines may index. Every other host (workers.dev previews, localhost) is noindex. */
+const isProduction = (host: string) => host === DOMAIN;
+
+/** One redirect, one hop: http to https, www to the bare domain (both 301, path and query kept). */
+export function canonicalRedirect(url: URL): Response | null {
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  const wrongHost = url.hostname === `www.${DOMAIN}`;
+  const insecure = url.protocol === "http:" && !local;
+  if (!wrongHost && !insecure) return null;
+  const to = new URL(url);
+  to.protocol = "https:";
+  if (wrongHost) to.hostname = DOMAIN;
+  return new Response(null, {
+    status: 301,
+    headers: { location: to.toString() },
+  });
 }
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
+    const redirect = canonicalRedirect(new URL(req.url));
+    if (redirect) return redirect;
     const res = await route(req, env);
+    const noindex = !isProduction(new URL(req.url).hostname);
     // Pages passed through from the static assets keep the headers of _headers.
-    if (res.headers.get("content-type")?.startsWith("text/html")) return res;
     const out = new Response(res.body, res);
+    if (noindex) out.headers.set("x-robots-tag", "noindex, nofollow");
+    if (res.headers.get("content-type")?.startsWith("text/html")) return out;
     for (const [k, v] of Object.entries(SECURITY_HEADERS))
       out.headers.set(k, v);
     if (new URL(req.url).pathname.startsWith("/api/"))

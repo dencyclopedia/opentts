@@ -182,3 +182,25 @@ test("Worker responses carry the security headers; the API cannot be framed or s
   expect(model.headers()["x-content-type-options"]).toBe("nosniff");
   expect(model.headers()["content-security-policy"]).toBeUndefined();
 });
+
+test("the Worker serves the static site: pages, 404 status, headers, noindex off production", async ({
+  request,
+}) => {
+  const home = await request.get(`${base}/`);
+  expect(home.status()).toBe(200);
+  expect(await home.text()).toContain("content-security-policy");
+  expect(home.headers()["x-robots-tag"]).toBe("noindex, nofollow"); // localhost is not production
+  expect(home.headers()["x-frame-options"]).toBe("DENY");
+  expect(home.headers()["content-security-policy"]).toContain(
+    "frame-ancestors 'none'",
+  );
+  const arena = await request.get(`${base}/arena/`);
+  expect(arena.status()).toBe(200);
+  const missing = await request.get(`${base}/no-such-page/`);
+  expect(missing.status()).toBe(404);
+  const robots = await request.get(`${base}/robots.txt`);
+  expect(robots.status()).toBe(200);
+  const model = await request.get(`${base}/models/kokoro/`);
+  expect(model.status()).toBe(200);
+  expect(await model.text()).toContain("<h1");
+});

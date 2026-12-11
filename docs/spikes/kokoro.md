@@ -25,8 +25,12 @@ Weights: `onnx-community/Kokoro-82M-v1.0-ONNX` at `1939ad2a8e416c0acfeecc08a694d
 
 `tests/e2e/kokoro.spec.ts`: model load 1.7 s from local files (includes phonemizer); 4.8 s of audio generated in 5.2 s (real-time factor 1.07), one chunk. Self-check passes. Every request in the run was a same-origin GET without the text. On this CPU, int8 WASM is about as fast as real time: expect slow devices to stutter; WebGPU fp32 is the intended fast path.
 
+## Hosting
+
+All 57 files are in the `opentts-ci`-independent bucket `opentts-models` (R2 checked the SHA-256 on each upload) and served at `/models/kokoro-82m/<revision>/…`. A run against the live preview (voice `bf_emma`, WASM int8) loaded in 8 s and spoke 3.0 s of audio at RTF 1.24 with only same-origin requests.
+
 ## Not yet verified [Unverified]
 
 - WebGPU fp32 path and its self-check fallback; Safari; Firefox; phones; low-end CPUs; peak memory in a tab.
 - Listening check (all 28 English voices at least by sample); non-English voices (es, fr, hi, it, pt) quality: upstream warns it may be limited by G2P.
-- Hosting: files are added to the ingest list; upload status is in `STATUS.md`.
+

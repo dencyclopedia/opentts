@@ -73,6 +73,56 @@ export function limited(
 }
 export const resetLimits = () => hits.clear();
 
+export const EVENT_NAMES = [
+  "model_loaded",
+  "audio_generated",
+  "download",
+  "vote",
+];
+const FORMATS = ["mp3", "wav"];
+
+export interface EventInput {
+  name: string;
+  model: string;
+  voice: string;
+  /** Text-length bucket for audio_generated, export format for download, empty otherwise. */
+  detail: string;
+}
+
+/** Product event: a fixed name plus labels from fixed lists. Anything else is rejected. */
+export function parseEvent(o: unknown): EventInput | string {
+  if (typeof o !== "object" || o === null || Array.isArray(o))
+    return "invalid_body";
+  const b = o as Obj;
+  const keys = ["name", "model", "voice", "detail"];
+  if (!Object.keys(b).every((k) => keys.includes(k))) return "unknown_field";
+  const name = b["name"];
+  if (typeof name !== "string" || !EVENT_NAMES.includes(name))
+    return "invalid_name";
+  const model = b["model"] ?? "";
+  const voice = b["voice"] ?? "";
+  const detail = b["detail"] ?? "";
+  if (
+    typeof model !== "string" ||
+    typeof voice !== "string" ||
+    typeof detail !== "string"
+  )
+    return "invalid_field";
+  if (model !== "" && !MODELS.has(model)) return "invalid_model";
+  if (
+    voice !== "" &&
+    (model === "" || !MODELS.get(model)!.voices.some((x) => x.id === voice))
+  )
+    return "invalid_voice";
+  if (name === "audio_generated") {
+    if (model === "" || voice === "") return "invalid_model";
+    if (!BUCKETS.includes(detail)) return "invalid_detail";
+  } else if (name === "download") {
+    if (!FORMATS.includes(detail)) return "invalid_detail";
+  } else if (detail !== "") return "invalid_detail";
+  return { name, model, voice, detail };
+}
+
 export interface VoteInput {
   pairId: string;
   sentenceId: string | null;
@@ -261,7 +311,8 @@ export async function handleApi(
 ): Promise<Response | null> {
   const url = new URL(req.url);
   const p = url.pathname;
-  const isWrite = p === "/api/vote" || p === "/api/run-report";
+  const isWrite =
+    p === "/api/vote" || p === "/api/run-report" || p === "/api/event";
   if (!isWrite && !p.startsWith("/api/stats/")) return null;
   if (!sameOrigin(req)) return bad("forbidden", 403);
   // The address is only a rate-limit key held in memory; it is not stored or logged.
@@ -271,10 +322,32 @@ export async function handleApi(
     if (req.method !== "POST") return bad("method_not_allowed", 405);
     if (!(req.headers.get("content-type") ?? "").startsWith("application/json"))
       return bad("unsupported_media_type", 415);
-    if (limited(`${p}:${ip}`, p === "/api/vote" ? 30 : 10, 60_000, deps.now))
+    if (
+      limited(
+        `${p}:${ip}`,
+        p === "/api/event" ? 120 : p === "/api/vote" ? 30 : 10,
+        60_000,
+        deps.now,
+      )
+    )
       return bad("rate_limited", 429);
     const body = await readJson(req);
     if (body === undefined) return bad("invalid_json");
+
+    if (p === "/api/event") {
+      const e = parseEvent(body);
+      if (typeof e === "string") return bad(e);
+      try {
+        await env.DB.prepare(
+          "INSERT INTO events (day, name, model, voice, detail, n) VALUES (?,?,?,?,?,1) ON CONFLICT (day, name, model, voice, detail) DO UPDATE SET n = n + 1",
+        )
+          .bind(today(), e.name, e.model, e.voice, e.detail)
+          .run();
+      } catch {
+        return bad("storage_failed", 500);
+      }
+      return json({ ok: true }, 202);
+    }
 
     if (p === "/api/vote") {
       const v = parseVote(body);
@@ -340,6 +413,8 @@ export async function handleApi(
     return json(await voteStats(env.DB), 200, cache);
   if (p === "/api/stats/devices")
     return json(await deviceStats(env.DB), 200, cache);
+  if (p === "/api/stats/events")
+    return json(await eventStats(env.DB), 200, { "cache-control": "no-store" });
   return bad("not_found", 404);
 }
 
@@ -431,4 +506,14 @@ export async function deviceStats(db: D1Database) {
         : { ...base, published: false };
     }),
   };
+}
+
+/** Counts per day and event, for checking in a preview that events arrive. */
+export async function eventStats(db: D1Database) {
+  const rows = await db
+    .prepare(
+      "SELECT day, name, SUM(n) AS n FROM events GROUP BY day, name ORDER BY day DESC, name LIMIT 200",
+    )
+    .all<{ day: string; name: string; n: number }>();
+  return { events: rows.results ?? [] };
 }

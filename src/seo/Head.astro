@@ -2,9 +2,10 @@
 // Everything in <head> that search engines and share previews read (docs/SEO.md §3, §4, §6, §9):
 // title, description, canonical, hreflang, Open Graph, Twitter, JSON-LD, favicons and manifest.
 import BaseHead from "../components/BaseHead.astro";
-import { DEFAULT_LOCALE, SITE_NAME, SITE_URL } from "../site.config";
+import { SITE_NAME, SITE_URL } from "../site.config";
 import { graph, type Faq } from "./jsonld";
 import { hreflangPaths, routeFor } from "./routes";
+import { beaconAttrs } from "./analytics";
 
 interface Props {
   title: string;
@@ -18,6 +19,9 @@ const route = noindex ? undefined : routeFor(path);
 const canonical = `${SITE_URL}${path}`;
 const alternates = route?.kind === "home" ? hreflangPaths() : [];
 const ogImage = route ? `${SITE_URL}/og/${route.slug}.png` : "";
+const beacon = noindex
+  ? null
+  : beaconAttrs(import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN);
 const OG_LOCALE: Record<string, string> = {
   en: "en_US",
   de: "de_DE",
@@ -82,4 +86,12 @@ const OG_LOCALE: Record<string, string> = {
     />
   </>
 )}
-{DEFAULT_LOCALE === "en" && null}
+
+{beacon && (
+  <script
+    is:inline
+    defer
+    src={beacon.src}
+    data-cf-beacon={beacon["data-cf-beacon"]}
+  />
+)}

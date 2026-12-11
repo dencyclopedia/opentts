@@ -35,3 +35,16 @@ CREATE TABLE IF NOT EXISTS run_reports (
   device_class TEXT NOT NULL CHECK (device_class IN ('phone', 'tablet', 'laptop', 'desktop', 'unknown'))
 );
 CREATE INDEX IF NOT EXISTS run_reports_model ON run_reports (model, backend, browser_family);
+
+-- Product events (docs/SEO.md §12): daily counters only. A row holds a count for one day, one event
+-- name and a few fixed labels (model id, voice id, text-length bucket, export format). No text, no
+-- audio, no session, no address, no user agent: nothing here can identify or follow a visitor.
+CREATE TABLE IF NOT EXISTS events (
+  day TEXT NOT NULL,
+  name TEXT NOT NULL CHECK (name IN ('model_loaded', 'audio_generated', 'download', 'vote')),
+  model TEXT NOT NULL DEFAULT '',
+  voice TEXT NOT NULL DEFAULT '',
+  detail TEXT NOT NULL DEFAULT '',
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, name, model, voice, detail)
+);

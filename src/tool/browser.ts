@@ -1,5 +1,6 @@
 // Real browser dependencies for the controller (storage, audio, files). Everything here is
 // guarded so that importing it on the server does not touch browser globals.
+import { track } from "../core/events";
 import { createKittenClient } from "../engines/kitten";
 import { createEspeakClient } from "../engines/espeak";
 import { createPiperClient } from "../engines/piper";
@@ -142,6 +143,7 @@ export function browserDeps({
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     },
+    track,
     isOnline: () =>
       typeof navigator === "undefined" ? true : navigator.onLine,
     now: () => performance.now(),

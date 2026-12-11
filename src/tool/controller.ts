@@ -28,6 +28,7 @@ import type {
   StreamingPlayer,
 } from "../core/audio/player";
 import { createStore, type Store } from "../core/store";
+import { lengthBucket, type ProductEvent } from "../core/events";
 import { TOOL_TEXT_LIMIT } from "../site.config";
 import { smallerAlternative, type ToolModel } from "./catalog";
 import {
@@ -128,6 +129,8 @@ export interface ControllerDeps {
   save(file: SavedFile): void;
   isOnline(): boolean;
   now(): number;
+  /** Product event hook (counts only, never text); the browser wires it to `track`. */
+  track?(e: ProductEvent): void;
   textLimit?: number;
   /** Poll interval for the progress readout. */
   tickMs?: number;
@@ -485,6 +488,8 @@ export class ToolController {
         this.loadedModelId = model.id;
         await this.deps.markCached(model);
         this.set({ cached: true, device: result.device, etaSeconds: null });
+        if (!model.fake)
+          this.deps.track?.({ name: "model_loaded", model: model.id });
         return true;
       }
       switch (result.reason) {
@@ -613,6 +618,13 @@ export class ToolController {
       const alt = slow
         ? smallerAlternative(this.deps.catalog, this.model)
         : null;
+      if (!this.replaying && !this.model.fake)
+        this.deps.track?.({
+          name: "audio_generated",
+          model: this.state.modelId,
+          voice: this.state.voiceId,
+          detail: lengthBucket(this.state.text.length),
+        });
       this.set({
         phase: "done",
         stats,
@@ -750,6 +762,7 @@ export class ToolController {
         name: `${base}.${format}`,
         mime: format === "mp3" ? "audio/mpeg" : "audio/wav",
       });
+      this.deps.track?.({ name: "download", detail: format });
     } catch (e) {
       this.set({
         error: {

@@ -128,3 +128,41 @@ test("rejects invalid input, a missing Turnstile token and other origins", async
     ).status(),
   ).toBe(403);
 });
+
+test("product events add to a daily counter and expose only counts", async ({
+  request,
+}) => {
+  const ev = {
+    name: "audio_generated",
+    model: m1.id,
+    voice: m1.voices[0]!.id,
+    detail: "m",
+  };
+  const before = sql(
+    "SELECT COALESCE(SUM(n),0) AS n FROM events WHERE name='audio_generated'",
+  )[0]!["n"] as number;
+  expect((await request.post(`${base}/api/event`, { data: ev })).status()).toBe(
+    202,
+  );
+  expect((await request.post(`${base}/api/event`, { data: ev })).status()).toBe(
+    202,
+  );
+  expect(
+    sql(
+      "SELECT COALESCE(SUM(n),0) AS n FROM events WHERE name='audio_generated'",
+    )[0]!["n"],
+  ).toBe(before + 2);
+  expect(
+    (
+      await request.post(`${base}/api/event`, {
+        data: { ...ev, detail: "some typed text" },
+      })
+    ).status(),
+  ).toBe(400);
+  const stats = await (await request.get(`${base}/api/stats/events`)).json();
+  expect(stats.events[0]).toEqual({
+    day: expect.any(String),
+    name: expect.any(String),
+    n: expect.any(Number),
+  });
+});

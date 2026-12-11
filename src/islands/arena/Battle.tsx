@@ -1,3 +1,4 @@
+import { track } from "../../core/events";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { voiceColor, type Theme } from "../../design/voiceColor";
 import { openSynth } from "../../tool/synth";
@@ -368,7 +369,10 @@ export default function Battle({
                 ? "duplicate"
                 : "failed",
         });
-        if (res.status === 201) setTotal((t) => (t ?? 0) + 1);
+        if (res.status === 201) {
+          setTotal((t) => (t ?? 0) + 1);
+          track({ name: "vote" });
+        }
       } catch {
         setResult({ choice, status: "failed" });
       }

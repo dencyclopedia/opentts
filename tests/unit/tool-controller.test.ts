@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { fakeModel } from "../../src/tool/catalog";
-import { isBusy, type Phase } from "../../src/tool/controller";
+import { isBusy, sentenceStart, type Phase } from "../../src/tool/controller";
 import { makeRig, until, type Rig } from "../helpers/tool";
 
 let rig: Rig;
@@ -329,5 +329,111 @@ describe("ToolController: export", () => {
     expect(await rig.controller.listDownloaded()).toHaveLength(1);
     await rig.controller.removeDownloaded("fake");
     expect(rig.controller.state.cached).toBe(false);
+  });
+});
+
+describe("ToolController: word timeline and replay", () => {
+  const sentences = Array.from(
+    { length: 4 },
+    (_, i) =>
+      `Sentence number ${i + 1} is long enough to become a chunk of its own`,
+  );
+  const text = sentences.join(". ") + ".";
+
+  const finish = async (r: Rig) => {
+    await until(
+      () =>
+        r.controller.state.chunkTotal === 4 &&
+        r.controller.state.chunkIndex === 4,
+    );
+    r.finishPlayback();
+    await until(() => r.controller.state.phase === "done");
+  };
+
+  it("the timeline grows with each chunk and ends where the audio ends", async () => {
+    rig = makeRig({ text, fake: { chunkDelayMs: 5 } });
+    await rig.controller.speak();
+    await finish(rig);
+    const tl = rig.controller.state.timeline;
+    expect(tl.chunks).toHaveLength(4);
+    expect(tl.chunks[3]!.t1).toBeCloseTo(rig.controller.state.duration, 3);
+    expect(tl.words.length).toBeGreaterThan(30);
+    expect(tl.words[0]!.start).toBe(0);
+    expect(text.slice(tl.words[3]!.start, tl.words[3]!.end)).toBe("is");
+    expect(rig.controller.state.generatedText).toBe(text);
+  });
+
+  it("uses the engine's word timings when it reports them", async () => {
+    rig = makeRig({ text, fake: { chunkDelayMs: 5, words: true } });
+    await rig.controller.speak();
+    await finish(rig);
+    const first = rig.controller.state.timeline.words[0]!;
+    // The fake's first word "Sentence" lasts 0.09 + 0.055 * 8 s plus a 0.06 s gap: not the syllable estimate.
+    expect(first.t1).toBeCloseTo(0.09 + 0.055 * 8 + 0.06, 5);
+  });
+
+  it("replays from the clicked sentence at once from the audio it already has", async () => {
+    rig = makeRig({ text, fake: { chunkDelayMs: 5 } });
+    await rig.controller.speak();
+    await finish(rig);
+    const before = rig.audio.sources.length;
+    const offset = text.indexOf("Sentence number 3") + 5;
+    await rig.controller.replayFrom(offset);
+    expect(rig.controller.state.phase).toBe("playing");
+    expect(rig.audio.sources.length - before).toBe(2); // sentences 3 and 4 only
+    const tl = rig.controller.state.timeline;
+    expect(tl.chunks.map((c) => c.index)).toEqual([2, 3]);
+    expect(tl.words[0]!.start).toBe(text.indexOf("Sentence number 3"));
+    expect(tl.chunks[0]!.t0).toBe(0);
+    rig.finishPlayback();
+    await until(() => rig.controller.state.phase === "done");
+    // An earlier sentence can be replayed again afterwards.
+    await rig.controller.replayFrom(2);
+    expect(rig.controller.state.timeline.chunks.map((c) => c.index)).toEqual([
+      0, 1, 2, 3,
+    ]);
+  });
+
+  it("without all the audio it generates again from that sentence", async () => {
+    rig = makeRig({ text, fake: { chunkDelayMs: 30 } });
+    rig.cache.add("fake");
+    await rig.controller.init();
+    void rig.controller.speak();
+    await until(() => rig.controller.state.chunkIndex === 1);
+    const offset = text.indexOf("Sentence number 3") + 3;
+    await rig.controller.replayFrom(offset);
+    await until(
+      () =>
+        rig.controller.state.chunkTotal > 0 &&
+        rig.controller.state.generatedText === text &&
+        rig.controller.state.timeline.chunks.length > 0,
+    );
+    await until(
+      () => rig.controller.state.chunkIndex === rig.controller.state.chunkTotal,
+    );
+    const tl = rig.controller.state.timeline;
+    expect(tl.chunks).toHaveLength(2); // sentences 3 and 4
+    expect(tl.chunks[0]!.start).toBe(text.indexOf("Sentence number 3"));
+    expect(tl.words[tl.words.length - 1]!.end).toBe(text.length);
+  });
+
+  it("does nothing when the text has changed since the audio was made", async () => {
+    rig = makeRig({ text, fake: { chunkDelayMs: 5 } });
+    await rig.controller.speak();
+    await finish(rig);
+    rig.controller.setText(text + " More.");
+    const before = rig.audio.sources.length;
+    await rig.controller.replayFrom(5);
+    expect(rig.audio.sources.length).toBe(before);
+    expect(rig.controller.state.phase).toBe("done");
+  });
+
+  it("sentenceStart snaps an offset back to the start of its sentence", () => {
+    const t = "One two. Three four. Five six.";
+    expect(sentenceStart(t, 0)).toBe(0);
+    expect(sentenceStart(t, 5)).toBe(0);
+    expect(sentenceStart(t, 12)).toBe(9);
+    expect(sentenceStart(t, 28)).toBe(21);
+    expect(sentenceStart("", 3)).toBe(0);
   });
 });

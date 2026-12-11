@@ -396,3 +396,47 @@ kbd {
   transform: scaleX(0);
   transform-origin: left;
 }
+
+/* ---------- Live word glow (docs/DESIGN.md §6.1) ---------- */
+.tool__text {
+  position: relative;
+}
+.tool__text textarea,
+.tool__overlay {
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid transparent;
+  font: 400 17px/1.6 var(--font-sans);
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+}
+.tool__text textarea {
+  display: block;
+  border-color: var(--line);
+  scrollbar-gutter: stable;
+}
+.tool__overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: transparent;
+  scrollbar-gutter: stable;
+}
+.hl-sentence {
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  border-radius: 4px;
+  box-decoration-break: clone;
+}
+.hl-word {
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 6%, var(--bg));
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-shadow: 0 0 0 currentColor; /* a heavier look without changing the glyph widths */
+  border-radius: 2px;
+}

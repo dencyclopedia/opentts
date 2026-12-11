@@ -1,3 +1,5 @@
+import type { WordTiming } from "./timing";
+
 // The engine contract (PLAN.md §5.4). The main thread never touches engine internals: it speaks
 // only this interface (inside a worker) and the message protocol below (across the worker boundary).
 
@@ -46,6 +48,8 @@ export interface AudioChunk {
   end: number;
   audio: Float32Array;
   sampleRate: number;
+  /** Optional word timings from the engine (offsets into the request text, seconds from the chunk start). */
+  words?: WordTiming[];
 }
 
 export interface Adapter {

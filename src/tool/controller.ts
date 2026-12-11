@@ -11,6 +11,15 @@ import {
   type DevicePreference,
   type KeyValueStore,
 } from "../core/device";
+import { splitSentences } from "../core/chunker";
+import {
+  buildTimeline,
+  chunkForOffset,
+  emptyTimeline,
+  type TimedChunk,
+  type Timeline,
+  type WordTiming,
+} from "../core/timing";
 import type { EngineClient } from "../core/engine-client";
 import { encodeWav, stitch, type PcmChunk } from "../core/audio/wav";
 import type {
@@ -87,6 +96,10 @@ export interface ToolState {
   error: ToolError | null;
   exporting: boolean;
   recent: string[];
+  /** Word and sentence timing of what is playing, for the live highlight. */
+  timeline: Timeline;
+  /** The text the audio was generated from; the highlight only applies while the text still matches. */
+  generatedText: string | null;
 }
 
 export interface DownloadedModel {
@@ -120,6 +133,23 @@ export interface ControllerDeps {
   tickMs?: number;
 }
 
+interface StoredChunk extends PcmChunk {
+  index: number;
+  start: number;
+  end: number;
+  text: string;
+  words?: readonly WordTiming[] | undefined;
+}
+
+const toTimed = (c: StoredChunk): TimedChunk => ({
+  index: c.index,
+  start: c.start,
+  end: c.end,
+  text: c.text,
+  duration: c.audio.length / c.sampleRate,
+  words: c.words,
+});
+
 const BUSY: Phase[] = [
   "downloading",
   "preparing",
@@ -129,12 +159,26 @@ const BUSY: Phase[] = [
 ];
 export const isBusy = (p: Phase): boolean => BUSY.includes(p);
 
+/** Start of the sentence that contains `offset` (0 when there is none). */
+export function sentenceStart(text: string, offset: number): number {
+  let start = 0;
+  for (const sen of splitSentences(text)) {
+    if (sen.start <= offset) start = sen.start;
+    else break;
+  }
+  return start;
+}
+
 export class ToolController {
   readonly store: Store<ToolState>;
   private client: EngineClient | null = null;
   private player: StreamingPlayer | null = null;
   private loadedModelId: string | null = null;
-  private chunks: (PcmChunk & { index: number })[] = [];
+  private chunks: StoredChunk[] = [];
+  private complete = false;
+  private replaying = false;
+  /** Offset in the text where the current audio starts (0 unless speaking from a sentence). */
+  private base = 0;
   private abort: AbortController | null = null;
   private ticker: ReturnType<typeof setInterval> | null = null;
   private stats: RunStats | null = null;
@@ -172,6 +216,8 @@ export class ToolController {
       error: null,
       exporting: false,
       recent: this.readRecent(),
+      timeline: emptyTimeline,
+      generatedText: null,
     });
   }
 
@@ -302,7 +348,14 @@ export class ToolController {
           : null,
       });
       this.chunks = [];
-      this.set({ hasAudio: false, position: 0, duration: 0 });
+      this.complete = false;
+      this.set({
+        hasAudio: false,
+        position: 0,
+        duration: 0,
+        timeline: emptyTimeline,
+        generatedText: null,
+      });
     }
     const recent = [
       `${next.id}:${voiceId}`,
@@ -323,15 +376,21 @@ export class ToolController {
 
   // ----- speak ---------------------------------------------------------------------------
 
-  async speak(): Promise<void> {
+  /** Speak the text, or from the sentence that contains `from` (a character offset). */
+  async speak(opts: { from?: number } = {}): Promise<void> {
     const s = this.state;
     if (!s.text.trim()) return;
     if (isBusy(s.phase)) return;
     const run = ++this.run;
     this.player?.stop();
     this.chunks = [];
+    this.complete = false;
+    this.replaying = false;
+    this.base = opts.from ? sentenceStart(s.text, opts.from) : 0;
     this.stats = null;
     this.set({
+      timeline: emptyTimeline,
+      generatedText: s.text,
       error: null,
       notice: null,
       hasAudio: false,
@@ -478,13 +537,27 @@ export class ToolController {
     const t0 = this.deps.now();
     try {
       await client.speak(
-        { text: s.text, voiceId: s.voiceId, settings: s.settings, signal },
+        {
+          text: s.text.slice(this.base),
+          voiceId: s.voiceId,
+          settings: s.settings,
+          signal,
+        },
         (c) => {
           if (run !== this.run) return;
+          const base = this.base;
           this.chunks.push({
             audio: c.audio,
             sampleRate: c.sampleRate,
             index: c.index,
+            start: c.start + base,
+            end: c.end + base,
+            text: c.text,
+            words: c.words?.map((w) => ({
+              ...w,
+              start: w.start + base,
+              end: w.end + base,
+            })),
           });
           this.player?.enqueue({
             audio: c.audio,
@@ -496,6 +569,7 @@ export class ToolController {
             chunkIndex: c.index + 1,
             chunkTotal: c.total,
             duration: this.player?.duration ?? 0,
+            timeline: buildTimeline(this.chunks.map(toTimed)),
             ...(this.state.phase === "starting"
               ? { phase: "playing" as const }
               : {}),
@@ -519,6 +593,7 @@ export class ToolController {
       generationSeconds: (this.deps.now() - t0) / 1000,
       device: this.state.device ?? "wasm",
     };
+    this.complete = true;
     this.player?.finish();
   }
 
@@ -531,6 +606,7 @@ export class ToolController {
       this.stopTicker();
       const stats = this.stats;
       const slow =
+        !this.replaying &&
         stats !== null &&
         stats.audioSeconds >= 2 &&
         stats.generationSeconds > stats.audioSeconds;
@@ -555,6 +631,60 @@ export class ToolController {
   }
 
   // ----- transport -----------------------------------------------------------------------
+
+  /** Seconds played, read straight from the player (the state value updates every 100 ms). */
+  livePosition(): number {
+    return this.player?.position ?? 0;
+  }
+
+  /**
+   * Replay from the sentence that contains a character offset (click in the text). With all audio
+   * generated this restarts the player from that sentence at once; otherwise it generates again from
+   * that sentence (the download then covers that run).
+   */
+  async replayFrom(offset: number): Promise<void> {
+    const s = this.state;
+    if (s.generatedText !== s.text || !s.text.trim()) return; // the text changed: nothing to replay
+    if (
+      s.phase === "downloading" ||
+      s.phase === "preparing" ||
+      s.phase === "starting"
+    )
+      return;
+    const full = buildTimeline(this.chunks.map(toTimed));
+    const span = chunkForOffset(full, offset);
+    const k = span ? this.chunks.findIndex((c) => c.index === span.index) : -1;
+    if (this.complete && this.base === 0 && k >= 0) {
+      const run = ++this.run;
+      this.abort?.abort();
+      this.player?.stop();
+      this.stopTicker();
+      this.replaying = true;
+      const tail = this.chunks.slice(k);
+      const player = this.deps.createPlayer({
+        onState: (ps) => this.onPlayerState(ps, run),
+      });
+      this.player = player;
+      for (const c of tail)
+        player.enqueue({
+          audio: c.audio,
+          sampleRate: c.sampleRate,
+          index: c.index,
+        });
+      player.finish();
+      this.set({
+        phase: "playing",
+        notice: null,
+        position: 0,
+        duration: player.duration,
+        timeline: buildTimeline(tail.map(toTimed)),
+      });
+      this.startTicker();
+      return;
+    }
+    if (isBusy(s.phase)) this.stop();
+    await this.speak({ from: offset });
+  }
 
   async pause(): Promise<void> {
     await this.player?.pause();

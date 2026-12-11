@@ -17,6 +17,7 @@ import {
   type FieldHandle,
 } from "../../visual/VoiceFieldView";
 import type { RendererKind } from "../../visual/logic";
+import { HighlightOverlay } from "./HighlightOverlay";
 import { MorePanel, SettingControl } from "./MorePanel";
 import { Manager } from "./Manager";
 import { Dot, VoicePicker } from "./VoicePicker";
@@ -146,7 +147,13 @@ function ToolInner({
         t?.isContentEditable;
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
-        void controller.speak();
+        const from = e.shiftKey ? (area.current?.selectionStart ?? 0) : 0;
+        if (
+          e.shiftKey &&
+          controller.state.generatedText === controller.state.text
+        )
+          void controller.replayFrom(from);
+        else void controller.speak(from ? { from } : {});
       } else if (
         e.key === " " &&
         !typing &&
@@ -244,7 +251,22 @@ function ToolInner({
             controller.setText(e.target.value);
             fieldRef.current?.ripple();
           }}
+          onClick={(e) => {
+            // Click a sentence while there is audio for this text: replay from there.
+            const ta = e.currentTarget;
+            const playable =
+              s.phase === "playing" ||
+              s.phase === "paused" ||
+              s.phase === "done";
+            if (
+              playable &&
+              s.generatedText === s.text &&
+              ta.selectionStart === ta.selectionEnd
+            )
+              void controller.replayFrom(ta.selectionStart);
+          }}
         />
+        <HighlightOverlay controller={controller} state={s} area={area} />
       </div>
 
       <div className="tool__bar">
@@ -517,6 +539,12 @@ function ToolInner({
             <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd>
           </dt>
           <dd>Speak</dd>
+          <dt>
+            <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>
+          </dt>
+          <dd>Speak from the sentence at the cursor</dd>
+          <dt>Click a sentence</dt>
+          <dd>Replay from there (while it has audio)</dd>
           <dt>
             <kbd>Space</kbd>
           </dt>

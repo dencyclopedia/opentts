@@ -9,6 +9,7 @@ import type {
   SpeakRequest,
 } from "../../core/adapter";
 import { prepareChunks } from "../../core/chunker";
+import { splitWords } from "../../core/timing";
 import { normalize } from "../../core/normalize";
 
 export interface FakeOptions {
@@ -26,6 +27,8 @@ export interface FakeOptions {
   failSpeakAfter?: number;
   /** Produce silence (to exercise the self-check). */
   silent?: boolean;
+  /** Report exact word timings, as an engine like Phonon would. */
+  words?: boolean;
 }
 
 export const FAKE_SAMPLE_RATE = 24000;
@@ -40,6 +43,23 @@ const sleep = (ms: number, signal?: AbortSignal) =>
       once: true,
     });
   });
+
+/** Seconds each spoken word takes in `synthesizeFake` (tone plus the gap after it). */
+export function fakeWordSpans(
+  spoken: string,
+  speed = 1,
+): { t0: number; t1: number }[] {
+  let t = 0;
+  return spoken
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => {
+      const dur = (0.09 + 0.055 * w.length) / speed;
+      const span = { t0: t, t1: t + dur + 0.06 / speed };
+      t = span.t1;
+      return span;
+    });
+}
 
 /** Audio for one chunk: a tone per word with short silences between words. */
 export function synthesizeFake(
@@ -144,6 +164,20 @@ export class FakeAdapter implements Adapter {
       const audio = this.opts.silent
         ? new Float32Array(Math.round(FAKE_SAMPLE_RATE * 0.5))
         : synthesizeFake(c.spoken, req.voiceId, speed);
+      const spans =
+        this.opts.words && !this.opts.silent
+          ? fakeWordSpans(c.spoken, speed)
+          : null;
+      const orig = splitWords(c.text, c.start);
+      const words =
+        spans && spans.length === orig.length
+          ? orig.map((w, i) => ({
+              start: w.start,
+              end: w.end,
+              t0: spans[i]!.t0,
+              t1: spans[i]!.t1,
+            }))
+          : undefined;
       onChunk({
         index: c.index,
         total: c.total,
@@ -152,6 +186,7 @@ export class FakeAdapter implements Adapter {
         end: c.end,
         audio,
         sampleRate: FAKE_SAMPLE_RATE,
+        ...(words ? { words } : {}),
       });
     }
   }

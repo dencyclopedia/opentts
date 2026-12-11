@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 // Use the pre-installed Chromium (do not run `playwright install`).
-const executablePath =
+const preinstalled =
   process.env.PW_CHROMIUM_PATH ?? "/opt/pw-browsers/chromium";
+const executablePath = existsSync(preinstalled) ? preinstalled : undefined;
 
 export default defineConfig({
   testDir: "tests",

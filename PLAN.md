@@ -271,7 +271,7 @@ opentts/
 
 ### 5.3 The registry
 
-One entry per **model**; voices nested. Illustrative shape (final schema is a Phase 0 deliverable):
+**The authoritative schema is `registry/schema.json`** (built in `docs/BUILD.md` step 5; it adds `family`, `pageSlug`, `upstreamStatus`, `hiddenReason`, `source.weightsRepo`, per-voice `languages`, `accent`, `genderAsPublished`, `grade`, `hidden`, `sampleText`, `measured`, and allows `license.id: "per-voice"`). The shape below is the original illustration:
 
 ```jsonc
 {

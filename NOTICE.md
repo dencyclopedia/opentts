@@ -40,3 +40,6 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 
 ## eSpeak NG
 - Built from https://github.com/espeak-ng/espeak-ng at commit 5790a03d4, GPL-3.0-or-later, with our wrapper (`vendor/espeak/wrapper.c`). Used as the phonemizer for Kokoro, Kitten and Piper, and as a formant speech engine.
+
+## Piper voices
+- Voice models from https://huggingface.co/rhasspy/piper-voices (pinned revision), each under the licence of its training dataset (public domain, CC0 or CC BY 4.0). Attribution per voice is listed in `registry/models.json` and on `/licenses/`. Includes voices derived from the NVIDIA Hi-Fi Multi-Speaker English TTS dataset (CC BY 4.0), the University of Edinburgh datasets (CC BY 4.0), LJ Speech (public domain) and Thorsten-Voice (CC0).

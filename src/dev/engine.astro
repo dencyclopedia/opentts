@@ -11,6 +11,7 @@ import Page from "../layouts/Page.astro";
     import { createSupertonicClient } from "../engines/supertonic";
     import { createKokoroClient } from "../engines/kokoro";
     import { createKittenClient } from "../engines/kitten";
+    import { createPiperClient } from "../engines/piper";
     import { createPhononClient } from "../engines/phonon";
     import { selfCheck } from "../core/selfcheck";
     import {
@@ -19,7 +20,8 @@ import Page from "../layouts/Page.astro";
     } from "../engines/espeak";
 
     interface RunOptions {
-      engine?: "supertonic" | "kokoro" | "kitten" | "phonon" | "espeak";
+      engine?:
+        "supertonic" | "kokoro" | "kitten" | "phonon" | "espeak" | "piper";
       device: "webgpu" | "wasm";
       text: string;
       voice?: string;
@@ -36,7 +38,9 @@ import Page from "../layouts/Page.astro";
               ? createPhononClient()
               : o.engine === "espeak"
                 ? createEspeakClient()
-                : createSupertonicClient();
+                : o.engine === "piper"
+                  ? createPiperClient()
+                  : createSupertonicClient();
       try {
         const t0 = performance.now();
         status.textContent = "loading";

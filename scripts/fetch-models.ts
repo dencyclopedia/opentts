@@ -14,6 +14,7 @@ import {
   PHONON_FILES,
   PHONON_REVISION,
 } from "../src/engines/phonon/manifest.ts";
+import { PIPER_REVISION, PIPER_VOICES } from "../src/engines/piper/manifest.ts";
 import {
   SUPERTONIC_FILES,
   SUPERTONIC_REVISION,
@@ -24,6 +25,12 @@ const sets = [
   { dir: "kokoro-82m", rev: KOKORO_REVISION, files: KOKORO_FILES },
   { dir: "kitten-tts-2-nano", rev: KITTEN_REVISION, files: KITTEN_FILES },
   { dir: "phonon-31m-en", rev: PHONON_REVISION, files: PHONON_FILES },
+  // Piper keeps each voice in its own folder.
+  ...PIPER_VOICES.map((v) => ({
+    dir: `piper/${v.id}`,
+    rev: PIPER_REVISION,
+    files: [v.model, v.config],
+  })),
 ];
 
 let bad = 0;

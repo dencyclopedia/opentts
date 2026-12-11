@@ -61,6 +61,8 @@ export type Phonemizer = (text: string, language: string) => Promise<string[]>;
 
 export interface Espeak {
   phonemize: Phonemizer;
+  /** Phonemes with clause punctuation kept, one string per sentence, as Piper voices expect. */
+  phonemizeSentences: Phonemizer;
   /** Speak text with the language's voice; rate 80 to 450 words per minute, pitch 0 to 99. */
   synthesize(
     text: string,
@@ -156,6 +158,17 @@ export async function openEspeak(
         await use(language);
         const out = rt.ccall("ph_text", "string", ["string"], [text]) as string;
         return out.split("\n").filter((s) => s.length > 0);
+      }),
+    phonemizeSentences: (text, language) =>
+      enqueue(async () => {
+        await use(language);
+        const out = rt.ccall(
+          "ph_text_p",
+          "string",
+          ["string"],
+          [text],
+        ) as string;
+        return out.split("\n").filter((x) => x.trim().length > 0);
       }),
     synthesize: (text, language, rate, pitch) =>
       enqueue(async () => {

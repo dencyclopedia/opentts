@@ -65,3 +65,33 @@ EMSCRIPTEN_KEEPALIVE const char *ph_text(const char *text) {
   }
   return out;
 }
+
+/* Phonemes with the clause punctuation put back, one sentence per line, as Piper's phonemizer
+   does (the Piper voices were trained on that text). */
+EMSCRIPTEN_KEEPALIVE const char *ph_text_p(const char *text) {
+  size_t len = 0;
+  const void *p = text;
+  if (!out) { cap = 4096; out = malloc(cap); }
+  out[0] = 0;
+  while (p) {
+    int term = 0;
+    const char *s = espeak_TextToPhonemesWithTerminator(&p, espeakCHARS_UTF8, 0x02, &term);
+    if (!s) break;
+    size_t n = strlen(s);
+    if (len + n + 4 > cap) { while (len + n + 4 > cap) cap *= 2; out = realloc(out, cap); }
+    memcpy(out + len, s, n);
+    len += n;
+    int punct = term & 0x000FFFFF;
+    /* CLAUSE_PERIOD 40|0|0x80000, QUESTION 40|0x2000|0x80000, EXCLAMATION 45|0x3000|0x80000,
+       COMMA 20|0x1000|0x40000, COLON 30|0|0x40000, SEMICOLON 30|0x1000|0x40000 */
+    if (punct == (40 | 0x80000)) out[len++] = '.';
+    else if (punct == (40 | 0x2000 | 0x80000)) out[len++] = '?';
+    else if (punct == (45 | 0x3000 | 0x80000)) out[len++] = '!';
+    else if (punct == (20 | 0x1000 | 0x40000)) { out[len++] = ','; out[len++] = ' '; }
+    else if (punct == (30 | 0x40000)) { out[len++] = ':'; out[len++] = ' '; }
+    else if (punct == (30 | 0x1000 | 0x40000)) { out[len++] = ';'; out[len++] = ' '; }
+    if ((term & 0x80000) == 0x80000) out[len++] = '\n';
+    out[len] = 0;
+  }
+  return out;
+}

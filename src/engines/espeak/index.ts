@@ -1,6 +1,6 @@
 import { createEngineClient } from "../../core/engine-client";
 import { MODELS_BASE } from "../../site.config";
-import { ESPEAK_REVISION } from "./manifest";
+import { ESPEAK_DIR } from "./manifest";
 import {
   createEspeakPhonemizer,
   type EspeakFactory,
@@ -9,7 +9,7 @@ import {
 
 /** Where our eSpeak NG build lives in the models bucket. */
 export const espeakBase = (): string =>
-  `${MODELS_BASE()}/runtime/espeak-ng-${ESPEAK_REVISION.slice(0, 12)}`;
+  `${MODELS_BASE()}/runtime/${ESPEAK_DIR}`;
 
 /** Start the phonemizer inside an engine worker. */
 export function loadEspeakPhonemizer(

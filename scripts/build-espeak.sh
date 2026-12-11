@@ -4,6 +4,7 @@
 # vendor/espeak/espeak.mjs (committed) and .models/espeak-ng/<rev>/ (uploaded to the models bucket).
 set -euo pipefail
 REV=5790a03d44774e3dcc7f6c4bff81ed2e663cece4
+BUILD=${BUILD:?set BUILD to the next build number (see src/engines/espeak/manifest.ts)}
 WORK=${WORK:-/tmp/espeak-build}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$WORK" && cd "$WORK"
@@ -21,8 +22,8 @@ emmake make -j"$(nproc)" espeak-ng >/dev/null
 emcc -O2 "$ROOT/vendor/espeak/wrapper.c" src/libespeak-ng/libespeak-ng.a src/ucd-tools/libucd.a \
   -I../src/src/include -o espeak.mjs -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createEspeak \
   -sENVIRONMENT=web,worker -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=33554432 \
-  -sEXPORTED_FUNCTIONS=_ph_init,_ph_voice,_ph_text,_ph_speak,_ph_pcm,_malloc,_free \
+  -sEXPORTED_FUNCTIONS=_ph_init,_ph_voice,_ph_text,_ph_text_p,_ph_speak,_ph_pcm,_malloc,_free \
   -sEXPORTED_RUNTIME_METHODS=ccall,FS,HEAP16 -sFILESYSTEM=1
 cp espeak.mjs "$ROOT/vendor/espeak/espeak.mjs"
 # 4. Data packs and manifest.
-cd "$ROOT" && node scripts/pack-espeak-data.ts "$WORK/native/espeak-ng-data" "$WORK/wasm/espeak.wasm" "$REV"
+cd "$ROOT" && node scripts/pack-espeak-data.ts "$WORK/native/espeak-ng-data" "$WORK/wasm/espeak.wasm" "$REV" "$BUILD"

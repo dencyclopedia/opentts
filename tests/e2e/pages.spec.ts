@@ -202,7 +202,7 @@ test("arena battle needs both voices played, then reveals the models", async ({
   await expect(vote).toBeEnabled();
   await vote.click();
   await expect(
-    page.getByText(/Voting is not open yet|not counted|recorded/),
+    page.getByText(/Revealed\. Voting is not open yet/),
   ).toBeVisible();
   await expect(page.locator("[data-side='a'] .tile__name")).not.toHaveText(
     "Voice A",

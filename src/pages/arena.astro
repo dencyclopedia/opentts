@@ -8,11 +8,15 @@ import TrickyGrid from "../components/TrickyGrid.astro";
 import Battle, {
   type BattleClip,
   type BattleNames,
+  type VoiceOption,
 } from "../islands/arena/Battle";
+import Race from "../islands/arena/Race";
+import { ratings, publishable, type PairCount } from "../core/ratings";
+import { catalogFromRegistry } from "../tool/catalog";
 import { PAGES } from "../content/seo";
 import {
   accuracy,
-  counts,
+  allVoices,
   devices,
   languageLabel,
   mb,
@@ -24,9 +28,10 @@ import {
   speedOf,
   testedLanguagesOf,
   votes,
-  allVoices,
 } from "../content/data";
 
+/** Ratings start at this many votes per model pair in a language (worker/api.ts MIN_VOTES_PER_CELL). */
+const MIN_VOTES = 200;
 const meta = PAGES.arena;
 const live = new Set(
   allVoices().map(({ model, voice }) => `${model.id}/${voice.id}`),
@@ -34,6 +39,15 @@ const live = new Set(
 const clips: BattleClip[] = samplesManifest
   .filter((r) => r.selfcheck && live.has(`${r.model}/${r.voice}`))
   .map((r) => ({ l: r.language, n: r.n, m: r.model, v: r.voice, f: r.file }));
+const bytesOf = new Map(catalogFromRegistry().map((m) => [m.id, m.bytes]));
+const options: VoiceOption[] = allVoices().map(({ model, voice }) => ({
+  m: model.id,
+  v: voice.id,
+  label: `${voice.name} (${model.name})`,
+  family: model.family,
+  bytes: bytesOf.get(model.id) ?? 0,
+  languages: testedLanguagesOf(model.id, voice.id),
+}));
 const names: BattleNames = {
   models: Object.fromEntries(
     shown.map((m) => [m.id, { name: m.name, family: m.family }]),
@@ -53,6 +67,38 @@ const names: BattleNames = {
     ),
   ),
 };
+const modelName = (id: string) => shown.find((m) => m.id === id)?.name ?? id;
+
+// Ratings: per language, from the vote snapshot (pair win counts). Cells without a published rate
+// only count toward the threshold.
+const pairsByLang = new Map<string, PairCount[]>();
+for (const c of votes.cells as {
+  language: string;
+  models: [string, string];
+  n: number;
+  firstWinRate?: number;
+}[]) {
+  if (c.firstWinRate === undefined) continue;
+  const list = pairsByLang.get(c.language) ?? [];
+  list.push({
+    a: c.models[0],
+    b: c.models[1],
+    n: c.n,
+    aWins: Math.round(c.firstWinRate * c.n),
+  });
+  pairsByLang.set(c.language, list);
+}
+const rankingSections = [...pairsByLang.entries()].map(([lang, pairs]) => ({
+  lang,
+  label: languageLabel(lang),
+  rows: publishable(ratings(pairs), MIN_VOTES).map((r) => ({
+    model: modelName(r.model),
+    rating: r.rating,
+    interval: `${r.low}–${r.high}`,
+    votes: r.n,
+  })),
+}));
+
 const werOf = (id: string) => {
   const cells = accuracy.cells.filter((c) => c.model === id && c.reliable);
   return cells.length
@@ -82,73 +128,107 @@ const rows = shown.map((m) => {
     license: m.license.id,
   };
 });
+const race = shown
+  .map((m) => {
+    const sp = speedOf(m.id);
+    return sp
+      ? { name: m.name, seconds: sp.medianTimeToFirstAudioMs / 1000 }
+      : null;
+  })
+  .filter((x): x is { name: string; seconds: number } => x !== null);
 const rtfItems = speed.results.map((r) => ({
-  label: shown.find((m) => m.id === r.model)?.name ?? r.model,
+  label: modelName(r.model),
   value: Number(r.medianRealTimeFactor.toFixed(2)),
 }));
 const published = votes.cells.filter(
   (c: { published?: boolean }) => c.published,
 );
-void counts;
+const browsers = ["Chrome", "Edge", "Firefox", "Safari"];
+const deviceCells = devices.cells as {
+  model: string;
+  browser_family: string;
+  n: number;
+  ok: number;
+}[];
+const deviceCell = (model: string, browser: string) => {
+  const c = deviceCells.find(
+    (x) => x.model === model && x.browser_family === browser,
+  );
+  return c && c.n >= 20
+    ? `${Math.round((c.ok / c.n) * 100)}% pass`
+    : "Not enough data yet";
+};
+const speedDevice = `${speed.environment.device}, WASM`;
 ---
 
 <Page title={meta.title} description={meta.description}>
   <Fragment slot="rail">
     <HousePanel title="How ratings work">
       <p>
-        A pair of models is published after {votes.minimum || 200} votes. Until
-        then only the measured numbers are shown.
+        A pair of models is published for a language after {MIN_VOTES} votes.
+        Until then only the measured numbers are shown.
       </p>
     </HousePanel>
   </Fragment>
   <header class="page-head">
     <h1>{meta.h1}</h1>
     <p class="page-head__sub">
-      Two voices read the same sentence. You do not know which model is which
-      until you vote.
+      Two voices read the same text. You do not know which model is which until
+      you vote.
     </p>
   </header>
 
   <section class="sec" aria-labelledby="battle-h">
-    <h2 id="battle-h">Quick battle</h2>
-    <Battle client:load clips={clips} names={names} />
+    <h2 id="battle-h">Battle</h2>
+    <Battle
+      client:load
+      clips={clips}
+      names={names}
+      options={options}
+      minVotes={MIN_VOTES}
+    />
     <p class="note">
-      Recorded clips, so it is instant and nothing is generated on a server.
-      “Your text” and “side by side” battles are not built yet.
+      Quick battles use recorded clips, so nothing is generated on a server.
+      “Your text” is made on your device. Votes are sent only for A or B; ties
+      and “both bad” are not stored yet.
     </p>
   </section>
 
   <section class="sec" aria-labelledby="ratings-h">
     <h2 id="ratings-h">Listener ratings</h2>
-    {published.length ? (
-      <DataTable
-        caption="Head-to-head results"
-        columns={[
-          { key: "lang", label: "Language" },
-          { key: "pair", label: "Pair" },
-          { key: "n", label: "Votes", numeric: true },
-          { key: "rate", label: "First model wins", numeric: true },
-        ]}
-        rows={published.map(
-          (c: {
-            language: string;
-            models: string[];
-            n: number;
-            firstWinRate?: number;
-          }) => ({
-            lang: languageLabel(c.language),
-            pair: c.models
-              .map((id) => shown.find((m) => m.id === id)?.name ?? id)
-              .join(" vs "),
-            n: c.n,
-            rate: `${Math.round((c.firstWinRate ?? 0) * 100)}%`,
-          }),
-        )}
-      />
+    {rankingSections.length ? (
+      rankingSections.map((s) => (
+        <div style={{ marginTop: 16 }}>
+          <h3 style="font-weight:600">{s.label}</h3>
+          {s.rows.length ? (
+            <DataTable
+              caption={`${s.label} ratings (95% interval)`}
+              columns={[
+                { key: "model", label: "Model" },
+                {
+                  key: "rating",
+                  label: "Rating",
+                  numeric: true,
+                  sortable: true,
+                },
+                { key: "interval", label: "95% interval", numeric: true },
+                { key: "votes", label: "Votes", numeric: true, sortable: true },
+              ]}
+              rows={s.rows}
+            />
+          ) : (
+            <p class="empty">
+              Not enough votes yet: a model needs {MIN_VOTES} votes in {s.label}
+              .
+            </p>
+          )}
+        </div>
+      ))
     ) : (
       <p class="empty">
-        No ratings yet. A pair of models needs {votes.minimum || 200} votes in a
-        language before we publish anything about it.
+        No ratings yet. A model pair needs {MIN_VOTES} votes in a language
+        before we publish anything about it.
+        {published.length ? "" : " Battle above to help."}
       </p>
     )}
   </section>
@@ -199,6 +279,17 @@ void counts;
     </div>
   </section>
 
+  <section class="sec" aria-labelledby="race-h">
+    <h2 id="race-h">Speed race</h2>
+    <p>
+      Each bar runs to the model's measured time to first audio. Only the device
+      we measured is offered; other devices appear when they are measured.
+    </p>
+    <div style="margin-top:12px">
+      <Race client:visible rows={race} device={speedDevice} />
+    </div>
+  </section>
+
   <AdSlot zone="inline" id="arena-inline-1" class="mt-10" />
 
   <section class="sec" aria-labelledby="tricky-h">
@@ -217,15 +308,44 @@ void counts;
 
   <section class="sec" aria-labelledby="device-h">
     <h2 id="device-h">Device guide</h2>
-    {devices.cells.length ? (
-      <p>Reports from visitors' devices.</p>
-    ) : (
-      <p class="empty">
-        Not enough data yet. Browsers and phones are not covered by our own
-        measurements: Chromium on one cloud CPU is all we have tested. Reports
-        from visitors will appear here once there are enough of them.
-      </p>
-    )}
+    <p>
+      Pass rates from opt-in reports, by browser. A cell needs 20 reports before
+      it shows a rate.
+    </p>
+    <div class="datatable" style="margin-top:12px">
+      <div
+        class="datatable__scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Device guide (scrolls sideways)"
+      >
+        <table>
+          <caption class="sr-only">Pass rate by model and browser</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              {browsers.map((b) => (
+                <th scope="col">{b}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((m) => (
+              <tr>
+                <th scope="row">{m.name}</th>
+                {browsers.map((b) => (
+                  <td>{deviceCell(m.id, b)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">
+      No reports yet. Browsers and phones beyond Chromium on one cloud CPU have
+      not been measured by us.
+    </p>
   </section>
 
   <section class="sec" aria-labelledby="data-h">

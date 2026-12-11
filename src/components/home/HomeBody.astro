@@ -2,12 +2,15 @@
 // Everything below the tool on the five tool pages (docs/DESIGN.md §8.1), in one language.
 import AdSlot from "../ads/AdSlot.astro";
 import VoiceTile from "../VoiceTile.astro";
+import DataTable from "../DataTable.astro";
 import { STRINGS } from "../../i18n";
 import {
   counts,
   featuredVoices,
   languagesWithVoices,
   samplesManifest,
+  shown,
+  speed,
 } from "../../content/data";
 import { TOOL_TEXT_LIMIT } from "../../site.config";
 import type { Locale } from "../../site.config";
@@ -29,21 +32,34 @@ const localized: Record<string, string> = {
 };
 const fmt = new Intl.NumberFormat(locale);
 void samplesManifest;
+const fastest = [...speed.results]
+  .sort((a, b) => a.medianTimeToFirstAudioMs - b.medianTimeToFirstAudioMs)
+  .slice(0, 5)
+  .map((r) => ({
+    name: shown.find((m) => m.id === r.model)?.name ?? r.model,
+    ttfa: (r.medianTimeToFirstAudioMs / 1000).toFixed(1),
+  }));
 ---
 
 <section class="sec" aria-labelledby="proof-h">
   <h2 id="proof-h">{t.proofTitle}</h2>
   <div class="stat-row">
     <div class="stat">
-      <div class="stat__n">{fmt.format(counts.n_voices)}</div>
+      <div class="stat__n" data-count={counts.n_voices}>
+        {fmt.format(counts.n_voices)}
+      </div>
       <div class="stat__l">{t.proofVoices}</div>
     </div>
     <div class="stat">
-      <div class="stat__n">{fmt.format(counts.n_languages)}</div>
+      <div class="stat__n" data-count={counts.n_languages}>
+        {fmt.format(counts.n_languages)}
+      </div>
       <div class="stat__l">{t.proofLanguages}</div>
     </div>
     <div class="stat">
-      <div class="stat__n">{fmt.format(counts.n_models)}</div>
+      <div class="stat__n" data-count={counts.n_models}>
+        {fmt.format(counts.n_models)}
+      </div>
       <div class="stat__l">{t.proofModels}</div>
     </div>
   </div>
@@ -90,7 +106,49 @@ void samplesManifest;
       {t.arenaCta}
     </a>
   </p>
+  <h3 style="font-weight:600">Fastest to first audio (measured)</h3>
+  <p class="note">
+    Ratings start after 200 votes per model pair in a language. Until then, only
+    measured speed is shown.
+  </p>
+  <DataTable
+    caption="Fastest models to first audio, measured"
+    columns={[
+      { key: "name", label: "Model" },
+      { key: "ttfa", label: "First audio (s)", numeric: true },
+    ]}
+    rows={fastest}
+  />
 </section>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    const els = document.querySelectorAll<HTMLElement>(".stat__n[data-count]");
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - start) / 900);
+        el.textContent = Math.round(
+          target * (1 - Math.pow(1 - k, 3)),
+        ).toLocaleString(document.documentElement.lang || undefined);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          run(e.target as HTMLElement);
+          io.unobserve(e.target);
+        }
+      }
+    });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
 
 <section class="sec" aria-labelledby="tools-h">
   <h2 id="tools-h">{t.toolsTitle}</h2>

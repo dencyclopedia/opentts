@@ -4,7 +4,13 @@ import HousePanel from "../components/ads/HousePanel.astro";
 import VoiceTable from "../components/VoiceTable.astro";
 import Galaxy, { type GalaxyPoint } from "../islands/voices/Galaxy";
 import { PAGES } from "../content/seo";
-import { allVoices, counts } from "../content/data";
+import {
+  allVoices,
+  counts,
+  languageLabel,
+  testedLanguagesOf,
+  shown,
+} from "../content/data";
 
 const points: GalaxyPoint[] = allVoices().flatMap(({ model, voice }) =>
   voice.measured
@@ -13,14 +19,28 @@ const points: GalaxyPoint[] = allVoices().flatMap(({ model, voice }) =>
           id: `v-${model.id}-${voice.id}`,
           family: model.family,
           modelId: model.id,
+          modelName: model.name,
           voiceId: voice.id,
+          voiceName: voice.name,
           label: `${voice.name} (${model.name})`,
           pitch: voice.measured.medianPitchHz,
           wpm: voice.measured.wordsPerMinute,
+          accent: voice.accent,
+          languages:
+            testedLanguagesOf(model.id, voice.id)
+              .map(languageLabel)
+              .join(", ") || "no tested language",
+          licence: voice.license.id,
+          commercial: voice.license.commercialUse,
+          page: model.pageSlug
+            ? `/models/${model.pageSlug}/#${voice.id}`
+            : null,
+          useHref: `/?voice=${encodeURIComponent(`${model.id}:${voice.id}`)}`,
         },
       ]
     : [],
 );
+const models = shown.map((m) => m.id);
 const meta = PAGES.voices;
 ---
 
@@ -45,7 +65,7 @@ const meta = PAGES.voices;
     </p>
   </header>
   <section class="sec" aria-label="Voice map">
-    <Galaxy client:visible points={points} />
+    <Galaxy client:visible points={points} models={models} />
   </section>
   <section class="sec" aria-label="All voices">
     <VoiceTable adId="voices-table-1" />

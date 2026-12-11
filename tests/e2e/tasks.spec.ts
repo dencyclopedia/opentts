@@ -35,6 +35,10 @@ function watch(page: Page, secrets: string[]) {
 
 async function pickEspeak(page: Page, label = "Voice") {
   const sel = page.getByLabel(label).first();
+  // The voice list is built after the page's client code starts, which can lag under parallel load.
+  await expect(sel.locator('optgroup[label="eSpeak NG"]')).toHaveCount(1, {
+    timeout: 60_000,
+  });
   const value = await sel.evaluate((el) => {
     const g = [...(el as HTMLSelectElement).querySelectorAll("optgroup")].find(
       (x) => x.label === "eSpeak NG",

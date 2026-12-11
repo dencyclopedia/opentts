@@ -419,7 +419,9 @@ test("the island's JavaScript is under 200 KB gzipped before any engine loads (t
       const body = await r.body().catch(() => null);
       if (!body) return;
       const size = gzipSync(body).length;
-      if (/\/(VoiceField|field2d)\.[\w-]+\.js/.test(r.url())) lazy += size;
+      // three.js is only ever fetched by the lazy Voice Field import, so it is budgeted with it.
+      if (/\/(VoiceField|field2d|three\.module)[.\w-]*\.js/.test(r.url()))
+        lazy += size;
       else total += size;
       seen.push(r.url());
     }

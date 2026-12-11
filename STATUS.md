@@ -14,7 +14,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 - [ ] Ad network choice (only when switching ads on)
 
 ## Build steps
-- [ ] 1. Name and domain config (`src/site.config.ts`)
+- [x] 1. Name and domain config (`src/site.config.ts`) (2026-12-11)
 - [ ] 2. Scaffold and CI
 - [ ] 3. Design tokens, fonts, themes
 - [ ] 4. Layouts and component library (`/_dev/`)
@@ -53,3 +53,4 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 
 ## Notes
 <!-- newest first: YYYY-MM-DD · step · commit · note -->
+- 2026-12-11 · step 1 · see git log · `src/site.config.ts` created. Decisions: `R2_BASE` derived as `https://models.${DOMAIN}` (matches BUILD step 21); added `DEFAULT_LOCALE` and a `Locale` type. The "no literal brand/domain" grep test can't exist until the scaffold (step 2): add it then, excluding `src/site.config.ts`.

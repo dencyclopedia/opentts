@@ -1,0 +1,147 @@
+---
+// Everything below the tool on the five tool pages (docs/DESIGN.md §8.1), in one language.
+import AdSlot from "../ads/AdSlot.astro";
+import VoiceTile from "../VoiceTile.astro";
+import { STRINGS } from "../../i18n";
+import {
+  counts,
+  featuredVoices,
+  languagesWithVoices,
+  samplesManifest,
+} from "../../content/data";
+import { TOOL_TEXT_LIMIT } from "../../site.config";
+import type { Locale } from "../../site.config";
+import { LANGUAGE_PAGES } from "../../content/nav";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale];
+const featured = featuredVoices(12, locale === "en" ? undefined : locale);
+const limit = new Intl.NumberFormat(locale).format(TOOL_TEXT_LIMIT);
+const pages = new Map(LANGUAGE_PAGES.map((p) => [p.code, p.href]));
+const localized: Record<string, string> = {
+  de: "/de/",
+  es: "/es/",
+  pt: "/pt/",
+  fr: "/fr/",
+};
+const fmt = new Intl.NumberFormat(locale);
+void samplesManifest;
+---
+
+<section class="sec" aria-labelledby="proof-h">
+  <h2 id="proof-h">{t.proofTitle}</h2>
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat__n">{fmt.format(counts.n_voices)}</div>
+      <div class="stat__l">{t.proofVoices}</div>
+    </div>
+    <div class="stat">
+      <div class="stat__n">{fmt.format(counts.n_languages)}</div>
+      <div class="stat__l">{t.proofLanguages}</div>
+    </div>
+    <div class="stat">
+      <div class="stat__n">{fmt.format(counts.n_models)}</div>
+      <div class="stat__l">{t.proofModels}</div>
+    </div>
+  </div>
+  <p class="note">{t.proofNote}</p>
+</section>
+
+<section class="sec" aria-labelledby="voices-h">
+  <h2 id="voices-h">{t.voicesTitle}</h2>
+  {featured.length ? (
+    <div class="tile-grid">
+      {featured.map(({ model, voice }) => (
+        <VoiceTile model={model} voice={voice} showModel />
+      ))}
+    </div>
+  ) : (
+    <p class="empty">{t.noVoices}</p>
+  )}
+  <p class="inline-link-row">
+    <a href="/voices/">{t.voicesAll} →</a>
+  </p>
+</section>
+
+<AdSlot zone="inline" id={`${locale}-inline-1`} class="mt-10" />
+
+<section class="sec" aria-labelledby="how-h">
+  <h2 id="how-h">{t.howTitle}</h2>
+  <ol class="steps">
+    {t.how.map((s) => (
+      <li>{s}</li>
+    ))}
+  </ol>
+  {locale === "en" && (
+    <p class="inline-link-row">
+      <a href="/methodology/">Methodology →</a>
+    </p>
+  )}
+</section>
+
+<section class="sec" aria-labelledby="arena-h">
+  <h2 id="arena-h">{t.arenaTitle}</h2>
+  <p>{t.arenaText}</p>
+  <p class="inline-link-row">
+    <a class="btn btn-secondary" href="/arena/">
+      {t.arenaCta}
+    </a>
+  </p>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <h2 id="tools-h">{t.toolsTitle}</h2>
+  <div class="card-grid">
+    {t.tools.map((x) => (
+      <a class="card" href={x.href}>
+        <span class="card__title">{x.name}</span>
+        <p class="card__text">{x.text}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<AdSlot zone="inline" id={`${locale}-inline-2`} class="mt-10" />
+
+<section class="sec" aria-labelledby="lang-h">
+  <h2 id="lang-h">{t.languagesTitle}</h2>
+  <p>{t.languagesText}</p>
+  <div class="chips" style="margin-top:12px">
+    {languagesWithVoices.map((l) => {
+      const href = pages.get(l.code);
+      return href ? (
+        <a href={href}>
+          {l.label} · {l.voices}
+        </a>
+      ) : (
+        <span>
+          {l.label} · {l.voices}
+        </span>
+      );
+    })}
+  </div>
+  <p class="note">{t.switchTitle}:</p>
+  <div class="chips" style="margin-top:8px">
+    <a href="/" hreflang="en" lang="en">
+      English
+    </a>
+    {Object.entries(localized).map(([code, href]) => (
+      <a href={href} hreflang={code} lang={code}>
+        {code.toUpperCase()}
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">{t.faqTitle}</h2>
+  {t.faq.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a.replace("{limit}", limit)}</p>
+    </details>
+  ))}
+</section>

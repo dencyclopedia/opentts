@@ -1,0 +1,238 @@
+---
+import Page from "../layouts/Page.astro";
+import AdSlot from "../components/ads/AdSlot.astro";
+import HousePanel from "../components/ads/HousePanel.astro";
+import DataTable from "../components/DataTable.astro";
+import BarChart from "../components/charts/BarChart.astro";
+import TrickyGrid from "../components/TrickyGrid.astro";
+import Battle, {
+  type BattleClip,
+  type BattleNames,
+} from "../islands/arena/Battle";
+import { PAGES } from "../content/seo";
+import {
+  accuracy,
+  counts,
+  devices,
+  languageLabel,
+  mb,
+  modelBytes,
+  samplesManifest,
+  sentences,
+  shown,
+  speed,
+  speedOf,
+  testedLanguagesOf,
+  votes,
+  allVoices,
+} from "../content/data";
+
+const meta = PAGES.arena;
+const live = new Set(
+  allVoices().map(({ model, voice }) => `${model.id}/${voice.id}`),
+);
+const clips: BattleClip[] = samplesManifest
+  .filter((r) => r.selfcheck && live.has(`${r.model}/${r.voice}`))
+  .map((r) => ({ l: r.language, n: r.n, m: r.model, v: r.voice, f: r.file }));
+const names: BattleNames = {
+  models: Object.fromEntries(
+    shown.map((m) => [m.id, { name: m.name, family: m.family }]),
+  ),
+  voices: Object.fromEntries(
+    allVoices().map(({ model, voice }) => [
+      `${model.id}/${voice.id}`,
+      voice.name,
+    ]),
+  ),
+  languages: Object.fromEntries(
+    [...new Set(clips.map((c) => c.l))].map((l) => [l, languageLabel(l)]),
+  ),
+  texts: Object.fromEntries(
+    Object.entries(sentences.languages as Record<string, string[]>).flatMap(
+      ([l, ts]) => ts.map((t, i) => [`${l}.${i + 1}`, t]),
+    ),
+  ),
+};
+const werOf = (id: string) => {
+  const cells = accuracy.cells.filter((c) => c.model === id && c.reliable);
+  return cells.length
+    ? cells.reduce((s, c) => s + c.meanWer, 0) / cells.length
+    : null;
+};
+const rows = shown.map((m) => {
+  const sp = speedOf(m.id);
+  const b = modelBytes(m);
+  const wer = werOf(m.id);
+  return {
+    model: m.name,
+    langs: new Set(
+      allVoices()
+        .filter((v) => v.model.id === m.id)
+        .flatMap((v) => testedLanguagesOf(m.id, v.voice.id)),
+    ).size,
+    size: b.max
+      ? b.min === b.max
+        ? mb(b.max)
+        : `${mb(b.min)}–${mb(b.max)}`
+      : "–",
+    ttfa: sp ? (sp.medianTimeToFirstAudioMs / 1000).toFixed(1) : "–",
+    rtf: sp ? sp.medianRealTimeFactor.toFixed(2) : "–",
+    wer: wer === null ? "–" : `${(wer * 100).toFixed(1)}%`,
+    pref: "not enough votes yet",
+    license: m.license.id,
+  };
+});
+const rtfItems = speed.results.map((r) => ({
+  label: shown.find((m) => m.id === r.model)?.name ?? r.model,
+  value: Number(r.medianRealTimeFactor.toFixed(2)),
+}));
+const published = votes.cells.filter(
+  (c: { published?: boolean }) => c.published,
+);
+void counts;
+---
+
+<Page title={meta.title} description={meta.description}>
+  <Fragment slot="rail">
+    <HousePanel title="How ratings work">
+      <p>
+        A pair of models is published after {votes.minimum || 200} votes. Until
+        then only the measured numbers are shown.
+      </p>
+    </HousePanel>
+  </Fragment>
+  <header class="page-head">
+    <h1>{meta.h1}</h1>
+    <p class="page-head__sub">
+      Two voices read the same sentence. You do not know which model is which
+      until you vote.
+    </p>
+  </header>
+
+  <section class="sec" aria-labelledby="battle-h">
+    <h2 id="battle-h">Quick battle</h2>
+    <Battle client:load clips={clips} names={names} />
+    <p class="note">
+      Recorded clips, so it is instant and nothing is generated on a server.
+      “Your text” and “side by side” battles are not built yet.
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="ratings-h">
+    <h2 id="ratings-h">Listener ratings</h2>
+    {published.length ? (
+      <DataTable
+        caption="Head-to-head results"
+        columns={[
+          { key: "lang", label: "Language" },
+          { key: "pair", label: "Pair" },
+          { key: "n", label: "Votes", numeric: true },
+          { key: "rate", label: "First model wins", numeric: true },
+        ]}
+        rows={published.map(
+          (c: {
+            language: string;
+            models: string[];
+            n: number;
+            firstWinRate?: number;
+          }) => ({
+            lang: languageLabel(c.language),
+            pair: c.models
+              .map((id) => shown.find((m) => m.id === id)?.name ?? id)
+              .join(" vs "),
+            n: c.n,
+            rate: `${Math.round((c.firstWinRate ?? 0) * 100)}%`,
+          }),
+        )}
+      />
+    ) : (
+      <p class="empty">
+        No ratings yet. A pair of models needs {votes.minimum || 200} votes in a
+        language before we publish anything about it.
+      </p>
+    )}
+  </section>
+
+  <section class="sec" aria-labelledby="rank-h">
+    <h2 id="rank-h">Ranking by measurement</h2>
+    <DataTable
+      caption="Models compared"
+      columns={[
+        { key: "model", label: "Model", sortable: true },
+        {
+          key: "langs",
+          label: "Languages tested",
+          numeric: true,
+          sortable: true,
+        },
+        { key: "size", label: "Download" },
+        {
+          key: "ttfa",
+          label: "First audio (s)",
+          numeric: true,
+          sortable: true,
+        },
+        {
+          key: "rtf",
+          label: "Real-time factor",
+          numeric: true,
+          sortable: true,
+        },
+        {
+          key: "wer",
+          label: "Word error (English)",
+          numeric: true,
+          sortable: true,
+        },
+        { key: "pref", label: "Listener preference" },
+        { key: "license", label: "Licence", sortable: true },
+      ]}
+      rows={rows}
+    />
+    <p class="note">
+      Speed: {speed.environment.device}, {speed.environment.cores} cores, WASM,
+      measured {speed.environment.measured}. Word error is the mean over the
+      reliable categories, English only. Lower is better for all three numbers.
+    </p>
+    <div style="margin-top:20px">
+      <BarChart title="Real-time factor (lower is faster)" items={rtfItems} />
+    </div>
+  </section>
+
+  <AdSlot zone="inline" id="arena-inline-1" class="mt-10" />
+
+  <section class="sec" aria-labelledby="tricky-h">
+    <h2 id="tricky-h">Tricky text</h2>
+    <p>
+      The same hard lines, read by every model. A warning shows where a speech
+      recogniser ({accuracy.asr}) heard something noticeably different from what
+      was typed.
+    </p>
+    <div style="margin-top:16px">
+      <TrickyGrid />
+    </div>
+  </section>
+
+  <AdSlot zone="inline" id="arena-inline-2" class="mt-10" />
+
+  <section class="sec" aria-labelledby="device-h">
+    <h2 id="device-h">Device guide</h2>
+    {devices.cells.length ? (
+      <p>Reports from visitors' devices.</p>
+    ) : (
+      <p class="empty">
+        Not enough data yet. Browsers and phones are not covered by our own
+        measurements: Chromium on one cloud CPU is all we have tested. Reports
+        from visitors will appear here once there are enough of them.
+      </p>
+    )}
+  </section>
+
+  <section class="sec" aria-labelledby="data-h">
+    <h2 id="data-h">Methods and data</h2>
+    <p>
+      Every number above has a method, and the raw files can be downloaded:{" "}
+      <a href="/methodology/#data">methodology and data</a>.
+    </p>
+  </section>
+</Page>

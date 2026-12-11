@@ -77,7 +77,7 @@ describe("the real registry", () => {
     expect(checkRegistry(real)).toEqual([]);
   });
 
-  it("has every planned candidate, all hidden until their spike passes", () => {
+  it("has every planned candidate; only those that pass their spike are shown", () => {
     const ids = real.models.map((m: Model) => m.id);
     for (const id of [
       "kokoro-82m",
@@ -90,7 +90,12 @@ describe("the real registry", () => {
     ]) {
       expect(ids).toContain(id);
     }
-    expect(real.models.every((m: Model) => m.status === "hidden")).toBe(true);
+    // Engines that run in a browser are "experimental" until the browser matrix and a listening
+    // check are done; the rest stay hidden. Nothing is "stable" yet.
+    expect(real.models.every((m: Model) => m.status !== "stable")).toBe(true);
+    expect(real.models.find((m: Model) => m.id === "pocket-tts")?.status).toBe(
+      "hidden",
+    );
   });
 
   it("never lists the excluded models", () => {
@@ -314,10 +319,13 @@ describe("computed counts", () => {
     expect(c.perLanguage).toEqual({ en: 2 });
   });
 
-  it("the real registry ships nothing until the spikes pass", () => {
-    expect(visibleModels()).toHaveLength(0);
-    expect(modelPageSlugs()).toEqual([]);
-    expect(computeCounts().n_voices).toBe(0);
+  it("the real registry shows the engines that pass their spike, and no stable model yet", () => {
+    expect(visibleModels().length).toBeGreaterThan(0);
+    expect(visibleModels().every((m) => m.status === "experimental")).toBe(
+      true,
+    );
+    expect(modelPageSlugs()).not.toContain("pocket-tts");
+    expect(computeCounts().n_voices).toBeGreaterThan(100);
     expect(registry.models.length).toBeGreaterThan(0);
   });
 

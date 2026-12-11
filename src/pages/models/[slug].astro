@@ -1,0 +1,415 @@
+---
+// One template for every model page (docs/SITE-PLAN.md §3.3, docs/DESIGN.md §8.3).
+import ToolLayout from "../../layouts/Tool.astro";
+import Tool from "../../islands/tool/Tool";
+import AdSlot from "../../components/ads/AdSlot.astro";
+import HousePanel from "../../components/ads/HousePanel.astro";
+import Badge from "../../components/Badge.astro";
+import DataTable from "../../components/DataTable.astro";
+import BarChart from "../../components/charts/BarChart.astro";
+import VoiceTile from "../../components/VoiceTile.astro";
+import AudioPlayer from "../../components/AudioPlayer.astro";
+import { CopyButton } from "../../components/react/CopyButton";
+import { catalogFromRegistry } from "../../tool/catalog";
+import { modelMeta } from "../../content/seo";
+import {
+  accuracy,
+  CATEGORY_ORDER,
+  counts,
+  languageLabel,
+  mb,
+  mediaUrl,
+  modelBytes,
+  modelsOfSlug,
+  shown,
+  speed,
+  speedOf,
+  trickyFor,
+  trickyLines,
+  licenses,
+  visibleVoices,
+  baseLanguage,
+  testedLanguagesOf,
+} from "../../content/data";
+import { REPO_URL } from "../../site.config";
+
+export function getStaticPaths() {
+  return [
+    ...new Set(shown.flatMap((m) => (m.pageSlug ? [m.pageSlug] : []))),
+  ].map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const models = modelsOfSlug(slug!);
+const main = models[0]!;
+const meta = modelMeta(slug!);
+const voices = models.flatMap((m) =>
+  visibleVoices(m).map((voice) => ({ model: m, voice })),
+);
+const langs = [
+  ...new Set(
+    voices.flatMap(({ model, voice }) => testedLanguagesOf(model.id, voice.id)),
+  ),
+];
+const claimed = new Set(
+  voices.flatMap(({ voice }) => voice.languages.map(baseLanguage)),
+).size;
+const size = modelBytes(main);
+const sp = speedOf(main.id);
+const acc = accuracy.cells.filter((c) => c.model === main.id);
+const accOrder = CATEGORY_ORDER.filter((c) =>
+  acc.some((a) => a.category === c),
+);
+const tr = trickyFor(main.id);
+const lineText = new Map(trickyLines.lines.map((l) => [l.id, l]));
+const lic = licenses.models.find((m) => m.model === main.id);
+const attributions = [
+  ...new Set(
+    voices.map(({ voice }) => voice.license.attribution).filter(Boolean),
+  ),
+] as string[];
+const related = [
+  ...new Set(
+    shown
+      .filter((m) => m.pageSlug && m.pageSlug !== slug)
+      .map((m) => m.pageSlug!),
+  ),
+];
+const fmtFactor = (n: number) => n.toFixed(2);
+const reliable = acc.filter((a) => a.reliable);
+const best = [...reliable].sort((a, b) => a.meanWer - b.meanWer)[0];
+const worst = [...reliable].sort((a, b) => b.meanWer - a.meanWer)[0];
+const rawName = (id: string) => shown.find((m) => m.id === id)?.name ?? id;
+const rtfItems = speed.results.map((r) => ({
+  label: rawName(r.model),
+  value: Number(fmtFactor(r.medianRealTimeFactor)),
+}));
+const ps = (n: number) => `${n.toFixed(2)}`;
+void ps;
+const gitDir = `${REPO_URL}/tree/main/src/engines/${main.engine}`;
+const hf = main.source.weightsRepo ?? {
+  repo: main.source.repo,
+  revision: main.source.revision ?? "",
+};
+const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revision ${hf.revision}`;
+---
+
+<ToolLayout title={meta.title} description={meta.description}>
+  <Fragment slot="tool">
+    <header class="page-head">
+      <h1>{meta.h1}</h1>
+      <p class="page-head__sub">
+        {main.name} in your browser, with every voice playable below and the
+        numbers we measured ourselves.
+      </p>
+      <div class="page-head__badges">
+        <Badge tone="warn">Experimental: not yet checked by a listener</Badge>
+        <Badge tone={main.license.commercialUse ? "good" : "neutral"}>
+          {main.license.commercialUse
+            ? "Commercial use OK"
+            : "Licence varies by voice"}{" "}
+          · {main.license.id}
+        </Badge>
+        <Badge>{voices.length} voices</Badge>
+        <Badge>
+          {langs.length} {langs.length === 1 ? "language" : "languages"}
+        </Badge>
+        {size.max > 0 && (
+          <Badge>
+            {size.min === size.max
+              ? mb(size.max)
+              : `${mb(size.min)}–${mb(size.max)}`}{" "}
+            download
+          </Badge>
+        )}
+      </div>
+    </header>
+    <Tool
+      client:only="react"
+      models={catalogFromRegistry()}
+      presetModelId={main.id}
+      language="en"
+    >
+      <p slot="fallback" class="noscript-note">
+        Text to speech tool…
+      </p>
+    </Tool>
+    <noscript>
+      <p class="noscript-note">
+        The tool needs JavaScript; everything below works without it.
+      </p>
+    </noscript>
+  </Fragment>
+  <Fragment slot="rail">
+    <HousePanel title={`${main.name} at a glance`}>
+      <p>
+        {voices.length} voices · {counts.n_models} open models on this site.
+      </p>
+    </HousePanel>
+  </Fragment>
+
+  <section class="sec" aria-labelledby="verdict-h">
+    <h2 id="verdict-h">Verdict, from our measurements</h2>
+    <ul class="prose-page" style="list-style:disc;padding-left:1.25rem">
+      {sp ? (
+        <li>
+          Speed: {fmtFactor(sp.medianRealTimeFactor)}× real time on one core of
+          a shared cloud CPU (WASM), first audio after{" "}
+          {(sp.medianTimeToFirstAudioMs / 1000).toFixed(1)} s. A factor under 1
+          is faster than speaking.
+        </li>
+      ) : (
+        <li>Speed: not measured yet.</li>
+      )}
+      {best && worst ? (
+        <li>
+          Text handling: lowest word error on {best.category} (
+          {(best.meanWer * 100).toFixed(0)}%), highest on {worst.category} (
+          {(worst.meanWer * 100).toFixed(0)}%).
+        </li>
+      ) : (
+        <li>Text handling: not measured yet.</li>
+      )}
+      <li>
+        Download:{" "}
+        {size.max
+          ? size.min === size.max
+            ? mb(size.max)
+            : `${mb(size.min)} to ${mb(size.max)} depending on the variant`
+          : "see the weights table below"}
+        , kept in your browser after the first use.
+      </li>
+    </ul>
+    <p class="note">
+      No listening score yet: no person has rated this model, so we do not rank
+      it.
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="voices-h">
+    <h2 id="voices-h">All {voices.length} voices</h2>
+    <div class="tile-grid">
+      {voices.map(({ model, voice }) => (
+        <VoiceTile model={model} voice={voice} anchor />
+      ))}
+    </div>
+  </section>
+
+  <AdSlot zone="inline" id={`model-${slug}-inline-1`} class="mt-10" />
+
+  <section class="sec" aria-labelledby="speed-h">
+    <h2 id="speed-h">Speed</h2>
+    {sp ? (
+      <>
+        <DataTable
+          caption={`${main.name} speed`}
+          columns={[
+            { key: "device", label: "Device" },
+            { key: "backend", label: "Backend" },
+            { key: "rtf", label: "Real-time factor", numeric: true },
+            { key: "ttfa", label: "First audio (s)", numeric: true },
+            { key: "load", label: "Load (s)", numeric: true },
+          ]}
+          rows={[
+            {
+              device: `${speed.environment.device}, ${speed.environment.cores} cores`,
+              backend: sp.backend.toUpperCase(),
+              rtf: fmtFactor(sp.medianRealTimeFactor),
+              ttfa: (sp.medianTimeToFirstAudioMs / 1000).toFixed(1),
+              load: (sp.medianLoadMs / 1000).toFixed(1),
+            },
+          ]}
+        />
+        <p class="note">
+          Median of {sp.runs} runs, measured {speed.environment.measured}. One
+          shared cloud CPU is not a phone or a laptop: field data from visitors'
+          devices will be added when it exists. WebGPU has not been measured.
+        </p>
+        <div style="margin-top:20px">
+          <BarChart
+            title="Real-time factor, all models (lower is faster)"
+            items={rtfItems}
+          />
+        </div>
+      </>
+    ) : (
+      <p class="empty">Not measured yet.</p>
+    )}
+  </section>
+
+  <section class="sec" aria-labelledby="acc-h">
+    <h2 id="acc-h">Accuracy and tricky text</h2>
+    {accOrder.length ? (
+      <DataTable
+        caption={`${main.name} word error by category`}
+        columns={[
+          { key: "cat", label: "Category" },
+          { key: "wer", label: "Word error", numeric: true },
+          { key: "lines", label: "Lines", numeric: true },
+          { key: "note", label: "Note" },
+        ]}
+        rows={accOrder.map((c) => {
+          const a = acc.find((x) => x.category === c)!;
+          return {
+            cat: c,
+            wer: `${(a.meanWer * 100).toFixed(1)}%`,
+            lines: a.lines,
+            note: a.reliable
+              ? ""
+              : "Not reliable: the transcriber and the expected text disagree on spelling",
+          };
+        })}
+      />
+    ) : (
+      <p class="empty">Not measured yet.</p>
+    )}
+    <p class="note">
+      A speech recogniser ({accuracy.asr}) transcribes each clip; lower is
+      better. Method and caveats on{" "}
+      <a href="/methodology/#accuracy">the methodology page</a>.
+    </p>
+    {tr.length > 0 && (
+      <div class="tile-grid" style="margin-top:20px">
+        {tr.slice(0, 6).map((c) => {
+          const line = lineText.get(c.line);
+          return (
+            <div class="tile">
+              <p class="tile__meta">{line?.category}</p>
+              <p style="margin-bottom:10px">{line?.text}</p>
+              <AudioPlayer
+                src={mediaUrl(c.file)}
+                title={`${main.name}: ${line?.text ?? c.line}`}
+                duration={c.seconds}
+              />
+            </div>
+          );
+        })}
+      </div>
+    )}
+  </section>
+
+  <section class="sec" aria-labelledby="lang-h">
+    <h2 id="lang-h">Languages and device support</h2>
+    <p>
+      Tested here (a clip rendered and passed our audio check): {langs.length}.{" "}
+      {claimed > langs.length
+        ? `The author lists ${claimed}; we have not run the others.`
+        : ""}
+    </p>
+    <div class="chips" style="margin-top:12px">
+      {langs.map((l) => (
+        <span>{languageLabel(l)}</span>
+      ))}
+    </div>
+    <DataTable
+      caption={`${main.name} files by variant`}
+      columns={[
+        { key: "variant", label: "Variant" },
+        { key: "file", label: "File" },
+        { key: "size", label: "Size", numeric: true },
+      ]}
+      rows={models.flatMap((m) =>
+        m.weights
+          .filter((w) => w.variant !== "voice")
+          .map((w) => ({
+            variant: w.variant,
+            file: w.file,
+            size: mb(w.bytes),
+          })),
+      )}
+    />
+    <dl class="kv" style="margin-top:16px">
+      <dt>WebGPU</dt>
+      <dd>{main.device.webgpu} (listed by the author; not yet tested by us)</dd>
+      <dt>WASM (CPU)</dt>
+      <dd>{main.device.wasm}, tested in Chromium</dd>
+      <dt>Memory</dt>
+      <dd>
+        {main.device.minMemoryMB
+          ? `${main.device.minMemoryMB} MB`
+          : "not measured"}
+      </dd>
+      <dt>Device reports</dt>
+      <dd>none yet</dd>
+    </dl>
+  </section>
+
+  <AdSlot zone="inline" id={`model-${slug}-inline-2`} class="mt-10" />
+
+  <section class="sec" aria-labelledby="lic-h">
+    <h2 id="lic-h">Licence</h2>
+    <p>
+      Model: <a href={main.license.url}>{main.license.id}</a>.
+      {main.license.commercialUse === true
+        ? "Commercial use is allowed."
+        : "Commercial use depends on the voice; see the licence table."}
+      {main.license.restrictions ? ` ${main.license.restrictions}` : ""}
+    </p>
+    {lic && !lic.humanChecked && (
+      <p class="note">
+        Read from the source by our audit script on {licenses.generated}; not
+        yet reviewed by a person. Not legal advice.
+      </p>
+    )}
+    {attributions.length > 0 && (
+      <>
+        <h3 style="margin-top:16px;font-weight:600">Attribution text</h3>
+        <pre class="codeblock">{attributions.join("\n")}</pre>
+        <div style="margin-top:8px">
+          <CopyButton
+            client:visible
+            text={attributions.join("\n")}
+            label="Copy attribution"
+          />
+        </div>
+      </>
+    )}
+    <p class="inline-link-row">
+      <a href="/licenses/">All licences →</a>
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="status-h">
+    <h2 id="status-h">Status</h2>
+    <dl class="kv">
+      <dt>Upstream</dt>
+      <dd>{main.upstreamStatus}</dd>
+      <dt>Version</dt>
+      <dd>{main.version}</dd>
+      <dt>Pinned revision</dt>
+      <dd>{main.source.revision ?? hf.revision}</dd>
+      <dt>Checked</dt>
+      <dd>{speed.environment.measured}</dd>
+    </dl>
+  </section>
+
+  <section class="sec" aria-labelledby="run-h">
+    <h2 id="run-h">Run it yourself</h2>
+    <p>
+      The files are the author's, pinned to the revision above. Download exactly
+      what this page uses:
+    </p>
+    <pre class="codeblock" style="margin-top:10px">{dl}</pre>
+    <div style="margin-top:8px">
+      <CopyButton client:visible text={dl} label="Copy command" />
+    </div>
+    <p class="inline-link-row">
+      <a href={main.source.homepage}>Upstream project</a>
+      <a href={gitDir}>Our adapter source (GPL-3.0)</a>
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="rel-h">
+    <h2 id="rel-h">Related models</h2>
+    <div class="card-grid">
+      {related.map((s) => {
+        const m = shown.find((x) => x.pageSlug === s)!;
+        return (
+          <a class="card" href={`/models/${s}/`}>
+            <span class="card__title">{m.name}</span>
+            <p class="card__text">{counts.perSlug[s]} voices</p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</ToolLayout>

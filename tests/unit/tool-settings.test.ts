@@ -121,8 +121,9 @@ describe("settings", () => {
 });
 
 describe("catalog", () => {
-  it("shows no hidden registry models, and the fake model has settings and voices", () => {
-    expect(catalogFromRegistry()).toEqual([]);
+  it("shows only non-hidden registry models, and the fake model has settings and voices", () => {
+    expect(catalogFromRegistry().length).toBeGreaterThan(0);
+    expect(catalogFromRegistry().map((m) => m.id)).not.toContain("pocket-tts");
     const f = fakeModel();
     expect(f.fake).toBe(true);
     expect(f.voices.length).toBeGreaterThan(1);

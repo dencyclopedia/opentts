@@ -1,0 +1,100 @@
+---
+// Tricky-text grid (docs/SITE-PLAN.md §1.3): rows are inputs, columns are models. Each cell plays the
+// clip; a warning marker shows where the speech recogniser heard something different.
+import { accuracy, mediaUrl, shown, trickyLines } from "../content/data";
+
+const models = shown.filter((m) =>
+  accuracy.lines.some((l) => l.model === m.id),
+);
+const cell = (model: string, line: string) =>
+  accuracy.lines.find((l) => l.model === model && l.line === line);
+---
+
+<div class="datatable" data-tricky>
+  <div class="datatable__scroll" style="max-height:none">
+    <table>
+      <caption class="sr-only">
+        Tricky text read by each model; the warning marks a line the speech
+        recogniser heard differently
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Text</th>
+          {models.map((m) => (
+            <th scope="col">{m.name}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {trickyLines.lines.map((l) => (
+          <tr>
+            <th scope="row">
+              <span class="note" style="display:block;margin:0">
+                {l.category}
+              </span>
+              {l.text}
+            </th>
+            {models.map((m) => {
+              const c = cell(m.id, l.id);
+              return (
+                <td>
+                  {c ? (
+                    <>
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-src={mediaUrl(c.file)}
+                        aria-pressed="false"
+                        aria-label={`Play ${m.name}: ${l.text}`}
+                      >
+                        ▶
+                      </button>
+                      {c.flag && (
+                        <span
+                          title={`Heard: ${c.heard}`}
+                          class="note"
+                          style="color:var(--warn)"
+                        >
+                          <span aria-hidden="true">⚠</span> heard: “{c.heard}”
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    "–"
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-tricky]");
+  if (root) {
+    let audio: HTMLAudioElement | null = null;
+    let btn: HTMLButtonElement | null = null;
+    const stop = () => {
+      audio?.pause();
+      btn?.setAttribute("aria-pressed", "false");
+      if (btn) btn.textContent = "▶";
+    };
+    root.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-src]",
+      );
+      if (!b) return;
+      if (btn === b && audio && !audio.paused) return stop();
+      stop();
+      audio = new Audio(b.dataset.src);
+      btn = b;
+      b.setAttribute("aria-pressed", "true");
+      b.textContent = "❚❚";
+      audio.addEventListener("ended", stop);
+      void audio.play();
+    });
+  }
+</script>

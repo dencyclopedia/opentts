@@ -1,0 +1,52 @@
+---
+// The tool page in one language: home (en) and /de/ /es/ /pt/ /fr/.
+import ToolLayout from "../../layouts/Tool.astro";
+import Tool from "../../islands/tool/Tool";
+import HousePanel from "../ads/HousePanel.astro";
+import HomeBody from "./HomeBody.astro";
+import { catalogFromRegistry } from "../../tool/catalog";
+import { STRINGS } from "../../i18n";
+import { PAGES } from "../../content/seo";
+import { SITE_NAME } from "../../site.config";
+import type { Locale } from "../../site.config";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = STRINGS[locale];
+const models = catalogFromRegistry();
+const title = locale === "en" ? PAGES.home.title : `${t.title} · ${SITE_NAME}`;
+const description = locale === "en" ? PAGES.home.description : t.description;
+---
+
+<ToolLayout title={title} description={description} lang={locale}>
+  <Fragment slot="tool">
+    <header class="page-head">
+      <h1>{t.h1}</h1>
+      <p class="page-head__sub">{t.sub}</p>
+    </header>
+    <p class="note" style="margin-bottom:12px">
+      {t.privacyLine}
+    </p>
+    <Tool client:only="react" models={models} language={locale}>
+      <p slot="fallback" class="noscript-note">
+        {t.toolLabel}…
+      </p>
+    </Tool>
+    <noscript>
+      <p class="noscript-note">{t.toolLabel}: JavaScript is required.</p>
+    </noscript>
+    {t.draftNote && (
+      <p class="note tag-draft" lang={locale}>
+        {t.draftNote}
+      </p>
+    )}
+  </Fragment>
+  <Fragment slot="rail">
+    <HousePanel title={t.railTitle}>
+      <p>{t.railText}</p>
+    </HousePanel>
+  </Fragment>
+  <HomeBody locale={locale} />
+</ToolLayout>

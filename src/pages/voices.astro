@@ -1,0 +1,58 @@
+---
+import Page from "../layouts/Page.astro";
+import HousePanel from "../components/ads/HousePanel.astro";
+import VoiceTable from "../components/VoiceTable.astro";
+import Galaxy, { type GalaxyPoint } from "../islands/voices/Galaxy";
+import { PAGES } from "../content/seo";
+import { allVoices, counts } from "../content/data";
+
+const points: GalaxyPoint[] = allVoices().flatMap(({ model, voice }) =>
+  voice.measured
+    ? [
+        {
+          id: `v-${model.id}-${voice.id}`,
+          family: model.family,
+          modelId: model.id,
+          voiceId: voice.id,
+          label: `${voice.name} (${model.name})`,
+          pitch: voice.measured.medianPitchHz,
+          wpm: voice.measured.wordsPerMinute,
+        },
+      ]
+    : [],
+);
+const meta = PAGES.voices;
+---
+
+<Page title={meta.title} description={meta.description}>
+  <Fragment slot="rail">
+    <HousePanel
+      title="Voices by model"
+      href="/arena/"
+      cta="Compare in the arena"
+    >
+      <p>
+        {counts.n_voices} voices from {counts.n_models} models.
+      </p>
+    </HousePanel>
+  </Fragment>
+  <header class="page-head">
+    <h1>{meta.h1}</h1>
+    <p class="page-head__sub">
+      {counts.n_voices} voices in {counts.n_languages} languages. Pitch and
+      speaking rate are measured from our own sample of each voice, not copied
+      from the model card.
+    </p>
+  </header>
+  <section class="sec" aria-label="Voice map">
+    <Galaxy client:visible points={points} />
+  </section>
+  <section class="sec" aria-label="All voices">
+    <VoiceTable adId="voices-table-1" />
+    <p class="note">
+      Gender is as published by the voice's author. Voices that share a name
+      with a commercial voice are shown with their model, and are not that
+      voice.
+    </p>
+  </section>
+</Page>

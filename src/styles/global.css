@@ -3,6 +3,7 @@
 @import "./tokens.css";
 @import "./components.css";
 @import "./tool.css";
+@import "./pages.css";
 
 /* Map tokens to Tailwind utilities (bg-bg, text-muted, border-line, font-display ...). */
 @theme inline {

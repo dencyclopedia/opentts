@@ -8,6 +8,8 @@ import { INGEST_SAMPLES } from "./ingest-samples";
 
 interface Env extends ApiEnv {
   MODELS: R2Bucket;
+  /** The static site (dist/). */
+  ASSETS: { fetch(req: Request): Promise<Response> };
 }
 
 const json = (body: unknown, status = 200) =>
@@ -85,6 +87,9 @@ async function serveModel(
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    // /models/<slug>/ are pages of the site; R2 keys never end with a slash.
+    if (url.pathname.startsWith("/models/") && url.pathname.endsWith("/"))
+      return env.ASSETS.fetch(req);
     if (
       url.pathname.startsWith("/models/") &&
       (req.method === "GET" || req.method === "HEAD")

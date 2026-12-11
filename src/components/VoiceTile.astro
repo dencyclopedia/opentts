@@ -1,0 +1,62 @@
+---
+// One voice: name, language and accent, pre-rendered clip, licence and measured stats.
+// `id` makes the tile a link target (/models/kokoro/#af_heart).
+import AudioPlayer from "./AudioPlayer.astro";
+import Badge from "./Badge.astro";
+import {
+  languageLabel,
+  sampleOf,
+  testedLanguagesOf,
+  type Model,
+  type Voice,
+} from "../content/data";
+
+interface Props {
+  model: Model;
+  voice: Voice;
+  /** Anchor id (model pages only). */
+  anchor?: boolean;
+  /** Show the model name as a prefix, e.g. on /voices/. */
+  showModel?: boolean;
+}
+const { model, voice, anchor = false, showModel = false } = Astro.props;
+const sample = sampleOf(model.id, voice.id);
+const langs = testedLanguagesOf(model.id, voice.id).map(languageLabel);
+const meta = [
+  langs.length > 3 ? `${langs.length} languages` : langs.join(", "),
+  voice.accent,
+  voice.gender !== "neutral" ? (voice.genderAsPublished ?? voice.gender) : null,
+].filter(Boolean);
+---
+
+<article class="tile" id={anchor ? voice.id : undefined}>
+  <h3 class="tile__name">
+    {showModel ? `${voice.name} (${model.name})` : voice.name}
+  </h3>
+  <p class="tile__meta">{meta.join(" · ")}</p>
+  {sample ? (
+    <AudioPlayer
+      src={sample.src}
+      title={`${model.name}, ${voice.name}`}
+      peaks={sample.peaks}
+      duration={sample.seconds}
+    />
+  ) : (
+    <p class="note">No pre-rendered clip.</p>
+  )}
+  <div class="tile__stats">
+    {voice.measured?.medianPitchHz != null && (
+      <span>{voice.measured.medianPitchHz} Hz</span>
+    )}
+    {voice.measured?.wordsPerMinute != null && (
+      <span>{voice.measured.wordsPerMinute} wpm</span>
+    )}
+    {voice.grade && <span>grade {voice.grade} (author's)</span>}
+  </div>
+  <div class="page-head__badges">
+    <Badge tone={voice.license.commercialUse ? "good" : "warn"}>
+      {voice.license.commercialUse ? "Commercial use OK" : "Non-commercial"}
+    </Badge>
+    <Badge>{voice.license.id}</Badge>
+  </div>
+</article>

@@ -59,9 +59,12 @@ export async function startModelServer(): Promise<ModelServer> {
 
 /** Send every /models/ request to the local file server. */
 export async function routeModels(page: Page, port: number): Promise<void> {
-  await page.route("**/models/**", (route) =>
-    route.continue({
-      url: `http://127.0.0.1:${port}/${localFile(new URL(route.request().url()).pathname)}`,
-    }),
-  );
+  await page.route("**/models/**", (route) => {
+    const path = new URL(route.request().url()).pathname;
+    // /models/<slug>/ is a page of the site, not a file.
+    if (path.endsWith("/")) return route.fallback();
+    return route.continue({
+      url: `http://127.0.0.1:${port}/${localFile(path)}`,
+    });
+  });
 }

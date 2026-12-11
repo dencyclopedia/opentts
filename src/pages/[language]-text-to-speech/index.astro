@@ -1,0 +1,143 @@
+---
+// The five English language pages (docs/SITE-PLAN.md §3.5). A page is built only when a shipped
+// voice has a clip in that language that passed the audio self-check.
+import ToolLayout from "../../layouts/Tool.astro";
+import Tool from "../../islands/tool/Tool";
+import AdSlot from "../../components/ads/AdSlot.astro";
+import HousePanel from "../../components/ads/HousePanel.astro";
+import AudioPlayer from "../../components/AudioPlayer.astro";
+import { catalogFromRegistry } from "../../tool/catalog";
+import { languageMeta } from "../../content/seo";
+import { LANGUAGE_PAGES } from "../../content/nav";
+import {
+  counts,
+  languageLabel,
+  samplesManifest,
+  sentences,
+  voicesForLanguage,
+  mediaUrl,
+  sampleOf,
+} from "../../content/data";
+
+export function getStaticPaths() {
+  return LANGUAGE_PAGES.map((l) => ({
+    params: { language: l.href.split("/")[1]!.replace("-text-to-speech", "") },
+    props: { code: l.code },
+  }));
+}
+const { code } = Astro.props as { code: string };
+const meta = languageMeta(code);
+const L = languageLabel(code);
+const voices = voicesForLanguage(code);
+const clips = voices.flatMap(({ model, voice }) => {
+  const row = samplesManifest.find(
+    (r) =>
+      r.model === model.id &&
+      r.voice === voice.id &&
+      r.language === code &&
+      r.n === 1,
+  );
+  if (!row) return [];
+  const s = sampleOf(model.id, voice.id, 1);
+  return [{ model, voice, row, peaks: s?.peaks ?? [] }];
+});
+const accents = [
+  ...new Set(voices.map(({ voice }) => voice.accent).filter(Boolean)),
+] as string[];
+const sample = (sentences.languages as Record<string, string[]>)[code]?.[0];
+const localized: Record<string, string> = { es: "/es/", fr: "/fr/" };
+const byModel = [...new Set(voices.map((v) => v.model.name))];
+---
+
+<ToolLayout title={meta.title} description={meta.description}>
+  <Fragment slot="tool">
+    <header class="page-head">
+      <h1>{meta.h1}</h1>
+      <p class="page-head__sub">
+        Free {L} text to speech that runs in your browser. {voices.length}{" "}
+        voices from {byModel.length} {byModel.length === 1 ? "model" : "models"}{" "}
+        have a {L} clip that passed our audio check.
+      </p>
+    </header>
+    <Tool client:only="react" models={catalogFromRegistry()} language={code}>
+      <p slot="fallback" class="noscript-note">
+        Text to speech tool…
+      </p>
+    </Tool>
+    <noscript>
+      <p class="noscript-note">
+        The tool needs JavaScript; the voice list below does not.
+      </p>
+    </noscript>
+  </Fragment>
+  <Fragment slot="rail">
+    <HousePanel title={`${L} voices`}>
+      <p>
+        {counts.perLanguage[code] ?? 0} voices tested in {L}.
+      </p>
+    </HousePanel>
+  </Fragment>
+
+  <section class="sec" aria-labelledby="best-h">
+    <h2 id="best-h">{L} voices you can hear now</h2>
+    <p>
+      Not ranked yet: we have measured speed and English accuracy, but no {L}{" "}
+      accuracy and no listener ratings. Each clip below says the same sentence
+      {sample ? `: “${sample}”` : ""}.
+    </p>
+    <div class="tile-grid" style="margin-top:16px">
+      {clips.map(({ model, voice, row, peaks }) => (
+        <article class="tile">
+          <h3 class="tile__name">
+            {voice.name} ({model.name})
+          </h3>
+          <p class="tile__meta">
+            {voice.accent ?? L} ·{" "}
+            {voice.license.commercialUse
+              ? "commercial use OK"
+              : "non-commercial"}
+          </p>
+          <AudioPlayer
+            src={mediaUrl(row.file)}
+            title={`${model.name}, ${voice.name}, ${L}`}
+            peaks={peaks}
+            duration={row.seconds}
+          />
+        </article>
+      ))}
+    </div>
+    <p class="note">
+      No person who speaks {L} has listened to these yet: a clip that passes the
+      audio check is not proof that it sounds right.
+    </p>
+  </section>
+
+  <AdSlot zone="inline" id={`lang-${code}-inline-1`} class="mt-10" />
+
+  <section class="sec" aria-labelledby="dialect-h">
+    <h2 id="dialect-h">Accents and dialects</h2>
+    {accents.length ? (
+      <div class="chips">
+        {accents.map((a) => (
+          <span>{a}</span>
+        ))}
+      </div>
+    ) : (
+      <p>The voices do not publish an accent.</p>
+    )}
+  </section>
+
+  <section class="sec" aria-labelledby="more-h">
+    <h2 id="more-h">More</h2>
+    <div class="inline-link-row">
+      {localized[code] && (
+        <a href={localized[code]}>
+          Prefer {L}? Use the {L} version of the tool →
+        </a>
+      )}
+      <a href="/pronunciation/">Pronunciation tool →</a>
+      <a href="/voices/">All voices →</a>
+      <a href="/arena/">Arena →</a>
+    </div>
+  </section>
+</ToolLayout>

@@ -1,4 +1,5 @@
 ---
+import AdSlot from "./ads/AdSlot.astro";
 // Server-rendered <table> (all rows in the HTML) with a sticky header and, on small screens,
 // a card view. Optional client-side enhancement: click a column header to sort, type to filter.
 export interface Column {
@@ -15,6 +16,8 @@ interface Props {
   filterable?: boolean;
   /** Visible row filter label. */
   filterLabel?: string;
+  /** Insert a Z-TABLE ad zone after row 30 (mobile only; docs/ADS.md §2). */
+  adId?: string;
 }
 const {
   caption,
@@ -22,6 +25,7 @@ const {
   rows,
   filterable = false,
   filterLabel = "Filter rows",
+  adId,
 } = Astro.props;
 const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
@@ -61,30 +65,39 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
         </tr>
       </thead>
       <tbody>
-        {rows.map((r) => (
-          <tr>
-            {columns.map((c, i) =>
-              i === 0 ? (
-                <th
-                  scope="row"
-                  data-label={c.label}
-                  data-key={c.key}
-                  data-value={String(r[c.key] ?? "")}
-                >
-                  {r[c.key]}
-                </th>
-              ) : (
-                <td
-                  data-label={c.label}
-                  data-key={c.key}
-                  data-value={String(r[c.key] ?? "")}
-                  class:list={[{ "is-num": c.numeric }]}
-                >
-                  {r[c.key]}
+        {rows.map((r, ri) => (
+          <>
+            <tr>
+              {columns.map((c, i) =>
+                i === 0 ? (
+                  <th
+                    scope="row"
+                    data-label={c.label}
+                    data-key={c.key}
+                    data-value={String(r[c.key] ?? "")}
+                  >
+                    {r[c.key]}
+                  </th>
+                ) : (
+                  <td
+                    data-label={c.label}
+                    data-key={c.key}
+                    data-value={String(r[c.key] ?? "")}
+                    class:list={[{ "is-num": c.numeric }]}
+                  >
+                    {r[c.key]}
+                  </td>
+                ),
+              )}
+            </tr>
+            {adId && ri === 29 && (
+              <tr class="datatable__ad" data-ad-row>
+                <td colspan={columns.length}>
+                  <AdSlot zone="table" id={adId} />
                 </td>
-              ),
+              </tr>
             )}
-          </tr>
+          </>
         ))}
       </tbody>
     </table>
@@ -104,7 +117,9 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
         const tbody = root.querySelector("tbody")!;
         const empty = root.querySelector<HTMLElement>(".datatable__empty")!;
         const rows = () => [
-          ...tbody.querySelectorAll<HTMLTableRowElement>("tr"),
+          ...tbody.querySelectorAll<HTMLTableRowElement>(
+            "tr:not([data-ad-row])",
+          ),
         ];
 
         root
@@ -132,6 +147,8 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
               );
               if (dir === "descending") sorted.reverse();
               sorted.forEach((r) => tbody.appendChild(r));
+              const ad = tbody.querySelector("[data-ad-row]");
+              if (ad) tbody.insertBefore(ad, sorted[30] ?? null);
             });
           });
 

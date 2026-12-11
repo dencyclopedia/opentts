@@ -1,4 +1,6 @@
 // Navigation data shared by the header and footer (docs/DESIGN.md §9, SITE-PLAN.md §2).
+import { counts } from "./data";
+
 export interface NavLink {
   href: string;
   label: string;
@@ -21,13 +23,16 @@ export const TOOLS: NavLink[] = [
   { href: "/voice-over-generator/", label: "Voice-over generator" },
 ];
 
-export const LANGUAGES: NavLink[] = [
-  { href: "/spanish-text-to-speech/", label: "Spanish" },
-  { href: "/japanese-text-to-speech/", label: "Japanese" },
-  { href: "/chinese-text-to-speech/", label: "Chinese" },
-  { href: "/french-text-to-speech/", label: "French" },
-  { href: "/hindi-text-to-speech/", label: "Hindi" },
-];
+/** The five English language pages. A page is only built when a shipped voice speaks the language. */
+export const LANGUAGE_PAGES: (NavLink & { code: string })[] = [
+  { code: "es", href: "/spanish-text-to-speech/", label: "Spanish" },
+  { code: "ja", href: "/japanese-text-to-speech/", label: "Japanese" },
+  { code: "zh", href: "/chinese-text-to-speech/", label: "Chinese" },
+  { code: "fr", href: "/french-text-to-speech/", label: "French" },
+  { code: "hi", href: "/hindi-text-to-speech/", label: "Hindi" },
+].filter((l) => (counts.perLanguage[l.code] ?? 0) > 0);
+
+export const LANGUAGES: NavLink[] = LANGUAGE_PAGES;
 
 /** Localized tool pages (language switcher links only to these). */
 export const LOCALE_LINKS: (NavLink & { lang: string })[] = [

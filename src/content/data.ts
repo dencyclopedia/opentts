@@ -1,0 +1,207 @@
+// Build-time loaders over registry/ and data/ (docs/SEO.md §3: numbers come from here, never typed in).
+import speed from "../../data/speed/results.json";
+import accuracy from "../../data/accuracy/results.json";
+import tricky from "../../data/tricky/clips.json";
+import trickyLines from "../../data/tricky/lines.json";
+import measurements from "../../data/voices/measurements.json";
+import licenses from "../../data/licenses/table.json";
+import samplesManifest from "../../data/samples/manifest.json";
+import sentences from "../../data/samples/sentences.json";
+import devices from "../../data/devices/latest.json";
+import votes from "../../data/votes/latest.json";
+import {
+  baseLanguage,
+  computeCounts,
+  registry,
+  visibleModels,
+  visibleVoices,
+  type Model,
+  type Voice,
+} from "../core/registry";
+
+export {
+  speed,
+  accuracy,
+  tricky,
+  trickyLines,
+  measurements,
+  licenses,
+  samplesManifest,
+  sentences,
+  devices,
+  votes,
+};
+export { computeCounts, visibleModels, visibleVoices, baseLanguage, registry };
+export type { Model, Voice };
+
+/** Where pre-rendered clips are served from (same origin, see worker/index.ts). */
+export const mediaUrl = (path: string): string => `/models/${path}`;
+
+/**
+ * Languages count only where a pre-rendered clip exists and passed the audio self-check: the
+ * registry also holds languages an author claims but we have not run (Supertonic's 31).
+ */
+const testedByVoice = new Map<string, Set<string>>();
+for (const r of samplesManifest)
+  if (r.selfcheck) {
+    const k = `${r.model}/${r.voice}`;
+    if (!testedByVoice.has(k)) testedByVoice.set(k, new Set());
+    testedByVoice.get(k)!.add(r.language);
+  }
+/** Languages in which this voice has a clip that passed the self-check. */
+export const testedLanguagesOf = (
+  modelId: string,
+  voiceId: string,
+): string[] => [...(testedByVoice.get(`${modelId}/${voiceId}`) ?? [])];
+
+function tested() {
+  const base = computeCounts();
+  const perLanguage: Record<string, number> = {};
+  for (const [k, langs] of testedByVoice) {
+    const modelId = k.split("/")[0]!;
+    if (!base.perModel[modelId] && base.perModel[modelId] !== 0) continue;
+    if (!shownIds.has(modelId)) continue;
+    for (const l of langs) perLanguage[l] = (perLanguage[l] ?? 0) + 1;
+  }
+  return { ...base, n_languages: Object.keys(perLanguage).length, perLanguage };
+}
+const shownIds = new Set(visibleModels().map((m) => m.id));
+export const counts = tested();
+
+const NAMES: Record<string, string> = {
+  en: "English",
+  es: "Spanish",
+  fr: "French",
+  de: "German",
+  pt: "Portuguese",
+  it: "Italian",
+  hi: "Hindi",
+  ja: "Japanese",
+  zh: "Chinese",
+  ko: "Korean",
+  ar: "Arabic",
+  ru: "Russian",
+  nl: "Dutch",
+  pl: "Polish",
+  tr: "Turkish",
+  uk: "Ukrainian",
+  vi: "Vietnamese",
+  id: "Indonesian",
+  sv: "Swedish",
+  da: "Danish",
+  fi: "Finnish",
+  cs: "Czech",
+  el: "Greek",
+  hu: "Hungarian",
+  ro: "Romanian",
+  bg: "Bulgarian",
+  hr: "Croatian",
+  sk: "Slovak",
+  sl: "Slovenian",
+  lt: "Lithuanian",
+  lv: "Latvian",
+  et: "Estonian",
+};
+export const languageLabel = (code: string): string =>
+  NAMES[baseLanguage(code)] ?? code;
+
+export const mb = (bytes: number): string =>
+  bytes >= 1e9
+    ? `${(bytes / 1e9).toFixed(1)} GB`
+    : `${Math.round(bytes / 1e6)} MB`;
+
+export function modelBytes(m: Model): { min: number; max: number } {
+  const w = m.weights.filter(
+    (x) => x.variant !== "voice" && x.variant !== "config",
+  );
+  const sizes = w.map((x) => x.bytes);
+  return sizes.length
+    ? { min: Math.min(...sizes), max: Math.max(...sizes) }
+    : { min: 0, max: 0 };
+}
+
+export const shown = visibleModels();
+export const modelsOfSlug = (slug: string): Model[] =>
+  shown.filter((m) => m.pageSlug === slug);
+
+export function peaksFor(
+  modelId: string,
+): Record<string, Record<string, number[]>> {
+  const files = import.meta.glob("../../data/samples/peaks/*.json", {
+    eager: true,
+    import: "default",
+  }) as Record<string, Record<string, Record<string, number[]>>>;
+  return files[`../../data/samples/peaks/${modelId}.json`] ?? {};
+}
+
+type SpeedRow = (typeof speed.results)[number];
+export const speedOf = (modelId: string): SpeedRow | undefined =>
+  speed.results.find((r) => r.model === modelId);
+
+export const trickyFor = (modelId: string) =>
+  tricky.filter((c) => c.model === modelId);
+
+export function allVoices(): { model: Model; voice: Voice }[] {
+  return shown.flatMap((model) =>
+    visibleVoices(model).map((voice) => ({ model, voice })),
+  );
+}
+
+export function voicesForLanguage(lang: string) {
+  return allVoices().filter(({ model, voice }) =>
+    testedLanguagesOf(model.id, voice.id).includes(lang),
+  );
+}
+
+export const CATEGORY_ORDER = [
+  "numbers",
+  "dates",
+  "names",
+  "abbreviations",
+  "long sentences",
+];
+
+type SampleRow = (typeof samplesManifest)[number];
+const sampleIndex = new Map<string, SampleRow>();
+for (const s of samplesManifest)
+  sampleIndex.set(`${s.model}/${s.voice}/${s.n}`, s);
+
+/** The pre-rendered clip of a voice (sentence 1 unless given) with its waveform peaks. */
+export function sampleOf(modelId: string, voiceId: string, n = 1) {
+  const row = sampleIndex.get(`${modelId}/${voiceId}/${n}`);
+  if (!row) return null;
+  const peaks = (peaksFor(modelId)[voiceId]?.[String(n)] ?? []).map(
+    (p) => p / 100,
+  );
+  return {
+    src: mediaUrl(row.file),
+    seconds: row.seconds,
+    peaks,
+    text: row.text,
+  };
+}
+
+/** Up to `n` voices, taking turns across models so one model does not fill the strip. */
+export function featuredVoices(n: number, lang?: string) {
+  const pools = shown
+    .map((model) => ({
+      model,
+      voices: visibleVoices(model).filter(
+        (v) =>
+          sampleOf(model.id, v.id) &&
+          (!lang || testedLanguagesOf(model.id, v.id).includes(lang)),
+      ),
+    }))
+    .filter((p) => p.voices.length);
+  const out: { model: Model; voice: Voice }[] = [];
+  for (let i = 0; out.length < n && pools.some((p) => i < p.voices.length); i++)
+    for (const p of pools)
+      if (out.length < n && i < p.voices.length)
+        out.push({ model: p.model, voice: p.voices[i]! });
+  return out;
+}
+
+/** Languages that have shipped voices, most voices first. */
+export const languagesWithVoices = Object.entries(counts.perLanguage)
+  .sort((a, b) => b[1] - a[1])
+  .map(([code, voices]) => ({ code, label: languageLabel(code), voices }));

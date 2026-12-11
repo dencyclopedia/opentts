@@ -829,6 +829,9 @@ main:focus {
   min-height: 722px;
   margin: 0;
 }
+.tool-fallback .voice-field {
+  margin-bottom: 16px;
+}
 @media (max-width: 767px) {
   .tool-fallback {
     min-height: 859px;

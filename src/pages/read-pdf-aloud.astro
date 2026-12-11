@@ -1,4 +1,5 @@
 ---
+import ToolFallback from "../components/ToolFallback.astro";
 import TaskPage from "../components/TaskPage.astro";
 import PdfLoader from "../islands/tasks/PdfLoader";
 import Tool from "../islands/tool/Tool";
@@ -34,9 +35,7 @@ const faq = [
   <Fragment slot="tool">
     <PdfLoader client:load />
     <Tool client:only="react" models={catalogFromRegistry()} language="en">
-      <p slot="fallback" class="noscript-note tool-fallback">
-        Text to speech tool…
-      </p>
+      <ToolFallback slot="fallback" label="Text to speech tool" />
     </Tool>
   </Fragment>
 </TaskPage>

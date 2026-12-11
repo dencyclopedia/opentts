@@ -1,6 +1,7 @@
 ---
 // The five English language pages (docs/SITE-PLAN.md §3.5). A page is built only when a shipped
 // voice has a clip in that language that passed the audio self-check.
+import ToolFallback from "../../components/ToolFallback.astro";
 import ToolLayout from "../../layouts/Tool.astro";
 import Tool from "../../islands/tool/Tool";
 import AdSlot from "../../components/ads/AdSlot.astro";
@@ -60,9 +61,7 @@ const byModel = [...new Set(voices.map((v) => v.model.name))];
       </p>
     </header>
     <Tool client:only="react" models={catalogFromRegistry()} language={code}>
-      <p slot="fallback" class="noscript-note tool-fallback">
-        Text to speech tool…
-      </p>
+      <ToolFallback slot="fallback" label="Text to speech tool" />
     </Tool>
     <noscript>
       <p class="noscript-note">

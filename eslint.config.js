@@ -9,6 +9,8 @@ export default [
     ignores: [
       "dist/",
       "dist-ads/",
+      ".lighthouseci/",
+      "lighthouserc.cjs",
       "vendor/",
       ".astro/",
       "node_modules/",

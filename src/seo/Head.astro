@@ -6,6 +6,8 @@ import { SITE_NAME, SITE_URL } from "../site.config";
 import { graph, type Faq } from "./jsonld";
 import { hreflangPaths, routeFor } from "./routes";
 import { beaconAttrs } from "./analytics";
+import posterDark from "../visual/poster/voice-field-dark.webp";
+import posterLight from "../visual/poster/voice-field-light.webp";
 
 interface Props {
   title: string;
@@ -22,6 +24,8 @@ const ogImage = route ? `${SITE_URL}/og/${route.slug}.png` : "";
 const beacon = noindex
   ? null
   : beaconAttrs(import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN);
+// The tool pages paint the Voice Field poster as their largest element; fetch it with the HTML.
+const hasPoster = route && ["home", "model", "language"].includes(route.kind);
 const OG_LOCALE: Record<string, string> = {
   en: "en_US",
   de: "de_DE",
@@ -48,6 +52,14 @@ const OG_LOCALE: Record<string, string> = {
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
+{
+  hasPoster && (
+    <>
+      <link rel="preload" as="image" href={posterDark.src} type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high" />
+      <link rel="preload" as="image" href={posterLight.src} type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high" />
+    </>
+  )
+}
 {noindex && <meta name="robots" content="noindex" />}
 {route && (
   <>

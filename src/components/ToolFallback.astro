@@ -1,0 +1,39 @@
+---
+// Server-rendered stand-in for the client-only tool island: it reserves the island's height and
+// paints the same Voice Field poster in the same place, so the largest element of the page is in the
+// HTML and not behind the island's JavaScript (LCP budget, docs/SEO.md §7). The island replaces it.
+import posterDark from "../visual/poster/voice-field-dark.webp";
+import posterLight from "../visual/poster/voice-field-light.webp";
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="tool-fallback">
+  <div
+    class="voice-field"
+    data-preset="compact"
+    data-renderer="poster"
+    aria-hidden="true"
+  >
+    <img
+      class="voice-field__poster voice-field__poster--dark"
+      src={posterDark.src}
+      alt=""
+      width="640"
+      height="320"
+      fetchpriority="high"
+    />
+    <img
+      class="voice-field__poster voice-field__poster--light"
+      src={posterLight.src}
+      alt=""
+      width="640"
+      height="320"
+      fetchpriority="high"
+    />
+  </div>
+  <p class="noscript-note">{label}…</p>
+</div>

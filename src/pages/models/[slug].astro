@@ -1,5 +1,6 @@
 ---
 // One template for every model page (docs/SITE-PLAN.md §3.3, docs/DESIGN.md §8.3).
+import ToolFallback from "../../components/ToolFallback.astro";
 import ToolLayout from "../../layouts/Tool.astro";
 import Tool from "../../islands/tool/Tool";
 import AdSlot from "../../components/ads/AdSlot.astro";
@@ -127,9 +128,7 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
       presetModelId={main.id}
       language="en"
     >
-      <p slot="fallback" class="noscript-note tool-fallback">
-        Text to speech tool…
-      </p>
+      <ToolFallback slot="fallback" label="Text to speech tool" />
     </Tool>
     <noscript>
       <p class="noscript-note">

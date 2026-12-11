@@ -1,5 +1,6 @@
 ---
 // The tool page in one language: home (en) and /de/ /es/ /pt/ /fr/.
+import ToolFallback from "../ToolFallback.astro";
 import ToolLayout from "../../layouts/Tool.astro";
 import Tool from "../../islands/tool/Tool";
 import HousePanel from "../ads/HousePanel.astro";
@@ -36,9 +37,7 @@ const description = locale === "en" ? PAGES.home.description : t.description;
       {t.privacyLine}
     </p>
     <Tool client:only="react" models={models} language={locale}>
-      <p slot="fallback" class="noscript-note tool-fallback">
-        {t.toolLabel}…
-      </p>
+      <ToolFallback slot="fallback" label={t.toolLabel} />
     </Tool>
     <noscript>
       <p class="noscript-note">{t.toolLabel}: JavaScript is required.</p>

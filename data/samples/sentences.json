@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "note": "Three shared sentences per language for voice previews. Written for this site (CC0). Each is one or two sentences, 8 to 15 seconds spoken, with a number, a question or a name so voices differ audibly.",
+  "languages": {
+    "en": [
+      "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+      "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
+      "Have you ever wondered why the sea is salty, while the rivers that feed it are not?"
+    ],
+    "de": [
+      "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+      "Bitte ruf mich morgen um halb sechs zurück, denn das Treffen wurde auf Donnerstag verschoben.",
+      "Hast du dich schon einmal gefragt, warum das Meer salzig ist, die Flüsse aber nicht?"
+    ],
+    "es": [
+      "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+      "Por favor, llámame mañana a las cinco y media, porque la reunión pasó del martes al jueves.",
+      "¿Alguna vez te has preguntado por qué el mar es salado, mientras que los ríos no lo son?"
+    ],
+    "fr": [
+      "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+      "Rappelle-moi demain à cinq heures et demie, car la réunion est passée de mardi à jeudi.",
+      "T'es-tu déjà demandé pourquoi la mer est salée, alors que les rivières ne le sont pas ?"
+    ],
+    "it": [
+      "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+      "Per favore, richiamami domani alle cinque e mezza, perché la riunione è passata da martedì a giovedì.",
+      "Ti sei mai chiesto perché il mare è salato, mentre i fiumi che lo alimentano non lo sono?"
+    ],
+    "pt": [
+      "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+      "Por favor, ligue de volta amanhã às cinco e meia, porque a reunião passou de terça para quinta.",
+      "Você já se perguntou por que o mar é salgado, enquanto os rios que o alimentam não são?"
+    ],
+    "ru": [
+      "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+      "Пожалуйста, перезвони мне завтра в половине шестого, потому что встреча перенесена со вторника на четверг.",
+      "Ты когда-нибудь задумывался, почему море солёное, а реки, которые его питают, нет?"
+    ],
+    "hi": [
+      "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+      "कृपया कल साढ़े पाँच बजे मुझे वापस फ़ोन करना, क्योंकि बैठक मंगलवार से गुरुवार को चली गई है।",
+      "क्या तुमने कभी सोचा है कि समुद्र खारा क्यों है, जबकि उसमें मिलने वाली नदियाँ नहीं?"
+    ]
+  }
+}

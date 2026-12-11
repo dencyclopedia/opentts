@@ -4,6 +4,6 @@ dist/
 .wrangler/
 test-results/
 playwright-report/
-samples/
+/samples/
 .DS_Store
 .models/

@@ -37,3 +37,6 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 
 ## Phonon 31m
 - Weights and voices: Gradium, Apache-2.0, served unmodified at the pinned revisions. Runtime: `phonon-tts` (MIT or Apache-2.0), including its WebAssembly files.
+
+## eSpeak NG
+- Built from https://github.com/espeak-ng/espeak-ng at commit 5790a03d4, GPL-3.0-or-later, with our wrapper (`vendor/espeak/wrapper.c`). Used as the phonemizer for Kokoro, Kitten and Piper, and as a formant speech engine.

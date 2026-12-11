@@ -14,19 +14,27 @@ const json = (body: unknown, status = 200) =>
     headers: { "content-type": "application/json" },
   });
 
-async function ingest(env: Env, key: string): Promise<Response> {
+async function ingest(env: Env, key: string, req: Request): Promise<Response> {
   const f = INGEST.find((x) => x.key === key);
   if (!f) return json({ error: "unknown_key" }, 400);
   const have = await env.MODELS.head(f.key);
   if (have && have.size === f.bytes) return json({ key, status: "exists" });
 
-  const res = await fetch(f.url);
-  if (!res.ok || !res.body)
-    return json({ error: "source_failed", status: res.status }, 502);
+  // Files we build ourselves have no public source: the build uploads them in the request body.
+  let source: ReadableStream | null;
+  if (f.url) {
+    const res = await fetch(f.url);
+    if (!res.ok || !res.body)
+      return json({ error: "source_failed", status: res.status }, 502);
+    source = res.body;
+  } else {
+    source = req.body;
+    if (!source) return json({ error: "body_required" }, 400);
+  }
   // R2 checks the SHA-256 itself and refuses the object when it differs; FixedLengthStream makes
   // the size exact. No second pass over the data is needed.
   const fixed = new FixedLengthStream(f.bytes);
-  const piped = res.body.pipeTo(fixed.writable);
+  const piped = source.pipeTo(fixed.writable);
   const stored = env.MODELS.put(f.key, fixed.readable, {
     httpMetadata: {
       contentType: f.key.endsWith(".wasm")
@@ -85,7 +93,7 @@ export default {
         decodeURIComponent(url.pathname.slice("/models/".length)),
       );
     if (url.pathname === "/api/ingest" && req.method === "POST")
-      return ingest(env, url.searchParams.get("key") ?? "");
+      return ingest(env, url.searchParams.get("key") ?? "", req);
     return json({ error: "not_implemented" }, 501);
   },
 };

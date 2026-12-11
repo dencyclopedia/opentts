@@ -33,3 +33,8 @@ Weights: `KittenML/kitten-tts-2-nano` at `0843ae614780b04e4260c91b601e374c4b8125
 - Listening check; English G2P difference; the other seven languages (need the multilingual eSpeak NG build).
 - Safari, Firefox, phones, low-end CPUs, memory with several languages loaded.
 - WebGPU: not applicable for the shipped ONNX graphs (CPU build; `device.webgpu` is `unsupported`).
+
+
+## Update: multilingual front end (step 10h)
+
+All eight languages now phonemize through our eSpeak NG build and pass the audio self-check in a real browser (`tests/e2e/multilingual.spec.ts`, RTF 0.7 to 1.1 on WASM); their voices are no longer hidden. [Unverified] by native listeners. The Node spike script was removed (the browser e2e replaces it).

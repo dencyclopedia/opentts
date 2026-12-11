@@ -1,10 +1,12 @@
 // Worker entry for Kokoro. Model and runtime files come from our own storage, never a CDN.
+import { loadEspeakPhonemizer } from "../espeak";
 import { serveAdapter, type ServerScope } from "../../core/engine-worker";
 import { KokoroAdapter, type OrtRuntime } from "./adapter";
 
 interface WorkerOptions {
   weightsBase: string;
   runtimeBase: string;
+  espeakBase?: string;
 }
 const opts = JSON.parse(self.name || "{}") as WorkerOptions;
 
@@ -22,7 +24,7 @@ async function loadRuntime(device: "webgpu" | "wasm"): Promise<OrtRuntime> {
 serveAdapter(
   new KokoroAdapter({
     loadRuntime,
-    loadPhonemizer: async () => (await import("phonemizer")).phonemize,
+    loadPhonemizer: () => loadEspeakPhonemizer(opts.espeakBase),
     baseUrl: opts.weightsBase,
     hasWebGPU: () => typeof navigator !== "undefined" && "gpu" in navigator,
   }),

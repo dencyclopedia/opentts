@@ -1,6 +1,7 @@
 // Real browser dependencies for the controller (storage, audio, files). Everything here is
 // guarded so that importing it on the server does not touch browser globals.
 import { createKittenClient } from "../engines/kitten";
+import { createEspeakClient } from "../engines/espeak";
 import { createPhononClient } from "../engines/phonon";
 import { createKokoroClient } from "../engines/kokoro";
 import { createSupertonicClient } from "../engines/supertonic";
@@ -38,6 +39,7 @@ const ENGINE_FACTORIES: Record<string, () => EngineClient> = {
   "kokoro-82m": () => createKokoroClient(),
   "kitten-tts-2-nano": () => createKittenClient(),
   "phonon-31m-en": () => createPhononClient(),
+  "espeak-ng": () => createEspeakClient(),
 };
 
 export function engineFor(model: ToolModel, fake: FakeOptions): EngineClient {

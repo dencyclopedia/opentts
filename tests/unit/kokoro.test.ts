@@ -32,8 +32,9 @@ const ort: OrtLike = { Tensor: T as never };
 describe("text", () => {
   it("maps voices to languages", () => {
     expect(voiceLanguage("af_heart")).toBe("en-us");
-    expect(voiceLanguage("bf_emma")).toBe("en");
-    expect(voiceLanguage("ef_dora")).toBeNull(); // needs the multilingual eSpeak build
+    expect(voiceLanguage("bf_emma")).toBe("en-gb");
+    expect(voiceLanguage("ef_dora")).toBe("es");
+    expect(voiceLanguage("pf_dora")).toBe("pt-br");
     expect(voiceLanguage("jf_alpha")).toBeNull();
     expect(voiceLanguage("zf_xiaobei")).toBeNull();
   });

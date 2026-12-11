@@ -2,6 +2,7 @@
 // size and SHA-256 each must have. Nothing else can be written, so the route is safe to expose.
 export interface IngestFile {
   key: string;
+  /** Public source; empty for files we build, which the build uploads in the request body. */
   url: string;
   bytes: number;
   sha256: string;
@@ -822,5 +823,65 @@ export const INGEST: IngestFile[] = [
     url: "https://cdn.jsdelivr.net/npm/phonon-tts@0.8.5/wasm/phonon_tts_simd_bg.wasm",
     bytes: 5178898,
     sha256: "f5c13967abd4802b4939fcec587273d158a1ee54aeb87e89edbfc0389f0e1a80",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/espeak.wasm",
+    url: "",
+    bytes: 393264,
+    sha256: "e7e320bc6d4c0ed7f8cbd67cc2b0b5b38e6a01621ad1949c8971e7d506cc1252",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/base.pack",
+    url: "",
+    bytes: 819865,
+    sha256: "75de0c39485e7ecf9bd019ee58025faa0e5d6a77c6bef37964b450e7849aac64",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/de_dict",
+    url: "",
+    bytes: 85478,
+    sha256: "a2db14c26049055916a60ded5016fde41b0b5807b0156cae0c34dcf0aee4fc90",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/en_dict",
+    url: "",
+    bytes: 182280,
+    sha256: "460aa6d4548c9ee6cfc40e3e72ff861f688b03f10e43d05fbdb13089c50a5641",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/es_dict",
+    url: "",
+    bytes: 66801,
+    sha256: "0401269205dc9d6a1fc678bc05622f3cf4494891cac99103d400fd211bb0bbca",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/fr_dict",
+    url: "",
+    bytes: 80907,
+    sha256: "fad092d77d8f6b3495d76eccdf1f03e75f6fe82f91d4015bd7274f52c7311208",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/hi_dict",
+    url: "",
+    bytes: 123715,
+    sha256: "aad5fd1f2ab7a9f40ecebe385c0ae689d3410c4264d93ae352326db12a92f256",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/it_dict",
+    url: "",
+    bytes: 171590,
+    sha256: "934038eef69567a96cac65dbb24285d4c8dea18dc6d57c30707a420f51c634fd",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/pt_dict",
+    url: "",
+    bytes: 93214,
+    sha256: "d191045941a5669f46692d972e91d5b3824f3dc1f4d1f6378953a3b4bf98aa80",
+  },
+  {
+    key: "runtime/espeak-ng-5790a03d4477/ru_dict",
+    url: "",
+    bytes: 9177485,
+    sha256: "c37e818175d6c08d3f5872586e51531328d3341df0a74f210fe428190ba6979f",
   },
 ];

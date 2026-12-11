@@ -1,10 +1,12 @@
 // Worker entry for KittenTTS 2 Nano. Model and runtime files come from our own storage.
+import { loadEspeakPhonemizer } from "../espeak";
 import { serveAdapter, type ServerScope } from "../../core/engine-worker";
 import { KittenAdapter, type OrtRuntime } from "./adapter";
 
 interface WorkerOptions {
   weightsBase: string;
   runtimeBase: string;
+  espeakBase?: string;
 }
 const opts = JSON.parse(self.name || "{}") as WorkerOptions;
 
@@ -17,7 +19,7 @@ serveAdapter(
       ort.env.wasm.proxy = false;
       return ort as unknown as OrtRuntime;
     },
-    loadPhonemizer: async () => (await import("phonemizer")).phonemize,
+    loadPhonemizer: () => loadEspeakPhonemizer(opts.espeakBase),
     baseUrl: opts.weightsBase,
   }),
   self as unknown as ServerScope,

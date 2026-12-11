@@ -34,3 +34,8 @@ All 57 files are in the bucket `opentts-models` (R2 checked the SHA-256 on each 
 - WebGPU fp32 path and its self-check fallback; Safari; Firefox; phones; low-end CPUs; peak memory in a tab.
 - Listening check (all 28 English voices at least by sample); non-English voices (es, fr, hi, it, pt) quality: upstream warns it may be limited by G2P.
 
+
+
+## Update: multilingual front end (step 10h)
+
+The `phonemizer` package is replaced by our own eSpeak NG build (`docs/spikes/espeak-ng.md`). Voices e, f, h, i and p now run (`tests/e2e/multilingual.spec.ts`, self-check passes, RTF 1.2 to 1.4 on WASM int8) and are no longer hidden; [Unverified] by native listeners. British English uses eSpeak voice `en-gb`. Japanese (j) and Mandarin (z) stay hidden: they need a separate G2P.

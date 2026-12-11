@@ -23,9 +23,6 @@ importers:
       onnxruntime-web:
         specifier: ^1.31.1
         version: 1.31.1
-      phonemizer:
-        specifier: ^1.2.1
-        version: 1.2.1
       phonon-tts:
         specifier: ^0.8.5
         version: 0.8.5
@@ -2728,9 +2725,6 @@ packages:
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
-
-  phonemizer@1.2.1:
-    resolution: {integrity: sha512-v0KJ4mi2T4Q7eJQ0W15Xd4G9k4kICSXE8bpDeJ8jisL4RyJhNWsweKTOi88QXFc4r4LZlz5jVL5lCHhkpdT71A==}
 
   phonon-tts@0.8.5:
     resolution: {integrity: sha512-CVaDZ27WhNtFdJic26274Ni2ZYP4p+lREWiQsqdJxgd5nDo42SPV+v5nAuBTCUKowNXWboroez4d54UO/lu/uA==}
@@ -6208,8 +6202,6 @@ snapshots:
   path-to-regexp@6.3.0: {}
 
   pathe@2.0.3: {}
-
-  phonemizer@1.2.1: {}
 
   phonon-tts@0.8.5: {}
 

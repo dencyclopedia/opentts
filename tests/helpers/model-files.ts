@@ -1,6 +1,6 @@
 // Serves the pinned model files from .models/ to a Playwright page. Playwright cannot fulfil a
 // 256 MB body through its protocol, so a local file server answers instead (route.continue).
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Page } from "@playwright/test";
@@ -11,6 +11,13 @@ export function localFile(pathname: string): string {
   const path = pathname.replace(/^\/models\//, "");
   if (path.startsWith("runtime/ort-1.31.1/"))
     return `${ORT}/${path.split("/").pop()}`;
+  const espeak = /^runtime\/espeak-ng-([0-9a-f]{12})\/(.+)$/.exec(path);
+  if (espeak) {
+    const rev = readdirSync(".models/espeak-ng").find((d) =>
+      d.startsWith(espeak[1]!),
+    );
+    return `.models/espeak-ng/${rev}/${espeak[2]}`;
+  }
   if (path.startsWith("runtime/phonon-tts-0.8.5/"))
     return `node_modules/phonon-tts/wasm/${path.split("/").pop()}`;
   return `.models/${path.replace(/^([^/]+)\/[0-9a-f]{40}(-[0-9a-f]{8})?\//, "$1/")}`;

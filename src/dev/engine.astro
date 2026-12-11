@@ -13,9 +13,13 @@ import Page from "../layouts/Page.astro";
     import { createKittenClient } from "../engines/kitten";
     import { createPhononClient } from "../engines/phonon";
     import { selfCheck } from "../core/selfcheck";
+    import {
+      createEspeakClient,
+      loadEspeakPhonemizer,
+    } from "../engines/espeak";
 
     interface RunOptions {
-      engine?: "supertonic" | "kokoro" | "kitten" | "phonon";
+      engine?: "supertonic" | "kokoro" | "kitten" | "phonon" | "espeak";
       device: "webgpu" | "wasm";
       text: string;
       voice?: string;
@@ -30,7 +34,9 @@ import Page from "../layouts/Page.astro";
             ? createKittenClient()
             : o.engine === "phonon"
               ? createPhononClient()
-              : createSupertonicClient();
+              : o.engine === "espeak"
+                ? createEspeakClient()
+                : createSupertonicClient();
       try {
         const t0 = performance.now();
         status.textContent = "loading";
@@ -81,6 +87,13 @@ import Page from "../layouts/Page.astro";
         client.dispose();
       }
     };
-    Object.assign(window, { runEngine: run, runSupertonic: run });
+    let phonemizer: ReturnType<typeof loadEspeakPhonemizer> | null = null;
+    const runPhonemize = async (language: string, text: string) =>
+      (await (phonemizer ??= loadEspeakPhonemizer()))(text, language);
+    Object.assign(window, {
+      runEngine: run,
+      runSupertonic: run,
+      runPhonemize,
+    });
   </script>
 </Page>

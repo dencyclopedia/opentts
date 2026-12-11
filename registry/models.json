@@ -1005,8 +1005,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "em_alex",
@@ -1024,8 +1023,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "em_santa",
@@ -1043,8 +1041,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "ff_siwis",
@@ -1062,8 +1059,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hf_alpha",
@@ -1081,8 +1077,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hf_beta",
@@ -1100,8 +1095,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hm_omega",
@@ -1119,8 +1113,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hm_psi",
@@ -1138,8 +1131,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "if_sara",
@@ -1157,8 +1149,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "im_nicola",
@@ -1176,8 +1167,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "jf_alpha",
@@ -1290,8 +1280,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "pm_alex",
@@ -1309,8 +1298,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "pm_santa",
@@ -1328,8 +1316,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "zf_xiaobei",
@@ -1484,7 +1471,7 @@
           "hidden": true
         }
       ],
-      "notes": "54 voices from the pinned VOICES.md (grades are upstream's estimates of training data quality). ONNX variants (fp32 326 MB, q8 92 MB and others) are in the weights repo; the final sizes, hashes and hosting come from scripts/fetch-models.ts in step 10c. Only the English voices (prefix a and b, 28) are shown for now: the shipped front end is eSpeak NG through the phonemizer package, which bundles English data only. The other 26 voices (e, f, h, i, p, j, z) are hidden until a multilingual eSpeak NG build exists (step 10h; Japanese and Mandarin also need their own G2P)."
+      "notes": "54 voices from the pinned VOICES.md (grades are upstream's estimates of training data quality). ONNX variants (fp32 326 MB, q8 92 MB and others) are in the weights repo; the final sizes, hashes and hosting come from scripts/fetch-models.ts in step 10c. Only the English voices (prefix a and b, 28) are shown for now: the shipped front end is eSpeak NG through the phonemizer package, which bundles English data only. The other 26 voices (e, f, h, i, p, j, z) are hidden until a multilingual eSpeak NG build exists (step 10h; Japanese and Mandarin also need their own G2P). Voices e/f/h/i/p (Spanish, French, Hindi, Italian, Portuguese) use our own eSpeak NG build (step 10h) and pass the audio self-check; [Unverified] by a native listener. Japanese (j) and Mandarin (z) stay hidden: they need a separate G2P."
     },
     {
       "id": "supertonic-3",
@@ -2589,8 +2576,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "de-mia",
@@ -2607,8 +2593,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "de-lukas",
@@ -2625,8 +2610,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "de-paul",
@@ -2643,8 +2627,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "es-sofia",
@@ -2661,8 +2644,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "es-elena",
@@ -2679,8 +2661,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "es-pablo",
@@ -2697,8 +2678,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "es-mateo",
@@ -2715,8 +2695,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "it-francesca",
@@ -2733,8 +2712,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "it-alessandro",
@@ -2751,8 +2729,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "it-giorgio",
@@ -2769,8 +2746,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "it-davide",
@@ -2787,8 +2763,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "pt-juliana",
@@ -2805,8 +2780,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "pt-larissa",
@@ -2823,8 +2797,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "pt-gustavo",
@@ -2841,8 +2814,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "pt-caio",
@@ -2859,8 +2831,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "ru-olga",
@@ -2877,8 +2848,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "ru-tatiana",
@@ -2895,8 +2865,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "ru-sergei",
@@ -2913,8 +2882,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "ru-alexei",
@@ -2931,8 +2899,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hi-priya",
@@ -2949,8 +2916,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hi-ananya",
@@ -2967,8 +2933,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hi-arjun",
@@ -2985,8 +2950,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "hi-vikram",
@@ -3003,8 +2967,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "fr-juliette",
@@ -3021,8 +2984,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "fr-gabriel",
@@ -3039,8 +3001,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "fr-nicolas",
@@ -3057,11 +3018,10 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         }
       ],
-      "notes": "Nano 17M parameters, one int8 model of 17.4 MB per language, 37 voices in 8 languages. Only English is shown for now: the front end is eSpeak NG through the phonemizer package, which bundles English data only; the other 27 voices are hidden until the multilingual eSpeak NG build exists (step 10h). The English phonemes come from eSpeak NG, not the vendor's misaki+BART path, so some words may differ from the training data (docs/spikes/kitten.md). Pico (same architecture, smaller) and Mini (82M, 16 languages, phonemizer v2) are not built yet."
+      "notes": "Nano 17M parameters, one int8 model of 17.4 MB per language, 37 voices in 8 languages. Only English is shown for now: the front end is eSpeak NG through the phonemizer package, which bundles English data only; the other 27 voices are hidden until the multilingual eSpeak NG build exists (step 10h). The English phonemes come from eSpeak NG, not the vendor's misaki+BART path, so some words may differ from the training data (docs/spikes/kitten.md). Pico (same architecture, smaller) and Mini (82M, 16 languages, phonemizer v2) are not built yet. All eight languages run through our own eSpeak NG build (step 10h) and pass the audio self-check; [Unverified] by a native listener."
     },
     {
       "id": "kitten-tts-2-mini",
@@ -4181,31 +4141,285 @@
       "engine": "espeak",
       "version": "1",
       "status": "hidden",
-      "hiddenReason": "Candidate: hidden until its spike in docs/BUILD.md step 10 passes. Revision is pinned in the 10h spike.",
+      "hiddenReason": "Built and runs in a browser (docs/spikes/espeak-ng.md). Hidden until the robot voice tool page exists and the browser matrix is run.",
       "upstreamStatus": "maintained",
       "source": {
         "homepage": "https://github.com/espeak-ng/espeak-ng",
         "repo": "https://github.com/espeak-ng/espeak-ng",
-        "revision": null
+        "revision": "5790a03d44774e3dcc7f6c4bff81ed2e663cece4"
       },
-      "weights": [],
-      "sampleRate": null,
+      "weights": [
+        {
+          "file": "espeak.wasm",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/espeak.wasm",
+          "bytes": 393264,
+          "sha256": "e7e320bc6d4c0ed7f8cbd67cc2b0b5b38e6a01621ad1949c8971e7d506cc1252",
+          "variant": "runtime"
+        },
+        {
+          "file": "base.pack",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/base.pack",
+          "bytes": 819865,
+          "sha256": "75de0c39485e7ecf9bd019ee58025faa0e5d6a77c6bef37964b450e7849aac64",
+          "variant": "data"
+        },
+        {
+          "file": "de_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/de_dict",
+          "bytes": 85478,
+          "sha256": "a2db14c26049055916a60ded5016fde41b0b5807b0156cae0c34dcf0aee4fc90",
+          "variant": "dict"
+        },
+        {
+          "file": "en_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/en_dict",
+          "bytes": 182280,
+          "sha256": "460aa6d4548c9ee6cfc40e3e72ff861f688b03f10e43d05fbdb13089c50a5641",
+          "variant": "dict"
+        },
+        {
+          "file": "es_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/es_dict",
+          "bytes": 66801,
+          "sha256": "0401269205dc9d6a1fc678bc05622f3cf4494891cac99103d400fd211bb0bbca",
+          "variant": "dict"
+        },
+        {
+          "file": "fr_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/fr_dict",
+          "bytes": 80907,
+          "sha256": "fad092d77d8f6b3495d76eccdf1f03e75f6fe82f91d4015bd7274f52c7311208",
+          "variant": "dict"
+        },
+        {
+          "file": "hi_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/hi_dict",
+          "bytes": 123715,
+          "sha256": "aad5fd1f2ab7a9f40ecebe385c0ae689d3410c4264d93ae352326db12a92f256",
+          "variant": "dict"
+        },
+        {
+          "file": "it_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/it_dict",
+          "bytes": 171590,
+          "sha256": "934038eef69567a96cac65dbb24285d4c8dea18dc6d57c30707a420f51c634fd",
+          "variant": "dict"
+        },
+        {
+          "file": "pt_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/pt_dict",
+          "bytes": 93214,
+          "sha256": "d191045941a5669f46692d972e91d5b3824f3dc1f4d1f6378953a3b4bf98aa80",
+          "variant": "dict"
+        },
+        {
+          "file": "ru_dict",
+          "url": "https://models.opentts.app/runtime/espeak-ng-5790a03d4477/ru_dict",
+          "bytes": 9177485,
+          "sha256": "c37e818175d6c08d3f5872586e51531328d3341df0a74f210fe428190ba6979f",
+          "variant": "dict"
+        }
+      ],
+      "sampleRate": 22050,
       "device": {
         "webgpu": "unsupported",
         "wasm": "supported",
         "minMemoryMB": null
       },
-      "languages": [],
+      "languages": [
+        "en-US",
+        "en-GB",
+        "de",
+        "es",
+        "fr-FR",
+        "hi",
+        "it",
+        "pt-BR",
+        "ru"
+      ],
       "license": {
         "id": "GPL-3.0-or-later",
-        "url": "https://github.com/espeak-ng/espeak-ng",
+        "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
         "commercialUse": true,
         "attribution": "eSpeak NG, GPL-3.0-or-later",
         "restrictions": null
       },
-      "settings": [],
-      "voices": [],
-      "notes": "Formant synthesis for the robot voice tool and as a labelled fallback. Size and language list of the WASM build are measured in the spike."
+      "settings": [
+        {
+          "key": "rate",
+          "label": "Speed (words per minute)",
+          "type": "range",
+          "min": 80,
+          "max": 450,
+          "step": 5,
+          "default": 175
+        },
+        {
+          "key": "pitch",
+          "label": "Pitch",
+          "type": "range",
+          "min": 0,
+          "max": 99,
+          "step": 1,
+          "default": 50
+        }
+      ],
+      "voices": [
+        {
+          "id": "en-us",
+          "name": "English (US)",
+          "languages": ["en-US"],
+          "accent": "American",
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-gb",
+          "name": "English (UK)",
+          "languages": ["en-GB"],
+          "accent": "British",
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "de",
+          "name": "German",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "es",
+          "name": "Spanish",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr",
+          "name": "French",
+          "languages": ["fr-FR"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "hi",
+          "name": "Hindi",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "it",
+          "name": "Italian",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "pt-br",
+          "name": "Portuguese (Brazil)",
+          "languages": ["pt-BR"],
+          "accent": "Brazilian",
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ru",
+          "name": "Russian",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "neutral",
+          "genderAsPublished": null,
+          "license": {
+            "id": "GPL-3.0-or-later",
+            "url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+            "commercialUse": true,
+            "attribution": "eSpeak NG, GPL-3.0-or-later"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        }
+      ],
+      "notes": "Our own WebAssembly build of eSpeak NG (vendor/espeak, scripts/build-espeak.sh), 0.4 MB module plus 0.8 MB shared data and one small dictionary per language (Russian 9.2 MB). Also the phonemizer for Kokoro, Kitten and (later) Piper. 9 voices ship: one per language; more eSpeak languages need only their dictionary added to scripts/pack-espeak-data.ts."
     }
   ]
 }

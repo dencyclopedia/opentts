@@ -1,6 +1,6 @@
 // KittenTTS 2 front end. The models were trained on misaki English phonemes and eSpeak NG phonemes
 // for the other languages, with a 114-symbol vocabulary (the same IPA set Kokoro uses). Here every
-// language goes through eSpeak NG (`phonemizer` package); English reuses the Kokoro clean-up and
+// language goes through eSpeak NG (our own build, src/engines/espeak); English reuses the Kokoro clean-up and
 // fix-ups. This is simpler than the vendor's English path (misaki lexicon, CMUdict and a small BART
 // G2P for unknown words), so English phonemes can differ for some words: see docs/spikes/kitten.md.
 import {

@@ -29,6 +29,8 @@ Facts about ad networks' rules below are marked [Verify] where they come from me
 | `Z-ANCHOR` | Bottom of the viewport, mobile only | – | 320×50 / 320×100 anchor | Dismissible; **hidden while the mini-player is visible** (they never stack); hidden on the PDF reader and voice-over timeline while they are active |
 | `Z-TABLE` | Inside long tables (voices, licenses, leaderboard) on mobile, after row 30 | – | 300×250 | Full-width row; never between a row and its expanded details |
 
+**Distance from the tool (tested in `tests/ads/ads.spec.ts`):** inline and table slots keep at least 160 px from every control of the tool surface (task pages place the inline slot after "How it works" for this reason); the rail is a separate column beside the tool and keeps at least its 24 px column gap and never overlaps it. The anchor is fixed to the viewport edge on phones and is hidden while the mini-player or arena audio shows, and it is not rendered on the PDF, audiobook and voice-over pages.
+
 ### Per page
 
 | Page | Z-RAIL | Z-INLINE-1 | Z-INLINE-2 | Z-ANCHOR | Z-TABLE |

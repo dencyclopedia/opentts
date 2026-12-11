@@ -8,6 +8,7 @@ export default [
   {
     ignores: [
       "dist/",
+      "dist-ads/",
       "vendor/",
       ".astro/",
       "node_modules/",

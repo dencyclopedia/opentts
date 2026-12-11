@@ -61,6 +61,8 @@ function dropOrtWasm() {
 export default defineConfig({
   site: SITE_URL,
   output: "static",
+  // The ads test builds a second copy with ads switched on next to the normal one.
+  outDir: process.env.ASTRO_OUT_DIR ?? "dist",
   trailingSlash: "always",
   build: { format: "directory" },
   integrations: [react(), devRoutes(), dropOrtWasm()],

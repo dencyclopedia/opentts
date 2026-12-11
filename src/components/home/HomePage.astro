@@ -36,7 +36,7 @@ const description = locale === "en" ? PAGES.home.description : t.description;
       {t.privacyLine}
     </p>
     <Tool client:only="react" models={models} language={locale}>
-      <p slot="fallback" class="noscript-note">
+      <p slot="fallback" class="noscript-note tool-fallback">
         {t.toolLabel}…
       </p>
     </Tool>

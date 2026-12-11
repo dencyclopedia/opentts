@@ -29,11 +29,12 @@ const faq = [
   faq={faq}
   path="/read-pdf-aloud/"
   adId="pdf"
+  anchor={false}
 >
   <Fragment slot="tool">
     <PdfLoader client:load />
     <Tool client:only="react" models={catalogFromRegistry()} language="en">
-      <p slot="fallback" class="noscript-note">
+      <p slot="fallback" class="noscript-note tool-fallback">
         Text to speech tool…
       </p>
     </Tool>

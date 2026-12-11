@@ -319,3 +319,24 @@ a.card:hover {
   gap: 8px;
   align-items: center;
 }
+
+/* The battle picks its first pair after the page loads, so the server-rendered box is shorter than
+   the live one. These heights are the measured live heights, reserved up front (CLS budget). */
+.battle {
+  min-height: 446px;
+}
+@media (max-width: 640px) {
+  .battle {
+    min-height: 475px;
+  }
+}
+@media (max-width: 420px) {
+  .battle {
+    min-height: 730px;
+  }
+}
+@media (max-width: 370px) {
+  .battle {
+    min-height: 780px;
+  }
+}

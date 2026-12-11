@@ -7,8 +7,14 @@ export const SITE_NAME = "OpenTTS";
 export const DOMAIN = "opentts.app";
 export const SITE_URL = `https://${DOMAIN}`;
 
-/** Ads stay off until the owner decides (docs/ADS.md). */
-export const ADS_ENABLED = false;
+/**
+ * Ads stay off until the owner decides (docs/ADS.md). The only way to turn them on is the build
+ * variable PUBLIC_ADS_ENABLED=true, which the ads test and a preview deployment use; production
+ * builds never set it.
+ */
+export const ADS_ENABLED: boolean =
+  (import.meta as { env?: Record<string, string | undefined> }).env
+    ?.PUBLIC_ADS_ENABLED === "true";
 
 /** Public R2 bucket (model weights and pre-rendered samples) on a custom domain. */
 export const R2_BASE = `https://models.${DOMAIN}`;

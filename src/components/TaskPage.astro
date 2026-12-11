@@ -15,12 +15,19 @@ interface Props {
   /** Path of this page, to leave it out of the related list. */
   path: string;
   adId: string;
+  /** False on the pages where the user works with a file (no anchor ad while working). */
+  anchor?: boolean;
 }
-const { meta, lead, steps, faq = [], path, adId } = Astro.props;
+const { meta, lead, steps, faq = [], path, adId, anchor = true } = Astro.props;
 const related = TOOLS.filter((t) => t.href !== path);
 ---
 
-<ToolLayout title={meta.title} description={meta.description} faq={faq}>
+<ToolLayout
+  title={meta.title}
+  description={meta.description}
+  faq={faq}
+  anchor={anchor}
+>
   <Fragment slot="tool">
     <header class="page-head">
       <h1>{meta.h1}</h1>
@@ -42,8 +49,6 @@ const related = TOOLS.filter((t) => t.href !== path);
     </HousePanel>
   </Fragment>
 
-  <AdSlot zone="inline" id={`${adId}-inline-1`} />
-
   <section class="sec" aria-labelledby="how-h">
     <h2 id="how-h">How it works</h2>
     <ol class="steps">
@@ -52,6 +57,8 @@ const related = TOOLS.filter((t) => t.href !== path);
       ))}
     </ol>
   </section>
+
+  <AdSlot zone="inline" id={`${adId}-inline-1`} />
 
   <slot />
 

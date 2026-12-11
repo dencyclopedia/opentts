@@ -89,6 +89,13 @@ export default function Battle({
   const [pair, setPair] = useState<Pair | null>(null);
   const [played, setPlayed] = useState({ a: false, b: false });
   const [playing, setPlaying] = useState<"a" | "b" | null>(null);
+  // The anchor ad hides while a clip plays (docs/ADS.md §2); a no-op while ads are off.
+  useEffect(() => {
+    document.body.dataset.audioPlaying = String(playing !== null);
+    return () => {
+      delete document.body.dataset.audioPlaying;
+    };
+  }, [playing]);
   const [result, setResult] = useState<{
     choice: Choice;
     status: "sent" | "local" | "failed" | "duplicate" | "unsent";

@@ -10,8 +10,10 @@ interface Props {
   noindex?: boolean | undefined;
   faq?: { q: string; a: string }[] | undefined;
   lang?: string;
+  /** Work-surface pages (PDF, audiobook, voice-over) never show the anchor ad (docs/ADS.md §2). */
+  anchor?: boolean;
 }
-const { lang, ...head } = Astro.props;
+const { lang, anchor = true, ...head } = Astro.props;
 ---
 
 <Base {...head} {...(lang ? { lang } : {})}>
@@ -27,4 +29,5 @@ const { lang, ...head } = Astro.props;
       <AdSlot zone="rail" id="rail" class="mt-6" />
     </aside>
   </div>
+  {anchor && <AdSlot zone="anchor" id="anchor" />}
 </Base>

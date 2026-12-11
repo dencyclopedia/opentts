@@ -3,6 +3,12 @@ import { ClientRouter } from "astro:transitions";
 import Head from "../seo/Head.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { ADS_ENABLED } from "../site.config";
+
+// The loader is a dynamic import behind the constant: a normal build never contains it.
+const AdsLoader = ADS_ENABLED
+  ? (await import("../components/ads/AdsLoader.astro")).default
+  : null;
 
 interface Props {
   title: string;
@@ -29,5 +35,6 @@ const { title, description, noindex, faq, lang = "en" } = Astro.props;
       <slot />
     </main>
     <Footer />
+    {AdsLoader && <AdsLoader />}
   </body>
 </html>

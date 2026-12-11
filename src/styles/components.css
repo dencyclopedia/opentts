@@ -818,3 +818,19 @@ main:focus {
   gap: 12px;
   align-items: center;
 }
+/* The anchor hides while the mini-player or arena audio is showing (docs/ADS.md §2). */
+.adslot[data-suppressed] {
+  display: none;
+}
+
+/* The tool island renders on the client only. Its fallback reserves the height the idle tool
+   takes (measured), so the sections below do not jump when it appears (CLS budget, docs/SEO.md §7). */
+.tool-fallback {
+  min-height: 722px;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .tool-fallback {
+    min-height: 859px;
+  }
+}

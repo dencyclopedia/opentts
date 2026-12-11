@@ -1,0 +1,32 @@
+# Spike: Kokoro 82M v1.0
+
+Weights: `onnx-community/Kokoro-82M-v1.0-ONNX` at `1939ad2a8e416c0acfeecc08a694d14ef25f2231` (2026-12-11). Original model `hexgrad/Kokoro-82M` at `f3ff3571791e39611d31c381e3a41a3af07b4987`.
+
+## Decision
+
+**Ship** (registry status stays `hidden` until the browser matrix is run and a person has listened).
+
+## Licensing
+
+- [x] Weights licence: Apache-2.0 (model card `license: apache-2.0`). Code: `kokoro-js` Apache-2.0 (read from the npm package's LICENSE).
+- [x] Voices: the 54 voice files are part of the same repository and licence; no separate voice licence. (Upstream's training-data notes are in the original model card: [Verify] before launch that nothing there restricts use.)
+- [x] Commercial use and ads allowed; attribution: "Kokoro-82M by hexgrad, Apache-2.0".
+- [x] Redistribution from our storage allowed (Apache-2.0); keep the licence text.
+- [x] Phonemizer: eSpeak NG via the `phonemizer` npm package (Apache-2.0 wrapper, GPL-3.0 eSpeak NG inside). Compatible with our GPL-3.0 project; recorded in `NOTICE.md`.
+
+## Technical
+
+- Runtime: ONNX Runtime Web 1.31.1 (self-hosted), single thread, no cross-origin isolation. We call the ONNX model directly (inputs `input_ids` int64, `style` float32 [1,256], `speed` float32; output `waveform`), not Transformers.js, so nothing contacts Hugging Face from the browser.
+- Variants hosted: fp32 (325.5 MB) for WebGPU and int8 (92.4 MB) for WASM; tokenizer 3.5 KB; 54 voices of 0.52 MB each, fetched on first use. fp16 and other variants exist upstream and are not shipped.
+- Front end: tidy-up, then eSpeak NG phonemes (`en-us`, `en`, `es`, `fr-fr`, `hi`, `it`, `pt-br`), fix-ups as in `kokoro-js`, then characters to ids with the model's vocabulary (unknown characters dropped), at most 510 ids per call. Japanese (`j*`) and Mandarin (`z*`) voices need a different G2P: hidden in the registry for now.
+- Sample rate 24 kHz mono. Input limit per call: the shared chunker splits at 300 characters.
+
+## Measured (headless Chromium, WASM int8, single thread, 4 shared vCPUs)
+
+`tests/e2e/kokoro.spec.ts`: model load 1.7 s from local files (includes phonemizer); 4.8 s of audio generated in 5.2 s (real-time factor 1.07), one chunk. Self-check passes. Every request in the run was a same-origin GET without the text. On this CPU, int8 WASM is about as fast as real time: expect slow devices to stutter; WebGPU fp32 is the intended fast path.
+
+## Not yet verified [Unverified]
+
+- WebGPU fp32 path and its self-check fallback; Safari; Firefox; phones; low-end CPUs; peak memory in a tab.
+- Listening check (all 28 English voices at least by sample); non-English voices (es, fr, hi, it, pt) quality: upstream warns it may be limited by G2P.
+- Hosting: files are added to the ingest list; upload status is in `STATUS.md`.

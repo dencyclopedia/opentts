@@ -9,19 +9,20 @@ import Page from "../layouts/Page.astro";
   <p id="engine-status">idle</p>
   <script>
     import { createSupertonicClient } from "../engines/supertonic";
+    import { createKokoroClient } from "../engines/kokoro";
     import { selfCheck } from "../core/selfcheck";
 
     interface RunOptions {
+      engine?: "supertonic" | "kokoro";
       device: "webgpu" | "wasm";
       text: string;
       voice?: string;
       settings?: Record<string, unknown>;
     }
     const status = document.getElementById("engine-status")!;
-    (window as unknown as { runSupertonic: unknown }).runSupertonic = async (
-      o: RunOptions,
-    ) => {
-      const client = createSupertonicClient();
+    const run = async (o: RunOptions) => {
+      const client =
+        o.engine === "kokoro" ? createKokoroClient() : createSupertonicClient();
       try {
         const t0 = performance.now();
         status.textContent = "loading";
@@ -72,5 +73,6 @@ import Page from "../layouts/Page.astro";
         client.dispose();
       }
     };
+    Object.assign(window, { runEngine: run, runSupertonic: run });
   </script>
 </Page>

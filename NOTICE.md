@@ -26,3 +26,8 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 - Weights: © 2026 Supertone Inc., BigScience OpenRAIL-M. The licence text and its use-based restrictions are reproduced on the licenses page and passed on in the terms; the weights are served unmodified from our storage at the pinned revision.
 - The text preprocessing and the inference loop in `src/engines/supertonic/` are a TypeScript port of Supertone's sample code (MIT, © Supertone Inc.).
 - ONNX Runtime Web (MIT, © Microsoft) runs the models; its files are self-hosted.
+
+## Kokoro 82M (model weights and inference code)
+- Weights: Kokoro-82M by hexgrad, Apache-2.0, in the ONNX conversion `onnx-community/Kokoro-82M-v1.0-ONNX`, served unmodified at the pinned revision.
+- The text clean-up rules and phoneme fix-ups in `src/engines/kokoro/text.ts` follow `kokoro-js` (Apache-2.0).
+- Phonemes come from eSpeak NG through the `phonemizer` package (the package is Apache-2.0; eSpeak NG is GPL-3.0, compatible with this project's licence).

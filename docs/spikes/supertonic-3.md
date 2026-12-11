@@ -39,13 +39,20 @@ Text: two sentences, 6.6 s of audio, voice F1, English.
 - Self-check passes (spectral flatness 0.007, rms 0.048, no NaN).
 - A listening check by a person has **not** been done. Default quality steps is 5; adjust after listening.
 
+## Measured in a real browser (headless Chromium, WASM, single thread, same container)
+
+`tests/e2e/supertonic.spec.ts`: model load from local files 3.8 s; 5.2 s of audio at 3 steps took 2.8 s (RTF 0.53), first chunk 2.8 s. Self-check passes. Every request in the run was a same-origin GET with no text in the URL or body (privacy assertion).
+
+## Hosting
+
+The 16 files (4 models, 2 configs, 10 voice styles) and the ONNX Runtime wasm/mjs files (WASM and WebGPU builds) are in the R2 bucket `opentts-models` and served by the site Worker at `/models/…` (same origin). Verified from the live preview: every file matches its size and SHA-256, range requests return 206. The custom domain `models.opentts.app` is not attached yet; `MODELS_BASE()` in `src/site.config.ts` switches over then.
+
 ## Not yet verified [Unverified]
 
 - WebGPU path (no GPU in the container) including the self-check fallback.
-- Real browsers: Chrome WebGPU, Chrome WASM, Safari, Firefox. Only the Node WASM run above exists.
+- Real browsers: Chrome WebGPU, Safari, Firefox (Chromium WASM is done).
 - Low-end laptop, Android and iPhone timings; peak memory in a real tab (a 398 MB download plus ORT sessions may be too much for phones: consider `minMemoryMB` once measured).
 - fp16 or quantised variants (none are published upstream in this revision).
-- Weights upload to the models bucket (needs bucket credentials, see STATUS.md).
 
 ## What was built
 

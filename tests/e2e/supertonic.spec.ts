@@ -1,7 +1,9 @@
 // Real Supertonic 3 in a real browser (WASM). Needs the pinned files in .models/ (see
 // scripts/fetch-models.ts); skipped where they are absent. The /models/ requests are answered
 // from those files, so the test checks the engine, not the hosting.
-import { existsSync } from "node:fs";
+import { createReadStream, existsSync, statSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
 
 const ROOT = ".models/supertonic-3";
@@ -13,6 +15,36 @@ test.skip(
 );
 test.setTimeout(300_000);
 
+let server: Server;
+let port = 0;
+test.beforeAll(async () => {
+  server = createServer((req, res) => {
+    const file = decodeURIComponent((req.url ?? "").slice(1));
+    const ok =
+      /^(\.models|node_modules\/onnxruntime-web\/dist)\//.test(file) &&
+      !file.includes("..") &&
+      existsSync(file);
+    const type = file.endsWith(".wasm")
+      ? "application/wasm"
+      : file.endsWith(".mjs")
+        ? "text/javascript"
+        : "application/octet-stream";
+    if (!ok)
+      return void res
+        .writeHead(404, { "access-control-allow-origin": "*" })
+        .end();
+    res.writeHead(200, {
+      "content-type": type,
+      "content-length": statSync(file).size,
+      "access-control-allow-origin": "*",
+    });
+    createReadStream(file).pipe(res);
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  port = (server.address() as AddressInfo).port;
+});
+test.afterAll(() => void server?.close());
+
 const TEXT =
   "Hello from the test. Nothing in this sentence should ever leave the browser.";
 
@@ -21,6 +53,7 @@ test("speaks on WASM and no request carries the text", async ({ page }) => {
   page.on("request", (r) =>
     seen.push({ url: r.url(), body: r.postData(), method: r.method() }),
   );
+  // Playwright cannot fulfil a 256 MB body through its protocol, so a local file server answers.
   await page.route("**/models/**", (route) => {
     const path = new URL(route.request().url()).pathname.replace(
       "/models/",
@@ -29,13 +62,7 @@ test("speaks on WASM and no request carries the text", async ({ page }) => {
     const file = path.startsWith("runtime/ort-1.31.1/")
       ? `${ORT}/${path.split("/").pop()}`
       : `${ROOT}/${path.replace(`supertonic-3/${REV}/`, "")}`;
-    if (!existsSync(file)) return route.fulfill({ status: 404 });
-    const type = file.endsWith(".wasm")
-      ? "application/wasm"
-      : file.endsWith(".mjs")
-        ? "text/javascript"
-        : "application/octet-stream";
-    return route.fulfill({ path: file, contentType: type });
+    return route.continue({ url: `http://127.0.0.1:${port}/${file}` });
   });
   await page.goto("/_dev/engine/");
   const r = await page.evaluate(

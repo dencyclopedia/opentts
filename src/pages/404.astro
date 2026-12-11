@@ -1,18 +1,25 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import { SITE_NAME } from "../site.config";
+import Page from "../layouts/Page.astro";
+import { MODELS, TOOLS } from "../content/nav";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead />
-    <meta name="robots" content="noindex" />
-    <title>Not found · {SITE_NAME}</title>
-  </head>
-  <body>
-    <main>
-      <h1>Page not found</h1>
-    </main>
-  </body>
-</html>
+<Page title="Not found" noindex rail={false}>
+  <header class="page-head">
+    <h1>Page not found</h1>
+  </header>
+  <div class="prose-page">
+    <p>That page does not exist. Try one of these:</p>
+    <div class="chips" style="margin-top:12px">
+      <a href="/">Text to speech</a>
+      <a href="/voices/">Voices</a>
+      <a href="/arena/">Arena</a>
+      <a href="/licenses/">Licences</a>
+      {MODELS.map((m) => (
+        <a href={m.href}>{m.label}</a>
+      ))}
+      {TOOLS.map((t) => (
+        <a href={t.href}>{t.label}</a>
+      ))}
+    </div>
+  </div>
+</Page>

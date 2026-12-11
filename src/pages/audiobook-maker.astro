@@ -1,0 +1,20 @@
+---
+import TaskPage from "../components/TaskPage.astro";
+import Audiobook from "../islands/tasks/Audiobook";
+import { PAGES } from "../content/seo";
+import { taskVoices } from "../content/voices";
+---
+
+<TaskPage
+  meta={PAGES.audiobook}
+  lead="Turn an EPUB or long text into one MP3 per chapter. Finished chapters are kept on your device, so a long job can be continued later."
+  steps={[
+    "Choose an EPUB or text file, or paste text.",
+    "Pick the chapters and a voice.",
+    "Make the audiobook and download each MP3.",
+  ]}
+  path="/audiobook-maker/"
+  adId="book"
+>
+  <Audiobook slot="tool" client:load voices={taskVoices()} />
+</TaskPage>

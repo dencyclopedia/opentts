@@ -37,7 +37,12 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       <input type="search" data-filter autocomplete="off" aria-controls={uid} />
     </label>
   )}
-  <div class="datatable__scroll">
+  <div
+    class="datatable__scroll"
+    tabindex="0"
+    role="region"
+    aria-label={`${caption} (scrolls sideways)`}
+  >
     <table id={uid}>
       <caption>{caption}</caption>
       <thead>

@@ -1,0 +1,28 @@
+---
+import TaskPage from "../components/TaskPage.astro";
+import Pronounce from "../islands/tasks/Pronounce";
+import { PAGES } from "../content/seo";
+import { espeakVoices } from "../content/voices";
+
+const voices = espeakVoices().map((v) => ({
+  id: v.id,
+  lang: v.lang,
+  langName: v.langName,
+  label: v.name,
+  accent: v.accent,
+}));
+---
+
+<TaskPage
+  meta={PAGES.pronunciation}
+  lead="Type a word, see its sounds in IPA and hear it at normal and slow speed, in each accent we have."
+  steps={[
+    "Type a word or short phrase and pick the language.",
+    "Read the IPA for each accent.",
+    "Press Normal or Slow to hear it.",
+  ]}
+  path="/pronunciation/"
+  adId="pron"
+>
+  <Pronounce slot="tool" client:load voices={voices} />
+</TaskPage>

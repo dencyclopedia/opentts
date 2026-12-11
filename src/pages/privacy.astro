@@ -1,0 +1,113 @@
+---
+import Page from "../layouts/Page.astro";
+import { PAGES } from "../content/seo";
+import { SITE_NAME } from "../site.config";
+
+const meta = PAGES.privacy;
+const votes = [
+  ["day", "The UTC date of the vote (no time of day)"],
+  ["pair_id, sentence_id", "Which two clips were compared, and which sentence"],
+  ["language", "The language of the sentence"],
+  ["winner", "A or B"],
+  ["model_a, model_b, voice_a, voice_b", "The two voices that were compared"],
+  ["context", "Where the vote came from (arena quick battle, and so on)"],
+  [
+    "text_len_bucket",
+    "For battles on your own text only: a size class (xs to xl), never the text",
+  ],
+  [
+    "session",
+    "A random code made for one visit, kept in memory only. It limits one vote per pair and lets us drop visits that always pick position A. It is not stored in your browser and is not linked to you",
+  ],
+];
+const reports = [
+  ["day", "The UTC date"],
+  ["model, revision", "Which model and version ran"],
+  ["backend", "WebGPU or WASM"],
+  ["selfcheck_passed", "Whether the audio passed our automatic check"],
+  ["time_to_first_audio_ms, real_time_factor", "How fast it ran"],
+  [
+    "browser_family, os_family, device_class",
+    "Coarse classes such as “Chrome”, “Android”, “phone”: never the full browser identity",
+  ],
+];
+---
+
+<Page title={meta.title} description={meta.description} rail={false}>
+  <header class="page-head">
+    <h1>{meta.h1}</h1>
+  </header>
+  <div class="prose-page">
+    <h2>What stays on your device</h2>
+    <p>
+      The text you type, the files you open (PDF, EPUB, text) and the audio you
+      generate are processed in your browser and are never uploaded by us. You
+      can check this: open your browser's network panel while you use the tool.
+      The only requests are for the page, the model files and the sample clips.
+    </p>
+    <h2>What your browser stores</h2>
+    <ul>
+      <li>
+        Cache Storage: the model files you downloaded, so they load once. You
+        can remove them in the tool's storage panel.
+      </li>
+      <li>
+        Local storage: your theme, your last voice, recent voices, voice
+        settings and device preference.
+      </li>
+      <li>
+        IndexedDB: finished audiobook chapters, so a long job can continue. The
+        audiobook page has a button to forget them.
+      </li>
+    </ul>
+    <p>None of this is sent to us.</p>
+
+    <h2>What our backend stores</h2>
+    <p>Only when you vote in the arena. Every field is listed here:</p>
+    <h3>Votes</h3>
+    <ul>
+      {votes.map(([k, v]) => (
+        <li>
+          <b>{k}</b>: {v}
+        </li>
+      ))}
+    </ul>
+    <h3>Run reports (opt-in)</h3>
+    <p>
+      The backend can accept an opt-in report of how a model ran on your device.
+      Nothing in the site sends one yet. If it does, these are the only fields:
+    </p>
+    <ul>
+      {reports.map(([k, v]) => (
+        <li>
+          <b>{k}</b>: {v}
+        </li>
+      ))}
+    </ul>
+    <p>
+      We do not store your text, audio, IP address, full browser identity (user
+      agent) or any account or persistent identifier. Requests are limited per
+      visit in memory; those counters are not written anywhere.
+    </p>
+
+    <h2>Third parties</h2>
+    <ul>
+      <li>
+        Hosting: {SITE_NAME} is served by Cloudflare, which processes requests
+        (including IP addresses) to deliver the site. We have not enabled
+        analytics on top of it.
+      </li>
+      <li>
+        Vote check: on the arena page, a Cloudflare Turnstile check runs to keep
+        automated votes out. It loads only there.
+      </li>
+      <li>Analytics: none at the moment.</li>
+      <li>
+        Ads: none at the moment. If ads are added, this page and a consent
+        notice are updated before they appear.
+      </li>
+    </ul>
+    <h2>Contact</h2>
+    <p>A contact address will be added here before launch.</p>
+  </div>
+</Page>

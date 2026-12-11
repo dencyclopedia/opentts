@@ -44,6 +44,13 @@ const ENGINE_FACTORIES: Record<string, () => EngineClient> = {
   piper: () => createPiperClient(),
 };
 
+/** Start an engine by model id (task pages that drive an engine without the tool UI). */
+export function createEngineById(id: string): EngineClient {
+  const make = ENGINE_FACTORIES[id];
+  if (!make) throw new Error(`No engine is available for ${id}`);
+  return make();
+}
+
 export function engineFor(model: ToolModel, fake: FakeOptions): EngineClient {
   if (model.fake) return createFakeClient({ ...fake, modelBytes: model.bytes });
   const make = ENGINE_FACTORIES[model.id];
@@ -167,8 +174,36 @@ export function pickInitial(
   catalog: ToolModel[],
   voiceParam: string | null,
   kv: KeyValueStore | null,
+  preset: { modelId?: string | undefined; language?: string | undefined } = {},
 ) {
-  const want = voiceParam ?? kv?.getItem("voice") ?? null;
+  const remembered = kv?.getItem("voice") ?? null;
+  if (!voiceParam) {
+    const base = (l: string) => l.split("-")[0]!.toLowerCase();
+    if (preset.modelId) {
+      // A model page opens on its own model: the remembered voice only counts if it belongs to it.
+      const m = catalog.find((x) => x.id === preset.modelId);
+      if (m && m.voices.length) {
+        const [rm, rv] = remembered?.split(":") ?? [];
+        const keep = rm === m.id ? m.voices.find((v) => v.id === rv) : null;
+        return { modelId: m.id, voiceId: (keep ?? m.voices[0]!).id };
+      }
+    } else if (preset.language && preset.language !== "en") {
+      const lang = preset.language;
+      const speaks = (v: ToolModel["voices"][number]) =>
+        (v.tested ?? []).includes(lang) ||
+        (!v.tested?.length && v.languages.some((l) => base(l) === lang));
+      const [rm, rv] = remembered?.split(":") ?? [];
+      const rem = catalog
+        .find((x) => x.id === rm)
+        ?.voices.find((v) => v.id === rv);
+      if (rem && speaks(rem)) return { modelId: rm!, voiceId: rv! };
+      for (const m of catalog) {
+        const v = m.voices.find(speaks);
+        if (v) return { modelId: m.id, voiceId: v.id };
+      }
+    }
+  }
+  const want = voiceParam ?? remembered;
   const [mid, vid] = want?.split(":") ?? [];
   const model = catalog.find((m) => m.id === mid) ?? catalog[0];
   if (!model) throw new Error("The tool has no models");
@@ -178,9 +213,17 @@ export function pickInitial(
 }
 
 export function createBrowserController(
-  opts: BrowserOptions & { voice?: string | null; text?: string | null },
+  opts: BrowserOptions & {
+    voice?: string | null;
+    text?: string | null;
+    presetModelId?: string | undefined;
+    language?: string | undefined;
+  },
 ): ToolController {
   const deps = browserDeps(opts);
-  const init = pickInitial(opts.catalog, opts.voice ?? null, deps.kv);
+  const init = pickInitial(opts.catalog, opts.voice ?? null, deps.kv, {
+    modelId: opts.presetModelId,
+    language: opts.language,
+  });
   return new ToolController(deps, { ...init, text: opts.text ?? "" });
 }

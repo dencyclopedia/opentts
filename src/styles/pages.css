@@ -45,7 +45,7 @@
 }
 .note {
   font-size: 0.875rem;
-  color: var(--text-faint);
+  color: var(--text-muted);
   margin-top: 8px;
 }
 .stat-row {
@@ -100,7 +100,7 @@
   margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .card-grid {
   display: grid;
@@ -269,7 +269,7 @@ a.card:hover {
   margin-top: 12px;
 }
 .noscript-note {
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 .inline-link-row {
   display: flex;
@@ -290,4 +290,32 @@ a.card:hover {
   .datatable__ad .adslot {
     display: block;
   }
+}
+.rb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+.rb-ctl {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.rb-ctl b {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.rb-ctl input[type="range"] {
+  width: 100%;
+  min-height: 24px;
+  accent-color: var(--accent);
+}
+.row-fx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
 }

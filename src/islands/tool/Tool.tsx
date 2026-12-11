@@ -37,6 +37,8 @@ export interface ToolProps {
   allowFake?: boolean;
   /** Page language, e.g. "en". */
   language?: string;
+  /** Text to start with (task pages). Later changes come through the `tts:set-text` event. */
+  initialText?: string;
   /** Open the voice picker on this model's tab (model pages). */
   presetModelId?: string;
 }
@@ -60,6 +62,7 @@ function ToolInner({
   allowFake = false,
   language = "en",
   presetModelId,
+  initialText,
 }: ToolProps) {
   const toast = useToast();
   const [controller] = useState(() => {
@@ -71,7 +74,9 @@ function ToolInner({
       catalog,
       fake: params.fake,
       voice: params.voice,
-      text: params.text,
+      text: params.text ?? initialText ?? null,
+      presetModelId,
+      language,
     });
   });
   const s = useStore(controller.store, (x) => x);
@@ -101,6 +106,16 @@ function ToolInner({
     setDownloaded(
       new Set((await controller.listDownloaded()).map((d) => d.modelId)),
     );
+  }, [controller]);
+
+  // Task pages (PDF reader, audiobook) hand the tool text from outside.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text === "string") controller.setText(text);
+    };
+    window.addEventListener("tts:set-text", on);
+    return () => window.removeEventListener("tts:set-text", on);
   }, [controller]);
 
   useEffect(() => {

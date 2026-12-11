@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import { pickInitial } from "../../src/tool/browser";
+import {
+  catalogFromRegistry,
+  typicalDownloadBytes,
+} from "../../src/tool/catalog";
+
+const voice = (id: string, languages: string[], tested: string[]) => ({
+  id,
+  name: id,
+  languages,
+  accent: null,
+  gender: "female",
+  commercialUse: true,
+  sample: null,
+  tested,
+});
+const model = (id: string, voices: ReturnType<typeof voice>[]) =>
+  ({ id, name: id, voices }) as never;
+
+const catalog = [
+  model("a", [voice("a1", ["en-US"], ["en"]), voice("a2", ["es"], ["es"])]),
+  model("b", [voice("b1", ["de"], ["de"]), voice("b2", ["en-GB"], ["en"])]),
+];
+const kv = (v: string | null) => ({
+  getItem: () => v,
+  setItem: () => undefined,
+  removeItem: () => undefined,
+});
+
+describe("pickInitial presets", () => {
+  it("a model page opens on its own model, even if another voice was remembered", () => {
+    expect(pickInitial(catalog, null, kv("a:a1"), { modelId: "b" })).toEqual({
+      modelId: "b",
+      voiceId: "b1",
+    });
+  });
+  it("keeps the remembered voice when it belongs to the preset model", () => {
+    expect(pickInitial(catalog, null, kv("b:b2"), { modelId: "b" })).toEqual({
+      modelId: "b",
+      voiceId: "b2",
+    });
+  });
+  it("a language page picks a voice tested in that language", () => {
+    expect(pickInitial(catalog, null, kv(null), { language: "de" })).toEqual({
+      modelId: "b",
+      voiceId: "b1",
+    });
+    expect(pickInitial(catalog, null, kv(null), { language: "es" })).toEqual({
+      modelId: "a",
+      voiceId: "a2",
+    });
+  });
+  it("keeps a remembered voice that already speaks the page language", () => {
+    expect(pickInitial(catalog, null, kv("a:a2"), { language: "es" })).toEqual({
+      modelId: "a",
+      voiceId: "a2",
+    });
+  });
+  it("the English page and an explicit voice parameter ignore presets", () => {
+    expect(pickInitial(catalog, null, kv(null), { language: "en" })).toEqual({
+      modelId: "a",
+      voiceId: "a1",
+    });
+    expect(pickInitial(catalog, "b:b2", kv(null), { modelId: "a" })).toEqual({
+      modelId: "b",
+      voiceId: "b2",
+    });
+  });
+});
+
+describe("typicalDownloadBytes", () => {
+  const w = (variant: string, bytes: number) => ({ variant, bytes });
+  it("counts one runtime variant, the config and one voice, not every alternative", () => {
+    expect(
+      typicalDownloadBytes({
+        family: "kokoro",
+        weights: [
+          w("wasm-int8", 90),
+          w("webgpu-fp32", 300),
+          w("config", 1),
+          w("voice", 5),
+          w("voice", 7),
+        ],
+      }),
+    ).toBe(96);
+    expect(
+      typicalDownloadBytes({
+        family: "kitten",
+        weights: [
+          w("config", 1),
+          w("wasm-int8-en", 17),
+          w("wasm-int8-de", 18),
+          w("voices-en", 5),
+          w("voices-de", 2),
+        ],
+      }),
+    ).toBe(20);
+    expect(
+      typicalDownloadBytes({
+        family: "piper",
+        weights: [
+          w("voice-model", 60),
+          w("voice-model", 90),
+          w("voice-config", 1),
+        ],
+      }),
+    ).toBe(61);
+  });
+  it("every shown model has a download size of at least a few MB", () => {
+    for (const m of catalogFromRegistry())
+      expect(m.bytes).toBeGreaterThan(1_000_000);
+  });
+});

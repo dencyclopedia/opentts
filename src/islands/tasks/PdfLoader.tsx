@@ -1,0 +1,226 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  buildLines,
+  findFurniture,
+  pageText,
+  sections,
+  type PdfItem,
+  type PdfLine,
+} from "../../core/pdf-text";
+import { TOOL_TEXT_LIMIT } from "../../site.config";
+
+const SECTION = TOOL_TEXT_LIMIT - 500;
+
+/**
+ * Reads a PDF in the browser (pdf.js) and hands one section at a time to the tool below, which does
+ * the speaking, the sentence highlight and the MP3 export. The file is never uploaded.
+ */
+export default function PdfLoader() {
+  const [name, setName] = useState("");
+  const [pages, setPages] = useState<PdfLine[][]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [skip, setSkip] = useState(true);
+  const [from, setFrom] = useState(1);
+  const [to, setTo] = useState(1);
+  const [at, setAt] = useState(0);
+
+  const furniture = useMemo(() => findFurniture(pages), [pages]);
+  const texts = useMemo(
+    () => pages.map((p) => pageText(p, furniture, skip)),
+    [pages, furniture, skip],
+  );
+  const range = texts.slice(Math.max(0, from - 1), Math.max(from, to));
+  const full = range.filter(Boolean).join("\n\n");
+  const parts = useMemo(() => sections(full, SECTION), [full]);
+  const empty = pages.length > 0 && texts.every((t) => !t.trim());
+  const blank = texts.filter((t) => !t.trim()).length;
+
+  useEffect(() => {
+    if (!parts.length) return;
+    window.dispatchEvent(
+      new CustomEvent("tts:set-text", {
+        detail: parts[Math.min(at, parts.length - 1)] ?? "",
+      }),
+    );
+  }, [parts, at]);
+
+  const open = async (file: File) => {
+    setError("");
+    setBusy(true);
+    setPages([]);
+    setName(file.name);
+    try {
+      const pdfjs = await import("pdfjs-dist");
+      const worker = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url"))
+        .default;
+      pdfjs.GlobalWorkerOptions.workerSrc = worker;
+      const doc = await pdfjs.getDocument({
+        data: new Uint8Array(await file.arrayBuffer()),
+      }).promise;
+      const out: PdfLine[][] = [];
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const content = await page.getTextContent();
+        const items: PdfItem[] = [];
+        for (const it of content.items) {
+          if (!("str" in it)) continue;
+          items.push({
+            str: it.str,
+            x: it.transform[4]!,
+            y: it.transform[5]!,
+            h: Math.abs(it.transform[3]!) || it.height || 10,
+          });
+        }
+        out.push(buildLines(items));
+      }
+      setPages(out);
+      setFrom(1);
+      setTo(out.length);
+      setAt(0);
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : "This file could not be read as a PDF.",
+      );
+    }
+    setBusy(false);
+  };
+
+  return (
+    <div className="task" style={{ marginBottom: 16 }}>
+      <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
+        Choose a PDF
+        <input
+          type="file"
+          accept="application/pdf,.pdf"
+          hidden
+          onChange={(e) => e.target.files?.[0] && void open(e.target.files[0])}
+        />
+      </label>
+      <span className="note" style={{ marginLeft: 12 }}>
+        {busy
+          ? "Reading the file on your device…"
+          : name || "The file stays on your device."}
+      </span>
+      {error && (
+        <p className="note" role="alert" style={{ color: "var(--bad)" }}>
+          {error}
+        </p>
+      )}
+      {pages.length > 0 && (
+        <div style={{ marginTop: 16 }}>
+          <div
+            className="filterbar"
+            style={{ position: "static", border: 0, padding: 0 }}
+          >
+            <label>
+              From page
+              <input
+                type="number"
+                min={1}
+                max={pages.length}
+                value={from}
+                onChange={(e) => {
+                  setFrom(
+                    Math.min(
+                      Math.max(1, Number(e.target.value) || 1),
+                      pages.length,
+                    ),
+                  );
+                  setAt(0);
+                }}
+                style={{
+                  width: 90,
+                  background: "var(--bg-raised)",
+                  border: "1px solid var(--line)",
+                  borderRadius: 10,
+                  padding: "8px 10px",
+                  color: "var(--text)",
+                }}
+              />
+            </label>
+            <label>
+              To page
+              <input
+                type="number"
+                min={1}
+                max={pages.length}
+                value={to}
+                onChange={(e) => {
+                  setTo(
+                    Math.min(
+                      Math.max(1, Number(e.target.value) || 1),
+                      pages.length,
+                    ),
+                  );
+                  setAt(0);
+                }}
+                style={{
+                  width: 90,
+                  background: "var(--bg-raised)",
+                  border: "1px solid var(--line)",
+                  borderRadius: 10,
+                  padding: "8px 10px",
+                  color: "var(--text)",
+                }}
+              />
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={skip}
+                onChange={(e) => {
+                  setSkip(e.target.checked);
+                  setAt(0);
+                }}
+              />
+              Skip headers, footers and page numbers
+            </label>
+          </div>
+          <p className="note" role="status">
+            {pages.length} pages · {full.length.toLocaleString()} characters
+            selected
+            {furniture.size && skip
+              ? ` · ${furniture.size} repeated header or footer line${furniture.size === 1 ? "" : "s"} removed`
+              : ""}
+            {blank
+              ? ` · ${blank} page${blank === 1 ? " has" : "s have"} no text (scanned pages cannot be read: there is no OCR)`
+              : ""}
+          </p>
+          {empty ? (
+            <p className="empty">
+              This PDF has no selectable text. It is probably a scan, and the
+              reader cannot do OCR.
+            </p>
+          ) : (
+            parts.length > 1 && (
+              <div className="row-fx" role="group" aria-label="Reading section">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={at === 0}
+                  onClick={() => setAt(at - 1)}
+                >
+                  ← Previous
+                </button>
+                <span aria-live="polite">
+                  Section {Math.min(at, parts.length - 1) + 1} of {parts.length}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={at >= parts.length - 1}
+                  onClick={() => setAt(at + 1)}
+                >
+                  Next →
+                </button>
+              </div>
+            )
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

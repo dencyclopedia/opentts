@@ -110,9 +110,7 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
           · {main.license.id}
         </Badge>
         <Badge>{voices.length} voices</Badge>
-        <Badge>
-          {langs.length} {langs.length === 1 ? "language" : "languages"}
-        </Badge>
+        <Badge>{`${langs.length} ${langs.length === 1 ? "language" : "languages"} tested`}</Badge>
         {size.max > 0 && (
           <Badge>
             {size.min === size.max
@@ -353,7 +351,12 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
     {attributions.length > 0 && (
       <>
         <h3 style="margin-top:16px;font-weight:600">Attribution text</h3>
-        <pre class="codeblock">{attributions.join("\n")}</pre>
+        <pre
+          class="codeblock"
+          role="region"
+          aria-label="Attribution text"
+          tabindex="0"
+        >{attributions.join("\n")}</pre>
         <div style="margin-top:8px">
           <CopyButton
             client:visible
@@ -388,7 +391,13 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
       The files are the author's, pinned to the revision above. Download exactly
       what this page uses:
     </p>
-    <pre class="codeblock" style="margin-top:10px">{dl}</pre>
+    <pre
+      class="codeblock"
+      role="region"
+      aria-label="Download command"
+      tabindex="0"
+      style="margin-top:10px"
+    >{dl}</pre>
     <div style="margin-top:8px">
       <CopyButton client:visible text={dl} label="Copy command" />
     </div>

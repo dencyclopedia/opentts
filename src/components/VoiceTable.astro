@@ -83,7 +83,13 @@ const modelOptions = [
       {rows.length} voices
     </p>
   </div>
-  <div class="datatable__scroll" style="max-height:none;margin-top:12px">
+  <div
+    class="datatable__scroll"
+    tabindex="0"
+    role="region"
+    aria-label="Voices table (scrolls sideways)"
+    style="max-height:none;margin-top:12px"
+  >
     <table>
       <caption class="sr-only">
         Every voice with language, licence and measured pitch and speaking rate

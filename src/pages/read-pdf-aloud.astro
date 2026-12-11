@@ -1,0 +1,41 @@
+---
+import TaskPage from "../components/TaskPage.astro";
+import PdfLoader from "../islands/tasks/PdfLoader";
+import Tool from "../islands/tool/Tool";
+import { catalogFromRegistry } from "../tool/catalog";
+import { PAGES } from "../content/seo";
+import { TOOL_TEXT_LIMIT } from "../site.config";
+
+const faq = [
+  {
+    q: "Is my PDF uploaded?",
+    a: "Not by us. The file is opened and read in your browser, and the speech is made on your device.",
+  },
+  {
+    q: "Can it read scanned PDFs?",
+    a: "No. A scan is a picture, and the reader has no OCR: it only reads text that is in the file.",
+  },
+];
+---
+
+<TaskPage
+  meta={PAGES.pdf}
+  lead="Open a PDF, skip headers and footers, and listen with the sentence highlighted. The file stays on your device."
+  steps={[
+    "Choose a PDF and the pages you want.",
+    "Press Speak: the current sentence is highlighted.",
+    `Long documents are read in sections of about ${TOOL_TEXT_LIMIT.toLocaleString("en")} characters.`,
+  ]}
+  faq={faq}
+  path="/read-pdf-aloud/"
+  adId="pdf"
+>
+  <Fragment slot="tool">
+    <PdfLoader client:load />
+    <Tool client:only="react" models={catalogFromRegistry()} language="en">
+      <p slot="fallback" class="noscript-note">
+        Text to speech tool…
+      </p>
+    </Tool>
+  </Fragment>
+</TaskPage>

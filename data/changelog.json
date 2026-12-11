@@ -1,0 +1,12 @@
+[
+  {
+    "date": "2026-12-11",
+    "kind": "data",
+    "text": "First measurements: speed lab (one cloud CPU, WASM), accuracy lab (English, speech-recogniser word error), tricky-text clips, voice pitch and speaking rate, licence audit. 131 voices, 393 sample clips."
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "models",
+    "text": "Added Kokoro, Supertonic 3, KittenTTS 2 nano, Phonon 31M, Piper and eSpeak NG. All are marked experimental until a person has listened and the browser matrix is run."
+  }
+]

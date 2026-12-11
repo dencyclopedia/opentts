@@ -1,0 +1,226 @@
+// Smoke tests for every content page (docs/BUILD.md step 13): the content is in the server HTML (JS
+// off), the ad zones of docs/ADS.md §2 are present, and axe passes in both themes.
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+interface Spec {
+  path: string;
+  lang?: string;
+  /** Text that must be in the HTML without JavaScript. */
+  text: string;
+  /** Zones expected (docs/ADS.md §2). Anchor has no house content while ads are off. */
+  zones: string[];
+}
+const TOOLISH = ["rail", "inline"];
+const specs: Spec[] = [
+  {
+    path: "/",
+    text: "Free text to speech",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/de/",
+    lang: "de",
+    text: "Text vorlesen lassen",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/es/",
+    lang: "es",
+    text: "Texto a voz gratis",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/pt/",
+    lang: "pt",
+    text: "Texto para voz grátis",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/fr/",
+    lang: "fr",
+    text: "Synthèse vocale gratuite",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/models/kokoro/",
+    text: "Kokoro TTS: every voice, measured",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/models/piper/",
+    text: "Piper TTS",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/models/kittentts/",
+    text: "KittenTTS",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/models/supertonic/",
+    text: "Supertonic",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/models/phonon/",
+    text: "Phonon",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/voices/",
+    text: "Every voice, one place",
+    zones: ["rail", "table"],
+  },
+  {
+    path: "/spanish-text-to-speech/",
+    text: "Spanish text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/french-text-to-speech/",
+    text: "French text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/hindi-text-to-speech/",
+    text: "Hindi text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/arena/",
+    text: "TTS Arena",
+    zones: ["rail", "inline", "inline"],
+  },
+  {
+    path: "/licenses/",
+    text: "Can I use it commercially?",
+    zones: ["rail", "inline", "table"],
+  },
+  {
+    path: "/robot-voice-generator/",
+    text: "Robot voice generator",
+    zones: TOOLISH,
+  },
+  { path: "/read-pdf-aloud/", text: "Is my PDF uploaded?", zones: TOOLISH },
+  { path: "/pronunciation/", text: "Pronunciation generator", zones: TOOLISH },
+  { path: "/audiobook-maker/", text: "Audiobook maker", zones: TOOLISH },
+  {
+    path: "/voice-over-generator/",
+    text: "Voice-over generator",
+    zones: TOOLISH,
+  },
+  { path: "/methodology/", text: "Speed lab", zones: ["rail", "inline"] },
+  { path: "/about/", text: "Independence", zones: [] },
+  { path: "/privacy/", text: "What our backend stores", zones: [] },
+  { path: "/terms/", text: "Responsible use", zones: [] },
+];
+
+test.describe("content pages without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  for (const s of specs) {
+    test(`${s.path} has its content and ad zones in the HTML`, async ({
+      page,
+    }) => {
+      const res = await page.goto(s.path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute(
+        "lang",
+        s.lang ?? "en",
+      );
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.locator("main")).toContainText(s.text);
+      const zones = await page
+        .locator("[data-zone]")
+        .evaluateAll((els) =>
+          els.map((e) => (e as HTMLElement).dataset["zone"]!),
+        );
+      expect(zones.sort()).toEqual([...s.zones].sort());
+    });
+  }
+});
+
+test("pages that must not exist yet are not built (no voice passed the language test)", async ({
+  request,
+}) => {
+  for (const p of [
+    "/chinese-text-to-speech/",
+    "/japanese-text-to-speech/",
+    "/models/pocket-tts/",
+  ])
+    expect((await request.get(p)).status()).toBe(404);
+});
+
+test("the model page lists every voice with an anchor", async ({ page }) => {
+  await page.goto("/models/kokoro/#af_heart");
+  await expect(page.locator("#af_heart")).toBeVisible();
+  expect(await page.locator("article.tile[id]").count()).toBeGreaterThanOrEqual(
+    20,
+  );
+});
+
+test("voices table filters and sorts", async ({ page }) => {
+  await page.goto("/voices/");
+  const rows = page.locator("[data-row]:not([hidden])");
+  const total = await rows.count();
+  await page.getByLabel("Model").selectOption("piper");
+  expect(await rows.count()).toBeLessThan(total);
+  await page.getByLabel("Model").selectOption("");
+  await page.getByLabel("Search").fill("zzzz-no-such-voice");
+  await expect(page.getByText("No voice matches these filters.")).toBeVisible();
+  await page.getByLabel("Search").fill("");
+  await page.getByRole("button", { name: /Pitch/ }).click();
+  await expect(page.locator("th[aria-sort='ascending']")).toHaveCount(1);
+});
+
+test("arena battle needs both voices played, then reveals the models", async ({
+  page,
+}) => {
+  await page.route("**/models/samples/**", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "audio/wav",
+      body: Buffer.alloc(44),
+    }),
+  );
+  await page.goto("/arena/");
+  const vote = page.getByRole("button", { name: /A is better/ });
+  await expect(vote).toBeDisabled();
+  // Playing is simulated: the clip files are not served locally, so mark both as played.
+  await page.evaluate(() => {
+    HTMLMediaElement.prototype.play = function () {
+      Object.defineProperty(this, "currentTime", {
+        value: 4,
+        configurable: true,
+      });
+      this.dispatchEvent(new Event("timeupdate"));
+      return Promise.resolve();
+    };
+  });
+  await page.getByRole("button", { name: /^Play A/ }).click();
+  await page.getByRole("button", { name: /^Play B/ }).click();
+  await expect(vote).toBeEnabled();
+  await vote.click();
+  await expect(
+    page.getByText(/Voting is not open yet|not counted|recorded/),
+  ).toBeVisible();
+  await expect(page.locator("[data-side='a'] .tile__name")).not.toHaveText(
+    "Voice A",
+  );
+});
+
+for (const theme of ["dark", "light"] as const) {
+  test.describe(`axe, ${theme} theme`, () => {
+    test.use({ colorScheme: theme });
+    for (const s of specs) {
+      test(`${s.path}`, async ({ page }) => {
+        await page.goto(s.path);
+        await page.waitForLoadState("networkidle");
+        const r = await new AxeBuilder({ page }).analyze();
+        expect(
+          r.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`),
+        ).toEqual([]);
+      });
+    }
+  });
+}

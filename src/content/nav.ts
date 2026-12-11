@@ -1,19 +1,23 @@
 // Navigation data shared by the header and footer (docs/DESIGN.md §9, SITE-PLAN.md §2).
-import { counts } from "./data";
+import { counts, shown } from "./data";
 
 export interface NavLink {
   href: string;
   label: string;
 }
 
-export const MODELS: NavLink[] = [
-  { href: "/models/kokoro/", label: "Kokoro" },
-  { href: "/models/piper/", label: "Piper" },
-  { href: "/models/pocket-tts/", label: "Pocket TTS" },
-  { href: "/models/kittentts/", label: "KittenTTS" },
-  { href: "/models/supertonic/", label: "Supertonic" },
-  { href: "/models/phonon/", label: "Phonon" },
-];
+const MODEL_LABELS: Record<string, string> = {
+  kokoro: "Kokoro",
+  piper: "Piper",
+  "pocket-tts": "Pocket TTS",
+  kittentts: "KittenTTS",
+  supertonic: "Supertonic",
+  phonon: "Phonon",
+};
+/** One link per model page that exists (a model appears here when it is shown in the registry). */
+export const MODELS: NavLink[] = Object.entries(MODEL_LABELS)
+  .filter(([slug]) => shown.some((m) => m.pageSlug === slug))
+  .map(([slug, label]) => ({ href: `/models/${slug}/`, label }));
 
 export const TOOLS: NavLink[] = [
   { href: "/robot-voice-generator/", label: "Robot voice generator" },

@@ -1,0 +1,47 @@
+---
+import Page from "../layouts/Page.astro";
+import { PAGES } from "../content/seo";
+import { REPO_URL, SITE_NAME } from "../site.config";
+import { counts } from "../content/data";
+
+const meta = PAGES.about;
+---
+
+<Page title={meta.title} description={meta.description} rail={false}>
+  <header class="page-head">
+    <h1>{meta.h1}</h1>
+  </header>
+  <div class="prose-page">
+    <p>
+      {SITE_NAME} is a website that runs open-source text-to-speech models
+      inside your browser. It has {counts.n_voices} voices from{" "}
+      {counts.n_models} open models. The speech is made on your device: nothing
+      you type, load or generate is uploaded by us.
+    </p>
+    <h2>Why it exists</h2>
+    <p>
+      Good open models exist, but trying them means installing software or
+      reading model cards. This site lets you hear them side by side, measures
+      them the same way, and says what each licence allows.
+    </p>
+    <h2>Independence</h2>
+    <p>
+      Model authors do not pay us and do not review what we write. Measurements
+      are ours and are published with their methods and raw data on the{" "}
+      <a href="/methodology/">methodology page</a>. Voices are described as the
+      authors publish them; where we have not measured something, we say so.
+    </p>
+    <h2>Source code</h2>
+    <p>
+      The site's code is licensed GPL-3.0 and is at{" "}
+      <a href={REPO_URL}>{REPO_URL}</a>. Each model keeps its own licence; see{" "}
+      <a href="/licenses/">licences</a>.
+    </p>
+    <h2>Who runs it</h2>
+    <p>
+      {SITE_NAME} is run by its owner as an independent project. A named contact
+      will be added here before launch.
+    </p>
+    <p>We are not affiliated with any other text-to-speech website.</p>
+  </div>
+</Page>

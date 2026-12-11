@@ -1,0 +1,79 @@
+---
+// Shared frame of the five task pages (docs/DESIGN.md §8.8): header, the tool in the `tool` slot,
+// a short how-to (3 steps at most), an optional real FAQ, related tools. Ad zones per docs/ADS.md §2.
+import ToolLayout from "../layouts/Tool.astro";
+import AdSlot from "./ads/AdSlot.astro";
+import HousePanel from "./ads/HousePanel.astro";
+import { TOOLS } from "../content/nav";
+import type { Meta } from "../content/seo";
+
+interface Props {
+  meta: Meta;
+  lead: string;
+  steps: string[];
+  faq?: { q: string; a: string }[];
+  /** Path of this page, to leave it out of the related list. */
+  path: string;
+  adId: string;
+}
+const { meta, lead, steps, faq = [], path, adId } = Astro.props;
+const related = TOOLS.filter((t) => t.href !== path);
+---
+
+<ToolLayout title={meta.title} description={meta.description}>
+  <Fragment slot="tool">
+    <header class="page-head">
+      <h1>{meta.h1}</h1>
+      <p class="page-head__sub">{lead}</p>
+    </header>
+    <slot name="tool" />
+    <noscript>
+      <p class="noscript-note">
+        This tool needs JavaScript. The text below does not.
+      </p>
+    </noscript>
+  </Fragment>
+  <Fragment slot="rail">
+    <HousePanel title="Nothing leaves your device">
+      <p>
+        The speech is made in your browser. Nothing you type or load is uploaded
+        by us.
+      </p>
+    </HousePanel>
+  </Fragment>
+
+  <AdSlot zone="inline" id={`${adId}-inline-1`} />
+
+  <section class="sec" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ol>
+  </section>
+
+  <slot />
+
+  {faq.length > 0 && (
+    <section class="sec faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+  )}
+
+  <section class="sec" aria-labelledby="rel-h">
+    <h2 id="rel-h">More tools</h2>
+    <div class="chips">
+      <a href="/">Text to speech</a>
+      {related.map((t) => (
+        <a href={t.href}>{t.label}</a>
+      ))}
+    </div>
+  </section>
+</ToolLayout>

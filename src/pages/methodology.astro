@@ -1,0 +1,103 @@
+---
+import Page from "../layouts/Page.astro";
+import AdSlot from "../components/ads/AdSlot.astro";
+import HousePanel from "../components/ads/HousePanel.astro";
+import { marked } from "marked";
+import { PAGES } from "../content/seo";
+import { REPO_URL } from "../site.config";
+import changelog from "../../data/changelog.json";
+import speedMd from "../../data/speed/method.md?raw";
+import accuracyMd from "../../data/accuracy/method.md?raw";
+import samplesMd from "../../data/samples/method.md?raw";
+import voicesMd from "../../data/voices/method.md?raw";
+import licensesMd from "../../data/licenses/method.md?raw";
+
+const meta = PAGES.methodology;
+const md = (s: string) =>
+  marked.parse(s.replace(/^# .*\n+/, ""), { async: false }) as string;
+const labs = [
+  { id: "speed", title: "Speed lab", body: md(speedMd) },
+  {
+    id: "accuracy",
+    title: "Accuracy lab and tricky text",
+    body: md(accuracyMd),
+  },
+  { id: "samples", title: "Sample clips", body: md(samplesMd) },
+  { id: "voices", title: "Voice measurements", body: md(voicesMd) },
+  { id: "licenses", title: "Licence audit", body: md(licensesMd) },
+  {
+    id: "votes",
+    title: "Listener votes (arena)",
+    body: md(
+      `Two pre-recorded voices from different models read the same sentence; a visitor votes A or B after listening to both. A pair of models is published for a language only after 200 votes. Votes from sessions that pick the same position every time are dropped. We store the vote, the two voices, the language and a random per-visit token, never text, audio, IP address or the full browser identity (see the privacy page). Ties and "both bad" are shown but not counted. A vote-based rating (Bradley-Terry with confidence intervals) is not computed yet: there are no votes.`,
+    ),
+  },
+];
+const downloads = [
+  ["speed.csv", "Speed by model (CSV)"],
+  ["speed.json", "Speed lab (JSON)"],
+  ["accuracy.csv", "Word error by category (CSV)"],
+  ["accuracy.json", "Accuracy lab with every line (JSON)"],
+  ["tricky.json", "Tricky-text lines and clips (JSON)"],
+  ["voices.csv", "Every voice with measurements (CSV)"],
+  ["samples.json", "Sample clip manifest (JSON)"],
+  ["licenses.json", "Licence audit (JSON)"],
+  ["changelog.json", "Changelog (JSON)"],
+];
+---
+
+<Page title={meta.title} description={meta.description}>
+  <Fragment slot="rail">
+    <HousePanel title="Data licence">
+      <p>The data files are CC BY 4.0. Credit this site and link the page.</p>
+    </HousePanel>
+  </Fragment>
+  <header class="page-head">
+    <h1>{meta.h1}</h1>
+    <p class="page-head__sub">
+      Every number on this site comes from one of the labs below. Each one says
+      what it measured, on what, and what it did not measure.
+    </p>
+  </header>
+
+  <section class="sec" aria-labelledby="protocols-h">
+    <h2 id="protocols-h">Protocols</h2>
+    <div class="faq">
+      {labs.map((l) => (
+        <details id={l.id}>
+          <summary>{l.title}</summary>
+          <div class="prose-page" set:html={l.body} />
+        </details>
+      ))}
+    </div>
+    <p class="note">
+      The scripts that produce the data are in the{" "}
+      <a href={`${REPO_URL}/tree/main/scripts`}>source repository</a>.
+    </p>
+  </section>
+
+  <AdSlot zone="inline" id="methodology-inline-1" class="mt-10" />
+
+  <section class="sec" aria-labelledby="data">
+    <h2 id="data">Data downloads (CC BY 4.0)</h2>
+    <div class="card-grid">
+      {downloads.map(([f, label]) => (
+        <a class="card" href={`/data/${f}`} download>
+          <span class="card__title">{label}</span>
+          <p class="card__text">{f}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="log-h">
+    <h2 id="log-h">Changelog</h2>
+    <ul class="prose-page">
+      {changelog.map((c) => (
+        <li>
+          <b>{c.date}</b> · {c.kind}: {c.text}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>

@@ -11,7 +11,13 @@ const cell = (model: string, line: string) =>
 ---
 
 <div class="datatable" data-tricky>
-  <div class="datatable__scroll" style="max-height:none">
+  <div
+    class="datatable__scroll"
+    tabindex="0"
+    role="region"
+    aria-label="Tricky text table (scrolls sideways)"
+    style="max-height:none"
+  >
     <table>
       <caption class="sr-only">
         Tricky text read by each model; the warning marks a line the speech

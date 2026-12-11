@@ -3,6 +3,20 @@
 import { registry, visibleModels, visibleVoices } from "../core/registry";
 import type { Setting } from "../core/registry-types";
 import { FAKE_MODEL } from "../engines/fake";
+import samples from "../../data/samples/manifest.json";
+
+/** model/voice -> base languages in which a clip rendered and passed the audio self-check. */
+const TESTED = new Map<string, Set<string>>();
+for (const r of samples as {
+  model: string;
+  voice: string;
+  language: string;
+  selfcheck: boolean;
+}[])
+  if (r.selfcheck) {
+    const k = `${r.model}/${r.voice}`;
+    TESTED.set(k, (TESTED.get(k) ?? new Set()).add(r.language));
+  }
 
 export interface ToolVoice {
   id: string;
@@ -13,6 +27,8 @@ export interface ToolVoice {
   commercialUse: boolean;
   /** Pre-rendered sample URL (plays without downloading the model). */
   sample: string | null;
+  /** Languages tested for this voice (a clip passed the audio check); drives the default voice. */
+  tested?: string[];
 }
 
 export interface ToolModel {
@@ -37,6 +53,34 @@ export function settingTier(s: Setting): "main" | "advanced" {
   return s.tier ?? (s.key === "speed" ? "main" : "advanced");
 }
 
+/**
+ * What a first run typically downloads: one runtime variant (the CPU one, the smallest of a
+ * language or voice family), its config, and one voice. Summing every file would count
+ * alternatives (fp32 and int8, eight languages) that nobody downloads together.
+ */
+export function typicalDownloadBytes(m: {
+  family: string;
+  weights: { bytes: number; variant: string }[];
+}): number {
+  const sum = (xs: { bytes: number }[]) => xs.reduce((n, x) => n + x.bytes, 0);
+  const min = (xs: { bytes: number }[]) =>
+    xs.length ? Math.min(...xs.map((x) => x.bytes)) : 0;
+  const w = m.weights;
+  const by = (re: RegExp) => w.filter((x) => re.test(x.variant));
+  switch (m.family) {
+    case "kokoro":
+      return sum(by(/^(wasm-int8|config)$/)) + min(by(/^voice$/));
+    case "kitten":
+      return min(by(/^wasm-/)) + sum(by(/^config$/)) + min(by(/^voices-/));
+    case "phonon":
+      return sum(by(/^(q8|config)$/)) + min(by(/^voice$/));
+    case "piper":
+      return min(by(/^voice-model$/)) + min(by(/^voice-config$/));
+    default:
+      return sum(w.filter((x) => x.variant !== "voice"));
+  }
+}
+
 export function catalogFromRegistry(reg = registry): ToolModel[] {
   return visibleModels(reg).map((m) => {
     const voices = visibleVoices(m).map<ToolVoice>((v) => ({
@@ -47,13 +91,14 @@ export function catalogFromRegistry(reg = registry): ToolModel[] {
       gender: v.gender,
       commercialUse: v.license.commercialUse,
       sample: v.sample,
+      tested: [...(TESTED.get(`${m.id}/${v.id}`) ?? [])],
     }));
     return {
       id: m.id,
       name: m.name,
       revision:
         m.source.weightsRepo?.revision ?? m.source.revision ?? "unpinned",
-      bytes: m.weights.reduce((n, w) => n + w.bytes, 0),
+      bytes: typicalDownloadBytes(m),
       weightUrls: m.weights.map((w) => w.url),
       settings: m.settings,
       voices,

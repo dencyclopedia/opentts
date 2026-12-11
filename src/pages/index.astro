@@ -1,13 +1,12 @@
 ---
-import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
 import { SITE_NAME } from "../site.config";
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <BaseHead />
     <title>{SITE_NAME}</title>
   </head>
   <body>

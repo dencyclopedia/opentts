@@ -41,11 +41,12 @@ src/
   core/                   adapter.ts, engine-client.ts, store.ts, device.ts, selfcheck.ts, chunker.ts,
                           normalize/, timing.ts, storage.ts, audio/ (player.ts, wav.ts, mp3.ts, analyser.ts)
   engines/                fake/, supertonic/, kokoro/, kitten/, phonon/, piper/, pocket/, espeak/, (sherpa/ shared runtime)
+  dev/                    dev-only pages, injected at /_dev/* by astro.config.mjs (Astro skips "_" folders under pages/)
   pages/                  index.astro, [locale]/index.astro, models/[id].astro, voices.astro,
                           [lang]-text-to-speech.astro (or 5 files), arena.astro, licenses.astro,
                           robot-voice-generator.astro, read-pdf-aloud.astro, pronunciation.astro,
                           audiobook-maker.astro, voice-over-generator.astro, methodology.astro,
-                          about.astro, privacy.astro, terms.astro, 404.astro, _dev/index.astro, og/[slug].png.ts
+                          about.astro, privacy.astro, terms.astro, 404.astro, og/[slug].png.ts
 worker/                   API Worker: index.ts, routes/vote.ts, run-report.ts, stats.ts, schema.sql
 scripts/                  check-registry.ts, fetch-models.ts, render-samples.ts, lab-*.ts, build-data.ts, indexnow.ts
 tests/                    unit/, contract/, e2e/, a11y/, seo/, privacy/
@@ -90,7 +91,7 @@ Read DESIGN §3.6, §9, ADS §2–4.
 - `Base.astro` (head via `seo/Head.astro`, header, footer, ClientRouter), `Page.astro` (12-column grid + 300 px rail at ≥1280 px), `Tool.astro`.
 - Components listed in DESIGN §9, including `AdSlot` with house panels (ADS §3–4; `ADS_ENABLED=false` renders house panel only, fixed min-heights per breakpoint).
 - Charts: BarChart, DotPlot, Matrix, Sparkline as Astro components rendering SVG at build; optional island for hover/animation.
-- `src/pages/_dev/index.astro`: noindex gallery of every component in every state and both themes.
+- `src/dev/index.astro` (served at `/_dev/`; see layout note): noindex gallery of every component in every state and both themes.
 
 **Done when:** `/_dev/` renders all components; axe passes on it; keyboard navigation works for Tabs, Sheet, Popover, Slider, Knob.
 

@@ -16,7 +16,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 ## Build steps
 - [x] 1. Name and domain config (`src/site.config.ts`) (2026-12-11)
 - [x] 2. Scaffold and CI (2026-12-11; CI workflow not yet run on GitHub)
-- [ ] 3. Design tokens, fonts, themes
+- [x] 3. Design tokens, fonts, themes (2026-12-11)
 - [ ] 4. Layouts and component library (`/_dev/`)
 - [ ] 5. Registry and checks
 - [ ] 6. Core engine layer with fake engine

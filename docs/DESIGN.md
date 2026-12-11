@@ -46,7 +46,7 @@ Rules: no jQuery, no GSAP (its license changed hands; avoid the question), no Lo
 
 ### 3.1 Themes
 
-Dark is the default ("studio"); light ("paper") is a full theme, not an afterthought. Theme follows `prefers-color-scheme`, with a toggle saved in `localStorage`. Both themes must pass WCAG 2.2 AA contrast.
+Dark is the default ("studio"); light ("paper") is a full theme, not an afterthought. Theme follows `prefers-color-scheme` (browsers with no setting report light, so those visitors get light), with a toggle saved in `localStorage`. Dark is what shows when JavaScript is off. Both themes must pass WCAG 2.2 AA contrast.
 
 ### 3.2 Colour tokens (CSS custom properties)
 
@@ -69,7 +69,7 @@ Dark is the default ("studio"); light ("paper") is a full theme, not an aftertho
   --bg: #F7F6F2; --bg-raised: #FFFFFF; --bg-sunken: #EFEDE7; --line: #E2DFD6;
   --text: #15171C; --text-muted: #555B68; --text-faint: #858B97;
   --accent: #4352E8; --accent-ink: #FFFFFF;
-  --good: #16955A; --warn: #B7791F; --bad: #D64545;
+  --good: #127A4A; --warn: #916018; --bad: #BE3D3D; /* darkened from the first draft to pass AA 4.5:1 as text on all light surfaces */
   --glow: 0 0 32px rgb(67 82 232 / 0.18);
 }
 ```

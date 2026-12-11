@@ -473,7 +473,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_aoede",
@@ -491,7 +492,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_bella",
@@ -509,7 +511,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_heart",
@@ -527,7 +530,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_jessica",
@@ -545,7 +549,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_kore",
@@ -563,7 +568,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_nicole",
@@ -581,7 +587,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_nova",
@@ -599,7 +606,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_river",
@@ -617,7 +625,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_sarah",
@@ -635,7 +644,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "af_sky",
@@ -653,7 +663,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_adam",
@@ -671,7 +682,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_echo",
@@ -689,7 +701,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_eric",
@@ -707,7 +720,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_fenrir",
@@ -725,7 +739,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_liam",
@@ -743,7 +758,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_michael",
@@ -761,7 +777,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_onyx",
@@ -779,7 +796,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_puck",
@@ -797,7 +815,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "am_santa",
@@ -815,7 +834,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bf_alice",
@@ -833,7 +853,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bf_emma",
@@ -851,7 +872,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bf_isabella",
@@ -869,7 +891,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bf_lily",
@@ -887,7 +910,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bm_daniel",
@@ -905,7 +929,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bm_fable",
@@ -923,7 +948,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bm_george",
@@ -941,7 +967,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "bm_lewis",
@@ -959,7 +986,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": false
         },
         {
           "id": "ef_dora",
@@ -977,7 +1005,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "em_alex",
@@ -995,7 +1024,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "em_santa",
@@ -1013,7 +1043,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "ff_siwis",
@@ -1031,7 +1062,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "hf_alpha",
@@ -1049,7 +1081,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "hf_beta",
@@ -1067,7 +1100,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "hm_omega",
@@ -1085,7 +1119,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "hm_psi",
@@ -1103,7 +1138,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "if_sara",
@@ -1121,7 +1157,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "im_nicola",
@@ -1139,7 +1176,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "jf_alpha",
@@ -1252,7 +1290,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "pm_alex",
@@ -1270,7 +1309,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "pm_santa",
@@ -1288,7 +1328,8 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null
+          "measured": null,
+          "hidden": true
         },
         {
           "id": "zf_xiaobei",
@@ -1443,7 +1484,7 @@
           "hidden": true
         }
       ],
-      "notes": "54 voices from the pinned VOICES.md (grades are upstream's estimates of training data quality). ONNX variants (fp32 326 MB, q8 92 MB and others) are in the weights repo; the final sizes, hashes and hosting come from scripts/fetch-models.ts in step 10c. Voices with prefix j (Japanese) and z (Mandarin) are hidden until a separate text front end exists (2026-12-11: the shipped front end is eSpeak NG via the phonemizer package, which covers a, b, e, f, h, i, p)."
+      "notes": "54 voices from the pinned VOICES.md (grades are upstream's estimates of training data quality). ONNX variants (fp32 326 MB, q8 92 MB and others) are in the weights repo; the final sizes, hashes and hosting come from scripts/fetch-models.ts in step 10c. Only the English voices (prefix a and b, 28) are shown for now: the shipped front end is eSpeak NG through the phonemizer package, which bundles English data only. The other 26 voices (e, f, h, i, p, j, z) are hidden until a multilingual eSpeak NG build exists (step 10h; Japanese and Mandarin also need their own G2P)."
     },
     {
       "id": "supertonic-3",
@@ -2209,18 +2250,138 @@
       "engine": "kitten",
       "version": "2",
       "status": "hidden",
-      "hiddenReason": "Candidate: hidden until its spike in docs/BUILD.md step 10 passes. Open question: does the bundled G2P run in JS/WASM?",
+      "hiddenReason": "Spike passed for English (docs/spikes/kitten.md). Hidden until the browser matrix is run and a person has listened.",
       "upstreamStatus": "maintained",
       "source": {
         "homepage": "https://github.com/KittenML/KittenTTS",
         "repo": "https://huggingface.co/KittenML/kitten-tts-2-nano",
         "revision": "0843ae614780b04e4260c91b601e374c4b81250d"
       },
-      "weights": [],
-      "sampleRate": null,
+      "weights": [
+        {
+          "file": "vocab.json",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/vocab.json",
+          "bytes": 1313,
+          "sha256": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046",
+          "variant": "config"
+        },
+        {
+          "file": "kitten_tts_2_nano_en.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_en.onnx",
+          "bytes": 17364795,
+          "sha256": "3a63a18b3f5cb1dbd99d7f53cb60fdb995e23a21e98d21f9f32d378668dab98e",
+          "variant": "wasm-int8-en"
+        },
+        {
+          "file": "kitten_tts_2_nano_de.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_de.onnx",
+          "bytes": 17364795,
+          "sha256": "ca09996f77955c3c50ac7713f4660fb1c4aa7c691a2db97ad4161942fd1127f6",
+          "variant": "wasm-int8-de"
+        },
+        {
+          "file": "kitten_tts_2_nano_es.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_es.onnx",
+          "bytes": 17364795,
+          "sha256": "7efddfea453df71990aa8f89ba2cebb9d2e5cdba87175055cbb6af5e1079e9fa",
+          "variant": "wasm-int8-es"
+        },
+        {
+          "file": "kitten_tts_2_nano_fr.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_fr.onnx",
+          "bytes": 17364795,
+          "sha256": "8fa2289b36fc15108801997a76df3c36c57cfc922c6b0276aa97e75299f904c6",
+          "variant": "wasm-int8-fr"
+        },
+        {
+          "file": "kitten_tts_2_nano_hi.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_hi.onnx",
+          "bytes": 17364795,
+          "sha256": "6345d5d67974741e7e6c60f3e90bb0df0785ee759c439150755f32b5c7e138b3",
+          "variant": "wasm-int8-hi"
+        },
+        {
+          "file": "kitten_tts_2_nano_it.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_it.onnx",
+          "bytes": 17364795,
+          "sha256": "eb62fe46239893884f0125eb5be738f11727136f861df5881013dbd2a3ff883b",
+          "variant": "wasm-int8-it"
+        },
+        {
+          "file": "kitten_tts_2_nano_pt.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_pt.onnx",
+          "bytes": 17364795,
+          "sha256": "e7797db01877d02941b755801161b209884f76648386fffdefb4fd889b550152",
+          "variant": "wasm-int8-pt"
+        },
+        {
+          "file": "kitten_tts_2_nano_ru.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/kitten_tts_2_nano_ru.onnx",
+          "bytes": 17364795,
+          "sha256": "b65aebabab795be6b1ee59ac351136ae880075807760b3eebc15ce6ce99c48cf",
+          "variant": "wasm-int8-ru"
+        },
+        {
+          "file": "voices_en.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_en.npz",
+          "bytes": 5224846,
+          "sha256": "8dd673489b0130f23dd32d8c8b7cd49cf454cad029eaa6f0cd8c0f386c374e3e",
+          "variant": "voices-en"
+        },
+        {
+          "file": "voices_de.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_de.npz",
+          "bytes": 2089942,
+          "sha256": "6e2d792497a0097ce8deec3ec1ead649653dcaf7c1819faadc2789e89ac31827",
+          "variant": "voices-de"
+        },
+        {
+          "file": "voices_es.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_es.npz",
+          "bytes": 2089950,
+          "sha256": "e88542f65387a9b00700ba0b65361ac6329cfc35a97386a6cd232267f8e50052",
+          "variant": "voices-es"
+        },
+        {
+          "file": "voices_fr.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_fr.npz",
+          "bytes": 1567482,
+          "sha256": "0ea74dde2948acc3a5e7ebb664a2cbc0e7c6d021ffdaf3edbbb1707a35355c22",
+          "variant": "voices-fr"
+        },
+        {
+          "file": "voices_hi.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_hi.npz",
+          "bytes": 2089954,
+          "sha256": "10a0e6474419bfda843adede81ca3cb22cfd428319a40979ecb26761fb2cce3d",
+          "variant": "voices-hi"
+        },
+        {
+          "file": "voices_it.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_it.npz",
+          "bytes": 2089974,
+          "sha256": "314a0321a0764c0af60b59b71db4b2df276eb0013a797e51a03fabec6fcb9355",
+          "variant": "voices-it"
+        },
+        {
+          "file": "voices_pt.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_pt.npz",
+          "bytes": 2089960,
+          "sha256": "080d85a7f4d3b3ab5deb83bd7f4ba3278ef040a0be86b743ca80ad4a9e277807",
+          "variant": "voices-pt"
+        },
+        {
+          "file": "voices_ru.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-nano/0843ae614780b04e4260c91b601e374c4b81250d/voices_ru.npz",
+          "bytes": 2089956,
+          "sha256": "833bb1d28a719c0ce4fd969bf1377ea03099fa1e6714949e0df5b0fd5c1bebe7",
+          "variant": "voices-ru"
+        }
+      ],
+      "sampleRate": 24000,
       "device": {
-        "webgpu": "unknown",
-        "wasm": "unknown",
+        "webgpu": "unsupported",
+        "wasm": "supported",
         "minMemoryMB": null
       },
       "languages": ["en", "de", "es", "it", "pt-BR", "ru", "hi", "fr"],
@@ -2228,7 +2389,7 @@
         "id": "Apache-2.0",
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
         "commercialUse": true,
-        "attribution": "KittenTTS 2 by KittenML (Stellon Labs), Apache-2.0",
+        "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0",
         "restrictions": null
       },
       "settings": [
@@ -2242,8 +2403,665 @@
           "default": 1
         }
       ],
-      "voices": [],
-      "notes": "Nano 17M parameters, about 17 MB ONNX per language. Only the small models are Apache-2.0; the 1.7B kitten-tts-2 is excluded (Stellon Labs Community License). Voices are filled in the spike."
+      "voices": [
+        {
+          "id": "en-eleanor",
+          "name": "Eleanor",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Somber historian (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-martha",
+          "name": "Martha",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Weathered radio journalist (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-serena",
+          "name": "Serena",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Gentle yoga instructor (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-iris",
+          "name": "Iris",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Hushed museum guide (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-grace",
+          "name": "Grace",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Soothing nurse (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-edith",
+          "name": "Edith",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Elderly grandmother soft (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-otis",
+          "name": "Otis",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Rumbling blues musician (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-vincent",
+          "name": "Vincent",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Hushed museum guide (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-max",
+          "name": "Max",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Energetic sports announcer (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-danny",
+          "name": "Danny",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Cheerful podcast host (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "de-anna",
+          "name": "Anna",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "de-mia",
+          "name": "Mia",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "de-lukas",
+          "name": "Lukas",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "de-paul",
+          "name": "Paul",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "es-sofia",
+          "name": "Sofia",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "es-elena",
+          "name": "Elena",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "es-pablo",
+          "name": "Pablo",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "es-mateo",
+          "name": "Mateo",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "it-francesca",
+          "name": "Francesca",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "it-alessandro",
+          "name": "Alessandro",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "it-giorgio",
+          "name": "Giorgio",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "it-davide",
+          "name": "Davide",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 3",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "pt-juliana",
+          "name": "Juliana",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "pt-larissa",
+          "name": "Larissa",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "pt-gustavo",
+          "name": "Gustavo",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "pt-caio",
+          "name": "Caio",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "ru-olga",
+          "name": "Olga",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "ru-tatiana",
+          "name": "Tatiana",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "ru-sergei",
+          "name": "Sergei",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "ru-alexei",
+          "name": "Alexei",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "hi-priya",
+          "name": "Priya",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "hi-ananya",
+          "name": "Ananya",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "hi-arjun",
+          "name": "Arjun",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "hi-vikram",
+          "name": "Vikram",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "fr-juliette",
+          "name": "Juliette",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "fr-gabriel",
+          "name": "Gabriel",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        },
+        {
+          "id": "fr-nicolas",
+          "name": "Nicolas",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null,
+          "hidden": true
+        }
+      ],
+      "notes": "Nano 17M parameters, one int8 model of 17.4 MB per language, 37 voices in 8 languages. Only English is shown for now: the front end is eSpeak NG through the phonemizer package, which bundles English data only; the other 27 voices are hidden until the multilingual eSpeak NG build exists (step 10h). The English phonemes come from eSpeak NG, not the vendor's misaki+BART path, so some words may differ from the training data (docs/spikes/kitten.md). Pico (same architecture, smaller) and Mini (82M, 16 languages, phonemizer v2) are not built yet."
     },
     {
       "id": "kitten-tts-2-mini",

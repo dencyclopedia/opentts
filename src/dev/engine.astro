@@ -10,10 +10,11 @@ import Page from "../layouts/Page.astro";
   <script>
     import { createSupertonicClient } from "../engines/supertonic";
     import { createKokoroClient } from "../engines/kokoro";
+    import { createKittenClient } from "../engines/kitten";
     import { selfCheck } from "../core/selfcheck";
 
     interface RunOptions {
-      engine?: "supertonic" | "kokoro";
+      engine?: "supertonic" | "kokoro" | "kitten";
       device: "webgpu" | "wasm";
       text: string;
       voice?: string;
@@ -22,7 +23,11 @@ import Page from "../layouts/Page.astro";
     const status = document.getElementById("engine-status")!;
     const run = async (o: RunOptions) => {
       const client =
-        o.engine === "kokoro" ? createKokoroClient() : createSupertonicClient();
+        o.engine === "kokoro"
+          ? createKokoroClient()
+          : o.engine === "kitten"
+            ? createKittenClient()
+            : createSupertonicClient();
       try {
         const t0 = performance.now();
         status.textContent = "loading";

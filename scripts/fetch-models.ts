@@ -3,6 +3,10 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import {
+  KITTEN_FILES,
+  KITTEN_REVISION,
+} from "../src/engines/kitten/manifest.ts";
+import {
   KOKORO_FILES,
   KOKORO_REVISION,
 } from "../src/engines/kokoro/manifest.ts";
@@ -14,6 +18,7 @@ import {
 const sets = [
   { dir: "supertonic-3", rev: SUPERTONIC_REVISION, files: SUPERTONIC_FILES },
   { dir: "kokoro-82m", rev: KOKORO_REVISION, files: KOKORO_FILES },
+  { dir: "kitten-tts-2-nano", rev: KITTEN_REVISION, files: KITTEN_FILES },
 ];
 
 let bad = 0;

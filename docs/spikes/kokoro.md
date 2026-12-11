@@ -18,7 +18,7 @@ Weights: `onnx-community/Kokoro-82M-v1.0-ONNX` at `1939ad2a8e416c0acfeecc08a694d
 
 - Runtime: ONNX Runtime Web 1.31.1 (self-hosted), single thread, no cross-origin isolation. We call the ONNX model directly (inputs `input_ids` int64, `style` float32 [1,256], `speed` float32; output `waveform`), not Transformers.js, so nothing contacts Hugging Face from the browser.
 - Variants hosted: fp32 (325.5 MB) for WebGPU and int8 (92.4 MB) for WASM; tokenizer 3.5 KB; 54 voices of 0.52 MB each, fetched on first use. fp16 and other variants exist upstream and are not shipped.
-- Front end: tidy-up, then eSpeak NG phonemes (`en-us`, `en`, `es`, `fr-fr`, `hi`, `it`, `pt-br`), fix-ups as in `kokoro-js`, then characters to ids with the model's vocabulary (unknown characters dropped), at most 510 ids per call. Japanese (`j*`) and Mandarin (`z*`) voices need a different G2P: hidden in the registry for now.
+- Front end: tidy-up, then eSpeak NG phonemes (`en-us` and `en` only: the `phonemizer` package bundles English data; the other languages wait for the multilingual eSpeak NG build in step 10h), fix-ups as in `kokoro-js`, then characters to ids with the model's vocabulary (unknown characters dropped), at most 510 ids per call. All non-English voices (e, f, h, i, p, j, z; 26 of 54) are hidden in the registry for now; Japanese and Mandarin also need their own G2P.
 - Sample rate 24 kHz mono. Input limit per call: the shared chunker splits at 300 characters.
 
 ## Measured (headless Chromium, WASM int8, single thread, 4 shared vCPUs)
@@ -27,7 +27,7 @@ Weights: `onnx-community/Kokoro-82M-v1.0-ONNX` at `1939ad2a8e416c0acfeecc08a694d
 
 ## Hosting
 
-All 57 files are in the `opentts-ci`-independent bucket `opentts-models` (R2 checked the SHA-256 on each upload) and served at `/models/kokoro-82m/<revision>/…`. A run against the live preview (voice `bf_emma`, WASM int8) loaded in 8 s and spoke 3.0 s of audio at RTF 1.24 with only same-origin requests.
+All 57 files are in the bucket `opentts-models` (R2 checked the SHA-256 on each upload) and served at `/models/kokoro-82m/<revision>/…`. A run against the live preview (voice `bf_emma`, WASM int8) loaded in 8 s and spoke 3.0 s of audio at RTF 1.24 with only same-origin requests.
 
 ## Not yet verified [Unverified]
 

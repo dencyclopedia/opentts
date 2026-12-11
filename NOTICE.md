@@ -31,3 +31,6 @@ Subsetting was done with fonttools from the Fontsource packages `@fontsource-var
 - Weights: Kokoro-82M by hexgrad, Apache-2.0, in the ONNX conversion `onnx-community/Kokoro-82M-v1.0-ONNX`, served unmodified at the pinned revision.
 - The text clean-up rules and phoneme fix-ups in `src/engines/kokoro/text.ts` follow `kokoro-js` (Apache-2.0).
 - Phonemes come from eSpeak NG through the `phonemizer` package (the package is Apache-2.0; eSpeak NG is GPL-3.0, compatible with this project's licence).
+
+## KittenTTS 2 Nano
+- Weights and voice packs: KittenML (Stellon Labs), Apache-2.0, served unmodified at the pinned revision. The model format and phoneme vocabulary were learned from the Apache-2.0 `kittenml` package; no code was copied.

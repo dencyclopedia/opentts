@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import { parseNpy, parseNpz } from "../../src/engines/kitten/npz";
+import { parseVoice } from "../../src/engines/kitten/adapter";
+import {
+  phonemizeKitten,
+  shape,
+  tokenizeKitten,
+  trimFor,
+} from "../../src/engines/kitten/text";
+import { KITTEN_FILES, KITTEN_VOICES } from "../../src/engines/kitten/manifest";
+
+function npy(values: number[], shape: number[]): Uint8Array {
+  const header = `{'descr': '<f4', 'fortran_order': False, 'shape': (${shape.join(", ")}${shape.length === 1 ? "," : ""}), }`;
+  const padded =
+    header.padEnd(Math.ceil((header.length + 11) / 64) * 64 - 11, " ") + "\n";
+  const out = new Uint8Array(10 + padded.length + values.length * 4);
+  out.set([0x93, 0x4e, 0x55, 0x4d, 0x50, 0x59, 1, 0], 0);
+  new DataView(out.buffer).setUint16(8, padded.length, true);
+  out.set(new TextEncoder().encode(padded), 10);
+  new Float32Array(out.buffer, 10 + padded.length, values.length).set(values);
+  return out;
+}
+
+/** A stored (uncompressed) zip with the given entries. */
+function zip(entries: Record<string, Uint8Array>): ArrayBuffer {
+  const parts: Uint8Array[] = [];
+  const central: Uint8Array[] = [];
+  let offset = 0;
+  for (const [name, data] of Object.entries(entries)) {
+    const n = new TextEncoder().encode(name);
+    const local = new Uint8Array(30 + n.length);
+    const v = new DataView(local.buffer);
+    v.setUint32(0, 0x04034b50, true);
+    v.setUint32(18, data.length, true);
+    v.setUint32(22, data.length, true);
+    v.setUint16(26, n.length, true);
+    local.set(n, 30);
+    const c = new Uint8Array(46 + n.length);
+    const cv = new DataView(c.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, n.length, true);
+    cv.setUint32(42, offset, true);
+    c.set(n, 46);
+    parts.push(local, data);
+    central.push(c);
+    offset += local.length + data.length;
+  }
+  const dirSize = central.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(10, central.length, true);
+  ev.setUint32(12, dirSize, true);
+  ev.setUint32(16, offset, true);
+  const all = [...parts, ...central, end];
+  const buf = new Uint8Array(all.reduce((a, b) => a + b.length, 0));
+  let p = 0;
+  for (const a of all) (buf.set(a, p), (p += a.length));
+  return buf.buffer;
+}
+
+describe("npz", () => {
+  it("reads float32 arrays and their shape", () => {
+    const a = parseNpy(npy([1, 2, 3, 4, 5, 6], [2, 3]));
+    expect(a.shape).toEqual([2, 3]);
+    expect(Array.from(a.data)).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+  it("reads a stored zip of arrays by name", () => {
+    const z = parseNpz(
+      zip({ "anna.npy": npy([1, 2], [1, 2]), "paul.npy": npy([3, 4], [1, 2]) }),
+    );
+    expect(Object.keys(z)).toEqual(["anna", "paul"]);
+    expect(Array.from(z["paul"]!.data)).toEqual([3, 4]);
+  });
+});
+
+describe("text", () => {
+  const vocab = { ",": 3, a: 5, b: 6 };
+  it("wraps with pad and end ids and reads brackets as a comma", () => {
+    expect(tokenizeKitten("a(b", vocab)).toEqual([0, 5, 3, 6, 10, 0]);
+    expect(tokenizeKitten("az", vocab)).toEqual([0, 5, 10, 0]);
+  });
+  it("trims silence from the durations except at the start of the first chunk", () => {
+    const d = [5, 1, 1, 4];
+    expect(trimFor(110, d, true)).toEqual({ lead: 0, trail: 30 });
+    expect(trimFor(110, d, false)).toEqual({ lead: 40, trail: 30 });
+    expect(trimFor(10, [50], false)).toEqual({ lead: 0, trail: 0 });
+  });
+  it("fades the ends and clips", () => {
+    const w = shape(new Float32Array(2000).fill(2), { lead: 0, trail: 0 });
+    expect(w[0]).toBe(0);
+    expect(w[1000]).toBe(1);
+    expect(w.at(-1)).toBe(0);
+  });
+  it("phonemizes with the right eSpeak voice and folds marks", async () => {
+    const calls: string[] = [];
+    const ph = await phonemizeKitten("Hallo, Welt", "de", async (t, l) => {
+      calls.push(`${t}|${l}`);
+      return [`${t}̪-`];
+    });
+    expect(calls).toEqual(["Hallo|de", "Welt|de"]);
+    expect(ph).toBe("Hallo, Welt");
+  });
+});
+
+describe("voices and manifest", () => {
+  it("parses voice ids", () => {
+    expect(parseVoice("de-anna")).toEqual({ lang: "de", key: "anna" });
+    expect(parseVoice("xx-anna")).toBeNull();
+    expect(parseVoice("en")).toBeNull();
+  });
+  it("lists 37 voices and 17 files with hashes", () => {
+    expect(Object.values(KITTEN_VOICES).flat()).toHaveLength(37);
+    expect(KITTEN_FILES).toHaveLength(17);
+    for (const f of KITTEN_FILES) expect(f.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+});

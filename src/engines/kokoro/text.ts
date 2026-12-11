@@ -4,17 +4,21 @@
 
 export const KOKORO_MAX_TOKENS = 510;
 
-/** Voice id prefix (first letter) to the eSpeak NG language it needs; null = no front end yet. */
+/**
+ * Voice id prefix (first letter) to the eSpeak NG language it needs; null = no front end yet. The
+ * `phonemizer` package bundles only the English eSpeak data, so only a and b work today. The other
+ * languages need a multilingual eSpeak NG build (BUILD.md step 10h); j and z need a separate G2P.
+ */
 export const VOICE_LANG: Record<string, string | null> = {
   a: "en-us",
   b: "en",
-  e: "es",
-  f: "fr-fr",
-  h: "hi",
-  i: "it",
-  p: "pt-br",
-  j: null, // Japanese needs a separate G2P
-  z: null, // Mandarin needs a separate G2P
+  e: null,
+  f: null,
+  h: null,
+  i: null,
+  p: null,
+  j: null,
+  z: null,
 };
 
 export const voiceLanguage = (voiceId: string): string | null =>

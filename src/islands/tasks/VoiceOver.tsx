@@ -205,7 +205,13 @@ export default function VoiceOver({ voices }: { voices: TaskVoice[] }) {
       >
         {lines.map((l, i) => (
           <li key={l.id} className="tile">
-            <div style={{ display: "grid", gap: 8 }}>
+            <div
+              style={{
+                display: "grid",
+                gap: 8,
+                gridTemplateColumns: "minmax(0, 1fr)",
+              }}
+            >
               <textarea
                 rows={2}
                 value={l.text}

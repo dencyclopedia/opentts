@@ -50,7 +50,7 @@
 }
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 12px;
 }
 .stat {
@@ -71,7 +71,7 @@
 }
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 12px;
 }
 .tile {
@@ -104,7 +104,7 @@
 }
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 12px;
 }
 .card {
@@ -131,7 +131,7 @@ a.card:hover {
 }
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   counter-reset: step;
 }
@@ -293,7 +293,7 @@ a.card:hover {
 }
 .rb-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px 20px;
   margin-top: 12px;
 }
@@ -339,4 +339,55 @@ a.card:hover {
   .battle {
     min-height: 780px;
   }
+}
+
+/* Reflow at 320 px (400% zoom): long words and URLs wrap instead of widening the page, and grid
+   items may shrink below their content. */
+main :is(h1, h2, h3, h4, p, li, dd, dt, summary, a, .badge, code) {
+  overflow-wrap: anywhere;
+}
+.tile,
+.audio-player,
+.card {
+  min-width: 0;
+}
+
+/* Touch targets: 44 px on phones (docs/DESIGN.md §10). */
+@media (max-width: 767px) {
+  button,
+  select,
+  textarea,
+  summary,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    min-height: 44px;
+  }
+  .filterbar label,
+  .filterbar select,
+  .filterbar input[type="search"],
+  .field select,
+  .datatable__filter input,
+  .faq summary,
+  .datatable thead th button,
+  .datatable th button {
+    min-height: 44px;
+  }
+  .datatable thead th button {
+    padding-block: 10px;
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Controls never wider than their container (320 px reflow). */
+main textarea {
+  width: 100%;
+}
+main textarea,
+main select,
+.row-fx > * {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }

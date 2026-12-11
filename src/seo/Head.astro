@@ -52,14 +52,26 @@ const OG_LOCALE: Record<string, string> = {
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-{
-  hasPoster && (
-    <>
-      <link rel="preload" as="image" href={posterDark.src} type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high" />
-      <link rel="preload" as="image" href={posterLight.src} type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high" />
-    </>
-  )
-}
+{hasPoster && (
+  <>
+    <link
+      rel="preload"
+      as="image"
+      href={posterDark.src}
+      type="image/webp"
+      media="(prefers-color-scheme: dark)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href={posterLight.src}
+      type="image/webp"
+      media="(prefers-color-scheme: light)"
+      fetchpriority="high"
+    />
+  </>
+)}
 {noindex && <meta name="robots" content="noindex" />}
 {route && (
   <>

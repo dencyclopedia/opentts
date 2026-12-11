@@ -837,3 +837,16 @@ main:focus {
     min-height: 859px;
   }
 }
+
+/* Narrow screens (320 px): the player and badges shrink instead of widening the page. */
+.audio-player {
+  max-width: 100%;
+}
+.audio-player__wave {
+  flex: 0 1 160px;
+  min-width: 48px;
+}
+.badge {
+  max-width: 100%;
+  white-space: normal;
+}

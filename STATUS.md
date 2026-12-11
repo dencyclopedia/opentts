@@ -15,7 +15,7 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 
 ## Build steps
 - [x] 1. Name and domain config (`src/site.config.ts`) (2026-12-11)
-- [ ] 2. Scaffold and CI
+- [x] 2. Scaffold and CI (2026-12-11; CI workflow not yet run on GitHub)
 - [ ] 3. Design tokens, fonts, themes
 - [ ] 4. Layouts and component library (`/_dev/`)
 - [ ] 5. Registry and checks
@@ -53,4 +53,5 @@ Progress tracker for `docs/BUILD.md`. Each session: do the first unchecked step,
 
 ## Notes
 <!-- newest first: YYYY-MM-DD · step · commit · note -->
+- 2026-12-11 · step 2 · see git log · Scaffold done. Decisions: **TypeScript pinned to 6.x** (typescript-eslint and Astro check do not support TS 7 yet; revisit later). Astro 7 `preview` daemonizes, so Playwright starts it with `--ignore-lock`. Playwright uses `/opt/pw-browsers/chromium` via `executablePath` (version 1.66 vs pre-installed build, works). `wrangler.jsonc` has `main: worker/index.ts` (501 stub until step 11) and `run_worker_first: ["/api/*"]`; `wrangler deploy --dry-run` passes. Brand-literal grep test added (`tests/unit/no-brand-literals.test.ts`). Stub `/` and `/404` pages only. Local: lint, check, unit, build, e2e, axe all pass. **Not verified:** GitHub Actions run (needs a push to see it; `ci.yml` installs Chromium with `--with-deps`, so it ignores the local path).
 - 2026-12-11 · step 1 · see git log · `src/site.config.ts` created. Decisions: `R2_BASE` derived as `https://models.${DOMAIN}` (matches BUILD step 21); added `DEFAULT_LOCALE` and a `Locale` type. The "no literal brand/domain" grep test can't exist until the scaffold (step 2): add it then, excluding `src/site.config.ts`.

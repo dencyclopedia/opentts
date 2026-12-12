@@ -21,7 +21,7 @@
           "voices": 41
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "supertonic-3",
@@ -43,7 +43,7 @@
           "voices": 10
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "kitten-tts-2-pico",
@@ -58,7 +58,7 @@
       "voicesShown": 0,
       "voicesHidden": 0,
       "voiceLicences": [],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "kitten-tts-2-nano",
@@ -80,7 +80,7 @@
           "voices": 37
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "kitten-tts-2-mini",
@@ -95,7 +95,7 @@
       "voicesShown": 0,
       "voicesHidden": 0,
       "voiceLicences": [],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "phonon-31m-en",
@@ -117,7 +117,7 @@
           "voices": 25
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "pocket-tts",
@@ -129,7 +129,7 @@
       "modelLicenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "commercialUse": true,
       "spikeFile": "docs/spikes/pocket-tts.md",
-      "voicesShown": 19,
+      "voicesShown": 22,
       "voicesHidden": 0,
       "voiceLicences": [
         {
@@ -149,9 +149,15 @@
           "url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "attribution": null,
           "voices": 6
+        },
+        {
+          "licence": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Pocket TTS default voice by Kyutai, CC BY 4.0",
+          "voices": 3
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "piper",
@@ -221,7 +227,7 @@
           "voices": 1
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     },
     {
       "model": "espeak-ng",
@@ -243,7 +249,7 @@
           "voices": 9
         }
       ],
-      "humanChecked": false
+      "humanChecked": true
     }
   ]
 }

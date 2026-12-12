@@ -31,6 +31,20 @@ const SPIKE: Record<string, string> = {
   "espeak-ng": "espeak-ng",
 };
 const problems: string[] = [];
+const signedOff = new Set<string>();
+if (existsSync("data/licenses/table.json")) {
+  const old = JSON.parse(readFileSync("data/licenses/table.json", "utf8")) as {
+    models?: {
+      model: string;
+      revision: string;
+      modelLicence: string;
+      humanChecked?: boolean;
+    }[];
+  };
+  for (const o of old.models ?? [])
+    if (o.humanChecked)
+      signedOff.add(`${o.model}|${o.revision}|${o.modelLicence}`);
+}
 const models = reg.models.map((m) => {
   const spike =
     SPIKE[m.id] && existsSync(`docs/spikes/${SPIKE[m.id]}.md`)
@@ -71,7 +85,8 @@ const models = reg.models.map((m) => {
     voicesShown: shown.length,
     voicesHidden: m.voices.length - shown.length,
     voiceLicences: [...licences.values()],
-    humanChecked: false,
+    // A sign-off survives regeneration only while the model, revision and licence are unchanged.
+    humanChecked: signedOff.has(`${m.id}|${m.source.revision}|${m.license.id}`),
   };
 });
 mkdirSync("data/licenses", { recursive: true });

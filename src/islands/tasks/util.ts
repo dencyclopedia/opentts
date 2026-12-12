@@ -18,6 +18,16 @@ export const mmss = (s: number): string =>
 let ctx: AudioContext | null = null;
 let current: AudioBufferSourceNode | null = null;
 
+/**
+ * Create and resume the shared AudioContext. Call it synchronously inside the click handler,
+ * before any await: mobile browsers only allow audio to start from a tap, and speech takes
+ * seconds to generate, so playing after the await would otherwise be silent.
+ */
+export function unlockAudio(): void {
+  ctx ??= new AudioContext();
+  void ctx.resume();
+}
+
 /** Play mono PCM. Stops whatever this helper played before. Resolves when it ends or is stopped. */
 export function playPcm(
   audio: Float32Array,

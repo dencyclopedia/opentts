@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { loadEspeakPhonemizer } from "../../engines/espeak";
 import { openSynth, type Synth } from "../../tool/synth";
-import { playPcm, stopPcm } from "./util";
+import { playPcm, stopPcm, unlockAudio } from "./util";
 
 export interface PronVoice {
   /** eSpeak voice id, e.g. "en-gb". */
@@ -65,6 +65,7 @@ export default function Pronounce({ voices }: { voices: PronVoice[] }) {
   const say = async (v: PronVoice, speed: "normal" | "slow") => {
     const w = word.trim();
     if (!w) return;
+    unlockAudio(); // inside the tap, before any await
     setError("");
     setBusy(`${v.id}:${speed}`);
     try {

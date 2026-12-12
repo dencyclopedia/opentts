@@ -54,9 +54,28 @@ test("robot voice: speaks, applies effects, downloads a WAV", async ({
 }) => {
   const bad = watch(page, ["Greetings, human"]);
   await routeModels(page, server.port);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __started: number };
+    w.__started = 0;
+    const orig = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) {
+      w.__started++;
+      return orig.apply(this, a);
+    };
+  });
   await page.goto("/robot-voice-generator/");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Speak", exact: true }).click();
+  // Speak speaks: playback starts by itself once the audio is ready (a phone needs the tap's audio unlock).
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () => (window as unknown as { __started: number }).__started,
+        ),
+      { timeout: 60_000 },
+    )
+    .toBeGreaterThan(0);
   const play = page.getByRole("button", { name: "Play with effects" });
   await expect(play).toBeEnabled({ timeout: 60_000 });
   await page.getByLabel(/Ring modulation/).fill("120");

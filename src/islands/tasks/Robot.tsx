@@ -6,7 +6,14 @@ import {
 } from "../../core/audio/effects";
 import { encodeWav } from "../../core/audio/wav";
 import { openSynth, type Synth } from "../../tool/synth";
-import { mmss, peaksOf, playPcm, saveBytes, stopPcm } from "./util";
+import {
+  mmss,
+  peaksOf,
+  playPcm,
+  saveBytes,
+  stopPcm,
+  unlockAudio,
+} from "./util";
 
 export interface RobotVoice {
   id: string;
@@ -91,7 +98,9 @@ export default function Robot({ voices }: { voices: RobotVoice[] }) {
   };
   useEffect(() => draw(0), [out]);
 
+  const autoPlay = useRef(false);
   const speak = async () => {
+    unlockAudio(); // inside the tap, before any await
     setError("");
     try {
       if (!synth.current) {
@@ -102,6 +111,7 @@ export default function Robot({ voices }: { voices: RobotVoice[] }) {
       }
       setState("speaking");
       const r = await synth.current.speak(voice, text, { rate, pitch });
+      autoPlay.current = true; // Speak speaks: play as soon as the audio is ready
       setRaw({ audio: r.audio, rate: r.sampleRate });
       setState("idle");
     } catch (e) {
@@ -128,6 +138,13 @@ export default function Robot({ voices }: { voices: RobotVoice[] }) {
     setPlaying(false);
     draw(0);
   };
+
+  useEffect(() => {
+    if (autoPlay.current && out) {
+      autoPlay.current = false;
+      void play();
+    }
+  }, [out]);
 
   const set = (patch: Partial<RobotEffects>) =>
     setFx((f) => ({ ...f, ...patch }));

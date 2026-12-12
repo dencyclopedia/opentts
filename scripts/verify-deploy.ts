@@ -82,10 +82,16 @@ if (prod) {
       (plain.headers.get("location") ?? "").startsWith(base),
     "http redirects to https, 301",
   );
+  // The site serves model files from its own /models/ path (checked above). A separate
+  // models.<domain> custom domain on the bucket is optional; report it, do not fail on it.
   const models = await fetch(`https://models.${host}/`, {
     method: "HEAD",
   }).catch(() => null);
-  check(models !== null, "models.<domain> resolves (R2 custom domain)");
+  console.log(
+    models
+      ? `note: models.${host} resolves (optional R2 custom domain)`
+      : `note: models.${host} is not set up (optional: models load from ${host}/models/)`,
+  );
 }
 
 let failed = 0;

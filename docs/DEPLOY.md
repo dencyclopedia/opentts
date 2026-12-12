@@ -25,7 +25,7 @@ For every request the Worker also: redirects `www.{Domain}` and plain `http` to 
 
 1. Register `{Domain}`; add it to Cloudflare; attach it to the Worker as a custom domain (and `www.{Domain}`, so the Worker can redirect it).
 2. Turn on "Always Use HTTPS" (the Worker also redirects `http` for non-local hosts).
-3. R2: attach the custom domain `models.{Domain}` to bucket `opentts-models`; CORS: allow `GET`, `HEAD` and the `Range` header from `https://{Domain}`; cache rule: cache everything, edge TTL one year (keys contain the model revision, so they never change). Until then the site loads models from its own `/models/` path, which already works.
+3. R2: attach the custom domain `models.{Domain}` to bucket `opentts-models`; CORS: allow `GET`, `HEAD` and the `Range` header from `https://{Domain}`; cache rule: cache everything, edge TTL one year (keys contain the model revision, so they never change). The site loads models from its own `/models/` path (the Worker reads R2), which is what production uses; the separate domain is optional.
 4. Set the build variables above; `wrangler secret put TURNSTILE_SECRET`.
 5. Done 2026-12-12: all 827 files were hash-verified in R2 and the `/api/ingest` route, `worker/ingest-*.ts` and the upload scripts were deleted (restore them from git history if a new model needs uploading).
 

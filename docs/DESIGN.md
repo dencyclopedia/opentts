@@ -290,7 +290,7 @@ Used by home, localized pages, language pages, model pages ("Try it") and as the
 │ │ │ textarea (with word-glow overlay)                 │ │ │  (house /  │
 │ │ │                                                   │ │ │  later ad, │
 │ │ └───────────────────────────────────────────────────┘ │ │  sticky)   │
-│ │ chars 312/10,000 · Speed ─●── 1.0× · [More ▾]        │ │            │
+│ │ chars 312 · Speed ─●── 1.0× · [More ▾]        │ │            │
 │ │ ( ▶ Speak )   ⬇ MP3   ⬇ WAV   · "Runs on your device" │ │            │
 │ └───────────────────────────────────────────────────────┘ │            │
 │ status line: "Generated 12.4 s of audio in 2.1 s (WebGPU)" │            │

@@ -116,7 +116,11 @@ export function makeRig(
     listDownloaded: async () =>
       [...cache].map((id) => ({ modelId: id, name: id, bytes: 1 })),
     removeDownloaded: async (m) => void cache.delete(m.id),
-    encodeMp3: async () => new Uint8Array([0xff, 0xfb, 1, 2, 3]),
+    createMp3: async (rate) => ({
+      rate,
+      encode: () => new Uint8Array([0xff, 0xfb, 1]),
+      finish: () => new Uint8Array([2, 3]),
+    }),
     save: (f) => void saved.push(f),
     isOnline: () => online,
     now: opts.now ?? (() => Date.now()),

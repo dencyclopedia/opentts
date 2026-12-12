@@ -38,5 +38,8 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 export const REPO_URL = "https://github.com/dencyclopedia/opentts";
 
-/** Longest text the tool accepts, in characters. */
-export const TOOL_TEXT_LIMIT = 10_000;
+/**
+ * A guard, not a product limit: the longest text the tool takes, so pasting a huge file cannot freeze
+ * the page. Texts of any length below this are generated chunk by chunk into this device's storage.
+ */
+export const TOOL_TEXT_CEILING = 10_000_000;

@@ -370,7 +370,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 - Sentence chunker shared by all engines, with per-engine max-token limits supplied by the adapter.
 - Normalization (numbers, dates, abbreviations) is **per language**; start with English, document gaps for other languages.
 - Streaming playback: queue chunks into an `AudioContext`, start playing at the first chunk.
-- Long text: hard cap in v1 (for example 10,000 characters), lifted later with a progress UI and background-safe processing.
+- Long text: no product limit (a 10,000,000-character guard only). Audio of texts from 5,000 characters is written chunk by chunk to IndexedDB as 16-bit PCM, only about 30 s of audio is queued in the player, exports stream from storage (WAV header known up front, MP3 via a streaming encoder), a run can be resumed after a reload, the screen is kept awake, and the word highlight is off above 60,000 characters. Time and free storage are shown before a long run.
 - Export: WAV (trivial) and MP3, stitched with a short crossfade or silence at chunk joins. The practical browser MP3 encoders all wrap **LAME, which is LGPL**: `wasm-media-encoders` (MIT wrapper) and `@mediabunny/mp3-encoder` (MPL-2.0 wrapper, LAME 3.100) [Search]. LGPL and MPL-2.0 are both compatible with GPL-3.0, so either works. **Decision (step 6): `wasm-media-encoders`**: no peer dependency, about 133 KB of wasm, imported lazily on first MP3 export. LAME is listed in `NOTICE.md`.
 
 ---
@@ -682,7 +682,7 @@ Because the product's promise is "free for me and for users", an API is where re
 4. Hosting split: R2 primary and HF fallback, or R2 only? Recommendation: R2 only for production (archived and gated upstreams make HF unreliable), with HF links kept in the registry as provenance.
 5. Piper scope: full catalogue or curated subset? Storage is no longer the reason to limit it (8.3); quality and license review are. Recommendation: a curated 30–50 voices with commercial-use licenses confirmed, grown over time.
 6. Languages at launch beyond English. With Supertonic 3 (31 languages) and possibly KittenTTS 2 (8–16), **coverage is cheap; listen-testing is the bottleneck.** Which languages can you or your contacts listen-test? Recommendation: launch with English plus the languages that both Supertonic 3 and a second engine cover (Spanish, French, German, Italian, Portuguese), and mark the rest "untested" until reviewed.
-7. Text length cap for v1. Recommendation: 10,000 characters as planned.
+7. Text length: decided, no product limit (see §long text); the 10,000-character v1 cap is gone.
 8. Is voice cloning explicitly out for v1? Recommendation: yes, and say so as a trust position (6.4).
 9. Analytics: none, or privacy-respecting and text-free?
 10. When to enable ads relative to launch?

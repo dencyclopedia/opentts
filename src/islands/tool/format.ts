@@ -98,7 +98,28 @@ export function errorText(e: ToolError, u: ToolUi = TOOL_UI_EN): ErrorText {
       return { ...u.errors.unsupported, actions: ["voice"] };
     case "offline":
       return { ...u.errors.offline, actions: ["retry"] };
+    case "storage":
+      return { ...u.errors.storage, actions: ["space"] };
     default:
       return { ...u.errors.other, actions: ["retry", "voice"] };
   }
+}
+
+/** "45 s", "12 min", "2 h 5 min": short units that read the same in every language we ship. */
+export function duration(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  if (s < 60) return `${s} s`;
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  return `${h} h ${m % 60} min`;
+}
+
+/** "45 MB" or "1.2 GB", with the page language's number format. */
+export function bytesText(n: number, locale = "en"): string {
+  const nf = (v: number, d: number) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: d }).format(v);
+  return n >= 1e9
+    ? `${nf(n / 1e9, 1)} GB`
+    : `${nf(Math.max(1, n / 1e6), 0)} MB`;
 }

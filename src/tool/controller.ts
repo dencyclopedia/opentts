@@ -13,15 +13,19 @@ import {
 } from "../core/device";
 import { splitSentences } from "../core/chunker";
 import {
-  buildTimeline,
-  chunkForOffset,
   emptyTimeline,
+  extendTimeline,
   type TimedChunk,
   type Timeline,
-  type WordTiming,
 } from "../core/timing";
 import type { EngineClient } from "../core/engine-client";
-import { encodeWav, stitch, type PcmChunk } from "../core/audio/wav";
+import {
+  MemoryAudioStore,
+  type AudioStore,
+  type ChunkMeta,
+} from "../core/audio/chunk-store";
+import { exportAudio } from "../core/audio/export";
+import type { Mp3Stream } from "../core/audio/mp3";
 import type {
   PlayerEvents,
   PlayerState,
@@ -29,7 +33,7 @@ import type {
 } from "../core/audio/player";
 import { createStore, type Store } from "../core/store";
 import { lengthBucket, type ProductEvent } from "../core/events";
-import { TOOL_TEXT_LIMIT } from "../site.config";
+import { TOOL_TEXT_CEILING } from "../site.config";
 import { smallerAlternative, type ToolModel } from "./catalog";
 import {
   loadSettings,
@@ -50,7 +54,7 @@ export type Phase =
   | "error";
 
 export type ErrorKind =
-  "oom" | "download" | "unsupported" | "offline" | "unknown";
+  "oom" | "download" | "unsupported" | "offline" | "storage" | "unknown";
 
 export interface ToolError {
   kind: ErrorKind;
@@ -62,7 +66,37 @@ export interface ToolError {
 export type Notice =
   | { kind: "gpu-fallback" }
   | { kind: "slow"; suggestion: { modelId: string; name: string } | null }
-  | { kind: "setting-dropped"; labels: string[] };
+  | { kind: "setting-dropped"; labels: string[] }
+  /** A long text: about how long the audio is, and the free space it needs on this device. */
+  | {
+      kind: "long-run";
+      estimateSeconds: number;
+      needBytes: number;
+      freeBytes: number | null;
+      low: boolean;
+    }
+  | { kind: "text-trimmed"; limit: number };
+
+/** A run left on this device by an earlier visit (long texts are kept so a reload can carry on). */
+export interface ResumeInfo {
+  chars: number;
+  /** Characters already spoken. */
+  done: number;
+  complete: boolean;
+}
+
+/** Texts at least this long are generated into this device's storage and can be resumed. */
+export const PERSIST_MIN_CHARS = 5_000;
+/** From this length on the run is "long": time estimate, storage check, screen kept awake. */
+export const LONG_RUN_CHARS = 5_000;
+/** Beyond this the live word highlight is off (it mirrors the whole text on every frame). */
+export const HIGHLIGHT_MAX_CHARS = 60_000;
+/** Seconds of audio kept queued in the player ahead of the playhead. */
+const AHEAD_SECONDS = 30;
+/** Audio held in memory for chunks not yet played, before older ones are dropped (floats, bytes). */
+const HOT_LIMIT_BYTES = 16 * 1024 * 1024;
+/** Spoken characters per second at normal speed (about 150 words a minute); only for estimates. */
+export const CHARS_PER_SECOND = 15;
 
 export interface RunStats {
   audioSeconds: number;
@@ -96,6 +130,16 @@ export interface ToolState {
   notice: Notice | null;
   error: ToolError | null;
   exporting: boolean;
+  /** 0 to 1 while an export runs. */
+  exportProgress: number | null;
+  /** The engine is still producing audio (playback may be running behind or ahead of it). */
+  generating: boolean;
+  /** Offset in the text reached so far, where this run began, seconds spent, and the estimate left. */
+  genDone: number;
+  genFrom: number;
+  genElapsed: number;
+  genEta: number | null;
+  resumable: ResumeInfo | null;
   recent: string[];
   /** Word and sentence timing of what is playing, for the live highlight. */
   timeline: Timeline;
@@ -110,7 +154,7 @@ export interface DownloadedModel {
 }
 
 export interface SavedFile {
-  bytes: Uint8Array;
+  blob: Blob;
   name: string;
   mime: string;
 }
@@ -125,33 +169,47 @@ export interface ControllerDeps {
   markCached(model: ToolModel): Promise<void>;
   listDownloaded(): Promise<DownloadedModel[]>;
   removeDownloaded(model: ToolModel): Promise<void>;
-  encodeMp3(audio: Float32Array, sampleRate: number): Promise<Uint8Array>;
+  /** A streaming MP3 encoder (the export feeds it chunk by chunk). */
+  createMp3(sampleRate: number): Promise<Mp3Stream>;
+  /** Storage that survives a reload, for long texts. Without it long texts stay in memory. */
+  createAudioStore?(): AudioStore;
+  /** Keep the screen awake during a long run; returns the release function. */
+  keepAwake?(): () => void;
+  /** Free space this site may use, for the warning before a long run. */
+  storageRoom?(): Promise<{ free: number | null; quota: number | null }>;
   save(file: SavedFile): void;
   isOnline(): boolean;
   now(): number;
   /** Product event hook (counts only, never text); the browser wires it to `track`. */
   track?(e: ProductEvent): void;
+  /** Largest text accepted (default `TOOL_TEXT_CEILING`, a guard, not a product limit). */
   textLimit?: number;
   /** Poll interval for the progress readout. */
   tickMs?: number;
 }
 
-interface StoredChunk extends PcmChunk {
-  index: number;
-  start: number;
-  end: number;
-  text: string;
-  words?: readonly WordTiming[] | undefined;
-}
-
-const toTimed = (c: StoredChunk): TimedChunk => ({
-  index: c.index,
-  start: c.start,
-  end: c.end,
-  text: c.text,
-  duration: c.audio.length / c.sampleRate,
-  words: c.words,
+const toTimed = (m: ChunkMeta, index: number): TimedChunk => ({
+  index,
+  start: m.start,
+  end: m.end,
+  text: m.text,
+  duration: m.samples / m.sampleRate,
+  words: m.words,
 });
+
+const int16ToFloat = (pcm: Int16Array): Float32Array => {
+  const out = new Float32Array(pcm.length);
+  for (let i = 0; i < pcm.length; i++) out[i] = pcm[i]! / 0x8000;
+  return out;
+};
+const floatToInt16 = (audio: Float32Array): Int16Array => {
+  const out = new Int16Array(audio.length);
+  for (let i = 0; i < audio.length; i++) {
+    const v = Math.max(-1, Math.min(1, audio[i]!));
+    out[i] = v < 0 ? Math.round(v * 0x8000) : Math.round(v * 0x7fff);
+  }
+  return out;
+};
 
 const BUSY: Phase[] = [
   "downloading",
@@ -177,7 +235,23 @@ export class ToolController {
   private client: EngineClient | null = null;
   private player: StreamingPlayer | null = null;
   private loadedModelId: string | null = null;
-  private chunks: StoredChunk[] = [];
+  private metas: ChunkMeta[] = [];
+  private audioStore: AudioStore = new MemoryAudioStore();
+  /** The device-storage store, created on first long run. */
+  private idb: AudioStore | null = null;
+  /** Float audio of chunks that are not yet queued in the player (dropped when over the budget). */
+  private hot = new Map<number, Float32Array>();
+  private hotBytes = 0;
+  private persisted = new Set<number>();
+  private writes: Promise<void> = Promise.resolve();
+  private storeFailed = false;
+  /** Next chunk to queue in the player. */
+  private cursor = 0;
+  private feeding = false;
+  private feedAgain = false;
+  private tl: Timeline = { words: [], chunks: [] };
+  private releaseAwake: (() => void) | null = null;
+  private genT0 = 0;
   private complete = false;
   private replaying = false;
   /** Offset in the text where the current audio starts (0 unless speaking from a sentence). */
@@ -192,7 +266,7 @@ export class ToolController {
     private readonly deps: ControllerDeps,
     initial: { modelId: string; voiceId: string; text?: string },
   ) {
-    this.limit = deps.textLimit ?? TOOL_TEXT_LIMIT;
+    this.limit = deps.textLimit ?? TOOL_TEXT_CEILING;
     const model = this.modelById(initial.modelId);
     this.store = createStore<ToolState>({
       modelId: model.id,
@@ -218,6 +292,13 @@ export class ToolController {
       notice: null,
       error: null,
       exporting: false,
+      exportProgress: null,
+      generating: false,
+      genDone: 0,
+      genFrom: 0,
+      genElapsed: 0,
+      genEta: null,
+      resumable: null,
       recent: this.readRecent(),
       timeline: emptyTimeline,
       generatedText: null,
@@ -266,12 +347,39 @@ export class ToolController {
   /** Find out whether the current model is already on this device. */
   async init(): Promise<void> {
     this.set({ cached: await this.deps.isCached(this.model) });
+    await this.findSaved();
+  }
+
+  /** Look for a long run left on this device by an earlier visit. */
+  private async findSaved(): Promise<void> {
+    const store = this.deps.createAudioStore ? this.persistent() : null;
+    if (!store) return;
+    try {
+      const saved = await store.loadJob();
+      if (!saved || saved.metas.length === 0) return;
+      const last = saved.metas[saved.metas.length - 1]!;
+      this.set({
+        resumable: {
+          chars: saved.job.text.length,
+          done: last.end,
+          complete: last.end >= saved.job.text.trimEnd().length,
+        },
+      });
+    } catch {
+      /* storage blocked: nothing to resume */
+    }
+  }
+
+  private persistent(): AudioStore | null {
+    return (this.idb ??= this.deps.createAudioStore?.() ?? null);
   }
 
   dispose(): void {
     this.run++;
     this.abort?.abort();
     this.stopTicker();
+    this.releaseAwake?.();
+    this.releaseAwake = null;
     this.player?.stop();
     this.client?.dispose();
     this.client = null;
@@ -287,7 +395,13 @@ export class ToolController {
   // ----- inputs --------------------------------------------------------------------------
 
   setText(text: string): void {
-    this.set({ text: text.slice(0, this.limit) });
+    const trimmed = text.length > this.limit;
+    this.set({
+      text: trimmed ? text.slice(0, this.limit) : text,
+      ...(trimmed
+        ? { notice: { kind: "text-trimmed", limit: this.limit } as Notice }
+        : {}),
+    });
   }
   get textLimit(): number {
     return this.limit;
@@ -354,8 +468,7 @@ export class ToolController {
           ? { kind: "setting-dropped", labels: dropped }
           : null,
       });
-      this.chunks = [];
-      this.complete = false;
+      this.clearAudio();
       this.set({
         hasAudio: false,
         position: 0,
@@ -390,11 +503,14 @@ export class ToolController {
     if (isBusy(s.phase)) return;
     const run = ++this.run;
     this.player?.stop();
-    this.chunks = [];
-    this.complete = false;
+    this.clearAudio();
     this.replaying = false;
     this.base = opts.from ? sentenceStart(s.text, opts.from) : 0;
     this.stats = null;
+    const remaining = s.text.length - this.base;
+    // Long texts go to this device's storage (so a reload can carry on); short ones stay in memory.
+    const store = remaining >= PERSIST_MIN_CHARS ? this.persistent() : null;
+    this.audioStore = store ?? new MemoryAudioStore();
     this.set({
       timeline: emptyTimeline,
       generatedText: s.text,
@@ -406,8 +522,60 @@ export class ToolController {
       duration: 0,
       chunkIndex: 0,
       chunkTotal: 0,
+      genDone: this.base,
+      genFrom: this.base,
+      genElapsed: 0,
+      genEta: null,
+      resumable: null,
     });
+    await this.idb?.clear().catch(() => undefined);
+    if (store) {
+      try {
+        await store.saveJob({
+          text: s.text,
+          modelId: s.modelId,
+          voiceId: s.voiceId,
+          settings: s.settings,
+          pauseMs: s.pauseMs,
+          base: this.base,
+          startedAt: Date.now(),
+        });
+      } catch {
+        this.audioStore = new MemoryAudioStore(); // storage blocked: keep this run in memory
+      }
+    }
+    if (run !== this.run) return;
+    if (remaining >= LONG_RUN_CHARS) await this.warnLong(remaining, run);
 
+    await this.begin(run, this.base, 0);
+  }
+
+  private async warnLong(chars: number, run: number): Promise<void> {
+    const seconds = chars / CHARS_PER_SECOND;
+    const needBytes = Math.round(seconds * 24_000 * 2);
+    const room = this.audioStore.persistent
+      ? await this.deps.storageRoom?.().catch(() => null)
+      : null;
+    if (run !== this.run) return;
+    const free = room?.free ?? null;
+    this.set({
+      notice: {
+        kind: "long-run",
+        estimateSeconds: seconds,
+        needBytes,
+        freeBytes: free,
+        low: free !== null && needBytes > free * 0.8,
+      },
+    });
+  }
+
+  /** Load the engine if needed, then generate from `from` (an offset in the text). */
+  private async begin(
+    run: number,
+    from: number,
+    cursor: number,
+  ): Promise<void> {
+    const s = this.state;
     if (this.loadedModelId !== this.model.id) {
       if (!s.cached && !this.deps.isOnline()) {
         this.set({
@@ -419,7 +587,23 @@ export class ToolController {
       const ok = await this.ensureLoaded(run);
       if (!ok || run !== this.run) return;
     }
-    await this.generate(run);
+    await this.generate(run, from, cursor);
+  }
+
+  /** Drop the current run's audio (memory and the in-memory side of the stores). */
+  private clearAudio(): void {
+    this.metas = [];
+    this.hot = new Map();
+    this.hotBytes = 0;
+    this.persisted = new Set();
+    this.writes = Promise.resolve();
+    this.storeFailed = false;
+    this.cursor = 0;
+    this.complete = false;
+    this.tl = { words: [], chunks: [] };
+    this.releaseAwake?.();
+    this.releaseAwake = null;
+    if (!this.audioStore.persistent) void this.audioStore.clear();
   }
 
   private resetEngine(): void {
@@ -532,69 +716,85 @@ export class ToolController {
     return false;
   }
 
-  private async generate(run: number): Promise<void> {
+  private async generate(
+    run: number,
+    from: number,
+    cursor: number,
+  ): Promise<void> {
     const client = this.client;
     if (!client) return;
     const s = this.state;
     this.abort = new AbortController();
     const { signal } = this.abort;
-    this.set({ phase: "starting" });
-    this.player = this.deps.createPlayer({
-      onState: (ps) => this.onPlayerState(ps, run),
-    });
+    this.set({ phase: "starting", generating: true });
+    this.startPlayback(run, cursor);
     this.startTicker();
+    if (s.text.length - from >= LONG_RUN_CHARS && !this.releaseAwake)
+      this.releaseAwake = this.deps.keepAwake?.() ?? null;
     const t0 = this.deps.now();
+    this.genT0 = t0;
+    const indexBase = this.metas.length;
     try {
       await client.speak(
         {
-          text: s.text.slice(this.base),
+          text: s.text.slice(from),
           voiceId: s.voiceId,
           settings: s.settings,
           signal,
         },
         (c) => {
-          if (run !== this.run) return;
-          const base = this.base;
-          this.chunks.push({
-            audio: c.audio,
-            sampleRate: c.sampleRate,
-            index: c.index,
-            start: c.start + base,
-            end: c.end + base,
+          if (run !== this.run || this.storeFailed) return;
+          const meta: ChunkMeta = {
+            start: c.start + from,
+            end: c.end + from,
             text: c.text,
+            sampleRate: c.sampleRate,
+            samples: c.audio.length,
             words: c.words?.map((w) => ({
               ...w,
-              start: w.start + base,
-              end: w.end + base,
+              start: w.start + from,
+              end: w.end + from,
             })),
-          });
-          this.player?.enqueue({
-            audio: c.audio,
-            sampleRate: c.sampleRate,
-            index: c.index,
-          });
+          };
+          const i = this.metas.length;
+          this.metas.push(meta);
+          this.hot.set(i, c.audio);
+          this.hotBytes += c.audio.byteLength;
+          this.persist(i, c.audio, meta);
+          const elapsed = (this.deps.now() - t0) / 1000;
+          const total = s.text.length - from;
+          const done = meta.end - from;
           this.set({
             hasAudio: true,
-            chunkIndex: c.index + 1,
-            chunkTotal: c.total,
-            duration: this.player?.duration ?? 0,
-            timeline: buildTimeline(this.chunks.map(toTimed)),
-            ...(this.state.phase === "starting"
-              ? { phase: "playing" as const }
-              : {}),
+            chunkIndex: i + 1,
+            chunkTotal: indexBase + c.total,
+            genDone: meta.end,
+            genElapsed: elapsed,
+            genEta:
+              done > 0 && total > done
+                ? (elapsed / done) * (total - done)
+                : null,
           });
+          void this.feed();
         },
       );
     } catch (e) {
       if (run !== this.run) return;
       this.player?.stop();
+      this.releaseAwake?.();
+      this.releaseAwake = null;
+      this.set({ generating: false });
       this.fail("unknown", "E-SPEAK", e);
       return;
     }
+    this.releaseAwake?.();
+    this.releaseAwake = null;
     if (run !== this.run || signal.aborted) return;
+    await this.writes;
+    if (run !== this.run || this.storeFailed) return;
 
-    const audioSeconds = this.chunks.reduce(
-      (n, c) => n + c.audio.length / c.sampleRate,
+    const audioSeconds = this.metas.reduce(
+      (n, m) => n + m.samples / m.sampleRate,
       0,
     );
     this.stats = {
@@ -603,7 +803,114 @@ export class ToolController {
       device: this.state.device ?? "wasm",
     };
     this.complete = true;
-    this.player?.finish();
+    this.set({ generating: false, genEta: null });
+    await this.feed();
+  }
+
+  /** A fresh player for this run, queueing from chunk `cursor`. */
+  private startPlayback(run: number, cursor: number): void {
+    this.player?.stop();
+    this.player = this.deps.createPlayer({
+      onState: (ps) => this.onPlayerState(ps, run),
+    });
+    this.cursor = cursor;
+    this.tl = { words: [], chunks: [] };
+    this.set({ timeline: emptyTimeline, position: 0, duration: 0 });
+  }
+
+  /** Keep the player topped up with the next chunks, reading them back from the store if needed. */
+  private async feed(): Promise<void> {
+    if (this.feeding) {
+      this.feedAgain = true;
+      return;
+    }
+    this.feeding = true;
+    try {
+      do {
+        this.feedAgain = false;
+        for (;;) {
+          const player = this.player;
+          const run = this.run;
+          if (!player || this.cursor >= this.metas.length) break;
+          if (player.buffered >= AHEAD_SECONDS) break;
+          const i = this.cursor;
+          const meta = this.metas[i]!;
+          let audio = this.hot.get(i);
+          if (!audio) {
+            const pcm = await this.audioStore.get(i);
+            if (run !== this.run || player !== this.player) {
+              this.feedAgain = true;
+              break;
+            }
+            if (!pcm) {
+              this.player?.stop();
+              this.fail("storage", "E-STORE-READ");
+              return;
+            }
+            audio = int16ToFloat(pcm);
+          }
+          if (this.cursor !== i) continue; // the playhead moved while reading
+          this.cursor = i + 1;
+          if (this.hot.delete(i)) this.hotBytes -= audio.byteLength;
+          player.enqueue({ audio, sampleRate: meta.sampleRate, index: i });
+          if (this.state.text.length <= HIGHLIGHT_MAX_CHARS)
+            this.tl = extendTimeline(this.tl, toTimed(meta, i));
+          this.set({
+            hasAudio: true,
+            duration: player.duration,
+            ...(this.state.text.length <= HIGHLIGHT_MAX_CHARS
+              ? { timeline: this.tl }
+              : {}),
+            ...(this.state.phase === "starting"
+              ? { phase: "playing" as const }
+              : {}),
+          });
+        }
+        if (this.complete && this.cursor >= this.metas.length && this.player)
+          this.player.finish();
+      } while (this.feedAgain);
+    } finally {
+      this.feeding = false;
+    }
+  }
+
+  /** Write a finished chunk to the store, in order; a full or blocked store stops the run. */
+  private persist(i: number, audio: Float32Array, meta: ChunkMeta): void {
+    const store = this.audioStore;
+    const pcm = floatToInt16(audio);
+    this.writes = this.writes.then(async () => {
+      if (store !== this.audioStore || this.storeFailed) return;
+      try {
+        await store.put(i, pcm, meta);
+        this.persisted.add(i);
+        this.evictHot();
+      } catch (e) {
+        this.onStoreError(i, e);
+      }
+    });
+  }
+
+  private evictHot(): void {
+    if (this.hotBytes <= HOT_LIMIT_BYTES) return;
+    for (const [i, a] of this.hot) {
+      if (this.hotBytes <= HOT_LIMIT_BYTES) break;
+      if (i < this.cursor + 1 || !this.persisted.has(i)) continue;
+      this.hot.delete(i);
+      this.hotBytes -= a.byteLength;
+    }
+  }
+
+  private onStoreError(index: number, cause: unknown): void {
+    if (this.storeFailed) return;
+    this.storeFailed = true;
+    this.abort?.abort();
+    this.player?.stop();
+    this.stopTicker();
+    this.releaseAwake?.();
+    this.releaseAwake = null;
+    this.metas.length = Math.min(this.metas.length, index);
+    this.set({ generating: false, hasAudio: this.metas.length > 0 });
+    this.fail("storage", "E-STORAGE", cause);
   }
 
   private onPlayerState(ps: PlayerState, run: number): void {
@@ -667,39 +974,33 @@ export class ToolController {
       s.phase === "starting"
     )
       return;
-    const full = buildTimeline(this.chunks.map(toTimed));
-    const span = chunkForOffset(full, offset);
-    const k = span ? this.chunks.findIndex((c) => c.index === span.index) : -1;
+    const k = this.metaIndexForOffset(offset);
     if (this.complete && this.base === 0 && k >= 0) {
       const run = ++this.run;
       this.abort?.abort();
       this.player?.stop();
       this.stopTicker();
       this.replaying = true;
-      const tail = this.chunks.slice(k);
-      const player = this.deps.createPlayer({
-        onState: (ps) => this.onPlayerState(ps, run),
-      });
-      this.player = player;
-      for (const c of tail)
-        player.enqueue({
-          audio: c.audio,
-          sampleRate: c.sampleRate,
-          index: c.index,
-        });
-      player.finish();
-      this.set({
-        phase: "playing",
-        notice: null,
-        position: 0,
-        duration: player.duration,
-        timeline: buildTimeline(tail.map(toTimed)),
-      });
+      this.startPlayback(run, k);
+      this.set({ phase: "playing", notice: null });
       this.startTicker();
+      await this.feed();
       return;
     }
     if (isBusy(s.phase)) this.stop();
     await this.speak({ from: offset });
+  }
+
+  /** Index of the chunk that contains a character offset, or the nearest one before it. */
+  private metaIndexForOffset(offset: number): number {
+    let best = -1;
+    for (let i = 0; i < this.metas.length; i++) {
+      const m = this.metas[i]!;
+      if (offset >= m.start && offset < m.end) return i;
+      if (m.start <= offset) best = i;
+      else break;
+    }
+    return best;
   }
 
   async pause(): Promise<void> {
@@ -719,8 +1020,12 @@ export class ToolController {
     this.abort?.abort();
     this.player?.stop();
     this.stopTicker();
-    const had = this.chunks.length > 0;
+    const had = this.metas.length > 0;
+    this.releaseAwake?.();
+    this.releaseAwake = null;
     this.set({
+      generating: false,
+      genEta: null,
       phase: "idle",
       loadedBytes: 0,
       etaSeconds: null,
@@ -740,7 +1045,11 @@ export class ToolController {
       this.set({
         position: this.player.position,
         duration: this.player.duration,
+        ...(this.state.generating
+          ? { genElapsed: (this.deps.now() - this.genT0) / 1000 }
+          : {}),
       });
+      if (this.cursor < this.metas.length) void this.feed();
     }, this.deps.tickMs ?? 100);
   }
   private stopTicker(): void {
@@ -750,19 +1059,24 @@ export class ToolController {
 
   // ----- export --------------------------------------------------------------------------
 
-  /** Encode what has been generated and hand it to `save`. */
+  /** Encode what has been generated and hand it to `save`, reading the chunks back one at a time. */
   async download(format: "mp3" | "wav" = this.state.format): Promise<void> {
-    if (this.chunks.length === 0 || this.state.exporting) return;
-    this.set({ exporting: true });
+    if (this.metas.length === 0 || this.state.exporting) return;
+    this.set({ exporting: true, exportProgress: 0 });
     try {
-      const joined = stitch(this.chunks, { gapMs: this.state.pauseMs });
+      await this.writes;
       const base = `${this.state.modelId}-${this.state.voiceId}`;
-      const bytes =
-        format === "mp3"
-          ? await this.deps.encodeMp3(joined.audio, joined.sampleRate)
-          : encodeWav(joined.audio, joined.sampleRate);
+      const blob = await exportAudio({
+        format,
+        store: this.audioStore,
+        metas: this.metas,
+        gapMs: this.state.pauseMs,
+        createMp3: (rate) => this.deps.createMp3(rate),
+        onProgress: (done, total) =>
+          this.set({ exportProgress: total ? done / total : 1 }),
+      });
       this.deps.save({
-        bytes,
+        blob,
         name: `${base}.${format}`,
         mime: format === "mp3" ? "audio/mpeg" : "audio/wav",
       });
@@ -776,8 +1090,72 @@ export class ToolController {
         },
       });
     } finally {
-      this.set({ exporting: false });
+      this.set({ exporting: false, exportProgress: null });
     }
+  }
+
+  // ----- a long run left on this device -----------------------------------------------------
+
+  /** Open the run an earlier visit left behind: carry on generating if it stopped, else make it playable. */
+  async continueSaved(): Promise<void> {
+    const store = this.deps.createAudioStore ? this.persistent() : null;
+    if (!store || isBusy(this.state.phase)) return;
+    const saved = await store.loadJob().catch(() => null);
+    if (!saved || saved.metas.length === 0) {
+      this.set({ resumable: null });
+      return;
+    }
+    const { job, metas } = saved;
+    const run = ++this.run;
+    this.player?.stop();
+    this.clearAudio();
+    const model = this.deps.catalog.find((m) => m.id === job.modelId);
+    if (!model) {
+      this.set({ resumable: null });
+      return;
+    }
+    if (model.id !== this.state.modelId) this.resetEngine();
+    this.audioStore = store;
+    this.metas = metas;
+    this.persisted = new Set(metas.map((_, i) => i));
+    this.base = job.base;
+    this.replaying = false;
+    const last = metas[metas.length - 1]!;
+    const finishedAll = last.end >= job.text.trimEnd().length;
+    this.set({
+      modelId: model.id,
+      voiceId: job.voiceId,
+      text: job.text,
+      settings: job.settings,
+      pauseMs: job.pauseMs,
+      generatedText: job.text,
+      cached: await this.deps.isCached(model),
+      hasAudio: true,
+      resumable: null,
+      error: null,
+      notice: null,
+      stats: null,
+      phase: "idle",
+      chunkIndex: metas.length,
+      chunkTotal: metas.length,
+      genDone: last.end,
+      genFrom: job.base,
+      genElapsed: 0,
+      genEta: null,
+    });
+    if (run !== this.run) return;
+    if (finishedAll) {
+      this.complete = true;
+      return;
+    }
+    // Carry on after the last finished chunk; only the new audio plays.
+    await this.begin(run, last.end, metas.length);
+  }
+
+  /** Delete the run an earlier visit left on this device. */
+  async discardSaved(): Promise<void> {
+    await this.idb?.clear().catch(() => undefined);
+    this.set({ resumable: null });
   }
 
   // ----- downloaded models -----------------------------------------------------------------

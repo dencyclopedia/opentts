@@ -62,12 +62,16 @@ describe("ToolController: happy path", () => {
     expect(seen).toContain("preparing");
   });
 
-  it("empty text does nothing; text is cut at the limit", async () => {
+  it("empty text does nothing; text is cut only at the guard ceiling", async () => {
     rig = makeRig({ text: "   " });
     await rig.controller.speak();
     expect(rig.controller.state.phase).toBe("idle");
     rig.controller.setText("x".repeat(rig.controller.textLimit + 50));
     expect(rig.controller.state.text).toHaveLength(rig.controller.textLimit);
+    expect(rig.controller.state.notice?.kind).toBe("text-trimmed");
+    // A text far above the old 10,000-character cap is accepted whole.
+    rig.controller.setText("y".repeat(50_000));
+    expect(rig.controller.state.text).toHaveLength(50_000);
   });
 
   it("a second Speak while busy is ignored", async () => {
@@ -316,9 +320,8 @@ describe("ToolController: export", () => {
       ["fake-fake-a.wav", "audio/wav"],
       ["fake-fake-a.mp3", "audio/mpeg"],
     ]);
-    expect(String.fromCharCode(...rig.saved[0]!.bytes.slice(0, 4))).toBe(
-      "RIFF",
-    );
+    const head = new Uint8Array(await rig.saved[0]!.blob.arrayBuffer());
+    expect(String.fromCharCode(...head.slice(0, 4))).toBe("RIFF");
   });
 
   it("removing the downloaded model marks it uncached", async () => {

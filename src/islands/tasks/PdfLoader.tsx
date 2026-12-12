@@ -7,9 +7,10 @@ import {
   type PdfItem,
   type PdfLine,
 } from "../../core/pdf-text";
-import { TOOL_TEXT_LIMIT } from "../../site.config";
+import { TOOL_TEXT_CEILING } from "../../site.config";
 
-const SECTION = TOOL_TEXT_LIMIT - 500;
+/** A whole document goes to the tool at once; it generates long texts piece by piece. */
+const SECTION = TOOL_TEXT_CEILING - 1_000;
 
 /**
  * Reads a PDF in the browser (pdf.js) and hands one section at a time to the tool below, which does

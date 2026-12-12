@@ -16,6 +16,34 @@ function supportedRate(rate: number): number {
   return (MP3_RATES as readonly number[]).includes(rate) ? rate : 44100;
 }
 
+export interface Mp3Stream {
+  /** Sample rate the encoder runs at (a rate MP3 supports). */
+  readonly rate: number;
+  /** Feed audio at `rate`; returns the bytes produced so far (a copy). */
+  encode(audio: Float32Array): Uint8Array;
+  finish(): Uint8Array;
+}
+
+/** An MP3 encoder fed piece by piece, so a long text never needs its whole audio in memory. */
+export async function createMp3Stream(
+  sampleRate: number,
+  opts: Mp3Options = {},
+): Promise<Mp3Stream> {
+  const { createMp3Encoder } = await import("wasm-media-encoders");
+  const rate = supportedRate(sampleRate);
+  const encoder = await createMp3Encoder();
+  encoder.configure({
+    sampleRate: rate,
+    channels: 1,
+    vbrQuality: opts.vbrQuality ?? 2,
+  });
+  return {
+    rate,
+    encode: (audio) => encoder.encode([audio]).slice(),
+    finish: () => encoder.finalize().slice(),
+  };
+}
+
 /** Encode mono audio to an MP3 file. */
 export async function encodeMp3(
   audio: Float32Array,

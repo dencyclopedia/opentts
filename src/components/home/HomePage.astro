@@ -10,7 +10,7 @@ import { STRINGS } from "../../i18n";
 import { ui } from "../../i18n/ui";
 import { toolUi } from "../../i18n/tool-ui";
 import { PAGES } from "../../content/seo";
-import { SITE_NAME, TOOL_TEXT_LIMIT } from "../../site.config";
+import { SITE_NAME } from "../../site.config";
 import type { Locale } from "../../site.config";
 
 interface Props {
@@ -21,7 +21,6 @@ const t = STRINGS[locale];
 const u = ui(locale);
 const models = catalogFromRegistry();
 const title = locale === "en" ? PAGES.home.title : `${t.title} · ${SITE_NAME}`;
-const limit = new Intl.NumberFormat(locale).format(TOOL_TEXT_LIMIT);
 const description = locale === "en" ? PAGES.home.description : t.description;
 ---
 
@@ -29,7 +28,7 @@ const description = locale === "en" ? PAGES.home.description : t.description;
   title={title}
   description={description}
   lang={locale}
-  faq={t.faq.map((f) => ({ q: f.q, a: f.a.replace("{limit}", limit) }))}
+  faq={t.faq.map((f) => ({ q: f.q, a: f.a }))}
 >
   <Fragment slot="tool">
     <header class="page-head">

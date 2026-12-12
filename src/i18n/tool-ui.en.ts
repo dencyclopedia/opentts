@@ -39,9 +39,25 @@ export interface ToolUi {
   };
   device: { webgpu: string; cpu: string; cpuShort: string };
   errors: Record<
-    "oom" | "download" | "unsupported" | "offline" | "other",
+    "oom" | "download" | "unsupported" | "offline" | "storage" | "other",
     { title: string; body: string }
   >;
+  /** Long texts: {audio} {need} {free} {limit} {pct} {elapsed} {eta} {done} {total}. */
+  long: {
+    estimate: string;
+    need: string;
+    low: string;
+    trimmed: string;
+    progress: string;
+    progressNoEta: string;
+    exporting: string;
+    resumeTitle: string;
+    resumeBody: string;
+    resumeDone: string;
+    continue: string;
+    open: string;
+    discard: string;
+  };
   tryAgain: string;
   freeSpace: string;
   useAnother: string;
@@ -168,10 +184,30 @@ export const TOOL_UI_EN: ToolUi = {
       title: "You are offline",
       body: "Connect to download this voice once. After that it works without a connection.",
     },
+    storage: {
+      title: "This device ran out of storage",
+      body: "The audio of this long text no longer fits in this browser's storage. What was finished is kept: download it, or free up space and run the rest again.",
+    },
     other: {
       title: "Something went wrong",
       body: "The voice stopped unexpectedly. You can try again or use another voice.",
     },
+  },
+  long: {
+    estimate:
+      "A long text: about {audio} of audio. You can listen while it is made; keep this tab open until it finishes.",
+    need: " It needs about {need} of free space on this device.",
+    low: " It needs about {need}, but only {free} is free: free up space or shorten the text.",
+    trimmed: "The text was cut at {limit} characters.",
+    progress: "Generated {pct}% · {elapsed} so far · about {eta} left",
+    progressNoEta: "Generated {pct}% · {elapsed} so far",
+    exporting: "Preparing the file… {pct}%",
+    resumeTitle: "A long run is still on this device",
+    resumeBody: "{done} of {total} characters were spoken.",
+    resumeDone: "{total} characters, audio ready to play or download.",
+    continue: "Continue",
+    open: "Play",
+    discard: "Delete it",
   },
   tryAgain: "Try again",
   freeSpace: "Free up space",

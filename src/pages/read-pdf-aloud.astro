@@ -5,7 +5,6 @@ import PdfLoader from "../islands/tasks/PdfLoader";
 import Tool from "../islands/tool/Tool";
 import { catalogFromRegistry } from "../tool/catalog";
 import { PAGES } from "../content/seo";
-import { TOOL_TEXT_LIMIT } from "../site.config";
 
 const faq = [
   {
@@ -25,7 +24,7 @@ const faq = [
   steps={[
     "Choose a PDF and the pages you want.",
     "Press Speak: the current sentence is highlighted.",
-    `Long documents are read in sections of about ${TOOL_TEXT_LIMIT.toLocaleString("en")} characters.`,
+    "Long documents are fine: they are generated piece by piece on your device, and you can download the audio when it is done.",
   ]}
   faq={faq}
   path="/read-pdf-aloud/"

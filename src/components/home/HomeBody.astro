@@ -13,7 +13,6 @@ import {
   shown,
   speed,
 } from "../../content/data";
-import { TOOL_TEXT_LIMIT } from "../../site.config";
 import type { Locale } from "../../site.config";
 import { LANGUAGE_PAGES } from "../../content/nav";
 
@@ -25,7 +24,6 @@ const t = STRINGS[locale];
 const u = ui(locale);
 const langList = languagesWithVoicesIn(locale);
 const featured = featuredVoices(12, locale === "en" ? undefined : locale);
-const limit = new Intl.NumberFormat(locale).format(TOOL_TEXT_LIMIT);
 const pages = new Map(LANGUAGE_PAGES.map((p) => [p.code, p.href]));
 const localized: Record<string, string> = {
   de: "/de/",
@@ -203,7 +201,7 @@ const fastest = [...speed.results]
   {t.faq.map((f) => (
     <details>
       <summary>{f.q}</summary>
-      <p>{f.a.replace("{limit}", limit)}</p>
+      <p>{f.a}</p>
     </details>
   ))}
 </section>

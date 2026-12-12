@@ -118,7 +118,7 @@ Read `PLAN.md` §5.4–5.6.
 
 Read DESIGN §7 fully and §6.1–6.2.
 - `islands/Tool.tsx` + `VoicePicker.tsx` + More panel + downloaded-voices manager + sticky mobile mini-player; every state in DESIGN §7.3, driven by the fake engine; keyboard shortcuts (§6.12).
-- Text limit 10,000 chars (config), character counter, paste handling, URL params `?voice=&text=` (text param is never sent anywhere; consider dropping it if privacy review objects).
+- No text limit (`TOOL_TEXT_CEILING` is only a guard), character counter, paste handling, URL params `?voice=&text=` (text param is never sent anywhere; consider dropping it if privacy review objects).
 - Accessible: labelled controls, live region for status, focus management in sheets.
 
 **Done when:** Playwright tests walk through every state using the fake engine (including cancel, error, offline simulation, CPU fallback message); axe passes on each state; the island's JS ≤ 200 KB gz before any engine loads.

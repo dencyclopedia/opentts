@@ -91,6 +91,28 @@ export function floatToInt16(audio: Float32Array): Int16Array {
   return out;
 }
 
+/** The 44-byte header of a mono 16-bit PCM WAV with `samples` samples. */
+export function wavHeader(samples: number, sampleRate: number): Uint8Array {
+  const bytes = new Uint8Array(44);
+  const view = new DataView(bytes.buffer);
+  const tag = (o: number, s: string) =>
+    [...s].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
+  tag(0, "RIFF");
+  view.setUint32(4, 36 + samples * 2, true);
+  tag(8, "WAVE");
+  tag(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  tag(36, "data");
+  view.setUint32(40, samples * 2, true);
+  return bytes;
+}
+
 /** Encode mono audio as a 16-bit PCM WAV file. */
 export function encodeWav(audio: Float32Array, sampleRate: number): Uint8Array {
   const pcm = floatToInt16(audio);

@@ -38,7 +38,8 @@ interface Entry {
   start: number; // seconds from the origin
   end: number;
   index: number | undefined;
-  source: SourceLike;
+  /** Dropped once the chunk has played, so its audio buffer can be freed during a long run. */
+  source: SourceLike | null;
 }
 
 export interface PlayerEvents {
@@ -74,6 +75,11 @@ export class StreamingPlayer {
   get duration(): number {
     const last = this.entries[this.entries.length - 1];
     return last ? last.end : 0;
+  }
+
+  /** Seconds of audio scheduled but not yet played. */
+  get buffered(): number {
+    return Math.max(0, this.duration - this.position);
   }
 
   /** Seconds played so far. */
@@ -118,6 +124,8 @@ export class StreamingPlayer {
     this.nextAt = when + buf.duration;
 
     src.onended = () => {
+      src.onended = null;
+      entry.source = null;
       if (this.entries[this.entries.length - 1] === entry && this.finished)
         this.set("ended");
     };
@@ -128,9 +136,11 @@ export class StreamingPlayer {
     }
     // Report the chunk start at its scheduled time.
     const delay = Math.max(0, (when - now) * 1000);
-    this.timers.push(
-      setTimeout(() => this.events.onChunkStart?.(chunk.index), delay),
-    );
+    const timer = setTimeout(() => {
+      this.timers = this.timers.filter((t) => t !== timer);
+      this.events.onChunkStart?.(chunk.index);
+    }, delay);
+    this.timers.push(timer);
   }
 
   /** No more chunks will arrive; the state becomes "ended" when the last one finishes. */
@@ -158,6 +168,7 @@ export class StreamingPlayer {
     this.timers.forEach(clearTimeout);
     this.timers = [];
     for (const e of this.entries) {
+      if (!e.source) continue;
       e.source.onended = null;
       try {
         e.source.stop();

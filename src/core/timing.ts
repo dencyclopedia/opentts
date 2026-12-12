@@ -158,6 +158,24 @@ export function buildTimeline(chunks: readonly TimedChunk[]): Timeline {
   return { words, chunks: spans };
 }
 
+/**
+ * Add one chunk to the end of a timeline in place and return a new wrapper (same arrays), so a long
+ * run costs the chunk's own words per update instead of a rebuild of everything so far.
+ */
+export function extendTimeline(tl: Timeline, c: TimedChunk): Timeline {
+  const at = tl.chunks[tl.chunks.length - 1]?.t1 ?? 0;
+  tl.chunks.push({
+    index: c.index,
+    start: c.start,
+    end: c.end,
+    t0: at,
+    t1: at + c.duration,
+  });
+  for (const w of timingsFor(c))
+    tl.words.push({ ...w, t0: at + w.t0, t1: at + w.t1, chunk: c.index });
+  return { words: tl.words, chunks: tl.chunks };
+}
+
 /** Index of the word being spoken at `position` seconds, or -1 before the first word / after the last chunk. */
 export function wordIndexAt(timeline: Timeline, position: number): number {
   const w = timeline.words;

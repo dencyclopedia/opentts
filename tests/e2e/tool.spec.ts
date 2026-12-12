@@ -216,11 +216,16 @@ test.describe("tool states", () => {
 });
 
 test.describe("tool controls", () => {
-  test("character counter, limit and paste", async ({ page }) => {
+  test("character counter has no limit: a text far above the old 10,000 is kept whole", async ({
+    page,
+  }) => {
     await open(page);
-    await expect(page.getByTestId("char-count")).toHaveText("34 / 10,000");
-    await page.getByLabel("Text to speak").fill("x".repeat(10_050));
-    await expect(page.getByTestId("char-count")).toHaveText("10,000 / 10,000");
+    await expect(page.getByTestId("char-count")).toHaveText("34");
+    await page.getByLabel("Text to speak").fill("x".repeat(120_000));
+    await expect(page.getByTestId("char-count")).toHaveText("120,000");
+    await expect(page.getByLabel("Text to speak")).toHaveValue(
+      "x".repeat(120_000),
+    );
   });
 
   test("speak is disabled without text", async ({ page }) => {

@@ -101,7 +101,7 @@ export const STRINGS: Record<Locale, Strings> = {
     faq: [
       {
         q: "Is it really free and unlimited?",
-        a: "Yes: no sign-up and no account. Each run takes up to {limit} characters; longer texts can be read one after another.",
+        a: "Yes: no sign-up and no account. There is no fixed text limit: long texts are generated piece by piece on your device, and how long that takes depends on your device.",
       },
       {
         q: "Is my text uploaded?",
@@ -182,7 +182,7 @@ export const STRINGS: Record<Locale, Strings> = {
     faq: [
       {
         q: "Ist es wirklich kostenlos und unbegrenzt?",
-        a: "Ja: keine Anmeldung und kein Konto. Pro Durchlauf sind {limit} Zeichen erlaubt; längere Texte lassen sich nacheinander vorlesen.",
+        a: "Ja: keine Anmeldung und kein Konto. Es gibt keine feste Textgrenze: Lange Texte werden Stück für Stück auf Ihrem Gerät erzeugt; die Dauer hängt von Ihrem Gerät ab.",
       },
       {
         q: "Wird mein Text hochgeladen?",
@@ -266,7 +266,7 @@ export const STRINGS: Record<Locale, Strings> = {
     faq: [
       {
         q: "¿Es de verdad gratis e ilimitado?",
-        a: "Sí: sin registro y sin cuenta. Cada ejecución admite {limit} caracteres; los textos más largos se pueden leer por partes.",
+        a: "Sí: sin registro y sin cuenta. No hay un límite fijo de texto: los textos largos se generan por partes en tu dispositivo y el tiempo depende de tu dispositivo.",
       },
       {
         q: "¿Se sube mi texto?",
@@ -350,7 +350,7 @@ export const STRINGS: Record<Locale, Strings> = {
     faq: [
       {
         q: "É mesmo grátis e ilimitado?",
-        a: "Sim: sem cadastro e sem conta. Cada geração aceita até {limit} caracteres; textos maiores podem ser lidos em partes.",
+        a: "Sim: sem cadastro e sem conta. Não há limite fixo de texto: textos longos são gerados em partes no seu dispositivo, e o tempo depende do seu dispositivo.",
       },
       {
         q: "Meu texto é enviado?",
@@ -435,7 +435,7 @@ export const STRINGS: Record<Locale, Strings> = {
     faq: [
       {
         q: "Est-ce vraiment gratuit et illimité ?",
-        a: "Oui : sans inscription ni compte. Chaque lecture accepte {limit} caractères ; les textes plus longs se lisent en plusieurs fois.",
+        a: "Oui : sans inscription ni compte. Il n'y a pas de limite fixe de texte : les textes longs sont générés morceau par morceau sur votre appareil, et la durée dépend de votre appareil.",
       },
       {
         q: "Mon texte est-il envoyé ?",

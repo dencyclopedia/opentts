@@ -4,15 +4,20 @@ import { Sheet } from "../../components/react/Sheet";
 import { useStore } from "../../core/store-react";
 import { createBrowserController, readUrlParams } from "../../tool/browser";
 import { fakeModel, settingTier, type ToolModel } from "../../tool/catalog";
-import { isBusy } from "../../tool/controller";
-import { TOOL_TEXT_LIMIT } from "../../site.config";
+import {
+  HIGHLIGHT_MAX_CHARS,
+  LONG_RUN_CHARS,
+  isBusy,
+} from "../../tool/controller";
 import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
 import { HighlightOverlay } from "./HighlightOverlay";
 import { MorePanel, SettingControl } from "./MorePanel";
 import { Manager } from "./Manager";
 import { Dot, VoicePicker } from "./VoicePicker";
 import {
+  bytesText,
   deviceName,
+  duration,
   errorText,
   fill,
   languageName,
@@ -195,6 +200,21 @@ function ToolInner({
   const mainSettings = model.settings
     .filter((x) => settingTier(x) === "main")
     .slice(0, 2);
+  const genTotal = Math.max(1, s.text.length - s.genFrom);
+  const genPct = Math.min(
+    100,
+    Math.max(0, Math.floor(((s.genDone - s.genFrom) / genTotal) * 100)),
+  );
+  // A long text can take hours to play: the file may be saved as soon as it is generated.
+  const canDownload =
+    s.hasAudio &&
+    !s.exporting &&
+    (s.text.length >= LONG_RUN_CHARS
+      ? !s.generating &&
+        s.phase !== "downloading" &&
+        s.phase !== "preparing" &&
+        s.phase !== "starting"
+      : !busy);
   const err = s.error ? errorText(s.error, u) : null;
   const retry = () => {
     controller.clearError();
@@ -291,7 +311,6 @@ function ToolInner({
           id="tool-text"
           ref={area}
           value={s.text}
-          maxLength={controller.textLimit}
           rows={7}
           placeholder={u.placeholder}
           onChange={(e) => {
@@ -312,13 +331,14 @@ function ToolInner({
               void controller.replayFrom(ta.selectionStart);
           }}
         />
-        <HighlightOverlay controller={controller} state={s} area={area} />
+        {s.text.length <= HIGHLIGHT_MAX_CHARS && (
+          <HighlightOverlay controller={controller} state={s} area={area} />
+        )}
         <span
           className="tool__count tool__count--below tabular"
           data-testid="char-count"
         >
-          {s.text.length.toLocaleString(u.locale)} /{" "}
-          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
+          {s.text.length.toLocaleString(u.locale)}
         </span>
       </div>
 
@@ -364,7 +384,7 @@ function ToolInner({
         <button
           type="button"
           className={`btn ${s.phase === "done" ? "btn-primary" : "btn-secondary"}`}
-          disabled={!s.hasAudio || s.exporting || busy}
+          disabled={!canDownload}
           onClick={() => void controller.download("mp3")}
         >
           MP3
@@ -372,7 +392,7 @@ function ToolInner({
         <button
           type="button"
           className={`btn ${s.phase === "done" ? "btn-primary" : "btn-secondary"}`}
-          disabled={!s.hasAudio || s.exporting || busy}
+          disabled={!canDownload}
           onClick={() => void controller.download("wav")}
         >
           WAV
@@ -501,6 +521,122 @@ function ToolInner({
             labels: s.notice.labels.join(", "),
           })}
         </p>
+      )}
+
+      {s.notice?.kind === "long-run" && (
+        <div
+          className={`notice ${s.notice.low ? "notice--warn" : "notice--info"}`}
+          role="status"
+          data-testid="long-note"
+        >
+          <p>
+            {fill(u.long.estimate, {
+              audio: duration(s.notice.estimateSeconds),
+            })}
+            {s.notice.low && s.notice.freeBytes !== null
+              ? fill(u.long.low, {
+                  need: bytesText(s.notice.needBytes, u.locale),
+                  free: bytesText(s.notice.freeBytes, u.locale),
+                })
+              : fill(u.long.need, {
+                  need: bytesText(s.notice.needBytes, u.locale),
+                })}
+          </p>
+          <div className="notice__actions">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => controller.dismissNotice()}
+            >
+              {u.dismissLabel}
+            </button>
+          </div>
+        </div>
+      )}
+      {s.notice?.kind === "text-trimmed" && (
+        <p className="notice notice--warn" role="status">
+          {fill(u.long.trimmed, {
+            limit: s.notice.limit.toLocaleString(u.locale),
+          })}
+        </p>
+      )}
+
+      {s.generating && s.text.length - s.genFrom >= LONG_RUN_CHARS && (
+        <div className="progress" data-testid="gen-progress">
+          <div
+            className="progress__bar"
+            role="progressbar"
+            aria-label={u.status.playing}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={genPct}
+          >
+            <span style={{ width: `${genPct}%` }} />
+          </div>
+          <p className="progress__text tabular">
+            {s.genEta !== null
+              ? fill(u.long.progress, {
+                  pct: genPct,
+                  elapsed: duration(s.genElapsed),
+                  eta: duration(s.genEta),
+                })
+              : fill(u.long.progressNoEta, {
+                  pct: genPct,
+                  elapsed: duration(s.genElapsed),
+                })}
+          </p>
+        </div>
+      )}
+
+      {s.exporting && s.exportProgress !== null && (
+        <p
+          className="tool__note tabular"
+          role="status"
+          data-testid="export-progress"
+        >
+          {fill(u.long.exporting, {
+            pct: Math.round(s.exportProgress * 100),
+          })}
+        </p>
+      )}
+
+      {s.resumable && s.phase === "idle" && !s.hasAudio && (
+        <div className="notice notice--info" data-testid="resume">
+          <strong>{u.long.resumeTitle}</strong>
+          <p>
+            {s.resumable.complete
+              ? fill(u.long.resumeDone, {
+                  total: s.resumable.chars.toLocaleString(u.locale),
+                })
+              : fill(u.long.resumeBody, {
+                  done: s.resumable.done.toLocaleString(u.locale),
+                  total: s.resumable.chars.toLocaleString(u.locale),
+                })}
+          </p>
+          <div className="notice__actions">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              data-testid="resume-go"
+              onClick={() => {
+                const done = s.resumable?.complete;
+                void controller.continueSaved().then(() => {
+                  if (done) void controller.replayFrom(0);
+                });
+              }}
+            >
+              {s.resumable.complete ? u.long.open : u.long.continue}
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              data-testid="resume-discard"
+              onClick={() => void controller.discardSaved()}
+            >
+              {u.long.discard}
+            </button>
+          </div>
+        </div>
       )}
 
       {(busy || s.phase === "starting") && (

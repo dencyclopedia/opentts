@@ -18,6 +18,7 @@ import { startAnalyserLoop, type AnalyserLike } from "../core/audio/analyser";
 import { probeDevice, type KeyValueStore } from "../core/device";
 import type { EngineClient } from "../core/engine-client";
 import { ModelStore } from "../core/storage";
+import { IdbAudioStore, storageRoom } from "../core/audio/chunk-store";
 import { createFakeClient } from "../engines/fake";
 import type { FakeOptions } from "../engines/fake/adapter";
 import type { ToolModel } from "./catalog";
@@ -67,6 +68,35 @@ export interface BrowserOptions {
   catalog: ToolModel[];
   fake?: FakeOptions;
   textLimit?: number;
+}
+
+/** Keep the screen awake while a long text is generated; re-acquired when the tab comes back. */
+function keepAwake(): () => void {
+  type Lock = { release(): Promise<void> };
+  const nav = navigator as Navigator & {
+    wakeLock?: { request(t: "screen"): Promise<Lock> };
+  };
+  if (!nav.wakeLock) return () => undefined;
+  let lock: Lock | null = null;
+  let off = false;
+  const get = () =>
+    nav.wakeLock!.request("screen").then(
+      (l) => {
+        if (off) void l.release();
+        else lock = l;
+      },
+      () => undefined, // refused (battery saver, not visible): the run still works
+    );
+  const again = () => {
+    if (!off && document.visibilityState === "visible") void get();
+  };
+  void get();
+  document.addEventListener("visibilitychange", again);
+  return () => {
+    off = true;
+    document.removeEventListener("visibilitychange", again);
+    void lock?.release().catch(() => undefined);
+  };
 }
 
 export function browserDeps({
@@ -140,12 +170,13 @@ export function browserDeps({
       if (m.fake) kv?.removeItem(`cached:${m.id}`);
       else for (const u of m.weightUrls) await store.remove(local(u));
     },
-    encodeMp3: async (audio, rate) =>
-      (await import("../core/audio/mp3")).encodeMp3(audio, rate),
-    save: ({ bytes, name, mime }) => {
-      const url = URL.createObjectURL(
-        new Blob([bytes as BlobPart], { type: mime }),
-      );
+    createMp3: async (rate) =>
+      (await import("../core/audio/mp3")).createMp3Stream(rate),
+    createAudioStore: () => new IdbAudioStore(),
+    storageRoom,
+    keepAwake,
+    save: ({ blob, name }) => {
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = name;

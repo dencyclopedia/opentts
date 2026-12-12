@@ -1,7 +1,8 @@
 name: CI
+# Owner decision 2026-12-12: no run on every push (failure emails, Actions minutes nearly used).
+# Run it by hand: GitHub > Actions > CI > Run workflow. Checks still run locally (`pnpm check`, tests).
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   ci:

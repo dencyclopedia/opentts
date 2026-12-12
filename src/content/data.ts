@@ -123,6 +123,13 @@ export const mb = (bytes: number): string =>
     : `${Math.round(bytes / 1e6)} MB`;
 
 export function modelBytes(m: Model): { min: number; max: number } {
+  if (m.family === "pocket") {
+    // One language is one download: the English files (no folder in the path) together.
+    const n = m.weights
+      .filter((x) => x.variant !== "voice" && !x.file.includes("/"))
+      .reduce((a, x) => a + x.bytes, 0);
+    return { min: n, max: n };
+  }
   const w = m.weights.filter(
     (x) => x.variant !== "voice" && x.variant !== "config",
   );

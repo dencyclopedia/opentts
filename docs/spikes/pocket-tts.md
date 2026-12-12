@@ -55,6 +55,10 @@ Measured on this machine, one CPU thread, int8, English: 3.12 s of audio in 1.47
 - French only has a 24-layer export (305 MB main model): not shipped.
 - Third-party download scripts were read, not run.
 
+## Labs (2026-12-12)
+- Speed lab (headless Chromium, one thread, shared cloud CPU, 3 runs): real-time factor 1.44, load 1.8 s, first audio 7.1 s for two sentences. Slowest of the seven engines here (Kokoro 1.20, Supertonic 1.13, Phonon 0.46, Piper 0.41, KittenTTS 0.30); it is not faster than speaking on this CPU, so on a slow phone expect a wait before and between sentences. Phones and WebGPU not measured.
+- Accuracy lab (20 English lines, small.en): numbers 0.05, names 0.14, dates 0.32, long sentences 0.00; similar to Piper and Kokoro. Four lines per cell, so small differences are noise.
+
 ## Still to do
 1. Owner decision: mirror the weights on our bucket under the gate's prohibited-use terms (a short notice is on the model page), and add the same wording to the terms page.
 2. Speed, accuracy, tricky-text and device labs for Pocket; a listening check before moving it from `experimental` (no person has listened to any Pocket voice).

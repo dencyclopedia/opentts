@@ -4,7 +4,7 @@
     "cpu": "Intel(R) Xeon(R) Processor",
     "cores": 4,
     "memoryGB": 16,
-    "measured": "2026-12-11"
+    "measured": "2026-12-12"
   },
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news. Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "results": [
@@ -14,9 +14,9 @@
       "voice": "F1",
       "runs": 3,
       "selfcheckPassed": true,
-      "medianLoadMs": 4290.7,
-      "medianTimeToFirstAudioMs": 6292.8,
-      "medianRealTimeFactor": 1.133,
+      "medianLoadMs": 4331.6,
+      "medianTimeToFirstAudioMs": 6236.8,
+      "medianRealTimeFactor": 1.134,
       "medianAudioSec": 12.015
     },
     {
@@ -25,9 +25,9 @@
       "voice": "af_heart",
       "runs": 3,
       "selfcheckPassed": true,
-      "medianLoadMs": 1631.2,
-      "medianTimeToFirstAudioMs": 6188.4,
-      "medianRealTimeFactor": 1.091,
+      "medianLoadMs": 1878.6,
+      "medianTimeToFirstAudioMs": 6830.5,
+      "medianRealTimeFactor": 1.197,
       "medianAudioSec": 11.55
     },
     {
@@ -36,9 +36,9 @@
       "voice": "en-eleanor",
       "runs": 3,
       "selfcheckPassed": true,
-      "medianLoadMs": 2105,
-      "medianTimeToFirstAudioMs": 1954.2,
-      "medianRealTimeFactor": 0.287,
+      "medianLoadMs": 2064.5,
+      "medianTimeToFirstAudioMs": 2024.7,
+      "medianRealTimeFactor": 0.301,
       "medianAudioSec": 13.2
     },
     {
@@ -47,9 +47,9 @@
       "voice": "NbpkqMVS3CJeq2j8",
       "runs": 3,
       "selfcheckPassed": true,
-      "medianLoadMs": 783.5,
-      "medianTimeToFirstAudioMs": 2384.8,
-      "medianRealTimeFactor": 0.437,
+      "medianLoadMs": 808.5,
+      "medianTimeToFirstAudioMs": 2501.2,
+      "medianRealTimeFactor": 0.456,
       "medianAudioSec": 10.32
     },
     {
@@ -58,10 +58,10 @@
       "voice": "en_US-ljspeech-medium",
       "runs": 3,
       "selfcheckPassed": true,
-      "medianLoadMs": 44.5,
-      "medianTimeToFirstAudioMs": 3419.4,
-      "medianRealTimeFactor": 0.409,
-      "medianAudioSec": 10.96
+      "medianLoadMs": 47.9,
+      "medianTimeToFirstAudioMs": 3560.8,
+      "medianRealTimeFactor": 0.414,
+      "medianAudioSec": 10.995
     },
     {
       "model": "espeak-ng",
@@ -69,10 +69,21 @@
       "voice": "en-us",
       "runs": 3,
       "selfcheckPassed": true,
-      "medianLoadMs": 39.7,
-      "medianTimeToFirstAudioMs": 32.3,
+      "medianLoadMs": 41.4,
+      "medianTimeToFirstAudioMs": 34,
       "medianRealTimeFactor": 0.004,
       "medianAudioSec": 10.225
+    },
+    {
+      "model": "pocket-tts",
+      "backend": "wasm",
+      "voice": "alba",
+      "runs": 3,
+      "selfcheckPassed": true,
+      "medianLoadMs": 1813.3,
+      "medianTimeToFirstAudioMs": 7132.5,
+      "medianRealTimeFactor": 1.436,
+      "medianAudioSec": 9.52
     }
   ]
 }

@@ -9,14 +9,18 @@ import { routeModels, startModelServer } from "../tests/helpers/model-files.ts";
 
 const lines = JSON.parse(readFileSync("data/tricky/lines.json", "utf8"))
   .lines as { id: string; text: string }[];
-const PLAN = [
+const ALL = [
   { model: "supertonic-3", engine: "supertonic", voice: "F1" },
   { model: "kokoro-82m", engine: "kokoro", voice: "af_heart" },
   { model: "kitten-tts-2-nano", engine: "kitten", voice: "en-eleanor" },
   { model: "phonon-31m-en", engine: "phonon", voice: "NbpkqMVS3CJeq2j8" },
   { model: "piper", engine: "piper", voice: "en_US-ljspeech-medium" },
   { model: "espeak-ng", engine: "espeak", voice: "en-us" },
+  { model: "pocket-tts", engine: "pocket", voice: "alba" },
 ];
+// Optional model ids as arguments: render only those and keep the other models' clips.
+const only = process.argv.slice(2);
+const PLAN = only.length ? ALL.filter((p) => only.includes(p.model)) : ALL;
 const server = await startModelServer();
 const browser = await chromium.launch({
   ...(existsSync("/opt/pw-browsers/chromium")
@@ -88,5 +92,15 @@ await Promise.all(
 );
 await browser.close();
 server.close();
-writeFileSync("data/tricky/clips.json", JSON.stringify(clips, null, 1) + "\n");
+const kept = only.length
+  ? (
+      JSON.parse(readFileSync("data/tricky/clips.json", "utf8")) as {
+        model: string;
+      }[]
+    ).filter((c) => !only.includes(c.model))
+  : [];
+writeFileSync(
+  "data/tricky/clips.json",
+  JSON.stringify([...kept, ...clips], null, 1) + "\n",
+);
 console.log(`${clips.length} clips`);

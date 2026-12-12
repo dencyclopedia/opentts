@@ -1,6 +1,6 @@
 # Speed lab
 
-Measured 2026-12-11 on headless Chromium on a shared cloud VM (4 cores, 16 GB, Intel(R) Xeon(R) Processor).
+Measured 2026-12-12 on headless Chromium on a shared cloud VM (4 cores, 16 GB, Intel(R) Xeon(R) Processor).
 
 - One engine at a time, headless Chromium, ONNX Runtime Web or the engine's own WASM, **single thread** (the site is not cross-origin isolated). Files come from a local server, so download time is excluded; `loadMs` is model parse and session creation only.
 - Text: two English sentences (about 18 words). 3 runs per model in fresh pages; the table holds medians. Real-time factor = generation time / audio length (below 1 is faster than real time).

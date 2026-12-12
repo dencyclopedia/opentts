@@ -1198,5 +1198,205 @@
     "sha256": "64b7c64cb56ee6871b9c71acaecdc92955cd03030cca914549f5add2fe6867c0",
     "seconds": 9.08,
     "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "num-1",
+    "file": "tricky/pocket-tts/num-1.mp3",
+    "bytes": 59208,
+    "sha256": "3b39e69f853688fd4fcfb8446949d9e7328526769254305ab2c1e5b313875b90",
+    "seconds": 5.28,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "num-2",
+    "file": "tricky/pocket-tts/num-2.mp3",
+    "bytes": 46224,
+    "sha256": "fa691d828e2a665341e91ca591ff6ae44da86c3aff930b54ef4b0b226a0eda04",
+    "seconds": 4.08,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "num-3",
+    "file": "tricky/pocket-tts/num-3.mp3",
+    "bytes": 37848,
+    "sha256": "8eb650b829e8e6ac8d4f4c9e5c142effeba882cde88edec871ccb88f546e809d",
+    "seconds": 3.36,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "num-4",
+    "file": "tricky/pocket-tts/num-4.mp3",
+    "bytes": 39144,
+    "sha256": "43ed81bfd9033a8760947a34d126f62473570aaace90d849c15f71e5af215df3",
+    "seconds": 3.44,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "date-1",
+    "file": "tricky/pocket-tts/date-1.mp3",
+    "bytes": 58584,
+    "sha256": "6175ee2ebc88f5a25b8a5546ab1726ca0e5a619389024bf95017b1ebb932f435",
+    "seconds": 5.04,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "date-2",
+    "file": "tricky/pocket-tts/date-2.mp3",
+    "bytes": 41856,
+    "sha256": "954f7bd1aeb0996841ebde0e1984b9ed73a9a24ff19b74dea197bb063a43081b",
+    "seconds": 3.76,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "date-3",
+    "file": "tricky/pocket-tts/date-3.mp3",
+    "bytes": 41568,
+    "sha256": "fe6956af6ab0ac8d583b7afe2c9897ef7df90339e556f43cd0f98cdb8df53c2b",
+    "seconds": 3.76,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "date-4",
+    "file": "tricky/pocket-tts/date-4.mp3",
+    "bytes": 42792,
+    "sha256": "6aa12d978d9d90b0c67dc4a07b7630ec56d0ec4181db230be9863955b0ac1a5e",
+    "seconds": 3.76,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "name-1",
+    "file": "tricky/pocket-tts/name-1.mp3",
+    "bytes": 49728,
+    "sha256": "2ee3420b9a6ea6b028d3501f05b3cffd55988471dfb8d881f81ffbdf477e943e",
+    "seconds": 4.56,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "name-2",
+    "file": "tricky/pocket-tts/name-2.mp3",
+    "bytes": 40008,
+    "sha256": "b840bb846f3bf43ece629c89493de6eddbce7734d9ea9ad894d5953f882385da",
+    "seconds": 3.44,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "name-3",
+    "file": "tricky/pocket-tts/name-3.mp3",
+    "bytes": 38016,
+    "sha256": "cc19d8b6e8e220ba734ca7ec4c9c22e2bbb9d95dd49dc431bd9047024f21245d",
+    "seconds": 3.28,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "name-4",
+    "file": "tricky/pocket-tts/name-4.mp3",
+    "bytes": 30888,
+    "sha256": "6df19f00e237660a5b1886c4a7ed17dc6f29be984b58488f6ed3c89692b98cd8",
+    "seconds": 2.64,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "abbr-1",
+    "file": "tricky/pocket-tts/abbr-1.mp3",
+    "bytes": 51912,
+    "sha256": "53cb4bc83d57f7f3af31e1557f84ab7cc07d6d83f7bcee21cddb003c6d18ae5c",
+    "seconds": 4.24,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "abbr-2",
+    "file": "tricky/pocket-tts/abbr-2.mp3",
+    "bytes": 36456,
+    "sha256": "abbcfaca9e9b33ed3e4ece58e6d8b7e83ce662959f7bd8a6d1405b70bb3c6119",
+    "seconds": 3.36,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "abbr-3",
+    "file": "tricky/pocket-tts/abbr-3.mp3",
+    "bytes": 37824,
+    "sha256": "c7cfcf29b3394d778b2cb52264eeb8ecf008c345923a1c8d80b4953f59b121d8",
+    "seconds": 3.36,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "abbr-4",
+    "file": "tricky/pocket-tts/abbr-4.mp3",
+    "bytes": 39240,
+    "sha256": "e0b0ca3e18d436a3853cc58253a4e95ae25c00f709168238ae18bc6854e70bf5",
+    "seconds": 3.52,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "long-1",
+    "file": "tricky/pocket-tts/long-1.mp3",
+    "bytes": 96168,
+    "sha256": "a78403fcc6a3b4f236d4015bbfa56422862485748cf559a0bfa27c2736120fa7",
+    "seconds": 8.72,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "long-2",
+    "file": "tricky/pocket-tts/long-2.mp3",
+    "bytes": 111768,
+    "sha256": "85d6863336fd91e2389b9c6d6a5b8312702685c9deb47ff448be42ebbe59f4b3",
+    "seconds": 9.92,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "long-3",
+    "file": "tricky/pocket-tts/long-3.mp3",
+    "bytes": 100008,
+    "sha256": "42b15e91f7afe727df358a78a6b4d5b6d9b0374c7017dff85c0167998cad565a",
+    "seconds": 9.44,
+    "selfcheck": true
+  },
+  {
+    "model": "pocket-tts",
+    "voice": "alba",
+    "line": "long-4",
+    "file": "tricky/pocket-tts/long-4.mp3",
+    "bytes": 79944,
+    "sha256": "2a2b7637e5183880efd08ab1aedc9481ae985e7f40f28d931e8c6f0c35e10464",
+    "seconds": 7.28,
+    "selfcheck": true
   }
 ]

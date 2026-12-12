@@ -1,5 +1,5 @@
 {
-  "measured": "2026-12-11",
+  "measured": "2026-12-12",
   "asr": "small.en",
   "cells": [
     {
@@ -172,6 +172,41 @@
     },
     {
       "model": "piper",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.052,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.639,
+      "reliable": false
+    },
+    {
+      "model": "pocket-tts",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.317,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.136,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
       "category": "numbers",
       "lines": 4,
       "meanWer": 0.052,
@@ -1413,6 +1448,206 @@
       "flag": false,
       "file": "tricky/supertonic-3/long-4.mp3",
       "seconds": 9.08
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "The invoice total is $1,250.75 due in 30 days.",
+      "wer": 0.056,
+      "flag": false,
+      "file": "tricky/pocket-tts/num-1.mp3",
+      "seconds": 5.28
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Room 404 is on the fourth floor, and it seats 12.",
+      "wer": 0.154,
+      "flag": false,
+      "file": "tricky/pocket-tts/num-2.mp3",
+      "seconds": 4.08
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "About 3.5 million people live within 20 miles.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/num-3.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "The score was 98 to 87 after two overtimes.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/num-4.mp3",
+      "seconds": 3.44
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "The launch is on 03-14-2027 at 9.45 a.m.",
+      "wer": 0.267,
+      "flag": false,
+      "file": "tricky/pocket-tts/date-1.mp3",
+      "seconds": 5.04
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "We met on December 1st, 1999, in Paris.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/date-2.mp3",
+      "seconds": 3.76
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "The shop opens mon free from 8.0.0 to 17.30.",
+      "wer": 0.909,
+      "flag": true,
+      "file": "tricky/pocket-tts/date-3.mp3",
+      "seconds": 3.76
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "In the 1980s, prices rose by 12% a year.",
+      "wer": 0.091,
+      "flag": false,
+      "file": "tricky/pocket-tts/date-4.mp3",
+      "seconds": 3.76
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Dr. Suvan Nguyen met Mr. Wojciech Szysznyi in Reykjavik.",
+      "wer": 0.444,
+      "flag": true,
+      "file": "tricky/pocket-tts/name-1.mp3",
+      "seconds": 4.56
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Lester and Worcester are pronounced differently from how they look.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky/pocket-tts/name-2.mp3",
+      "seconds": 3.44
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Miss Anastasia Papadopoulos flew from Athens to Edinburgh.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/name-3.mp3",
+      "seconds": 3.28
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-4",
+      "category": "names",
+      "heard": "The Xiaomi and Huawei phones were made in Shenzhen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/name-4.mp3",
+      "seconds": 2.64
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "NASA and the USFDA, for example, met at 5 p.m. EST.",
+      "wer": 0.444,
+      "flag": true,
+      "file": "tricky/pocket-tts/abbr-1.mp3",
+      "seconds": 4.24
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Send the PDF to HR, etc. by free.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky/pocket-tts/abbr-2.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "St. James Saint is to my from the CEOs HQ",
+      "wer": 0.714,
+      "flag": true,
+      "file": "tricky/pocket-tts/abbr-3.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "The API returns JSON over HTTP, not FTP.",
+      "wer": 0.733,
+      "flag": true,
+      "file": "tricky/pocket-tts/abbr-4.mp3",
+      "seconds": 3.52
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "When the committee finally reached a decision after three long weeks of debate, the chairman, who had barely slept, announced that the new library would open in spring.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/long-1.mp3",
+      "seconds": 8.72
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Although the forecast promised sunshine, the hikers packed rain jackets, extra socks, a small stove, and enough food for two days, just in case the weather changed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/long-2.mp3",
+      "seconds": 9.92
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "The museum, which was built in 1890 and restored twice since, holds paintings, maps, letters, and a clock that still keeps perfect time.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/long-3.mp3",
+      "seconds": 9.44
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "If you can read this sentence aloud without stopping, tripping over a word, or losing the thread halfway through, you are doing very well indeed.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky/pocket-tts/long-4.mp3",
+      "seconds": 7.28
     }
   ]
 }

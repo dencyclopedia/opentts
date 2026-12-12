@@ -20,6 +20,7 @@ const PLAN: { model: string; engine: string; voice: string }[] = [
   { model: "phonon-31m-en", engine: "phonon", voice: "NbpkqMVS3CJeq2j8" },
   { model: "piper", engine: "piper", voice: "en_US-ljspeech-medium" },
   { model: "espeak-ng", engine: "espeak", voice: "en-us" },
+  { model: "pocket-tts", engine: "pocket", voice: "alba" },
 ];
 const server = await startModelServer();
 const browser = await chromium.launch({

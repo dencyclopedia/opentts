@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { voiceColor, type Theme } from "../../design/voiceColor";
 import { Sheet } from "../../components/react/Sheet";
 import {
@@ -72,6 +72,18 @@ export function VoicePicker({
   const [commercial, setCommercial] = useState(false);
   const [small, setSmall] = useState(false);
   const [playing, setPlaying] = useState<string | null>(null);
+  const clip = useRef<HTMLAudioElement | null>(null);
+
+  const stopClip = () => {
+    clip.current?.pause();
+    clip.current = null;
+    setPlaying(null);
+  };
+  // Closing the picker (or leaving the page) silences a clip that is still playing.
+  useEffect(() => {
+    if (!open) stopClip();
+  }, [open]);
+  useEffect(() => stopClip, []);
 
   // A fresh search each time the picker opens.
   useEffect(() => {
@@ -128,11 +140,19 @@ export function VoicePicker({
     onClose();
   };
 
+  // One clip at a time; pressing the playing row's button again stops it.
   const preview = (key: string, url: string) => {
+    if (playing === key) return stopClip();
+    stopClip();
     const a = new Audio(url);
+    clip.current = a;
     setPlaying(key);
-    a.addEventListener("ended", () => setPlaying(null));
-    void a.play().catch(() => setPlaying(null));
+    a.addEventListener("ended", () => {
+      if (clip.current === a) stopClip();
+    });
+    void a.play().catch(() => {
+      if (clip.current === a) stopClip();
+    });
   };
 
   const row = (m: ToolModel, v: ToolVoice, keyPrefix: string) => {
@@ -157,10 +177,12 @@ export function VoicePicker({
           <button
             type="button"
             className="btn btn-ghost voice-row__preview"
-            aria-label={fill(p.preview, { name: v.name })}
+            aria-label={
+              playing === key ? u.stop : fill(p.preview, { name: v.name })
+            }
             onClick={() => preview(key, v.sample!)}
           >
-            {playing === key ? "…" : "▶"}
+            {playing === key ? "■" : "▶"}
           </button>
         )}
       </li>

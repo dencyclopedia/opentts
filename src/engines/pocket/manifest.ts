@@ -255,6 +255,7 @@ export const POCKET_EMB_STD: number[] = [
  * sentences, 2026-12-12); these bring each to about -27 dB RMS with the peak under 0.8.
  */
 export const POCKET_GAIN: Record<string, number> = {
+  "default-pt": 1.6,
   alba: 0.98,
   anna: 1.13,
   azelma: 1.13,

@@ -46,7 +46,16 @@ Measured on this machine, one CPU thread, int8, English: 3.12 s of audio in 1.47
 - Files are on the preview bucket (sha256 checked against the local copies); 57 sample clips uploaded; Whisper WER mean 0.026 over the clips.
 - Genders are not published by Kyutai: assigned from the VCTK list or measured pitch [Unverified].
 
+## Other languages (2026-12-12)
+- Shipped: German, Italian and Portuguese, each as its own 6-layer int8 export (about 125 MB, downloaded on first use of that language; only one language is held in memory). One voice per language: the model's own default voice, built at run time from the language's `bos_before_voice.npy` with no audio prompt.
+- Latent statistics (`emb_mean`/`emb_std`) differ per language and are read from each language's `model.safetensors` (bf16); with the English ones the output is noise.
+- Kyutai's per-language voice states (`languages/<lang>/embeddings/*.safetensors`) do not match these ONNX exports: with them the model babbles (reproduced with the official loop in Python for German, Italian and Spanish).
+- Prompted voices (the six flat audio embeddings) were tried: German and Portuguese mostly unintelligible (word error 0.4 to 1.0); Italian and Spanish never emit end of speech. Default voice only.
+- Word error (small multilingual speech recogniser, three test sentences, temperature 0.3): German 0.04 to 0.18, Italian 0.25, Portuguese 0.16; for comparison Piper 0.13 (German), 0.25 (Italian), 0.25 (Portuguese). Spanish was 0.5 to 0.8 against 0.05 to 0.12 for every other Spanish model here: not offered.
+- French only has a 24-layer export (305 MB main model): not shipped.
+- Third-party download scripts were read, not run.
+
 ## Still to do
 1. Owner decision: mirror the weights on our bucket under the gate's prohibited-use terms (a short notice is on the model page), and add the same wording to the terms page.
-2. Speed, accuracy, tricky-text and device labs for Pocket; a listening check before moving it from `experimental`.
-3. Other language bundles (German, Italian, Portuguese, Spanish are about 125 MB each; French only has `french_24l`).
+2. Speed, accuracy, tricky-text and device labs for Pocket; a listening check before moving it from `experimental` (no person has listened to any Pocket voice).
+3. Spanish and French need a better export (or the 24-layer models if a phone can run them).

@@ -31,6 +31,7 @@ export interface StateSpec {
   shape: number[];
 }
 export interface Bundle {
+  remove_semicolons?: boolean;
   flow_lm_state_manifest: StateSpec[];
   mimi_state_manifest: StateSpec[];
   latent_dim: number;
@@ -157,6 +158,81 @@ export function stateWithVoice(
   return state;
 }
 
+/** Float32 data of a .npy file (version 1 or 2, little-endian float32, C order). */
+export function readNpyFloat32(buf: ArrayBuffer): Float32Array {
+  const v = new DataView(buf);
+  const major = v.getUint8(6);
+  const headerLen = major === 1 ? v.getUint16(8, true) : v.getUint32(8, true);
+  const start = (major === 1 ? 10 : 12) + headerLen;
+  return new Float32Array(buf.slice(start));
+}
+
+/**
+ * Build a voice from its audio embedding (frames x 1024): run the transformer once over the
+ * language's start-of-voice vector followed by the embedding, and keep the cache it fills.
+ * This is how the official code conditions on an audio prompt; it works with any language's model.
+ */
+export async function voiceFromEmbedding(
+  ort: OrtLike,
+  sessions: Sessions,
+  bundle: Bundle,
+  bos: Float32Array,
+  embedding: Float32Array,
+): Promise<VoiceState> {
+  const specs = bundle.flow_lm_state_manifest;
+  const cdim = bundle.conditioning_dim;
+  const prompt = new Float32Array(bos.length + embedding.length);
+  prompt.set(bos, 0);
+  prompt.set(embedding, bos.length);
+  const out = await sessions.main.run({
+    sequence: new ort.Tensor("float32", new Float32Array(0), [
+      1,
+      0,
+      bundle.latent_dim,
+    ]),
+    text_embeddings: new ort.Tensor("float32", prompt, [
+      1,
+      prompt.length / cdim,
+      cdim,
+    ]),
+    ...stateWithVoice(ort, specs, { caches: new Map(), steps: new Map() }),
+  });
+  const caches = new Map<string, { data: Float32Array; positions: number }>();
+  const steps = new Map<string, bigint>();
+  for (const s of specs) {
+    const t = out[s.output_name]!;
+    if (s.key === "step") {
+      steps.set(s.input_name, BigInt((t.data as BigInt64Array)[0]!));
+    }
+  }
+  for (const s of specs) {
+    if (s.key !== "cache") continue;
+    const t = out[s.output_name]!;
+    const [two, , total, heads, dim] = s.shape as [
+      number,
+      number,
+      number,
+      number,
+      number,
+    ];
+    const row = heads * dim;
+    // The cache's own step input is the next spec of the same module.
+    const stepSpec = specs.find(
+      (x) => x.module === s.module && x.key === "step",
+    );
+    const n = Number(steps.get(stepSpec!.input_name) ?? 0);
+    const data = new Float32Array(two * n * row);
+    const all = t.data as Float32Array;
+    for (let k = 0; k < two; k++)
+      data.set(
+        all.subarray(k * total * row, k * total * row + n * row),
+        k * n * row,
+      );
+    caches.set(s.input_name, { data, positions: n });
+  }
+  return { caches, steps };
+}
+
 /** Standard normal noise from a uniform source (Box-Muller). */
 export function gaussian(rand: () => number): number {
   const u1 = Math.max(rand(), 1e-12);
@@ -165,6 +241,8 @@ export function gaussian(rand: () => number): number {
 
 export interface GenerateOptions {
   temperature?: number;
+  /** Latent statistics of the language model; English when omitted. */
+  stats?: { mean: number[]; std: number[] };
   rand?: () => number;
   signal?: AbortSignal;
   /** Called with each decoded audio frame (1920 samples at 24 kHz). */
@@ -241,8 +319,8 @@ export async function generate(
     (ids.length / DEFAULTS.tokensPerSecond + DEFAULTS.paddingSeconds) *
       bundle.frame_rate,
   );
-  const mean = POCKET_EMB_MEAN;
-  const sd = POCKET_EMB_STD;
+  const mean = opts.stats?.mean ?? POCKET_EMB_MEAN;
+  const sd = opts.stats?.std ?? POCKET_EMB_STD;
   let decoderState = freshState(ort, bundle.mimi_state_manifest);
   const decoderSpecs = bundle.mimi_state_manifest;
   const frames: Float32Array[] = [];

@@ -19,6 +19,7 @@ import {
   POCKET_FILES,
   POCKET_REVISION,
 } from "../src/engines/pocket/manifest.ts";
+import { POCKET_LANGUAGE_FILES } from "../src/engines/pocket/languages.ts";
 import {
   SUPERTONIC_FILES,
   SUPERTONIC_REVISION,
@@ -29,7 +30,11 @@ const sets = [
   { dir: "kokoro-82m", rev: KOKORO_REVISION, files: KOKORO_FILES },
   { dir: "kitten-tts-2-nano", rev: KITTEN_REVISION, files: KITTEN_FILES },
   { dir: "phonon-31m-en", rev: PHONON_REVISION, files: PHONON_FILES },
-  { dir: "pocket-tts", rev: POCKET_REVISION, files: POCKET_FILES },
+  {
+    dir: "pocket-tts",
+    rev: POCKET_REVISION,
+    files: [...POCKET_FILES, ...POCKET_LANGUAGE_FILES],
+  },
   // Piper keeps each voice in its own folder.
   ...PIPER_VOICES.map((v) => ({
     dir: `piper/${v.id}`,

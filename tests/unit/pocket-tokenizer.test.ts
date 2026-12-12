@@ -63,3 +63,46 @@ describe.skipIf(!existsSync(FILE))("Pocket TTS tokenizer", () => {
     it(`encodes ${JSON.stringify(text).slice(0, 40)}`, () =>
       expect(tok!.encode(text)).toEqual(ids));
 });
+
+// One sentence per other language, with the ids sentencepiece gives from that language's own model.
+const LANGUAGE_CASES: Record<string, [string, number[]]> = {
+  de: [
+    "Über den Wolken muss die Freiheit wohl grenzenlos sein, größer als 3 Straßen.",
+    [
+      260, 199, 160, 549, 292, 474, 739, 418, 263, 370, 265, 1110, 531, 1171,
+      260, 2253, 263, 876, 358, 261, 260, 1323, 342, 260, 511, 2984, 263, 262,
+    ],
+  ],
+  it: [
+    "Perché la città è più bella di sera, già lo sapevi?",
+    [
+      260, 601, 272, 972, 271, 301, 1209, 262, 1420, 261, 475, 317, 2279, 390,
+      316,
+    ],
+  ],
+  pt: [
+    "A coração não há razão, mas a ação é então nossa; não é?",
+    [
+      302, 322, 799, 270, 617, 2319, 261, 306, 264, 260, 372, 269, 403, 407, 63,
+      270, 269, 281,
+    ],
+  ],
+  es: [
+    "El niño pequeño comió piñas y dijo: «¡qué rico!» mañana también.",
+    [
+      404, 1298, 304, 1621, 497, 1143, 987, 715, 265, 269, 660, 62, 260, 198,
+      175, 198, 165, 714, 2788, 37, 198, 191, 260, 982, 284, 323, 264,
+    ],
+  ],
+};
+for (const [lang, [text, ids]] of Object.entries(LANGUAGE_CASES)) {
+  const file = `.models/pocket-tts/${lang}/tokenizer.model`;
+  describe.skipIf(!existsSync(file))(`Pocket TTS tokenizer (${lang})`, () =>
+    it("matches sentencepiece", () =>
+      expect(
+        new SentencePieceUnigram(new Uint8Array(readFileSync(file))).encode(
+          text,
+        ),
+      ).toEqual(ids)),
+  );
+}

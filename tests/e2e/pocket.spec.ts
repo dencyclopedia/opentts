@@ -79,3 +79,36 @@ test("a second voice speaks too", async ({ page }) => {
   );
   expect((r["check"] as { ok: boolean }).ok).toBe(true);
 });
+
+test("German, Italian and Portuguese speak with their default voice and switch back to English", async ({
+  page,
+}) => {
+  await routeModels(page, server.port);
+  await page.goto("/_dev/engine/");
+  const r = await page.evaluate(async () => {
+    const w = window as unknown as {
+      openEngine(e: string, d: string): Promise<{ ok: boolean; id: number }>;
+      speakOn(
+        id: number,
+        voice: string,
+        text: string,
+      ): Promise<{ check: { ok: boolean }; ms: number }>;
+    };
+    const o = await w.openEngine("pocket", "wasm");
+    const out: Record<string, boolean> = {};
+    for (const [voice, text] of [
+      ["default-de", "Guten Morgen, wie geht es dir heute?"],
+      ["default-it", "Buongiorno, come stai oggi?"],
+      ["default-pt", "Bom dia, como você está hoje?"],
+      ["alba", "Back in English, the first model loads again."],
+    ] as const)
+      out[voice] = (await w.speakOn(o.id, voice, text)).check.ok;
+    return out;
+  });
+  expect(r).toEqual({
+    "default-de": true,
+    "default-it": true,
+    "default-pt": true,
+    alba: true,
+  });
+});

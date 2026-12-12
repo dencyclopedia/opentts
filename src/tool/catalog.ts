@@ -60,7 +60,7 @@ export function settingTier(s: Setting): "main" | "advanced" {
  */
 export function typicalDownloadBytes(m: {
   family: string;
-  weights: { bytes: number; variant: string }[];
+  weights: { bytes: number; variant: string; file?: string }[];
 }): number {
   const sum = (xs: { bytes: number }[]) => xs.reduce((n, x) => n + x.bytes, 0);
   const min = (xs: { bytes: number }[]) =>
@@ -76,6 +76,12 @@ export function typicalDownloadBytes(m: {
       return sum(by(/^(q8|config)$/)) + min(by(/^voice$/));
     case "piper":
       return min(by(/^voice-model$/)) + min(by(/^voice-config$/));
+    case "pocket":
+      // English files (no folder) plus the smallest voice; other languages download on demand.
+      return (
+        sum(w.filter((x) => x.variant !== "voice" && !x.file?.includes("/"))) +
+        min(by(/^voice$/))
+      );
     default:
       return sum(w.filter((x) => x.variant !== "voice"));
   }

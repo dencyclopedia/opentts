@@ -8,6 +8,7 @@ const DE: ToolUi = {
   closeLabel: "Schließen",
   dismissLabel: "Ausblenden",
   changeVoice: "Stimme ändern",
+  voiceLabel: "Stimme",
   offline: "Offline",
   firstUse:
     "Beim ersten Mal mit dieser Stimme dauert die Vorbereitung einen Moment. Sie bleibt auf Ihrem Gerät.",
@@ -147,6 +148,7 @@ const ES: ToolUi = {
   closeLabel: "Cerrar",
   dismissLabel: "Descartar",
   changeVoice: "Cambiar voz",
+  voiceLabel: "Voz",
   offline: "Sin conexión",
   firstUse:
     "La primera vez con esta voz tarda un momento en prepararse. Se queda en tu dispositivo.",
@@ -285,6 +287,7 @@ const PT: ToolUi = {
   closeLabel: "Fechar",
   dismissLabel: "Dispensar",
   changeVoice: "Trocar de voz",
+  voiceLabel: "Voz",
   offline: "Sem conexão",
   firstUse:
     "Na primeira vez com esta voz, ela leva um instante para ficar pronta. Ela fica no seu dispositivo.",
@@ -423,6 +426,7 @@ const FR: ToolUi = {
   closeLabel: "Fermer",
   dismissLabel: "Ignorer",
   changeVoice: "Changer de voix",
+  voiceLabel: "Voix",
   offline: "Hors ligne",
   firstUse:
     "La première fois avec cette voix, la préparation prend un instant. Elle reste sur votre appareil.",

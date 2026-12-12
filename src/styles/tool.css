@@ -6,7 +6,7 @@
 .tool__top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 12px 16px;
   flex-wrap: wrap;
 }
 .voice-chip {
@@ -24,6 +24,13 @@
 }
 .voice-chip:hover {
   border-color: var(--text-muted);
+}
+.voice-chip__label {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 13px;
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
 }
 .voice-chip__meta {
   color: var(--text-muted);
@@ -66,8 +73,11 @@
   font-size: 14px;
 }
 .tool__main-setting {
-  flex: 1 1 200px;
-  max-width: 320px;
+  flex: 0 1 220px;
+  min-width: 150px;
+}
+.tool__top .tool__count {
+  margin-left: auto;
 }
 .tool__actions {
   display: flex;

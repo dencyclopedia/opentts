@@ -7,6 +7,8 @@ export interface ToolUi {
   closeLabel: string;
   dismissLabel: string;
   changeVoice: string;
+  /** Short visible label on the voice button. */
+  voiceLabel: string;
   offline: string;
   firstUse: string;
   textLabel: string;
@@ -120,6 +122,7 @@ export const TOOL_UI_EN: ToolUi = {
   closeLabel: "Close",
   dismissLabel: "Dismiss",
   changeVoice: "Change voice",
+  voiceLabel: "Voice",
   offline: "Offline",
   firstUse:
     "First time with this voice, it takes a moment to get ready. It stays on your device.",

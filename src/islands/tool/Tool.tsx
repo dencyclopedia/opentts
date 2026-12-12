@@ -223,6 +223,7 @@ function ToolInner({
           onClick={() => setPicker(true)}
           data-testid="voice-chip"
         >
+          <span className="voice-chip__label">{u.voiceLabel}</span>
           <Dot modelId={model.id} voiceId={voice.id} />
           <span className="voice-chip__name">{voice.name}</span>
           <span className="voice-chip__meta">
@@ -240,7 +241,45 @@ function ToolInner({
         {!s.online && s.cached && (
           <span className="badge badge-neutral">{u.offline}</span>
         )}
+        {mainSettings.map((setting) => (
+          <div key={setting.key} className="tool__main-setting">
+            <SettingControl
+              setting={setting}
+              value={s.settings[setting.key]}
+              onChange={(v) => controller.setSetting(setting.key, v)}
+              text={u}
+            />
+          </div>
+        ))}
+        <button
+          type="button"
+          className="btn btn-ghost"
+          aria-expanded={more}
+          aria-controls="tool-more"
+          onClick={() => setMore((m) => !m)}
+        >
+          {u.more} {more ? "▴" : "▾"}
+        </button>
+        <span className="tool__count tabular" data-testid="char-count">
+          {s.text.length.toLocaleString(u.locale)} /{" "}
+          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
+        </span>
       </div>
+
+      {more && (
+        <MorePanel
+          model={model}
+          state={s}
+          text={u}
+          gpuAvailable={gpu}
+          onSetting={(k, v) => controller.setSetting(k, v)}
+          onReset={() => controller.resetSettings()}
+          onFormat={(f) => controller.setFormat(f)}
+          onPause={(ms) => controller.setPauseMs(ms)}
+          onCpu={(cpu) => controller.setDevicePreference(cpu ? "cpu" : "auto")}
+          onManage={() => setManager(true)}
+        />
+      )}
 
       {s.phase === "idle" && !s.cached && model.bytes > 0 && (
         <p className="tool__note" data-testid="first-use-note">
@@ -362,47 +401,6 @@ function ToolInner({
           )}
           <p className="progress__text tabular">{statusText(s, u)}</p>
         </div>
-      )}
-
-      <div className="tool__bar">
-        <span className="tool__count tabular" data-testid="char-count">
-          {s.text.length.toLocaleString(u.locale)} /{" "}
-          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
-        </span>
-        {mainSettings.map((setting) => (
-          <div key={setting.key} className="tool__main-setting">
-            <SettingControl
-              setting={setting}
-              value={s.settings[setting.key]}
-              onChange={(v) => controller.setSetting(setting.key, v)}
-              text={u}
-            />
-          </div>
-        ))}
-        <button
-          type="button"
-          className="btn btn-ghost"
-          aria-expanded={more}
-          aria-controls="tool-more"
-          onClick={() => setMore((m) => !m)}
-        >
-          {u.more} {more ? "▴" : "▾"}
-        </button>
-      </div>
-
-      {more && (
-        <MorePanel
-          model={model}
-          state={s}
-          text={u}
-          gpuAvailable={gpu}
-          onSetting={(k, v) => controller.setSetting(k, v)}
-          onReset={() => controller.resetSettings()}
-          onFormat={(f) => controller.setFormat(f)}
-          onPause={(ms) => controller.setPauseMs(ms)}
-          onCpu={(cpu) => controller.setDevicePreference(cpu ? "cpu" : "auto")}
-          onManage={() => setManager(true)}
-        />
       )}
 
       <p className="tool__status" data-testid="status">

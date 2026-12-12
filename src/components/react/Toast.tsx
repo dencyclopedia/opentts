@@ -25,7 +25,13 @@ export function useToast(): ToastApi {
 }
 
 /** Polite live region plus transient messages (auto-dismiss after 4 s; each has a close button). */
-export function ToastProvider({ children }: { children: ReactNode }) {
+export function ToastProvider({
+  children,
+  dismissLabel = "Dismiss",
+}: {
+  children: ReactNode;
+  dismissLabel?: string;
+}) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const next = useRef(1);
 
@@ -54,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               className="btn btn-ghost"
               onClick={() => dismiss(t.id)}
-              aria-label="Dismiss"
+              aria-label={dismissLabel}
             >
               ×
             </button>

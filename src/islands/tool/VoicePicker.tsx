@@ -6,7 +6,8 @@ import {
   type ToolModel,
   type ToolVoice,
 } from "../../tool/catalog";
-import { languageName } from "./format";
+import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
+import { fill, languageName } from "./format";
 
 /** Download sizes up to this count as "small" for the filter chip. */
 const SMALL_BYTES = 60_000_000;
@@ -23,6 +24,7 @@ interface Props {
   language: string;
   presetModelId?: string | undefined;
   onSelect: (modelId: string, voiceId: string) => void;
+  text?: ToolUi;
 }
 
 const theme = (): Theme =>
@@ -56,7 +58,14 @@ export function VoicePicker({
   language,
   presetModelId,
   onSelect,
+  text: u = TOOL_UI_EN,
 }: Props) {
+  const p = u.picker;
+  const loc = u.locale;
+  const accent = (a: string | null | undefined) =>
+    a ? (p.accents[a] ?? a) : "";
+  const gender = (g: string) =>
+    g === "female" ? p.female : g === "male" ? p.male : g;
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState(language);
   const [tab, setTab] = useState<string>(presetModelId ?? "all");
@@ -91,7 +100,10 @@ export function VoicePicker({
       m.name,
       v.accent ?? "",
       v.gender,
-      ...v.languages.map(languageName),
+      ...v.languages.map((l) => languageName(l)),
+      ...v.languages.map((l) => languageName(l, loc)),
+      accent(v.accent),
+      gender(v.gender),
     ].some((t) => t.toLowerCase().includes(q));
   };
 
@@ -137,15 +149,15 @@ export function VoicePicker({
           <Dot modelId={m.id} voiceId={v.id} />
           <span className="voice-row__name">{v.name}</span>
           <span className="voice-row__meta">
-            {[v.accent, v.gender].filter(Boolean).join(" · ")}
-            {v.commercialUse ? " · Commercial use OK" : ""}
+            {[accent(v.accent), gender(v.gender)].filter(Boolean).join(" · ")}
+            {v.commercialUse ? ` · ${p.commercial}` : ""}
           </span>
         </button>
         {v.sample && (
           <button
             type="button"
             className="btn btn-ghost voice-row__preview"
-            aria-label={`Preview ${v.name}`}
+            aria-label={fill(p.preview, { name: v.name })}
             onClick={() => preview(key, v.sample!)}
           >
             {playing === key ? "…" : "▶"}
@@ -156,39 +168,45 @@ export function VoicePicker({
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title="Choose a voice" side="right">
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={p.title}
+      closeLabel={u.closeLabel}
+      side="right"
+    >
       <div className="picker">
         <div className="picker__controls">
           <label className="field">
-            <span>Search voices</span>
+            <span>{p.search}</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Name, model, language, accent"
+              placeholder={p.searchPlaceholder}
             />
           </label>
           <label className="field">
-            <span>Language</span>
+            <span>{p.language}</span>
             <select value={lang} onChange={(e) => setLang(e.target.value)}>
-              <option value="all">All languages</option>
+              <option value="all">{p.allLanguages}</option>
               {languages.map((l) => (
                 <option key={l} value={l}>
-                  {languageName(l)}
+                  {languageName(l, loc)}
                 </option>
               ))}
             </select>
           </label>
         </div>
 
-        <div className="picker__tabs" role="group" aria-label="Model">
+        <div className="picker__tabs" role="group" aria-label={p.model}>
           <button
             type="button"
             className="chip"
             aria-pressed={tab === "all"}
             onClick={() => setTab("all")}
           >
-            All
+            {p.all}
           </button>
           {tabs.map((m) => (
             <button
@@ -203,14 +221,14 @@ export function VoicePicker({
           ))}
         </div>
 
-        <div className="picker__chips" role="group" aria-label="Filters">
+        <div className="picker__chips" role="group" aria-label={p.filters}>
           <button
             type="button"
             className="chip"
             aria-pressed={commercial}
             onClick={() => setCommercial((c) => !c)}
           >
-            Commercial use OK
+            {p.commercial}
           </button>
           <button
             type="button"
@@ -218,24 +236,20 @@ export function VoicePicker({
             aria-pressed={small}
             onClick={() => setSmall((c) => !c)}
           >
-            Small download
+            {p.small}
           </button>
         </div>
 
         {recentItems.length > 0 && !query && tab === "all" && (
-          <section aria-label="Recently used">
-            <h3 className="picker__group">Recently used</h3>
+          <section aria-label={p.recent}>
+            <h3 className="picker__group">{p.recent}</h3>
             <ul className="voice-list">
               {recentItems.map(({ m, v }) => row(m, v, "recent:"))}
             </ul>
           </section>
         )}
 
-        {shown.length === 0 && (
-          <p className="picker__empty">
-            No voice matches. Try another language or clear the filters.
-          </p>
-        )}
+        {shown.length === 0 && <p className="picker__empty">{p.noMatch}</p>}
 
         {shown.map(({ model, voices }) => (
           <section key={model.id} aria-label={model.name}>
@@ -243,7 +257,7 @@ export function VoicePicker({
               <span>{model.name}</span>
               <span className="picker__group-meta">
                 {model.bytes > 0 ? formatBytes(model.bytes) : ""}
-                {downloaded.has(model.id) ? " · Downloaded ✓" : ""}
+                {downloaded.has(model.id) ? ` · ${p.downloaded}` : ""}
               </span>
             </h3>
             <ul className="voice-list">

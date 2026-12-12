@@ -109,7 +109,9 @@ const FILES: Record<string, { type: string; body: () => string }> = {
         ...allVoices().map(({ model, voice }) => [
           model.name,
           voice.name,
-          testedLanguagesOf(model.id, voice.id).map(languageLabel).join("; "),
+          testedLanguagesOf(model.id, voice.id)
+            .map((c) => languageLabel(c))
+            .join("; "),
           voice.genderAsPublished ?? voice.gender,
           voice.accent,
           voice.license.id,

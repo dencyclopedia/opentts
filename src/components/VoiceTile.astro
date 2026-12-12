@@ -3,6 +3,7 @@
 // `id` makes the tile a link target (/models/kokoro/#af_heart).
 import AudioPlayer from "./AudioPlayer.astro";
 import Badge from "./Badge.astro";
+import { ui, genderLabel } from "../i18n/ui";
 import {
   languageLabel,
   sampleOf,
@@ -18,14 +19,40 @@ interface Props {
   anchor?: boolean;
   /** Show the model name as a prefix, e.g. on /voices/. */
   showModel?: boolean;
+  /** Page language for the labels; English by default. */
+  lang?: string;
 }
-const { model, voice, anchor = false, showModel = false } = Astro.props;
+const {
+  model,
+  voice,
+  anchor = false,
+  showModel = false,
+  lang = "en",
+} = Astro.props;
+const u = ui(lang);
 const sample = sampleOf(model.id, voice.id);
-const langs = testedLanguagesOf(model.id, voice.id).map(languageLabel);
+const langs = testedLanguagesOf(model.id, voice.id).map((c) =>
+  languageLabel(c, lang),
+);
+const gender =
+  voice.gender !== "neutral" ? (voice.genderAsPublished ?? voice.gender) : null;
+const ACCENT_LANG: Record<string, string> = {
+  Hindi: "hi",
+  Spanish: "es",
+  Italian: "it",
+  French: "fr",
+};
+const accentLabel = (a: string): string =>
+  lang === "en"
+    ? a
+    : (u.voice.accents[a] ??
+      (ACCENT_LANG[a] ? languageLabel(ACCENT_LANG[a]!, lang) : a));
 const meta = [
-  langs.length > 3 ? `${langs.length} languages` : langs.join(", "),
-  voice.accent,
-  voice.gender !== "neutral" ? (voice.genderAsPublished ?? voice.gender) : null,
+  langs.length > 3
+    ? u.voice.languages.replace("{n}", String(langs.length))
+    : langs.join(", "),
+  voice.accent ? accentLabel(voice.accent) : null,
+  gender && lang !== "en" ? genderLabel(u, gender) : gender,
 ].filter(Boolean);
 ---
 
@@ -42,20 +69,24 @@ const meta = [
       duration={sample.seconds}
     />
   ) : (
-    <p class="note">No pre-rendered clip.</p>
+    <p class="note">{u.voice.noClip}</p>
   )}
   <div class="tile__stats">
     {voice.measured?.medianPitchHz != null && (
       <span>{voice.measured.medianPitchHz} Hz</span>
     )}
     {voice.measured?.wordsPerMinute != null && (
-      <span>{voice.measured.wordsPerMinute} wpm</span>
+      <span>
+        {voice.measured.wordsPerMinute} {u.voice.wpm}
+      </span>
     )}
-    {voice.grade && <span>grade {voice.grade} (author's)</span>}
+    {voice.grade && (
+      <span>{u.voice.grade.replace("{grade}", voice.grade)}</span>
+    )}
   </div>
   <div class="page-head__badges">
     <Badge tone={voice.license.commercialUse ? "good" : "warn"}>
-      {voice.license.commercialUse ? "Commercial use OK" : "Non-commercial"}
+      {voice.license.commercialUse ? u.voice.commercial : u.voice.nonCommercial}
     </Badge>
     <Badge>{voice.license.id}</Badge>
   </div>

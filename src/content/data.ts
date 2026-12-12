@@ -102,8 +102,20 @@ const NAMES: Record<string, string> = {
   lv: "Latvian",
   et: "Estonian",
 };
-export const languageLabel = (code: string): string =>
-  NAMES[baseLanguage(code)] ?? code;
+export const languageLabel = (code: string, locale = "en"): string => {
+  if (locale !== "en") {
+    try {
+      const n = new Intl.DisplayNames([locale], { type: "language" }).of(
+        baseLanguage(code),
+      );
+      if (n && n !== code)
+        return n.charAt(0).toLocaleUpperCase(locale) + n.slice(1);
+    } catch {
+      /* unknown code: fall through to the English name */
+    }
+  }
+  return NAMES[baseLanguage(code)] ?? code;
+};
 
 export const mb = (bytes: number): string =>
   bytes >= 1e9
@@ -205,3 +217,10 @@ export function featuredVoices(n: number, lang?: string) {
 export const languagesWithVoices = Object.entries(counts.perLanguage)
   .sort((a, b) => b[1] - a[1])
   .map(([code, voices]) => ({ code, label: languageLabel(code), voices }));
+
+/** The same list with names in a page language. */
+export const languagesWithVoicesIn = (locale: string) =>
+  languagesWithVoices.map((l) => ({
+    ...l,
+    label: languageLabel(l.code, locale),
+  }));

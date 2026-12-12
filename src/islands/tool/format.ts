@@ -1,11 +1,17 @@
-// Plain-language text for the tool's states (docs/DESIGN.md §7.3). Kept out of the components so
-// it can be unit-tested and, later, moved to i18n keys.
+// Plain-language text for the tool's states (docs/DESIGN.md §7.3). The words come from a ToolUi
+// (src/i18n/tool-ui*.ts) so the same logic serves every language.
 import type { ToolError, ToolState } from "../../tool/controller";
+import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
 
-export function languageName(tag: string): string {
+export const fill = (
+  t: string,
+  vars: Record<string, string | number>,
+): string => t.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+
+export function languageName(tag: string, locale = "en"): string {
   try {
     return (
-      new Intl.DisplayNames(["en"], {
+      new Intl.DisplayNames([locale], {
         type: "language",
         languageDisplay: "dialect",
       }).of(tag) ?? tag
@@ -15,8 +21,11 @@ export function languageName(tag: string): string {
   }
 }
 
-export function deviceName(d: ToolState["device"]): string {
-  return d === "webgpu" ? "WebGPU" : d === "wasm" ? "the processor" : "";
+export function deviceName(
+  d: ToolState["device"],
+  u: ToolUi = TOOL_UI_EN,
+): string {
+  return d === "webgpu" ? u.device.webgpu : d === "wasm" ? u.device.cpu : "";
 }
 
 export function eta(seconds: number | null): string {
@@ -27,45 +36,50 @@ export function eta(seconds: number | null): string {
 }
 
 /** The visible status line. */
-export function statusText(s: ToolState): string {
+export function statusText(s: ToolState, u: ToolUi = TOOL_UI_EN): string {
+  const t = u.status;
   switch (s.phase) {
     case "downloading":
-      return "Getting the voice ready for the first time…";
+      return t.gettingReady;
     case "preparing":
-      return "Getting the voice ready…";
+      return t.preparing;
     case "starting":
-      return "Starting…";
+      return t.starting;
     case "playing":
       return s.chunkTotal > 1
-        ? `Playing · generated ${s.chunkIndex} of ${s.chunkTotal} parts`
-        : "Playing";
+        ? fill(t.playingParts, { i: s.chunkIndex, n: s.chunkTotal })
+        : t.playing;
     case "paused":
-      return "Paused";
+      return t.paused;
     case "done":
       return s.stats
-        ? `Generated ${s.stats.audioSeconds.toFixed(1)} s of audio in ${s.stats.generationSeconds.toFixed(1)} s (${s.stats.device === "webgpu" ? "WebGPU" : "processor"})`
-        : "Done";
+        ? fill(t.generated, {
+            audio: s.stats.audioSeconds.toFixed(1),
+            gen: s.stats.generationSeconds.toFixed(1),
+            device:
+              s.stats.device === "webgpu" ? u.device.webgpu : u.device.cpuShort,
+          })
+        : t.done;
     default:
       return "";
   }
 }
 
 /** The text announced to screen readers: coarse on purpose (10% steps) so it is not chatty. */
-export function liveText(s: ToolState): string {
+export function liveText(s: ToolState, u: ToolUi = TOOL_UI_EN): string {
   if (s.phase === "downloading") {
     const pct = s.totalBytes
       ? Math.floor((s.loadedBytes / s.totalBytes) * 10) * 10
       : 0;
-    return `Getting the voice ready, ${pct}%`;
+    return fill(u.status.liveReady, { pct });
   }
-  if (s.phase === "playing") return "Playing";
+  if (s.phase === "playing") return u.status.playing;
   if (s.phase === "error") return "";
-  return statusText(s).replace(/ · generated.*$/, "");
+  return statusText(s, u);
 }
 
-export function speakLabel(s: ToolState): string {
-  if (s.phase === "done") return "Speak again";
-  return "Speak";
+export function speakLabel(s: ToolState, u: ToolUi = TOOL_UI_EN): string {
+  return s.phase === "done" ? u.speakAgain : u.speak;
 }
 
 export interface ErrorText {
@@ -74,37 +88,17 @@ export interface ErrorText {
   actions: ("retry" | "voice" | "space")[];
 }
 
-export function errorText(e: ToolError): ErrorText {
+export function errorText(e: ToolError, u: ToolUi = TOOL_UI_EN): ErrorText {
   switch (e.kind) {
     case "oom":
-      return {
-        title: "Not enough memory or storage",
-        body: "This voice needs more memory or storage than is free right now. Free up space, or try a smaller voice.",
-        actions: ["space", "voice"],
-      };
+      return { ...u.errors.oom, actions: ["space", "voice"] };
     case "download":
-      return {
-        title: "The download did not finish",
-        body: "Check your connection and try again. A download that stopped halfway is not kept.",
-        actions: ["retry", "voice"],
-      };
+      return { ...u.errors.download, actions: ["retry", "voice"] };
     case "unsupported":
-      return {
-        title: "This voice cannot run in this browser",
-        body: "Your browser has neither WebGPU nor WebAssembly support for this voice. Try another voice or a current browser.",
-        actions: ["voice"],
-      };
+      return { ...u.errors.unsupported, actions: ["voice"] };
     case "offline":
-      return {
-        title: "You are offline",
-        body: "Connect to download this voice once. After that it works without a connection.",
-        actions: ["retry"],
-      };
+      return { ...u.errors.offline, actions: ["retry"] };
     default:
-      return {
-        title: "Something went wrong",
-        body: "The voice stopped unexpectedly. You can try again or use another voice.",
-        actions: ["retry", "voice"],
-      };
+      return { ...u.errors.other, actions: ["retry", "voice"] };
   }
 }

@@ -172,7 +172,7 @@ const modelOptions = [
               <td>
                 {r.langs.length > 3
                   ? `${r.langs.length} languages`
-                  : r.langs.map(languageLabel).join(", ")}
+                  : r.langs.map((c) => languageLabel(c)).join(", ")}
               </td>
               <td>
                 <Badge tone={r.voice.license.commercialUse ? "good" : "warn"}>

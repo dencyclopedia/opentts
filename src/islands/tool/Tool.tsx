@@ -6,6 +6,7 @@ import { createBrowserController, readUrlParams } from "../../tool/browser";
 import { fakeModel, settingTier, type ToolModel } from "../../tool/catalog";
 import { isBusy } from "../../tool/controller";
 import { TOOL_TEXT_LIMIT } from "../../site.config";
+import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
 import {
   LevelMeter,
   VoiceFieldView,
@@ -19,6 +20,7 @@ import { Dot, VoicePicker } from "./VoicePicker";
 import {
   deviceName,
   errorText,
+  fill,
   languageName,
   liveText,
   speakLabel,
@@ -35,11 +37,13 @@ export interface ToolProps {
   initialText?: string;
   /** Open the voice picker on this model's tab (model pages). */
   presetModelId?: string;
+  /** Interface text for the page language (English when omitted). */
+  text?: ToolUi;
 }
 
 export default function Tool(props: ToolProps) {
   return (
-    <ToastProvider>
+    <ToastProvider dismissLabel={(props.text ?? TOOL_UI_EN).dismissLabel}>
       <ToolInner {...props} />
     </ToastProvider>
   );
@@ -57,6 +61,7 @@ function ToolInner({
   language = "en",
   presetModelId,
   initialText,
+  text: u = TOOL_UI_EN,
 }: ToolProps) {
   const toast = useToast();
   const [controller] = useState(() => {
@@ -134,16 +139,14 @@ function ToolInner({
   // Notices: the GPU fallback is a toast; the "setting not available" note fades after 3 s.
   useEffect(() => {
     if (s.notice?.kind === "gpu-fallback") {
-      toast.show(
-        "Your graphics card produced noise with this model, switched to the processor. Slower, but it works.",
-      );
+      toast.show(u.gpuFallback);
       controller.dismissNotice();
     } else if (s.notice?.kind === "setting-dropped") {
       const t = setTimeout(() => controller.dismissNotice(), 3000);
       return () => clearTimeout(t);
     }
     return undefined;
-  }, [s.notice, controller, toast]);
+  }, [s.notice, controller, toast, u]);
 
   // Keyboard shortcuts (docs/DESIGN.md §6.12).
   useEffect(() => {
@@ -191,7 +194,7 @@ function ToolInner({
   const mainSettings = model.settings
     .filter((x) => settingTier(x) === "main")
     .slice(0, 2);
-  const err = s.error ? errorText(s.error) : null;
+  const err = s.error ? errorText(s.error, u) : null;
   const retry = () => {
     controller.clearError();
     void controller.speak();
@@ -204,10 +207,10 @@ function ToolInner({
   };
   const primaryLabel =
     s.phase === "playing"
-      ? "Pause"
+      ? u.pause
       : s.phase === "paused"
-        ? "Play"
-        : speakLabel(s);
+        ? u.play
+        : speakLabel(s, u);
 
   return (
     <div className="tool" data-phase={s.phase} data-testid="tool">
@@ -228,26 +231,25 @@ function ToolInner({
           <Dot modelId={model.id} voiceId={voice.id} />
           <span className="voice-chip__name">{voice.name}</span>
           <span className="voice-chip__meta">
-            {model.name} · {languageName(voice.languages[0] ?? "en")}
+            {model.name} · {languageName(voice.languages[0] ?? "en", u.locale)}
           </span>
           <span aria-hidden="true">▾</span>
-          <span className="sr-only">Change voice</span>
+          <span className="sr-only">{u.changeVoice}</span>
         </button>
         {!s.online && s.cached && (
-          <span className="badge badge-neutral">Offline</span>
+          <span className="badge badge-neutral">{u.offline}</span>
         )}
       </div>
 
       {s.phase === "idle" && !s.cached && model.bytes > 0 && (
         <p className="tool__note" data-testid="first-use-note">
-          First time with this voice, it takes a moment to get ready. It stays
-          on your device.
+          {u.firstUse}
         </p>
       )}
 
       <div className="tool__text">
         <label htmlFor="tool-text" className="sr-only">
-          Text to speak
+          {u.textLabel}
         </label>
         <textarea
           id="tool-text"
@@ -255,7 +257,7 @@ function ToolInner({
           value={s.text}
           maxLength={controller.textLimit}
           rows={7}
-          placeholder="Type or paste the text you want to hear."
+          placeholder={u.placeholder}
           onChange={(e) => {
             controller.setText(e.target.value);
             fieldRef.current?.ripple();
@@ -280,8 +282,8 @@ function ToolInner({
 
       <div className="tool__bar">
         <span className="tool__count tabular" data-testid="char-count">
-          {s.text.length.toLocaleString("en-US")} /{" "}
-          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString("en-US")}
+          {s.text.length.toLocaleString(u.locale)} /{" "}
+          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
         </span>
         {mainSettings.map((setting) => (
           <div key={setting.key} className="tool__main-setting">
@@ -289,6 +291,7 @@ function ToolInner({
               setting={setting}
               value={s.settings[setting.key]}
               onChange={(v) => controller.setSetting(setting.key, v)}
+              text={u}
             />
           </div>
         ))}
@@ -299,7 +302,7 @@ function ToolInner({
           aria-controls="tool-more"
           onClick={() => setMore((m) => !m)}
         >
-          More {more ? "▴" : "▾"}
+          {u.more} {more ? "▴" : "▾"}
         </button>
       </div>
 
@@ -307,6 +310,7 @@ function ToolInner({
         <MorePanel
           model={model}
           state={s}
+          text={u}
           gpuAvailable={gpu}
           onSetting={(k, v) => controller.setSetting(k, v)}
           onReset={() => controller.resetSettings()}
@@ -334,7 +338,7 @@ function ToolInner({
             onClick={() => controller.stop()}
             data-testid="stop"
           >
-            {loading ? "Cancel" : "Stop"}
+            {loading ? u.cancel : u.stop}
           </button>
         )}
         <button
@@ -356,7 +360,7 @@ function ToolInner({
         {fieldKind === "poster" && (
           <LevelMeter active={s.phase === "playing"} />
         )}
-        <span className="tool__private">Runs on your device</span>
+        <span className="tool__private">{u.privateLine}</span>
       </div>
 
       {(s.phase === "downloading" || s.phase === "preparing") && (
@@ -365,7 +369,7 @@ function ToolInner({
             <div
               className="progress__bar"
               role="progressbar"
-              aria-label="Getting the voice ready"
+              aria-label={u.readyAria}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(pct)}
@@ -376,24 +380,24 @@ function ToolInner({
             <div
               className="progress__bar progress__bar--indeterminate"
               role="progressbar"
-              aria-label="Getting the voice ready"
+              aria-label={u.readyAria}
             >
               <span />
             </div>
           )}
-          <p className="progress__text tabular">{statusText(s)}</p>
+          <p className="progress__text tabular">{statusText(s, u)}</p>
         </div>
       )}
 
       <p className="tool__status" data-testid="status">
         {s.phase !== "downloading" && s.phase !== "preparing"
-          ? statusText(s)
+          ? statusText(s, u)
           : ""}
         {s.device &&
         s.phase !== "done" &&
         s.phase !== "idle" &&
         s.phase !== "error"
-          ? ` · ${deviceName(s.device)}`
+          ? ` · ${deviceName(s.device, u)}`
           : ""}
       </p>
       <div
@@ -402,7 +406,7 @@ function ToolInner({
         aria-live="polite"
         data-testid="live"
       >
-        {liveText(s)}
+        {liveText(s, u)}
       </div>
 
       {s.phase === "playing" || s.phase === "paused" || s.phase === "done" ? (
@@ -422,7 +426,7 @@ function ToolInner({
                 className="btn btn-secondary"
                 onClick={retry}
               >
-                Try again
+                {u.tryAgain}
               </button>
             )}
             {err.actions.includes("space") && (
@@ -431,7 +435,7 @@ function ToolInner({
                 className="btn btn-secondary"
                 onClick={() => setManager(true)}
               >
-                Free up space
+                {u.freeSpace}
               </button>
             )}
             {err.actions.includes("voice") && (
@@ -440,20 +444,20 @@ function ToolInner({
                 className="btn btn-secondary"
                 onClick={() => setPicker(true)}
               >
-                Use another voice
+                {u.useAnother}
               </button>
             )}
           </div>
-          <p className="help">Error code: {s.error.code}</p>
+          <p className="help">{fill(u.errorCode, { code: s.error.code })}</p>
         </div>
       )}
 
       {s.notice?.kind === "slow" && (
         <div className="notice notice--warn" data-testid="slow-note">
           <p>
-            This voice is slow on your device.
+            {u.slow}
             {s.notice.suggestion
-              ? ` Try ${s.notice.suggestion.name}, a smaller download.`
+              ? fill(u.slowTry, { name: s.notice.suggestion.name })
               : ""}
           </p>
           {s.notice.suggestion && (
@@ -468,16 +472,17 @@ function ToolInner({
                   void controller.selectVoice(m.id, m.voices[0].id);
               }}
             >
-              Switch to {s.notice.suggestion.name}
+              {fill(u.switchTo, { name: s.notice.suggestion.name })}
             </button>
           )}
         </div>
       )}
       {s.notice?.kind === "setting-dropped" && (
         <p className="notice notice--info" role="status">
-          {s.notice.labels.join(", ")}{" "}
-          {s.notice.labels.length > 1 ? "are" : "is"}n&apos;t available for{" "}
-          {model.name}.
+          {fill(u.settingDropped, {
+            model: model.name,
+            labels: s.notice.labels.join(", "),
+          })}
         </p>
       )}
 
@@ -486,7 +491,7 @@ function ToolInner({
           className="miniplayer"
           data-testid="miniplayer"
           role="group"
-          aria-label="Playback"
+          aria-label={u.playback}
         >
           <button
             type="button"
@@ -494,19 +499,19 @@ function ToolInner({
             onClick={primary}
             disabled={loading}
           >
-            {s.phase === "paused" ? "Play" : "Pause"}
+            {s.phase === "paused" ? u.play : u.pause}
           </button>
           <progress
             max={Math.max(s.duration, 0.001)}
             value={s.position}
-            aria-label="Playback position"
+            aria-label={u.playbackPosition}
           />
           <button
             type="button"
             className="btn btn-secondary"
             onClick={() => controller.stop()}
           >
-            {loading ? "Cancel" : "Stop"}
+            {loading ? u.cancel : u.stop}
           </button>
         </div>
       )}
@@ -521,11 +526,13 @@ function ToolInner({
         currentVoiceId={voice.id}
         language={language}
         presetModelId={presetModelId}
+        text={u}
         onSelect={(m, v) => void controller.selectVoice(m, v)}
       />
       <Manager
         open={manager}
         onClose={() => setManager(false)}
+        text={u}
         load={() => controller.listDownloaded()}
         remove={async (id) => {
           await controller.removeDownloaded(id);
@@ -535,28 +542,29 @@ function ToolInner({
       <Sheet
         open={shortcuts}
         onClose={() => setShortcuts(false)}
-        title="Keyboard shortcuts"
+        title={u.shortcuts.title}
+        closeLabel={u.closeLabel}
         side="right"
       >
         <dl className="shortcuts">
           <dt>
             <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd>
           </dt>
-          <dd>Speak</dd>
+          <dd>{u.shortcuts.speak}</dd>
           <dt>
             <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>
           </dt>
-          <dd>Speak from the sentence at the cursor</dd>
-          <dt>Click a sentence</dt>
-          <dd>Replay from there (while it has audio)</dd>
+          <dd>{u.shortcuts.speakFromCursor}</dd>
+          <dt>{u.shortcuts.clickSentence}</dt>
+          <dd>{u.shortcuts.replay}</dd>
           <dt>
             <kbd>Space</kbd>
           </dt>
-          <dd>Play or pause (when not typing)</dd>
+          <dd>{u.shortcuts.playPause}</dd>
           <dt>
             <kbd>?</kbd>
           </dt>
-          <dd>This list</dd>
+          <dd>{u.shortcuts.thisList}</dd>
         </dl>
       </Sheet>
     </div>

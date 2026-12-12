@@ -4,6 +4,8 @@ interface SheetProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
   /** Slides from the bottom (mobile default) or the right. */
   side?: "bottom" | "right";
   children: ReactNode;
@@ -14,6 +16,7 @@ export function Sheet({
   open,
   onClose,
   title,
+  closeLabel = "Close",
   side = "bottom",
   children,
 }: SheetProps) {
@@ -51,7 +54,7 @@ export function Sheet({
           type="button"
           className="btn btn-ghost"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={closeLabel}
         >
           <svg
             viewBox="0 0 24 24"

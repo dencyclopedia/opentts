@@ -310,6 +310,8 @@ main:focus {
 }
 .site-footer li a {
   display: inline-block;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   padding: 6px 0;
   color: var(--text);
   text-decoration: none;

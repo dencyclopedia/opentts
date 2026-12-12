@@ -26,8 +26,8 @@ const { lang, anchor = true, ...head } = Astro.props;
     </div>
     <aside class="shell__rail" aria-label="Sidebar">
       <slot name="rail" />
-      <AdSlot zone="rail" id="rail" class="mt-6" />
+      <AdSlot zone="rail" id="rail" class="mt-6" lang={lang ?? "en"} />
     </aside>
   </div>
-  {anchor && <AdSlot zone="anchor" id="anchor" />}
+  {anchor && <AdSlot zone="anchor" id="anchor" lang={lang ?? "en"} />}
 </Base>

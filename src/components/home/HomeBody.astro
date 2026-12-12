@@ -4,10 +4,11 @@ import AdSlot from "../ads/AdSlot.astro";
 import VoiceTile from "../VoiceTile.astro";
 import DataTable from "../DataTable.astro";
 import { STRINGS } from "../../i18n";
+import { ui } from "../../i18n/ui";
 import {
   counts,
   featuredVoices,
-  languagesWithVoices,
+  languagesWithVoicesIn,
   samplesManifest,
   shown,
   speed,
@@ -21,6 +22,8 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = STRINGS[locale];
+const u = ui(locale);
+const langList = languagesWithVoicesIn(locale);
 const featured = featuredVoices(12, locale === "en" ? undefined : locale);
 const limit = new Intl.NumberFormat(locale).format(TOOL_TEXT_LIMIT);
 const pages = new Map(LANGUAGE_PAGES.map((p) => [p.code, p.href]));
@@ -71,7 +74,7 @@ const fastest = [...speed.results]
   {featured.length ? (
     <div class="tile-grid">
       {featured.map(({ model, voice }) => (
-        <VoiceTile model={model} voice={voice} showModel />
+        <VoiceTile model={model} voice={voice} showModel lang={locale} />
       ))}
     </div>
   ) : (
@@ -82,7 +85,7 @@ const fastest = [...speed.results]
   </p>
 </section>
 
-<AdSlot zone="inline" id={`${locale}-inline-1`} class="mt-10" />
+<AdSlot zone="inline" id={`${locale}-inline-1`} class="mt-10" lang={locale} />
 
 <section class="sec" aria-labelledby="how-h">
   <h2 id="how-h">{t.howTitle}</h2>
@@ -106,18 +109,16 @@ const fastest = [...speed.results]
       {t.arenaCta}
     </a>
   </p>
-  <h3 style="font-weight:600">Fastest to first audio (measured)</h3>
-  <p class="note">
-    Ratings start after 200 votes per model pair in a language. Until then, only
-    measured speed is shown.
-  </p>
+  <h3 style="font-weight:600">{u.fastest.title}</h3>
+  <p class="note">{u.fastest.note}</p>
   <DataTable
-    caption="Fastest models to first audio, measured"
+    caption={u.fastest.caption}
     columns={[
-      { key: "name", label: "Model" },
-      { key: "ttfa", label: "First audio (s)", numeric: true },
+      { key: "name", label: u.fastest.model },
+      { key: "ttfa", label: u.fastest.firstAudio, numeric: true },
     ]}
     rows={fastest}
+    noRows={u.noRows}
   />
 </section>
 
@@ -162,13 +163,13 @@ const fastest = [...speed.results]
   </div>
 </section>
 
-<AdSlot zone="inline" id={`${locale}-inline-2`} class="mt-10" />
+<AdSlot zone="inline" id={`${locale}-inline-2`} class="mt-10" lang={locale} />
 
 <section class="sec" aria-labelledby="lang-h">
   <h2 id="lang-h">{t.languagesTitle}</h2>
   <p>{t.languagesText}</p>
   <div class="chips" style="margin-top:12px">
-    {languagesWithVoices.map((l) => {
+    {langList.map((l) => {
       const href = pages.get(l.code);
       return href ? (
         <a href={href}>
@@ -181,7 +182,10 @@ const fastest = [...speed.results]
       );
     })}
   </div>
-  <p class="note">{t.switchTitle}:</p>
+  <p class="note">
+    {t.switchTitle}
+    {locale === "fr" ? "\u202f" : ""}:
+  </p>
   <div class="chips" style="margin-top:8px">
     <a href="/" hreflang="en" lang="en">
       English

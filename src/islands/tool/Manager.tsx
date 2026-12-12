@@ -2,16 +2,25 @@ import { useEffect, useState } from "react";
 import { Sheet } from "../../components/react/Sheet";
 import { formatBytes } from "../../tool/catalog";
 import type { DownloadedModel } from "../../tool/controller";
+import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
+import { fill } from "./format";
 
 interface Props {
   open: boolean;
   onClose: () => void;
   load: () => Promise<DownloadedModel[]>;
   remove: (modelId: string) => Promise<void>;
+  text?: ToolUi;
 }
 
 /** Downloaded-voices manager: what is stored on this device, with sizes, and a way to delete it. */
-export function Manager({ open, onClose, load, remove }: Props) {
+export function Manager({
+  open,
+  onClose,
+  load,
+  remove,
+  text: u = TOOL_UI_EN,
+}: Props) {
   const [items, setItems] = useState<DownloadedModel[] | null>(null);
 
   useEffect(() => {
@@ -20,13 +29,16 @@ export function Manager({ open, onClose, load, remove }: Props) {
 
   const total = items?.reduce((n, i) => n + i.bytes, 0) ?? 0;
   return (
-    <Sheet open={open} onClose={onClose} title="Downloaded voices" side="right">
-      <p className="help">
-        Voices are stored in this browser, on this device only. Deleting one
-        frees the space; it downloads again when you next use it.
-      </p>
-      {items === null && <p>Loading…</p>}
-      {items?.length === 0 && <p>Nothing is downloaded.</p>}
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={u.manager.title}
+      closeLabel={u.closeLabel}
+      side="right"
+    >
+      <p className="help">{u.manager.help}</p>
+      {items === null && <p>{u.manager.loading}</p>}
+      {items?.length === 0 && <p>{u.manager.empty}</p>}
       {items && items.length > 0 && (
         <ul className="manager">
           {items.map((i) => (
@@ -40,19 +52,21 @@ export function Manager({ open, onClose, load, remove }: Props) {
               <button
                 type="button"
                 className="btn btn-secondary"
-                aria-label={`Delete ${i.name}`}
+                aria-label={fill(u.manager.deleteAria, { name: i.name })}
                 onClick={() =>
                   void remove(i.modelId).then(() => load().then(setItems))
                 }
               >
-                Delete
+                {u.manager.delete}
               </button>
             </li>
           ))}
         </ul>
       )}
       {items && items.length > 0 && (
-        <p className="help tabular">Total {formatBytes(total)}</p>
+        <p className="help tabular">
+          {fill(u.manager.total, { size: formatBytes(total) })}
+        </p>
       )}
     </Sheet>
   );

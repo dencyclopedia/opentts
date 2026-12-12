@@ -28,7 +28,7 @@ const points: GalaxyPoint[] = allVoices().flatMap(({ model, voice }) =>
           accent: voice.accent,
           languages:
             testedLanguagesOf(model.id, voice.id)
-              .map(languageLabel)
+              .map((c) => languageLabel(c))
               .join(", ") || "no tested language",
           licence: voice.license.id,
           commercial: voice.license.commercialUse,

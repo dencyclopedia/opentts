@@ -18,6 +18,8 @@ interface Props {
   filterLabel?: string;
   /** Insert a Z-TABLE ad zone after row 30 (mobile only; docs/ADS.md §2). */
   adId?: string;
+  /** Text shown when a filter hides every row. */
+  noRows?: string;
 }
 const {
   caption,
@@ -26,6 +28,7 @@ const {
   filterable = false,
   filterLabel = "Filter rows",
   adId,
+  noRows = "No rows match.",
 } = Astro.props;
 const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
@@ -108,7 +111,7 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     </table>
   </div>
   <p class="datatable__empty" role="status" hidden>
-    No rows match.
+    {noRows}
   </p>
 </div>
 

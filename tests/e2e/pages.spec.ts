@@ -224,3 +224,28 @@ for (const theme of ["dark", "light"] as const) {
     }
   });
 }
+
+test.describe("interface language", () => {
+  const CASES: [string, string, string][] = [
+    ["/de/", "Vorlesen", "Stimme ändern"],
+    ["/es/", "Leer", "Cambiar voz"],
+    ["/pt/", "Ler", "Trocar de voz"],
+    ["/fr/", "Lire", "Changer de voix"],
+  ];
+  for (const [path, speak, change] of CASES) {
+    test(`${path} tool island is translated`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByTestId("speak")).toHaveText(speak);
+      await expect(page.getByTestId("voice-chip")).toContainText(change);
+      await page.getByTestId("voice-chip").click();
+      await expect(
+        page.getByRole("button", {
+          name: /^(Schließen|Cerrar|Fechar|Fermer)$/,
+        }),
+      ).toBeVisible();
+      await expect(page.locator("dialog[open]")).not.toContainText(
+        "Search voices",
+      );
+    });
+  }
+});

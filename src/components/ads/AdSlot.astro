@@ -3,6 +3,7 @@
 // renders the house panel only: no ad script, no label. Turning ads on later swaps the
 // content of the same box, never its size.
 import { ADS_ENABLED } from "../../site.config";
+import { ui } from "../../i18n/ui";
 
 export type Zone = "rail" | "inline" | "anchor" | "table";
 interface Props {
@@ -10,8 +11,10 @@ interface Props {
   /** Stable slot id, e.g. "home-inline-1". */
   id: string;
   class?: string;
+  /** Page language, for the fallback line. */
+  lang?: string;
 }
-const { zone, id, class: cls } = Astro.props;
+const { zone, id, class: cls, lang = "en" } = Astro.props;
 const hasHouse = Astro.slots.has("default");
 ---
 
@@ -30,9 +33,7 @@ const hasHouse = Astro.slots.has("default");
           {hasHouse ? (
             <slot />
           ) : (
-            <p class="adslot__fallback">
-              Runs on your device. Nothing you type is uploaded by us.
-            </p>
+            <p class="adslot__fallback">{ui(lang).adFallback}</p>
           )}
         </div>
         {ADS_ENABLED && <div class="adslot__ad" data-ad-target />}

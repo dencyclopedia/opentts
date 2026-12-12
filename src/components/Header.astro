@@ -2,19 +2,34 @@
 import { SITE_NAME } from "../site.config";
 import { MODELS, TOOLS, LANGUAGES, LOCALE_LINKS } from "../content/nav";
 import ThemeToggle from "./ThemeToggle.astro";
+import { ui, linkLabel } from "../i18n/ui";
+
+interface Props {
+  lang?: string;
+}
+const { lang = "en" } = Astro.props;
+const u = ui(lang);
+const loc = (l: { href: string; label: string }) => ({
+  ...l,
+  label: linkLabel(u, l.href, l.label),
+});
 
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href ? "page" : undefined);
 const groups = [
-  { id: "models", label: "Models", links: MODELS },
-  { id: "tools", label: "Tools", links: TOOLS },
-  { id: "languages", label: "Languages", links: LANGUAGES },
+  { id: "models", label: u.nav.models, links: MODELS.map(loc) },
+  { id: "tools", label: u.nav.tools, links: TOOLS.map(loc) },
+  { id: "languages", label: u.nav.languages, links: LANGUAGES.map(loc) },
 ];
 ---
 
 <header class="site-header" data-site-header data-compact="false">
   <div class="site-header__inner">
-    <a href="/" class="logo" aria-label={`${SITE_NAME} home`}>
+    <a
+      href="/"
+      class="logo"
+      aria-label={u.homeAria.replace("{brand}", SITE_NAME)}
+    >
       <svg
         viewBox="0 0 24 24"
         width="28"
@@ -42,7 +57,7 @@ const groups = [
       aria-controls="site-nav"
       data-menu-button
     >
-      <span class="sr-only">Menu</span>
+      <span class="sr-only">{u.menu}</span>
       <svg
         viewBox="0 0 24 24"
         width="22"
@@ -61,7 +76,7 @@ const groups = [
       <ul class="site-nav__list">
         <li>
           <a href="/voices/" aria-current={current("/voices/")}>
-            Voices
+            {u.nav.voices}
           </a>
         </li>
         {groups.slice(0, 1).map((g) => (
@@ -88,7 +103,7 @@ const groups = [
         ))}
         <li>
           <a href="/arena/" aria-current={current("/arena/")}>
-            Arena
+            {u.nav.arena}
           </a>
         </li>
         {groups.slice(1).map((g) => (
@@ -120,7 +135,7 @@ const groups = [
             aria-controls="menu-locale"
             data-dropdown-button
           >
-            Language
+            {u.nav.language}
             <span aria-hidden="true">▾</span>
           </button>
           <ul id="menu-locale" class="dropdown__menu">

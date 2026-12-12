@@ -1,5 +1,6 @@
 ---
 import { SITE_NAME, REPO_URL } from "../site.config";
+import { ui, linkLabel } from "../i18n/ui";
 import {
   MODELS,
   TOOLS,
@@ -8,31 +9,48 @@ import {
   ABOUT_LINKS,
 } from "../content/nav";
 
+interface Props {
+  lang?: string;
+}
+const { lang = "en" } = Astro.props;
+const u = ui(lang);
+const loc = (l: { href: string; label: string }) => ({
+  ...l,
+  label: linkLabel(u, l.href, l.label),
+});
 const columns = [
   {
-    title: "Product",
+    title: u.footer.product,
     links: [
-      { href: "/", label: "Text to speech" },
-      { href: "/voices/", label: "Voices" },
-      { href: "/arena/", label: "Arena" },
+      { href: lang === "en" ? "/" : `/${lang}/`, label: u.footer.textToSpeech },
+      { href: "/voices/", label: u.nav.voices },
+      { href: "/arena/", label: u.nav.arena },
     ],
   },
-  { title: "Models", links: MODELS },
-  { title: "Tools", links: TOOLS },
-  { title: "Languages", links: LANGUAGES },
-  { title: "Data", links: DATA_LINKS.filter((l) => l.href !== "/arena/") },
+  { title: u.nav.models, links: MODELS },
+  { title: u.nav.tools, links: TOOLS.map(loc) },
+  { title: u.nav.languages, links: LANGUAGES.map(loc) },
   {
-    title: "About",
-    links: [...ABOUT_LINKS, { href: REPO_URL, label: "Source code (GPL-3.0)" }],
+    title: u.footer.data,
+    links: DATA_LINKS.filter((l) => l.href !== "/arena/").map(loc),
+  },
+  {
+    title: u.footer.about,
+    links: [
+      ...ABOUT_LINKS.map(loc),
+      { href: REPO_URL, label: u.footer.source },
+    ],
   },
 ];
+const [legalBefore = "", legalAfter = ""] = u.footer.legal
+  .replace("{brand}", SITE_NAME)
+  .split("{licenses}");
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
     <p class="site-footer__statement">
-      <strong>Runs on your device.</strong> The text you type and the audio you
-      make are never uploaded by us.
+      <strong>{u.footer.statementStrong}</strong> {u.footer.statementRest}
     </p>
     <nav aria-label="Footer" class="site-footer__cols">
       {columns.map((c) => (
@@ -49,8 +67,9 @@ const columns = [
       ))}
     </nav>
     <p class="site-footer__legal">
-      {SITE_NAME} is free software under the GNU GPL v3. Models and voices keep
-      their own licenses: see <a href="/licenses/">licenses</a>.
+      {legalBefore}
+      <a href="/licenses/">{u.footer.licenses}</a>
+      {legalAfter}
     </p>
   </div>
 </footer>

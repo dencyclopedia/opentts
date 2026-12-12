@@ -2,7 +2,8 @@ import { Slider } from "../../components/react/Slider";
 import type { Setting } from "../../core/registry-types";
 import { settingTier, type ToolModel } from "../../tool/catalog";
 import type { ToolState } from "../../tool/controller";
-import { deviceName } from "./format";
+import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
+import { deviceName, fill } from "./format";
 
 interface Props {
   model: ToolModel;
@@ -14,23 +15,42 @@ interface Props {
   onPause: (ms: number) => void;
   onCpu: (cpu: boolean) => void;
   onManage: () => void;
+  text?: ToolUi;
 }
 
 export function SettingControl({
   setting,
   value,
   onChange,
+  text: u = TOOL_UI_EN,
 }: {
   setting: Setting;
   value: unknown;
   onChange: (v: unknown) => void;
+  text?: ToolUi;
 }) {
+  const tr = u.settings[setting.key];
+  const label = tr?.label ?? setting.label;
+  const help = tr?.help ?? setting.help;
+  const optionLabel = (value: unknown, fallback: string): string => {
+    if (setting.key !== "language" || u.locale.startsWith("en"))
+      return fallback;
+    try {
+      return (
+        new Intl.DisplayNames([u.locale], { type: "language" }).of(
+          String(value),
+        ) ?? fallback
+      );
+    } catch {
+      return fallback;
+    }
+  };
   if (setting.type === "range") {
     const v = typeof value === "number" ? value : (setting.min ?? 0);
     return (
       <div>
         <Slider
-          label={setting.label}
+          label={label}
           min={setting.min ?? 0}
           max={setting.max ?? 1}
           step={setting.step ?? 0.1}
@@ -42,7 +62,7 @@ export function SettingControl({
               : String(n)
           }
         />
-        {setting.help && <p className="help">{setting.help}</p>}
+        {help && <p className="help">{help}</p>}
       </div>
     );
   }
@@ -54,13 +74,13 @@ export function SettingControl({
           checked={value === true}
           onChange={(e) => onChange(e.target.checked)}
         />
-        <span>{setting.label}</span>
+        <span>{label}</span>
       </label>
     );
   }
   return (
     <label className="field">
-      <span>{setting.label}</span>
+      <span>{label}</span>
       <select
         value={String(value)}
         onChange={(e) =>
@@ -72,7 +92,7 @@ export function SettingControl({
       >
         {setting.options?.map((o) => (
           <option key={String(o.value)} value={String(o.value)}>
-            {o.label}
+            {optionLabel(o.value, o.label)}
           </option>
         ))}
       </select>
@@ -91,24 +111,21 @@ export function MorePanel({
   onPause,
   onCpu,
   onManage,
+  text: u = TOOL_UI_EN,
 }: Props) {
+  const m = u.morePanel;
   const advanced = model.settings.filter((s) => settingTier(s) === "advanced");
   return (
-    <div
-      className="more"
-      id="tool-more"
-      role="region"
-      aria-label="More settings"
-    >
+    <div className="more" id="tool-more" role="region" aria-label={m.aria}>
       {advanced.length > 0 && (
         <section
           className="more__section"
-          aria-label={`${model.name} settings`}
+          aria-label={fill(m.modelSettings, { model: model.name })}
         >
           <div className="more__head">
-            <h3>{model.name} settings</h3>
+            <h3>{fill(m.modelSettings, { model: model.name })}</h3>
             <button type="button" className="link-button" onClick={onReset}>
-              Reset to defaults
+              {m.reset}
             </button>
           </div>
           {advanced.map((s) => (
@@ -117,26 +134,27 @@ export function MorePanel({
               setting={s}
               value={state.settings[s.key]}
               onChange={(v) => onSetting(s.key, v)}
+              text={u}
             />
           ))}
         </section>
       )}
-      <section className="more__section" aria-label="General">
+      <section className="more__section" aria-label={m.general}>
         <div className="more__head">
-          <h3>For every voice</h3>
+          <h3>{m.forEvery}</h3>
         </div>
         <label className="field">
-          <span>Download format</span>
+          <span>{m.format}</span>
           <select
             value={state.format}
             onChange={(e) => onFormat(e.target.value as "mp3" | "wav")}
           >
-            <option value="mp3">MP3 (small)</option>
-            <option value="wav">WAV (lossless)</option>
+            <option value="mp3">{m.mp3}</option>
+            <option value="wav">{m.wav}</option>
           </select>
         </label>
         <Slider
-          label="Pause between sentences"
+          label={m.pauseBetween}
           min={0}
           max={1500}
           step={50}
@@ -146,9 +164,9 @@ export function MorePanel({
         />
         <p className="help">
           {state.device
-            ? `Using ${deviceName(state.device)}.`
-            : "The device is chosen when you first speak."}
-          {!gpuAvailable ? " This browser has no WebGPU." : ""}
+            ? fill(m.using, { device: deviceName(state.device, u) })
+            : m.chosenLater}
+          {!gpuAvailable ? ` ${m.noWebgpu}` : ""}
         </p>
         <label className="check">
           <input
@@ -156,10 +174,10 @@ export function MorePanel({
             checked={state.devicePreference === "cpu"}
             onChange={(e) => onCpu(e.target.checked)}
           />
-          <span>Use the processor instead of the graphics card</span>
+          <span>{m.cpuToggle}</span>
         </label>
         <button type="button" className="btn btn-secondary" onClick={onManage}>
-          Downloaded voices
+          {m.downloaded}
         </button>
       </section>
     </div>

@@ -4,6 +4,7 @@ import Head from "../seo/Head.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { ADS_ENABLED } from "../site.config";
+import { ui } from "../i18n/ui";
 
 // The loader is a dynamic import behind the constant: a normal build never contains it.
 const AdsLoader = ADS_ENABLED
@@ -18,6 +19,7 @@ interface Props {
   lang?: string;
 }
 const { title, description, noindex, faq, lang = "en" } = Astro.props;
+const u = ui(lang);
 ---
 
 <!doctype html>
@@ -28,13 +30,13 @@ const { title, description, noindex, faq, lang = "en" } = Astro.props;
   </head>
   <body>
     <a href="#main" class="skip-link">
-      Skip to content
+      {u.skip}
     </a>
-    <Header />
+    <Header lang={lang} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     {AdsLoader && <AdsLoader />}
   </body>
 </html>

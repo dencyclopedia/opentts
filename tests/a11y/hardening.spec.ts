@@ -183,13 +183,6 @@ test.describe("reduced motion", () => {
     );
     expect(running, "infinite animations").toBe(0);
   });
-  test("the voice field falls back to the still poster", async ({ page }) => {
-    await open(page, "/");
-    await expect(page.locator(".voice-field").first()).toHaveAttribute(
-      "data-renderer",
-      "poster",
-    );
-  });
 });
 
 test.describe("touch targets on a phone", () => {

@@ -146,6 +146,8 @@ export const spring = { snappy: { type: 'spring', stiffness: 520, damping: 34 },
 
 ---
 
+> **Owner decision 2026-12-12: the Voice Field (orb) is removed from the site.** The tool pages, the loading placeholder, the head preloads, the dev playground, the posters and their tests are gone. The tool comes first: a one-line heading, the voice chip, the text box, Speak/MP3/WAV, then speed and More. Wherever this document says "Voice Field" for the tool, battle or page heroes, read it as removed; ignore §5 except `src/visual/logic.ts`, which the voices Galaxy still uses.
+
 ## 5. The Voice Field (shared 3D component)
 
 The single "wow" engine, reused across pages with presets.

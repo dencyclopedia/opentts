@@ -413,35 +413,25 @@ test.describe("mobile", () => {
   });
 });
 
-test("the island's JavaScript is under 200 KB gzipped before any engine loads (the lazy Voice Field chunk is budgeted separately)", async ({
+test("the island's JavaScript is under 200 KB gzipped before any engine loads", async ({
   page,
 }) => {
   let total = 0;
-  let lazy = 0;
   const seen: string[] = [];
   page.on("response", async (r) => {
     if (r.request().resourceType() === "script") {
       const body = await r.body().catch(() => null);
       if (!body) return;
       const size = gzipSync(body).length;
-      // three.js is only ever fetched by the lazy Voice Field import, so it is budgeted with it.
-      if (/\/(VoiceField|field2d|three\.module)[.\w-]*\.js/.test(r.url()))
-        lazy += size;
-      else total += size;
+      total += size;
       seen.push(r.url());
     }
   });
   await open(page);
   await page.waitForLoadState("networkidle");
-  await expect(page.locator(".voice-field")).toHaveAttribute(
-    "data-renderer",
-    /webgl|2d/,
-  );
   expect(seen.length).toBeGreaterThan(0);
   expect(seen.some((u) => u.includes("worker"))).toBe(false);
   expect(total).toBeLessThan(200 * 1024);
-  expect(lazy).toBeGreaterThan(0);
-  expect(lazy).toBeLessThan(160 * 1024);
 });
 
 test("a language page opens a Supertonic voice in that language without saving it", async ({

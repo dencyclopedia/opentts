@@ -7,12 +7,6 @@ import { fakeModel, settingTier, type ToolModel } from "../../tool/catalog";
 import { isBusy } from "../../tool/controller";
 import { TOOL_TEXT_LIMIT } from "../../site.config";
 import { TOOL_UI_EN, type ToolUi } from "../../i18n/tool-ui.en";
-import {
-  LevelMeter,
-  VoiceFieldView,
-  type FieldHandle,
-} from "../../visual/VoiceFieldView";
-import type { RendererKind } from "../../visual/logic";
 import { HighlightOverlay } from "./HighlightOverlay";
 import { MorePanel, SettingControl } from "./MorePanel";
 import { Manager } from "./Manager";
@@ -107,15 +101,6 @@ function ToolInner({
   const [downloaded, setDownloaded] = useState<Set<string>>(new Set());
   const [gpu, setGpu] = useState(true);
   const area = useRef<HTMLTextAreaElement>(null);
-  const fieldRef = useRef<FieldHandle>(null);
-  const [fieldKind, setFieldKind] = useState<RendererKind | "loading">(
-    "loading",
-  );
-  const forceRenderer = allowFake
-    ? (new URLSearchParams(location.search).get(
-        "renderer",
-      ) as RendererKind | null)
-    : null;
 
   const refreshDownloaded = useCallback(async () => {
     setDownloaded(
@@ -276,7 +261,6 @@ function ToolInner({
           placeholder={u.placeholder}
           onChange={(e) => {
             controller.setText(e.target.value);
-            fieldRef.current?.ripple();
           }}
           onClick={(e) => {
             // Click a sentence while there is audio for this text: replay from there.
@@ -316,12 +300,6 @@ function ToolInner({
       )}
 
       <div className="tool__actions">
-        <VoiceFieldView
-          ref={fieldRef}
-          state={s}
-          onKind={setFieldKind}
-          {...(forceRenderer ? { force: forceRenderer } : {})}
-        />
         <button
           type="button"
           className={`btn btn-primary tool__speak${s.phase === "starting" ? " is-pulsing" : ""}`}
@@ -357,9 +335,6 @@ function ToolInner({
         >
           WAV
         </button>
-        {fieldKind === "poster" && (
-          <LevelMeter active={s.phase === "playing"} />
-        )}
         <span className="tool__private">{u.privateLine}</span>
       </div>
 

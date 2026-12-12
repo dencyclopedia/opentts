@@ -11,7 +11,6 @@ async function open(
   const q = new URLSearchParams();
   q.set("fake", JSON.stringify({ downloadMs: 50, chunkDelayMs: 10, ...fake }));
   q.set("text", text);
-  q.set("renderer", "poster"); // the field is not under test here
   await page.goto(`/_dev/tool/?${q}`);
   await expect(page.getByTestId("tool")).toBeVisible();
 }

@@ -35,6 +35,7 @@ export function modelMeta(slug: string): Meta {
     kitten: "KittenTTS",
     supertonic: "Supertonic",
     phonon: "Phonon",
+    pocket: "Pocket TTS",
   };
   const L = label[name] ?? name;
   switch (slug) {
@@ -67,6 +68,12 @@ export function modelMeta(slug: string): Meta {
         title: `Phonon TTS Online – ${s.voices} English Voices · ${B}`,
         description: `Try the Phonon 31M text-to-speech model in your browser. ${s.voices} English voices with speed, accuracy and license data.`,
         h1: "Phonon TTS: voices and measurements",
+      };
+    case "pocket-tts":
+      return {
+        title: `Pocket TTS Online – ${s.voices} English Voices · ${B}`,
+        description: `Try Kyutai's Pocket TTS (100M) in your browser. ${s.voices} English voices with speed, accuracy and license data.`,
+        h1: "Pocket TTS: voices and measurements",
       };
     default:
       return {

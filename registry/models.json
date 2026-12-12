@@ -1974,8 +1974,8 @@
           "sample": "samples/supertonic-3/F1/1.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 184,
-            "wordsPerMinute": 169
+            "medianPitchHz": 188,
+            "wordsPerMinute": 96
           }
         },
         {
@@ -2234,8 +2234,8 @@
           "sample": "samples/supertonic-3/M1/1.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 127,
-            "wordsPerMinute": 169
+            "medianPitchHz": 133,
+            "wordsPerMinute": 96
           }
         },
         {
@@ -4509,33 +4509,623 @@
       "family": "pocket",
       "pageSlug": "pocket-tts",
       "engine": "pocket",
-      "version": "1",
-      "status": "hidden",
-      "hiddenReason": "Candidate: hidden until its spike in docs/BUILD.md step 10 passes. Needs the Hugging Face gate text from the owner first (PLAN.md section 16 item 12).",
+      "version": "english_2026-04 (int8)",
+      "status": "experimental",
       "upstreamStatus": "maintained",
       "source": {
         "homepage": "https://huggingface.co/kyutai/pocket-tts",
         "repo": "https://huggingface.co/kyutai/pocket-tts",
-        "revision": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602"
+        "revision": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602",
+        "weightsRepo": {
+          "repo": "https://huggingface.co/KevinAHM/pocket-tts-onnx",
+          "revision": "58a6d00cf13d239b6748cb0769f35c580a8f606c"
+        }
       },
-      "weights": [],
-      "sampleRate": null,
+      "weights": [
+        {
+          "file": "flow_lm_main_int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/flow_lm_main_int8.onnx",
+          "bytes": 76341079,
+          "sha256": "f9bd8106b79a0192c1c43399ab938fb24900a95c1c599870d75a884e99000116",
+          "variant": "wasm-int8"
+        },
+        {
+          "file": "flow_lm_flow_int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/flow_lm_flow_int8.onnx",
+          "bytes": 9962530,
+          "sha256": "3dd781ee5abee9e195320bf0106bebd6372a852b3b36352524ee78b40554635d",
+          "variant": "wasm-int8"
+        },
+        {
+          "file": "mimi_decoder_int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/mimi_decoder_int8.onnx",
+          "bytes": 22684077,
+          "sha256": "3630450a3297a101792a6ac66619ebc70ab916b265e6220c2afaef8b1673f925",
+          "variant": "wasm-int8"
+        },
+        {
+          "file": "text_conditioner.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/text_conditioner.onnx",
+          "bytes": 16388344,
+          "sha256": "4ecee995fb69f85c7a7493d11f7b5ee15d9950facc7ab3f5c9c49ef1e03847bb",
+          "variant": "wasm-int8"
+        },
+        {
+          "file": "bundle.json",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/bundle.json",
+          "bytes": 24381,
+          "sha256": "bab643150f437f37df080a710520ff39ed9ebd9a339f8ebdc739f7eddfc28b3f",
+          "variant": "config"
+        },
+        {
+          "file": "tokenizer.model",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/tokenizer.model",
+          "bytes": 59339,
+          "sha256": "d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6",
+          "variant": "config"
+        },
+        {
+          "file": "voices/alba.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/alba.safetensors",
+          "bytes": 6244152,
+          "sha256": "1b704240aa9da36ab32ac05c46a8a9172031c82bc07dbab9df834f0063b24985",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/anna.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/anna.safetensors",
+          "bytes": 7620408,
+          "sha256": "92f4b37a71003bedbae4d61521fd0102120b72c779e76d968a366b815a806b48",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/azelma.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/azelma.safetensors",
+          "bytes": 7178040,
+          "sha256": "fc41bb9f6f2c692b17d30cf819f7c3a83dd1d70b1effc6728f77527d69941802",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/bill_boerst.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/bill_boerst.safetensors",
+          "bytes": 6539064,
+          "sha256": "8c3ebe6255b731079e91ce89fc2f660003d05ba3617fb999643c7a3b19828ec0",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/caro_davy.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/caro_davy.safetensors",
+          "bytes": 5064504,
+          "sha256": "e78ef6120dd1f6f15541effbce5cc89d7daa67ad1ccedde946df11b456f5cf11",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/charles.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/charles.safetensors",
+          "bytes": 6195000,
+          "sha256": "15a6ff153b201b064a12690c35645e2b2d498ad16bd558d4430471b9484a6691",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/eponine.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/eponine.safetensors",
+          "bytes": 6932280,
+          "sha256": "a132818b4e12e26338b54f388422d13d33d35c37848e92d0d53930707d57a8bd",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/eve.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/eve.safetensors",
+          "bytes": 6145848,
+          "sha256": "3f4bf7f75c51588dfd8b4f16ba69bdb0edf41f13e33486bcfb653461343b8342",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/fantine.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/fantine.safetensors",
+          "bytes": 6440760,
+          "sha256": "8fcf73ceef62f2bc37a1d5e35b9262f4151984bbd400ff1384a68244e6375a4e",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/george.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/george.safetensors",
+          "bytes": 5900088,
+          "sha256": "8e512e6a701bdb870dcbd5964ed9440b6eba946a2fb65f177e97df5cb44dda90",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/jane.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/jane.safetensors",
+          "bytes": 7325496,
+          "sha256": "cfe5171ac25870212b49c935b6048507167e2462e8620a5d74f1113404d0131e",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/javert.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/javert.safetensors",
+          "bytes": 6145848,
+          "sha256": "729e20a1c9b878805c092732c8a1717abbd5bb1963fee2e193ab47812d728bea",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/marius.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/marius.safetensors",
+          "bytes": 6244152,
+          "sha256": "e919b89ed4f621728f925071b9a26f249dc716fe5b795df4c4e99d2fe1a3d8de",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/mary.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/mary.safetensors",
+          "bytes": 5949240,
+          "sha256": "b9f9110fc47d391d3de0797d47794151c9998fdbed204c1d44f701f675206c61",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/michael.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/michael.safetensors",
+          "bytes": 7128888,
+          "sha256": "db5d634880c32f1865d3322471c5ba577dacc34be4b6337e923ef2888c311a4c",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/paul.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/paul.safetensors",
+          "bytes": 6833976,
+          "sha256": "2921c95af310a22a3e1932f43667a7fdcc7cfcb8ad77f47dcc618fd78c01608b",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/peter_yearsley.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/peter_yearsley.safetensors",
+          "bytes": 3639088,
+          "sha256": "f7bd3195f441dc6271ef21d6ac9b39bab0348ba5f125643f5df85dfb306eb065",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/stuart_bell.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/stuart_bell.safetensors",
+          "bytes": 5064504,
+          "sha256": "23dcab1ec99aa4553b38423ea2d97c1a602d349f394bed8ad592ca057ad85d8d",
+          "variant": "voice"
+        },
+        {
+          "file": "voices/vera.safetensors",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/voices/vera.safetensors",
+          "bytes": 6686520,
+          "sha256": "38e4a2417edf921447b31cca52cd3d4156bd6125c4f7f56336aa86ff1229e8ae",
+          "variant": "voice"
+        }
+      ],
+      "sampleRate": 24000,
       "device": {
         "webgpu": "unsupported",
-        "wasm": "unknown",
+        "wasm": "supported",
         "minMemoryMB": null
       },
-      "languages": ["en", "fr", "de", "pt", "it", "es"],
+      "languages": ["en"],
       "license": {
         "id": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/",
         "commercialUse": true,
-        "attribution": "Pocket TTS by Kyutai, CC-BY-4.0",
-        "restrictions": "The Hugging Face repo is gated with prohibited-use terms (no impersonation or cloning without consent, no fraud or misinformation). Only CC0 and CC-BY voices may be used; the expresso and ears voice sets (CC-BY-NC) are excluded."
+        "attribution": "Pocket TTS by Kyutai, CC-BY-4.0; ONNX export by KevinAHM, CC-BY-4.0",
+        "restrictions": "Kyutai's Hugging Face repo is gated with prohibited-use terms: no voice impersonation or cloning without consent, no deception or fake recordings, no illegal, harmful or hateful content. This site offers no voice cloning and passes the terms on to visitors (see docs/spikes/pocket-tts.md)."
       },
-      "settings": [],
-      "voices": [],
-      "notes": "No official browser build: community ONNX ports only, CPU only, single-threaded without cross-origin isolation. The repo also lists a Dutch model not in the plan; check in the spike."
+      "settings": [
+        {
+          "key": "temperature",
+          "label": "Variation",
+          "type": "range",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3,
+          "help": "Lower is steadier, higher is more varied and less predictable."
+        }
+      ],
+      "voices": [
+        {
+          "id": "alba",
+          "name": "Alba",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "Alba MacKenna, CC BY 4.0 (kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/alba/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 143,
+            "wordsPerMinute": 219
+          },
+          "hidden": false
+        },
+        {
+          "id": "anna",
+          "name": "Anna",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/anna/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 193,
+            "wordsPerMinute": 188
+          },
+          "hidden": false
+        },
+        {
+          "id": "azelma",
+          "name": "Azelma",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/azelma/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 216,
+            "wordsPerMinute": 199
+          },
+          "hidden": false
+        },
+        {
+          "id": "bill_boerst",
+          "name": "Bill Boerst",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC0-1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "commercialUse": true,
+            "attribution": null
+          },
+          "sample": "samples/pocket-tts/bill_boerst/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 134,
+            "wordsPerMinute": 193
+          },
+          "hidden": false
+        },
+        {
+          "id": "caro_davy",
+          "name": "Caro Davy",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC0-1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "commercialUse": true,
+            "attribution": null
+          },
+          "sample": "samples/pocket-tts/caro_davy/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 155,
+            "wordsPerMinute": 175
+          },
+          "hidden": false
+        },
+        {
+          "id": "charles",
+          "name": "Charles",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/charles/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 80,
+            "wordsPerMinute": 202
+          },
+          "hidden": false
+        },
+        {
+          "id": "eponine",
+          "name": "Eponine",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/eponine/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 158,
+            "wordsPerMinute": 204
+          },
+          "hidden": false
+        },
+        {
+          "id": "eve",
+          "name": "Eve",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/eve/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 184,
+            "wordsPerMinute": 215
+          },
+          "hidden": false
+        },
+        {
+          "id": "fantine",
+          "name": "Fantine",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/fantine/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 205,
+            "wordsPerMinute": 217
+          },
+          "hidden": false
+        },
+        {
+          "id": "george",
+          "name": "George",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/george/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 126,
+            "wordsPerMinute": 223
+          },
+          "hidden": false
+        },
+        {
+          "id": "jane",
+          "name": "Jane",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/jane/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 208,
+            "wordsPerMinute": 199
+          },
+          "hidden": false
+        },
+        {
+          "id": "javert",
+          "name": "Javert",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC0-1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "commercialUse": true,
+            "attribution": null
+          },
+          "sample": "samples/pocket-tts/javert/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 82,
+            "wordsPerMinute": 143
+          },
+          "hidden": false
+        },
+        {
+          "id": "marius",
+          "name": "Marius",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC0-1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "commercialUse": true,
+            "attribution": null
+          },
+          "sample": "samples/pocket-tts/marius/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 116,
+            "wordsPerMinute": 231
+          },
+          "hidden": false
+        },
+        {
+          "id": "mary",
+          "name": "Mary",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/mary/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 205
+          },
+          "hidden": false
+        },
+        {
+          "id": "michael",
+          "name": "Michael",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/michael/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 94,
+            "wordsPerMinute": 216
+          },
+          "hidden": false
+        },
+        {
+          "id": "paul",
+          "name": "Paul",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/paul/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 115,
+            "wordsPerMinute": 193
+          },
+          "hidden": false
+        },
+        {
+          "id": "peter_yearsley",
+          "name": "Peter Yearsley",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC0-1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "commercialUse": true,
+            "attribution": null
+          },
+          "sample": "samples/pocket-tts/peter_yearsley/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 112,
+            "wordsPerMinute": 221
+          },
+          "hidden": false
+        },
+        {
+          "id": "stuart_bell",
+          "name": "Stuart Bell",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC0-1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "commercialUse": true,
+            "attribution": null
+          },
+          "sample": "samples/pocket-tts/stuart_bell/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 150,
+            "wordsPerMinute": 169
+          },
+          "hidden": false
+        },
+        {
+          "id": "vera",
+          "name": "Vera",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": null,
+          "license": {
+            "id": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "commercialUse": true,
+            "attribution": "CSTR VCTK Corpus, University of Edinburgh, CC BY 4.0 (via kyutai/tts-voices)"
+          },
+          "sample": "samples/pocket-tts/vera/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 172,
+            "wordsPerMinute": 214
+          },
+          "hidden": false
+        }
+      ],
+      "notes": "English, 6-layer model, int8: about 125 MB for the first run, plus about 6 MB per voice on first use. CPU only (ONNX Runtime Web WASM, single thread). 19 voices of kyutai/tts-voices that are CC0 or CC BY; the Expresso (cosette) and EARS (jean) voices are non-commercial and the unmute-prod-website voices have unclear terms, so none of them is offered. Genders are not published by Kyutai: VCTK speakers follow the corpus speaker list and the others the speaker's name plus the measured pitch [Unverified]. No voice cloning. French, German, Italian, Portuguese and Spanish bundles exist but are not shipped yet."
     },
     {
       "id": "piper",

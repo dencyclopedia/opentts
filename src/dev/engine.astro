@@ -13,6 +13,7 @@ import Page from "../layouts/Page.astro";
     import { createKittenClient } from "../engines/kitten";
     import { createPiperClient } from "../engines/piper";
     import { createPhononClient } from "../engines/phonon";
+    import { createPocketClient } from "../engines/pocket";
     import { selfCheck } from "../core/selfcheck";
     import {
       createEspeakClient,
@@ -21,7 +22,13 @@ import Page from "../layouts/Page.astro";
 
     interface RunOptions {
       engine?:
-        "supertonic" | "kokoro" | "kitten" | "phonon" | "espeak" | "piper";
+        | "supertonic"
+        | "kokoro"
+        | "kitten"
+        | "phonon"
+        | "pocket"
+        | "espeak"
+        | "piper";
       device: "webgpu" | "wasm";
       text: string;
       voice?: string;
@@ -33,13 +40,15 @@ import Page from "../layouts/Page.astro";
         ? createKokoroClient()
         : o.engine === "kitten"
           ? createKittenClient()
-          : o.engine === "phonon"
-            ? createPhononClient()
-            : o.engine === "espeak"
-              ? createEspeakClient()
-              : o.engine === "piper"
-                ? createPiperClient()
-                : createSupertonicClient();
+          : o.engine === "pocket"
+            ? createPocketClient()
+            : o.engine === "phonon"
+              ? createPhononClient()
+              : o.engine === "espeak"
+                ? createEspeakClient()
+                : o.engine === "piper"
+                  ? createPiperClient()
+                  : createSupertonicClient();
     const run = async (o: RunOptions) => {
       const client = makeClient(o);
       try {

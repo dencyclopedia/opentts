@@ -40,6 +40,7 @@ const ENGINE: Record<string, string> = {
   "phonon-31m-en": "phonon",
   piper: "piper",
   "espeak-ng": "espeak",
+  "pocket-tts": "pocket",
 };
 /** Supertonic speaks 31 languages with one voice set; previews are rendered in English only. */
 const ENGLISH_ONLY = new Set(["supertonic-3"]);

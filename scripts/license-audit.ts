@@ -26,6 +26,7 @@ const SPIKE: Record<string, string> = {
   "supertonic-3": "supertonic-3",
   "kitten-tts-2-nano": "kitten",
   "phonon-31m-en": "phonon",
+  "pocket-tts": "pocket-tts",
   piper: "piper",
   "espeak-ng": "espeak-ng",
 };

@@ -94,8 +94,12 @@ describe("the real registry", () => {
     // check are done; the rest stay hidden. Nothing is "stable" yet.
     expect(real.models.every((m: Model) => m.status !== "stable")).toBe(true);
     expect(real.models.find((m: Model) => m.id === "pocket-tts")?.status).toBe(
-      "hidden",
+      "experimental",
     );
+    // KittenTTS pico and mini are not offered.
+    expect(
+      real.models.find((m: Model) => m.id === "kitten-tts-2-mini")?.status,
+    ).toBe("hidden");
   });
 
   it("never lists the excluded models", () => {
@@ -324,7 +328,7 @@ describe("computed counts", () => {
     expect(visibleModels().every((m) => m.status === "experimental")).toBe(
       true,
     );
-    expect(modelPageSlugs()).not.toContain("pocket-tts");
+    expect(modelPageSlugs()).toContain("pocket-tts");
     expect(computeCounts().n_voices).toBeGreaterThan(100);
     expect(registry.models.length).toBeGreaterThan(0);
   });

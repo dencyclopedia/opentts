@@ -8,6 +8,7 @@ import { createPiperClient } from "../engines/piper";
 import { createPhononClient } from "../engines/phonon";
 import { createKokoroClient } from "../engines/kokoro";
 import { createSupertonicClient } from "../engines/supertonic";
+import { createPocketClient } from "../engines/pocket";
 import {
   StreamingPlayer,
   type AudioContextLike,
@@ -44,6 +45,7 @@ const ENGINE_FACTORIES: Record<string, () => EngineClient> = {
   "phonon-31m-en": () => createPhononClient(),
   "espeak-ng": () => createEspeakClient(),
   piper: () => createPiperClient(),
+  "pocket-tts": () => createPocketClient(),
 };
 
 /** Start an engine by model id (task pages that drive an engine without the tool UI). */

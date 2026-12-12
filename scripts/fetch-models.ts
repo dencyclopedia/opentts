@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import {
   KITTEN_FILES,
+  KITTEN_MINI_FILES,
+  KITTEN_MINI_REVISION,
   KITTEN_REVISION,
 } from "../src/engines/kitten/manifest.ts";
 import {
@@ -29,6 +31,11 @@ const sets = [
   { dir: "supertonic-3", rev: SUPERTONIC_REVISION, files: SUPERTONIC_FILES },
   { dir: "kokoro-82m", rev: KOKORO_REVISION, files: KOKORO_FILES },
   { dir: "kitten-tts-2-nano", rev: KITTEN_REVISION, files: KITTEN_FILES },
+  {
+    dir: "kitten-tts-2-mini",
+    rev: KITTEN_MINI_REVISION,
+    files: KITTEN_MINI_FILES,
+  },
   { dir: "phonon-31m-en", rev: PHONON_REVISION, files: PHONON_FILES },
   {
     dir: "pocket-tts",

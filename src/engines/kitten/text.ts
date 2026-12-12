@@ -10,7 +10,7 @@ import {
   type Phonemizer,
   type Vocab,
 } from "../kokoro/text";
-import type { KittenLang } from "./manifest";
+import type { KittenLang, KittenVariant } from "./manifest";
 
 export const ESPEAK_VOICE: Record<KittenLang, string> = {
   en: "en-us",
@@ -21,6 +21,13 @@ export const ESPEAK_VOICE: Record<KittenLang, string> = {
   it: "it",
   pt: "pt-br",
   ru: "ru",
+  da: "da",
+  fi: "fi",
+  nl: "nl",
+  sv: "sv",
+  sw: "sw",
+  tr: "tr",
+  ko: "ko",
 };
 
 /** eSpeak marks the vocabulary has no row for, folded as in the vendor's phoneme list. */
@@ -39,11 +46,45 @@ const FOLD: [string, string][] = [
   ["-", ""],
 ];
 
+/** Extra clean-up the vendor applies for the Mini model's eSpeak languages. */
+const FOLD_MINI_BEFORE: [string, string][] = [
+  [" ", " "],
+  ["\t", " "],
+  ["«", ""],
+  ["»", ""],
+  ["‘", ""],
+  ["’", ""],
+  ["'", ""],
+  ["~", ""],
+  ["·", ""],
+  ["#", ""],
+  ["؟", "?"],
+];
+const FOLD_MINI_AFTER: [string, string][] = [["g", "ɡ"]];
+
+/** Hindi: sentence-ending danda is a full stop for eSpeak; flaps come back as ɽ. */
+function hindiBefore(t: string): string {
+  return t.replaceAll("।", ".").replaceAll("॥", ".");
+}
+function hindiAfter(ph: string, source: string): string {
+  let s = ph.replaceAll("r.h", "ɽʰ");
+  s = s.replace(/(\p{L})r\.(?=\p{L})/gu, "$1ɽ");
+  if (/[ड़ढ़]/u.test(source)) s = s.replace(/r\.(?=\s|$|[.,!?;:])/g, "ɽ");
+  return s;
+}
+
 export async function phonemizeKitten(
   text: string,
   lang: KittenLang,
   phonemize: Phonemizer,
+  variant: KittenVariant = "nano",
 ): Promise<string> {
+  const mini = variant === "mini";
+  if (mini) {
+    for (const [a, b] of FOLD_MINI_BEFORE) text = text.replaceAll(a, b);
+    if (lang === "hi") text = hindiBefore(text);
+  }
+  const source = text;
   const parts = splitPunctuation(tidy(text));
   const out = await Promise.all(
     parts.map(async (p) =>
@@ -55,6 +96,10 @@ export async function phonemizeKitten(
   let s = out.join("");
   if (lang === "en") return fixPhonemes(s, false);
   for (const [a, b] of FOLD) s = s.replaceAll(a, b);
+  if (mini) {
+    for (const [a, b] of FOLD_MINI_AFTER) s = s.replaceAll(a, b);
+    if (lang === "hi") s = hindiAfter(s, source);
+  }
   return s.trim();
 }
 

@@ -25,6 +25,7 @@ import Page from "../layouts/Page.astro";
         | "supertonic"
         | "kokoro"
         | "kitten"
+        | "kitten-mini"
         | "phonon"
         | "pocket"
         | "espeak"
@@ -40,15 +41,17 @@ import Page from "../layouts/Page.astro";
         ? createKokoroClient()
         : o.engine === "kitten"
           ? createKittenClient()
-          : o.engine === "pocket"
-            ? createPocketClient()
-            : o.engine === "phonon"
-              ? createPhononClient()
-              : o.engine === "espeak"
-                ? createEspeakClient()
-                : o.engine === "piper"
-                  ? createPiperClient()
-                  : createSupertonicClient();
+          : o.engine === "kitten-mini"
+            ? createKittenClient({ variant: "mini" })
+            : o.engine === "pocket"
+              ? createPocketClient()
+              : o.engine === "phonon"
+                ? createPhononClient()
+                : o.engine === "espeak"
+                  ? createEspeakClient()
+                  : o.engine === "piper"
+                    ? createPiperClient()
+                    : createSupertonicClient();
     const run = async (o: RunOptions) => {
       const client = makeClient(o);
       try {

@@ -1,5 +1,5 @@
-// KittenTTS 2 Nano adapter: one small int8 model per language (17 MB), run with ONNX Runtime on
-// WASM. English loads with the engine; other languages download the first time a voice of that
+// KittenTTS 2 adapter. Nano: one small int8 model per language (17 MB). Mini: one 83 MB int8 model for
+// every language plus a voice pack per language. Run with ONNX Runtime on WASM. English loads with the engine; other languages download the first time a voice of that
 // language speaks. Nothing here sends the text anywhere.
 import type {
   Adapter,
@@ -16,7 +16,10 @@ import type { Phonemizer, Vocab } from "../kokoro/text";
 import {
   KITTEN_FILES,
   KITTEN_LANGS,
+  KITTEN_MINI_FILES,
+  KITTEN_MINI_LANGS,
   type KittenLang,
+  type KittenVariant,
   type ManifestFile,
 } from "./manifest";
 import { parseNpz, type NpyArray } from "./npz";
@@ -51,12 +54,16 @@ export interface KittenDeps {
   loadPhonemizer(): Promise<Phonemizer>;
   baseUrl: string;
   store?: ModelStore;
+  /** "nano": one model per language. "mini": one model for all languages. Default "nano". */
+  variant?: KittenVariant;
 }
 
 export const KITTEN_SAMPLE_RATE = 24000;
 
-const find = (file: string): ManifestFile => {
-  const f = KITTEN_FILES.find((x) => x.file === file);
+const MINI_MODEL = "kitten_tts_2_mini.onnx";
+
+const findIn = (files: ManifestFile[], file: string): ManifestFile => {
+  const f = files.find((x) => x.file === file);
   if (!f) throw new Error(`Unknown Kitten file ${file}`);
   return f;
 };
@@ -64,10 +71,12 @@ const find = (file: string): ManifestFile => {
 /** Voice ids look like "de-anna": language, then the voice key. */
 export function parseVoice(
   id: string,
+  variant: KittenVariant = "nano",
 ): { lang: KittenLang; key: string } | null {
   const [lang, ...rest] = id.split("-");
-  if (!(KITTEN_LANGS as readonly string[]).includes(lang ?? "") || !rest.length)
-    return null;
+  const langs: readonly string[] =
+    variant === "mini" ? KITTEN_MINI_LANGS : KITTEN_LANGS;
+  if (!langs.includes(lang ?? "") || !rest.length) return null;
   return { lang: lang as KittenLang, key: rest.join("-") };
 }
 
@@ -78,11 +87,24 @@ export class KittenAdapter implements Adapter {
   private vocab: Vocab | null = null;
   private phonemize: Phonemizer | null = null;
   private readonly sessions = new Map<KittenLang, SessionLike>();
+  private miniSession: SessionLike | null = null;
+  private readonly variant: KittenVariant;
+  private readonly files: ManifestFile[];
   private readonly packs = new Map<KittenLang, Record<string, NpyArray>>();
   private disposed = false;
 
   constructor(private readonly deps: KittenDeps) {
     this.store = deps.store ?? new ModelStore();
+    this.variant = deps.variant ?? "nano";
+    this.files = this.variant === "mini" ? KITTEN_MINI_FILES : KITTEN_FILES;
+  }
+
+  private find(file: string): ManifestFile {
+    return findIn(this.files, file);
+  }
+
+  private get mini(): boolean {
+    return this.variant === "mini";
   }
 
   async capabilities(): Promise<Capabilities> {
@@ -94,7 +116,7 @@ export class KittenAdapter implements Adapter {
     signal?: AbortSignal,
     onBytes?: (n: number) => void,
   ) {
-    const m = find(file);
+    const m = this.find(file);
     let last = 0;
     const r = await this.store.fetchModel(`${this.deps.baseUrl}/${file}`, {
       bytes: m.bytes,
@@ -113,7 +135,21 @@ export class KittenAdapter implements Adapter {
     signal?: AbortSignal,
     onBytes?: (n: number) => void,
   ) {
-    if (this.sessions.has(lang)) return;
+    if (this.packs.has(lang)) return;
+    if (this.mini) {
+      if (!this.miniSession) {
+        const model = await this.fetchFile(MINI_MODEL, signal, onBytes);
+        this.miniSession = await this.ort!.InferenceSession.create(
+          new Uint8Array(model),
+          { executionProviders: ["wasm"], graphOptimizationLevel: "all" },
+        );
+      }
+      this.packs.set(
+        lang,
+        parseNpz(await this.fetchFile(`voices_${lang}.npz`, signal, onBytes)),
+      );
+      return;
+    }
     const model = await this.fetchFile(
       `kitten_tts_2_nano_${lang}.onnx`,
       signal,
@@ -137,8 +173,12 @@ export class KittenAdapter implements Adapter {
         reason: "unsupported",
         detail: `${device} is not available`,
       };
-    const needed = ["vocab.json", "kitten_tts_2_nano_en.onnx", "voices_en.npz"];
-    const total = needed.reduce((n, f) => n + find(f).bytes, 0);
+    const needed = [
+      "vocab.json",
+      this.mini ? MINI_MODEL : "kitten_tts_2_nano_en.onnx",
+      "voices_en.npz",
+    ];
+    const total = needed.reduce((n, f) => n + this.find(f).bytes, 0);
     let loaded = 0;
     const bump = (n: number) => {
       loaded += n;
@@ -178,7 +218,9 @@ export class KittenAdapter implements Adapter {
     if (!pack) throw new Error(`Unknown voice ${lang}-${key}`);
     const row = Math.min(ids.length - 1, pack.shape[0]! - 1) * 256;
     const o = this.ort!;
-    const out = await this.sessions.get(lang)!.run({
+    const out = await (
+      this.mini ? this.miniSession! : this.sessions.get(lang)!
+    ).run({
       input_ids: new o.Tensor(
         "int64",
         BigInt64Array.from(ids, (x) => BigInt(x)),
@@ -197,7 +239,7 @@ export class KittenAdapter implements Adapter {
   ): Promise<void> {
     if (this.disposed) throw new Error("Adapter is disposed");
     if (!this.vocab) throw new Error("Model is not loaded");
-    const v = parseVoice(req.voiceId);
+    const v = parseVoice(req.voiceId, this.variant);
     if (!v) throw new Error(`Unknown voice ${req.voiceId}`);
     await this.ensureLanguage(v.lang, req.signal);
     if (req.signal.aborted) return;
@@ -208,7 +250,12 @@ export class KittenAdapter implements Adapter {
     });
     for (const c of chunks) {
       if (req.signal.aborted) return;
-      const ph = await phonemizeKitten(c.spoken, v.lang, this.phonemize!);
+      const ph = await phonemizeKitten(
+        c.spoken,
+        v.lang,
+        this.phonemize!,
+        this.variant,
+      );
       const audio = await this.synth(v.lang, v.key, ph, speed, c.index === 0);
       if (req.signal.aborted) return;
       onChunk({
@@ -226,6 +273,7 @@ export class KittenAdapter implements Adapter {
   dispose(): void {
     this.disposed = true;
     this.sessions.clear();
+    this.miniSession = null;
     this.packs.clear();
   }
 }

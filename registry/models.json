@@ -3404,19 +3404,138 @@
       "pageSlug": "kittentts",
       "engine": "kitten",
       "version": "2",
-      "status": "hidden",
-      "hiddenReason": "Candidate: hidden until its spike in docs/BUILD.md step 10 passes. Open question: does the bundled G2P run in JS/WASM?",
+      "status": "experimental",
       "upstreamStatus": "maintained",
       "source": {
         "homepage": "https://github.com/KittenML/KittenTTS",
         "repo": "https://huggingface.co/KittenML/kitten-tts-2-mini",
         "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf"
       },
-      "weights": [],
-      "sampleRate": null,
+      "weights": [
+        {
+          "file": "vocab.json",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/vocab.json",
+          "bytes": 1324,
+          "sha256": "b007200ac2a7973ac25c509f8346815076b9d9f33758cb0bfe4de99e2f58f851",
+          "variant": "config"
+        },
+        {
+          "file": "kitten_tts_2_mini.onnx",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/kitten_tts_2_mini.onnx",
+          "bytes": 82711386,
+          "sha256": "fa821c1cdd8f7fbfdbd5d1cae0a767673871d62696b85af7db059a9bd26b42d2",
+          "variant": "wasm-int8"
+        },
+        {
+          "file": "voices_en.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_en.npz",
+          "bytes": 5747328,
+          "sha256": "5c18573d075f53f6f218c2056dfc84ad10e976e81e23d55e5a7a6adc6e9135a4",
+          "variant": "voices-en"
+        },
+        {
+          "file": "voices_de.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_de.npz",
+          "bytes": 6792294,
+          "sha256": "b33f8c44a7f3968ed53aca31666bed9110d5ab0023a75dc69125f3e3218e9a9d",
+          "variant": "voices-de"
+        },
+        {
+          "file": "voices_es.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_es.npz",
+          "bytes": 6792300,
+          "sha256": "3de943ddab5eeced04a42c732d39152802df01fd94f194181a7bc5bd60d52c3b",
+          "variant": "voices-es"
+        },
+        {
+          "file": "voices_it.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_it.npz",
+          "bytes": 6792298,
+          "sha256": "1c9d98962dd50e240450d5316a1ad80f32d67f9b2919c9419422359d1c4333d6",
+          "variant": "voices-it"
+        },
+        {
+          "file": "voices_pt.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_pt.npz",
+          "bytes": 6792306,
+          "sha256": "83dc34bca3e2c454548d8d63cda7830aa22748cc1a0643fa5bdac445fe8f4f57",
+          "variant": "voices-pt"
+        },
+        {
+          "file": "voices_ru.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_ru.npz",
+          "bytes": 6792308,
+          "sha256": "f998f1fce7b19a0714c47b99aaaa06c8ab94be13e1dfb3acf8a6a6c2b97a05f2",
+          "variant": "voices-ru"
+        },
+        {
+          "file": "voices_hi.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_hi.npz",
+          "bytes": 2089954,
+          "sha256": "ce6d14445f10b16347daa9385f411d87f8cc73d989f5467c0fd975abdf906329",
+          "variant": "voices-hi"
+        },
+        {
+          "file": "voices_fr.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_fr.npz",
+          "bytes": 4179894,
+          "sha256": "df2f679a9b3b73b6b3cf14003a782804db1a22985f68f3912859598249dcd79e",
+          "variant": "voices-fr"
+        },
+        {
+          "file": "voices_da.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_da.npz",
+          "bytes": 1567468,
+          "sha256": "a4d191e87175519bab110aed747ccdb48586455b9c4896aa74c2d269766d8eef",
+          "variant": "voices-da"
+        },
+        {
+          "file": "voices_fi.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_fi.npz",
+          "bytes": 2612426,
+          "sha256": "7764dec2e1e21cae23d623e9b9ccb5d15122f1fbbc582e40fbd57c53e3ce2c73",
+          "variant": "voices-fi"
+        },
+        {
+          "file": "voices_nl.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_nl.npz",
+          "bytes": 2612428,
+          "sha256": "d1862bfe3554d1c47d22dc44ed943335ba695cbbe6d5324a129365fadf22238d",
+          "variant": "voices-nl"
+        },
+        {
+          "file": "voices_sv.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_sv.npz",
+          "bytes": 1567468,
+          "sha256": "73c6b92a0be1c970bd0334b0099a57354057930c40911d17c6dfc0347c6b1cba",
+          "variant": "voices-sv"
+        },
+        {
+          "file": "voices_sw.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_sw.npz",
+          "bytes": 2089952,
+          "sha256": "809450b8dc88cae0e042ad935c1e5751b9a2448a2251c51f29285cc6d3f46e09",
+          "variant": "voices-sw"
+        },
+        {
+          "file": "voices_tr.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_tr.npz",
+          "bytes": 1044986,
+          "sha256": "d2af4c7636381c26ad3252002021cbacef130b401e45ed5d4ee079f901b61920",
+          "variant": "voices-tr"
+        },
+        {
+          "file": "voices_ko.npz",
+          "url": "https://models.opentts.app/kitten-tts-2-mini/8e89ae2a718ee4bb893c67d67657e520e6112faf/voices_ko.npz",
+          "bytes": 1567476,
+          "sha256": "d3d5295000153ad90f7a321769cd4647b8db42612feaf6e3d6e765f1c35b9daf",
+          "variant": "voices-ko"
+        }
+      ],
+      "sampleRate": 24000,
       "device": {
-        "webgpu": "unknown",
-        "wasm": "unknown",
+        "webgpu": "unsupported",
+        "wasm": "supported",
         "minMemoryMB": null
       },
       "languages": [
@@ -3430,7 +3549,6 @@
         "fr",
         "da",
         "fi",
-        "ja",
         "ko",
         "nl",
         "sv",
@@ -3441,7 +3559,7 @@
         "id": "Apache-2.0",
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
         "commercialUse": true,
-        "attribution": "KittenTTS 2 by KittenML (Stellon Labs), Apache-2.0",
+        "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0",
         "restrictions": null
       },
       "settings": [
@@ -3455,8 +3573,1165 @@
           "default": 1
         }
       ],
-      "voices": [],
-      "notes": "Mini 82M parameters, one 83 MB ONNX (47 MB int4) for 16 languages and 118 voices. Only the small models are Apache-2.0; the 1.7B kitten-tts-2 is excluded (Stellon Labs Community License). Voices are filled in the spike."
+      "voices": [
+        {
+          "id": "en-eleanor",
+          "name": "Eleanor",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Somber historian (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-martha",
+          "name": "Martha",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Weathered radio journalist (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-serena",
+          "name": "Serena",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Gentle yoga instructor (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-iris",
+          "name": "Iris",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Hushed museum guide (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-grace",
+          "name": "Grace",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Soothing nurse (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-edith",
+          "name": "Edith",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Elderly grandmother soft (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-diana",
+          "name": "Diana",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Stern military officer (female)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-otis",
+          "name": "Otis",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Rumbling blues musician (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-vincent",
+          "name": "Vincent",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Hushed museum guide (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-max",
+          "name": "Max",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Energetic sports announcer (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "en-danny",
+          "name": "Danny",
+          "languages": ["en"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Cheerful podcast host (male)",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "de-lena",
+          "name": "Lena",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "de-greta",
+          "name": "Greta",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "de-jonas",
+          "name": "Jonas",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "de-felix",
+          "name": "Felix",
+          "languages": ["de"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "es-lucia",
+          "name": "Lucia",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "es-carmen",
+          "name": "Carmen",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "es-javier",
+          "name": "Javier",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "es-diego",
+          "name": "Diego",
+          "languages": ["es"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "it-giulia",
+          "name": "Giulia",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "it-chiara",
+          "name": "Chiara",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "it-marco",
+          "name": "Marco",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "it-luca",
+          "name": "Luca",
+          "languages": ["it"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "pt-beatriz",
+          "name": "Beatriz",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "pt-camila",
+          "name": "Camila",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "pt-rafael",
+          "name": "Rafael",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "pt-thiago",
+          "name": "Thiago",
+          "languages": ["pt-BR"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ru-anastasia",
+          "name": "Anastasia",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ru-natasha",
+          "name": "Natasha",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ru-dmitri",
+          "name": "Dmitri",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ru-ivan",
+          "name": "Ivan",
+          "languages": ["ru"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "hi-priya",
+          "name": "Priya",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "hi-ananya",
+          "name": "Ananya",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "hi-arjun",
+          "name": "Arjun",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "hi-vikram",
+          "name": "Vikram",
+          "languages": ["hi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-camille",
+          "name": "Camille",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-chloe",
+          "name": "Chloe",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-manon",
+          "name": "Manon",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 3",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-louis",
+          "name": "Louis",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-antoine",
+          "name": "Antoine",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-julien",
+          "name": "Julien",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 3",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-mathis",
+          "name": "Mathis",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 4",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fr-etienne",
+          "name": "Etienne",
+          "languages": ["fr"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 5",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "da-freja",
+          "name": "Freja",
+          "languages": ["da"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "da-mads",
+          "name": "Mads",
+          "languages": ["da"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "da-rasmus",
+          "name": "Rasmus",
+          "languages": ["da"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fi-aino",
+          "name": "Aino",
+          "languages": ["fi"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fi-helmi",
+          "name": "Helmi",
+          "languages": ["fi"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fi-eero",
+          "name": "Eero",
+          "languages": ["fi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fi-juho",
+          "name": "Juho",
+          "languages": ["fi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "fi-ville",
+          "name": "Ville",
+          "languages": ["fi"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 3",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "nl-sanne",
+          "name": "Sanne",
+          "languages": ["nl"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "nl-fenna",
+          "name": "Fenna",
+          "languages": ["nl"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "nl-daan",
+          "name": "Daan",
+          "languages": ["nl"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "nl-bram",
+          "name": "Bram",
+          "languages": ["nl"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "nl-joris",
+          "name": "Joris",
+          "languages": ["nl"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 3",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sv-astrid",
+          "name": "Astrid",
+          "languages": ["sv"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sv-elsa",
+          "name": "Elsa",
+          "languages": ["sv"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sv-oskar",
+          "name": "Oskar",
+          "languages": ["sv"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sw-zawadi",
+          "name": "Zawadi",
+          "languages": ["sw"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sw-neema",
+          "name": "Neema",
+          "languages": ["sw"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sw-baraka",
+          "name": "Baraka",
+          "languages": ["sw"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "sw-juma",
+          "name": "Juma",
+          "languages": ["sw"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "tr-elif",
+          "name": "Elif",
+          "languages": ["tr"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "tr-zeynep",
+          "name": "Zeynep",
+          "languages": ["tr"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ko-seoyeon",
+          "name": "Seoyeon",
+          "languages": ["ko"],
+          "accent": null,
+          "gender": "female",
+          "genderAsPublished": "Female 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ko-minjun",
+          "name": "Minjun",
+          "languages": ["ko"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 1",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        },
+        {
+          "id": "ko-jihoon",
+          "name": "Jihoon",
+          "languages": ["ko"],
+          "accent": null,
+          "gender": "male",
+          "genderAsPublished": "Male 2",
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "commercialUse": true,
+            "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
+          },
+          "sample": null,
+          "sampleText": null,
+          "measured": null
+        }
+      ],
+      "notes": "Mini 82M parameters, one int8 model of 82.7 MB for every language plus a voice pack of 1 to 7 MB per language; 68 voices in 15 languages. Japanese is not shipped: the vendor front end for it is misaki, which we do not run in the browser. Each language other than English also lists English-character voices that the vendor says speak it; those are not shown until a listener has checked them. All languages use eSpeak NG (our own build) as the front end, with the vendor's v2 folds for Hindi and punctuation; the vendor uses misaki and a BART G2P for English, so English words may differ (docs/spikes/kitten.md). The 1.7B kitten-tts-2 is excluded (Stellon Labs Community License). Audio self-check pass; [Unverified] by a native listener."
     },
     {
       "id": "phonon-31m-en",

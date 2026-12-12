@@ -7,7 +7,11 @@ import {
   tokenizeKitten,
   trimFor,
 } from "../../src/engines/kitten/text";
-import { KITTEN_FILES, KITTEN_VOICES } from "../../src/engines/kitten/manifest";
+import {
+  KITTEN_FILES,
+  KITTEN_MINI_FILES,
+  KITTEN_VOICES,
+} from "../../src/engines/kitten/manifest";
 
 function npy(values: number[], shape: number[]): Uint8Array {
   const header = `{'descr': '<f4', 'fortran_order': False, 'shape': (${shape.join(", ")}${shape.length === 1 ? "," : ""}), }`;
@@ -118,5 +122,50 @@ describe("voices and manifest", () => {
     expect(Object.values(KITTEN_VOICES).flat()).toHaveLength(37);
     expect(KITTEN_FILES).toHaveLength(17);
     for (const f of KITTEN_FILES) expect(f.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+});
+
+describe("Mini variant", () => {
+  it("accepts the Mini-only languages only for Mini", () => {
+    expect(parseVoice("da-freja")).toBeNull();
+    expect(parseVoice("da-freja", "mini")).toEqual({
+      lang: "da",
+      key: "freja",
+    });
+    expect(parseVoice("ja-yuki", "mini")).toBeNull();
+  });
+  it("lists the Mini files with hashes: model, vocabulary, 15 voice packs", () => {
+    expect(KITTEN_MINI_FILES).toHaveLength(17);
+    for (const f of KITTEN_MINI_FILES)
+      expect(f.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+  it("uses the eSpeak voice of the new languages and the vendor folds", async () => {
+    const calls: string[] = [];
+    const ph = await phonemizeKitten(
+      "’Hej’ gå",
+      "da",
+      async (t, l) => {
+        calls.push(`${t}|${l}`);
+        return ["g" + t];
+      },
+      "mini",
+    );
+    expect(calls).toEqual(["Hej gå|da"]);
+    expect(ph).toBe("ɡHej ɡå");
+  });
+  it("turns the Hindi danda into a full stop and flaps into ɽ", async () => {
+    const seen: string[] = [];
+    const ph = await phonemizeKitten(
+      "ठीक है।",
+      "hi",
+      async (t) => {
+        seen.push(t);
+        return ["bar.h", "kar.a"];
+      },
+      "mini",
+    );
+    expect(seen.join("|")).toContain("है");
+    expect(seen.join("|")).not.toContain("।");
+    expect(ph).toContain("ɽ");
   });
 });

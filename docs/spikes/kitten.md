@@ -38,3 +38,15 @@ Weights: `KittenML/kitten-tts-2-nano` at `0843ae614780b04e4260c91b601e374c4b8125
 ## Update: multilingual front end (step 10h)
 
 All eight languages now phonemize through our eSpeak NG build and pass the audio self-check in a real browser (`tests/e2e/multilingual.spec.ts`, RTF 0.7 to 1.1 on WASM); their voices are no longer hidden. [Unverified] by native listeners. The Node spike script was removed (the browser e2e replaces it).
+
+
+## KittenTTS 2 Mini
+
+`KittenML/kitten-tts-2-mini`, revision `8e89ae2a718ee4bb893c67d67657e520e6112faf`, Apache-2.0 (model card and the `kittenml` wheel metadata).
+
+- **Files.** One int8 model for every language (`kitten_tts_2_mini.onnx`, 82,711,386 bytes), `vocab.json` (1,324 bytes, differs from Nano's: adds ʉ and four arrow marks) and one voice pack per language (`voices_<lang>.npz`, 1.0 to 6.8 MB). An int4 model (47.5 MB) exists; not shipped. Inputs and outputs are identical to Nano (`input_ids`, `style`, `speed` to `waveform`, `durations`), so the same adapter runs both; the adapter takes a `variant` and keeps one session for all languages with Mini.
+- **Download.** First use is about 89 MB (model, vocabulary, English pack); another language adds its voice pack only.
+- **Languages shipped.** en, de, es, it, pt, ru, hi, fr and, new compared with Nano, da, fi, nl, sv, sw, tr, ko: 68 voices. Japanese is not shipped: the vendor front end for it is misaki, which has no browser build here.
+- **Front end.** eSpeak NG (our own build) for every language, as for Nano. Seven dictionaries were added to the existing runtime folder (da, fi, ko, nl, sv, sw, tr; compiled from the pinned eSpeak NG revision). Vendor v2 clean-up read from the `kittenml` 0.9.9 wheel (read, not run) is applied for Mini only: thin space and tab to space, « » ‘ ’ ' ~ · # removed, `؟` to `?`, ASCII g to ɡ; Hindi: danda to a full stop before eSpeak, `r.h` to ɽʰ and in-word `r.` to ɽ after it. Korean uses eSpeak in the vendor's code too (its misaki Korean path is unusable).
+- **Not shown.** The English-character voices that the vendor's German, Spanish, Italian, Portuguese and Russian packs also contain (the model card says English voices speak those languages) are not listed until a listener has checked them.
+- **Same caveat as Nano.** English goes through eSpeak NG, not the vendor's misaki, CMUdict and BART path, so some English words may be phonemized differently from the training data. [Unverified] by native listeners in every language.

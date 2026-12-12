@@ -37,6 +37,7 @@ const ENGINE: Record<string, string> = {
   "kokoro-82m": "kokoro",
   "supertonic-3": "supertonic",
   "kitten-tts-2-nano": "kitten",
+  "kitten-tts-2-mini": "kitten-mini",
   "phonon-31m-en": "phonon",
   piper: "piper",
   "espeak-ng": "espeak",

@@ -19,7 +19,23 @@ const out = `.models/espeak-ng/${dir}`;
 mkdirSync(out, { recursive: true });
 
 /** Dictionaries shipped: the languages Kokoro, Kitten and Piper voices need. */
-const DICTS = ["de", "en", "es", "fr", "hi", "it", "pt", "ru"];
+const DICTS = [
+  "de",
+  "en",
+  "es",
+  "fr",
+  "hi",
+  "it",
+  "pt",
+  "ru",
+  "da",
+  "fi",
+  "ko",
+  "nl",
+  "sv",
+  "sw",
+  "tr",
+];
 
 const files: { path: string; bytes: Buffer }[] = [];
 const walk = (rel: string) => {
@@ -61,6 +77,6 @@ ts += `export const ESPEAK_DIR = "${dir}";\n`;
 ts += `export interface ManifestFile { file: string; bytes: number; sha256: string }\n`;
 ts += `export const ESPEAK_FILES: ManifestFile[] = [\n${["espeak.wasm", "base.pack", ...DICTS.map((d) => `${d}_dict`)].map(meta).join("")}];\n`;
 ts += `/** eSpeak NG voice name to the dictionary file it needs. */\n`;
-ts += `export const ESPEAK_DICT: Record<string, string> = {\n  "en-us": "en", "en-gb": "en", "en-gb-x-rp": "en", en: "en", de: "de", es: "es", fr: "fr", hi: "hi", it: "it", "pt-br": "pt", pt: "pt", ru: "ru",\n};\n`;
+ts += `export const ESPEAK_DICT: Record<string, string> = {\n  "en-us": "en", "en-gb": "en", "en-gb-x-rp": "en", en: "en", de: "de", es: "es", fr: "fr", hi: "hi", it: "it", "pt-br": "pt", pt: "pt", ru: "ru", da: "da", fi: "fi", ko: "ko", nl: "nl", sv: "sv", sw: "sw", tr: "tr",\n};\n`;
 writeFileSync("src/engines/espeak/manifest.ts", ts);
 console.log(`packed ${files.length} files, base.pack ${pack.length} bytes`);

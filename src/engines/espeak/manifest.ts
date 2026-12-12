@@ -58,6 +58,41 @@ export const ESPEAK_FILES: ManifestFile[] = [
     bytes: 9177485,
     sha256: "c37e818175d6c08d3f5872586e51531328d3341df0a74f210fe428190ba6979f",
   },
+  {
+    file: "da_dict",
+    bytes: 259823,
+    sha256: "fb2ebb964ef7350535d48e589ca447722f59396894e529fa19b7da9e95683cc1",
+  },
+  {
+    file: "fi_dict",
+    bytes: 59694,
+    sha256: "1c57a8dd91d1e4e4f525f1f6a66fd59d414234e6bff71bb12023d2a7b4a1423a",
+  },
+  {
+    file: "ko_dict",
+    bytes: 64455,
+    sha256: "d5c9aec69243f5ecf6017a277770f7407a0632ee5ca928ba3d42882da4c417db",
+  },
+  {
+    file: "nl_dict",
+    bytes: 82100,
+    sha256: "516ab79d6303273a86c7e6e6adc27b53b16bbd661b1d65fee4e75b6a43653251",
+  },
+  {
+    file: "sv_dict",
+    bytes: 73846,
+    sha256: "f84ae5ffd955b2e8d532a0a4e5541e1ff424e9df312f9aa20b380f5fe91d58db",
+  },
+  {
+    file: "sw_dict",
+    bytes: 65357,
+    sha256: "b8a6f526c870d49bd21cca6ca56cd333d15416920c88bbd33bb2be9240b19519",
+  },
+  {
+    file: "tr_dict",
+    bytes: 62253,
+    sha256: "ab4c010ba4d55c5062512ec5c275b6882d02acb66f56af9c77597e25caa450ee",
+  },
 ];
 /** eSpeak NG voice name to the dictionary file it needs. */
 export const ESPEAK_DICT: Record<string, string> = {
@@ -73,4 +108,11 @@ export const ESPEAK_DICT: Record<string, string> = {
   "pt-br": "pt",
   pt: "pt",
   ru: "ru",
+  da: "da",
+  fi: "fi",
+  ko: "ko",
+  nl: "nl",
+  sv: "sv",
+  sw: "sw",
+  tr: "tr",
 };

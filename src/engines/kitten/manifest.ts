@@ -16,7 +16,30 @@ export const KITTEN_LANGS = [
   "pt",
   "ru",
 ] as const;
-export type KittenLang = (typeof KITTEN_LANGS)[number];
+/** Languages KittenTTS 2 Mini adds to Nano's eight (all phonemized by eSpeak NG). */
+export const KITTEN_MINI_EXTRA_LANGS = [
+  "da",
+  "fi",
+  "nl",
+  "sv",
+  "sw",
+  "tr",
+  "ko",
+] as const;
+export const KITTEN_MINI_LANGS = [
+  "en",
+  "de",
+  "es",
+  "it",
+  "pt",
+  "ru",
+  "hi",
+  "fr",
+  ...KITTEN_MINI_EXTRA_LANGS,
+] as const;
+export type KittenLang =
+  (typeof KITTEN_LANGS)[number] | (typeof KITTEN_MINI_EXTRA_LANGS)[number];
+export type KittenVariant = "nano" | "mini";
 export const KITTEN_FILES: ManifestFile[] = [
   {
     file: "vocab.json",
@@ -107,7 +130,7 @@ export const KITTEN_FILES: ManifestFile[] = [
 
 /** Voices per language (from the repository's config.json). */
 export const KITTEN_VOICES: Record<
-  KittenLang,
+  (typeof KITTEN_LANGS)[number],
   { key: string; name: string; description: string }[]
 > = {
   en: [
@@ -312,3 +335,93 @@ export const KITTEN_VOICES: Record<
     },
   ],
 };
+
+/** KittenTTS 2 Mini (`KittenML/kitten-tts-2-mini`): one int8 model for every language, a voice pack per language. Japanese is not shipped: its front end is misaki, not eSpeak NG. */
+export const KITTEN_MINI_REVISION = "8e89ae2a718ee4bb893c67d67657e520e6112faf";
+export const KITTEN_MINI_FILES: ManifestFile[] = [
+  {
+    file: "vocab.json",
+    bytes: 1324,
+    sha256: "b007200ac2a7973ac25c509f8346815076b9d9f33758cb0bfe4de99e2f58f851",
+  },
+  {
+    file: "kitten_tts_2_mini.onnx",
+    bytes: 82711386,
+    sha256: "fa821c1cdd8f7fbfdbd5d1cae0a767673871d62696b85af7db059a9bd26b42d2",
+  },
+  {
+    file: "voices_en.npz",
+    bytes: 5747328,
+    sha256: "5c18573d075f53f6f218c2056dfc84ad10e976e81e23d55e5a7a6adc6e9135a4",
+  },
+  {
+    file: "voices_de.npz",
+    bytes: 6792294,
+    sha256: "b33f8c44a7f3968ed53aca31666bed9110d5ab0023a75dc69125f3e3218e9a9d",
+  },
+  {
+    file: "voices_es.npz",
+    bytes: 6792300,
+    sha256: "3de943ddab5eeced04a42c732d39152802df01fd94f194181a7bc5bd60d52c3b",
+  },
+  {
+    file: "voices_it.npz",
+    bytes: 6792298,
+    sha256: "1c9d98962dd50e240450d5316a1ad80f32d67f9b2919c9419422359d1c4333d6",
+  },
+  {
+    file: "voices_pt.npz",
+    bytes: 6792306,
+    sha256: "83dc34bca3e2c454548d8d63cda7830aa22748cc1a0643fa5bdac445fe8f4f57",
+  },
+  {
+    file: "voices_ru.npz",
+    bytes: 6792308,
+    sha256: "f998f1fce7b19a0714c47b99aaaa06c8ab94be13e1dfb3acf8a6a6c2b97a05f2",
+  },
+  {
+    file: "voices_hi.npz",
+    bytes: 2089954,
+    sha256: "ce6d14445f10b16347daa9385f411d87f8cc73d989f5467c0fd975abdf906329",
+  },
+  {
+    file: "voices_fr.npz",
+    bytes: 4179894,
+    sha256: "df2f679a9b3b73b6b3cf14003a782804db1a22985f68f3912859598249dcd79e",
+  },
+  {
+    file: "voices_da.npz",
+    bytes: 1567468,
+    sha256: "a4d191e87175519bab110aed747ccdb48586455b9c4896aa74c2d269766d8eef",
+  },
+  {
+    file: "voices_fi.npz",
+    bytes: 2612426,
+    sha256: "7764dec2e1e21cae23d623e9b9ccb5d15122f1fbbc582e40fbd57c53e3ce2c73",
+  },
+  {
+    file: "voices_nl.npz",
+    bytes: 2612428,
+    sha256: "d1862bfe3554d1c47d22dc44ed943335ba695cbbe6d5324a129365fadf22238d",
+  },
+  {
+    file: "voices_sv.npz",
+    bytes: 1567468,
+    sha256: "73c6b92a0be1c970bd0334b0099a57354057930c40911d17c6dfc0347c6b1cba",
+  },
+  {
+    file: "voices_sw.npz",
+    bytes: 2089952,
+    sha256: "809450b8dc88cae0e042ad935c1e5751b9a2448a2251c51f29285cc6d3f46e09",
+  },
+  {
+    file: "voices_tr.npz",
+    bytes: 1044986,
+    sha256: "d2af4c7636381c26ad3252002021cbacef130b401e45ed5d4ee079f901b61920",
+  },
+  {
+    file: "voices_ko.npz",
+    bytes: 1567476,
+    sha256: "d3d5295000153ad90f7a321769cd4647b8db42612feaf6e3d6e765f1c35b9daf",
+  },
+];

@@ -42,6 +42,7 @@ const ENGINE_FACTORIES: Record<string, () => EngineClient> = {
   "supertonic-3": () => createSupertonicClient(),
   "kokoro-82m": () => createKokoroClient(),
   "kitten-tts-2-nano": () => createKittenClient(),
+  "kitten-tts-2-mini": () => createKittenClient({ variant: "mini" }),
   "phonon-31m-en": () => createPhononClient(),
   "espeak-ng": () => createEspeakClient(),
   piper: () => createPiperClient(),

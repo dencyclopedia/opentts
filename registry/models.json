@@ -4299,8 +4299,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "nOykTmcH9ydsGGIc",
@@ -4317,8 +4316,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "lX3LavMNdlIbgEHH",
@@ -4335,8 +4333,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "dGyGDKo2osj7h3s7",
@@ -4353,8 +4350,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "cXoIXJ2llS8S0WOW",
@@ -4371,8 +4367,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "GXaSqMEmOg12OIYb",
@@ -4389,8 +4384,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "xO8xQo3BrB8FuI6J",
@@ -4407,8 +4401,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "cYtsRSxV5q9IMehn",
@@ -4425,8 +4418,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "gSgG5Tor0GPEnqzC",
@@ -4443,8 +4435,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "NIWoEurJHMJjyUTe",
@@ -4461,8 +4452,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "y2eiKxtQo2B67deU",
@@ -4479,8 +4469,7 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         },
         {
           "id": "QXNr0SvkukLB4wPq",
@@ -4497,11 +4486,10 @@
           },
           "sample": null,
           "sampleText": null,
-          "measured": null,
-          "hidden": true
+          "measured": null
         }
       ],
-      "notes": "Only the 31m English model is Apache-2.0; the 40m models are CC BY-NC and excluded. The weights are the q8 GGUF (64.5 MB). Voices come from gradium/phonon-voices (apache-2.0 tag); 37 English voices, the 12 'characters' voices stay hidden until their licence and likeness are confirmed [Verify]. Run through the phonon-tts package (Rust WASM, single thread). No word timing is exposed, so the estimated timing is used."
+      "notes": "Only the 31m English model is Apache-2.0; the 40m models are CC BY-NC and excluded. The weights are the q8 GGUF (64.5 MB). Voices come from gradium/phonon-voices (apache-2.0 tag); 37 English voices, the 12 'characters' voices (fictional characters made with Gradium Voice Design from text descriptions, so no real person's voice, same Apache-2.0 repository) are shown. Run through the phonon-tts package (Rust WASM, single thread). No word timing is exposed, so the estimated timing is used."
     },
     {
       "id": "pocket-tts",

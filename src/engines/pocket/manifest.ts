@@ -249,3 +249,29 @@ export const POCKET_EMB_STD: number[] = [
   0.9531249403953552, 0.8242186903953552, 0.9140625, 0.9453125, 0.9921875,
   0.97265625,
 ];
+
+/**
+ * Fixed loudness gain per voice. The raw voices differ by up to 20 dB (measured on two test
+ * sentences, 2026-12-12); these bring each to about -27 dB RMS with the peak under 0.8.
+ */
+export const POCKET_GAIN: Record<string, number> = {
+  alba: 0.98,
+  anna: 1.13,
+  azelma: 1.13,
+  bill_boerst: 3.48,
+  caro_davy: 3.05,
+  charles: 1.38,
+  eponine: 1.19,
+  eve: 1.31,
+  fantine: 1.25,
+  george: 1.2,
+  jane: 1.4,
+  javert: 2.62,
+  marius: 2.44,
+  mary: 1.2,
+  michael: 1.52,
+  paul: 1.26,
+  peter_yearsley: 4.14,
+  stuart_bell: 10.41,
+  vera: 1.13,
+};

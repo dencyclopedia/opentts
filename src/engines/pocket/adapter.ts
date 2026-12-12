@@ -13,7 +13,7 @@ import { prepareChunks } from "../../core/chunker";
 import { normalize } from "../../core/normalize";
 import { selfCheck } from "../../core/selfcheck";
 import { ModelStore, IntegrityError } from "../../core/storage";
-import { POCKET_FILES, POCKET_VOICES } from "./manifest";
+import { POCKET_FILES, POCKET_GAIN, POCKET_VOICES } from "./manifest";
 import {
   generate,
   voiceState,
@@ -169,7 +169,7 @@ export class PocketAdapter implements Adapter {
     signal?: AbortSignal,
   ) {
     const tok = this.tokenizer!;
-    const audio = await generate(
+    const raw = await generate(
       this.ort!,
       this.sessions!,
       this.bundle!,
@@ -178,6 +178,14 @@ export class PocketAdapter implements Adapter {
       text,
       { temperature, ...(signal ? { signal } : {}) },
     );
+    let peak = 0;
+    for (const x of raw) peak = Math.max(peak, Math.abs(x));
+    // Fixed per-voice gain, reduced if this text would push the peak past 0.98.
+    const gain = Math.min(
+      POCKET_GAIN[voiceId] ?? 1,
+      peak > 0 ? 0.98 / peak : 1,
+    );
+    const audio = gain === 1 ? raw : raw.map((x) => x * gain);
     return { audio, sampleRate: this.bundle!.sample_rate };
   }
 

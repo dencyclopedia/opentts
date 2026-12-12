@@ -5349,10 +5349,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/alba/1.mp3",
-  "bytes": 56712,
-  "sha256": "a2c9b2f494b4761e1321b0c0bed4566d08cb78eabb44d837325cf7bb6acf9df8",
-  "seconds": 4.88,
-  "rtf": 1.65,
+  "bytes": 52848,
+  "sha256": "a401cdb879e3779309ec858fb248b5d810e62c6c8c818b903175fe9ce763b0e2",
+  "seconds": 4.8,
+  "rtf": 1.44,
   "selfcheck": true
  },
  {
@@ -5362,10 +5362,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/alba/2.mp3",
-  "bytes": 46728,
-  "sha256": "d2d7e17e55cb75fa9c3481e0558be07fc2445c00eecef9fa5d3327f9038c65a1",
-  "seconds": 4.24,
-  "rtf": 1.58,
+  "bytes": 57984,
+  "sha256": "3f67269f41bef50f65ec7b9197958887a2cc76a70b0746fe20f5a8d0b98dc641",
+  "seconds": 5.28,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5375,10 +5375,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/alba/3.mp3",
-  "bytes": 46488,
-  "sha256": "65f74dac179ec6fe1affa9783b129a7f37e05c6205a5fe190c6ddc574f5817e2",
-  "seconds": 4.32,
-  "rtf": 1.56,
+  "bytes": 47112,
+  "sha256": "50def53a775fb0bb0d5809a2bf0022f1ba3c34cfeca3adbddad21a6bbaeec6cc",
+  "seconds": 4.16,
+  "rtf": 1.43,
   "selfcheck": true
  },
  {
@@ -5388,10 +5388,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/anna/1.mp3",
-  "bytes": 58704,
-  "sha256": "1a666f5e44f196df821de76dde671342d55e9b369cd7580ad550a953ed3aaf23",
-  "seconds": 5.68,
-  "rtf": 1.47,
+  "bytes": 57096,
+  "sha256": "8270794b5e86ea9d96e48ff4699271117b3b0aa57d01bbca94586015d6430fb1",
+  "seconds": 5.52,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5401,10 +5401,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/anna/2.mp3",
-  "bytes": 60744,
-  "sha256": "cbf628dcdc25d07a70aebef952797b2194decf8cdf61043ab7660eafc2ee4b8e",
-  "seconds": 5.76,
-  "rtf": 1.4,
+  "bytes": 56184,
+  "sha256": "9c0089ac49cc6a154fe34989c93583e48b453e3dff4bcd9ed286489199ba02af",
+  "seconds": 5.28,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5414,10 +5414,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/anna/3.mp3",
-  "bytes": 43968,
-  "sha256": "3b685c93cdc41ea3593c13d31438687c213a21618cf4e3db472daef22f406a84",
-  "seconds": 4.16,
-  "rtf": 1.59,
+  "bytes": 47904,
+  "sha256": "d6a8f57a6962582b8695d7b7e83c76dc45344fa120dcb427b7f70b1621bcfbd9",
+  "seconds": 4.4,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5427,10 +5427,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/azelma/1.mp3",
-  "bytes": 52776,
-  "sha256": "6208a0d6fac83c6ba3ff9077f746d3ad92decc9b65600e89d32d990b4a923abc",
-  "seconds": 4.8,
-  "rtf": 1.38,
+  "bytes": 51912,
+  "sha256": "b2a94d28c91c001d507c3b9e8c6706f717394d1ef89a7589a12fe6f8e0e339be",
+  "seconds": 4.72,
+  "rtf": 1.43,
   "selfcheck": true
  },
  {
@@ -5440,10 +5440,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/azelma/2.mp3",
-  "bytes": 62736,
-  "sha256": "7d2a614eb029cf80c0b89f374608bb2c9cba9b0b63d9e04adf0ed04f6d60d08d",
-  "seconds": 5.68,
-  "rtf": 1.36,
+  "bytes": 61728,
+  "sha256": "84c256acc9afec1d84f656d2ac76255566035c8f818e8bd6aacb88b40b392edb",
+  "seconds": 5.44,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5453,10 +5453,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/azelma/3.mp3",
-  "bytes": 47136,
-  "sha256": "422e40fea7e93099ea52feb9febaa982c933899a4b2e69a56807650b80a1c7a9",
-  "seconds": 4.32,
-  "rtf": 1.37,
+  "bytes": 46296,
+  "sha256": "a68982c5788c16957454a4d5b18be22eccc3387791111f64d3fef1425df14814",
+  "seconds": 4,
+  "rtf": 1.44,
   "selfcheck": true
  },
  {
@@ -5466,10 +5466,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/bill_boerst/1.mp3",
-  "bytes": 48312,
-  "sha256": "967ce57dfda99656d36d6b4a2d753771e72f6b43932c0689c3c32bee9ec66ced",
-  "seconds": 5.04,
-  "rtf": 1.38,
+  "bytes": 59256,
+  "sha256": "5aba293f941bd046634a814fe9a5b6f1bb0d23de3a7788e8a8b83ce0e4775b1e",
+  "seconds": 5.44,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5479,10 +5479,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/bill_boerst/2.mp3",
-  "bytes": 53544,
-  "sha256": "5f05b9f4e05b9a59f988c33f668b4b28b9e8cb515981c90ab3ab731870b56a13",
-  "seconds": 5.36,
-  "rtf": 1.36,
+  "bytes": 60120,
+  "sha256": "3304e84990a936ec46ce70c95a161e188f6c4205e8a5408a85fe3f20eb5832ac",
+  "seconds": 5.52,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5492,10 +5492,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/bill_boerst/3.mp3",
-  "bytes": 43728,
-  "sha256": "e3347752d9830d93fd81f45cc46c803ff5d650b6248bd6835f80cce94e995cb6",
-  "seconds": 4.8,
-  "rtf": 1.36,
+  "bytes": 46632,
+  "sha256": "f61511b7dab04b44f7c20a51419224b16fb826570330f0a9b6920084c2f7f4d8",
+  "seconds": 4.56,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5505,10 +5505,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/caro_davy/1.mp3",
-  "bytes": 56496,
-  "sha256": "99fc336e794735ceee6665a6302ccf44726e36c6ee462e7ce61cf66fc77e13e3",
-  "seconds": 5.92,
-  "rtf": 1.36,
+  "bytes": 58584,
+  "sha256": "8110947e81dd89e8f4d9d2050562d111485c9beb4fe808b7c39a6257fd187b08",
+  "seconds": 5.44,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5518,10 +5518,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/caro_davy/2.mp3",
-  "bytes": 58536,
-  "sha256": "38621addabc622ed6dd96ed31c509d09c0200cafe06a1ce9ae83fd41f5e9549d",
-  "seconds": 6.24,
-  "rtf": 1.56,
+  "bytes": 63528,
+  "sha256": "9b6d6c97ac14ca91925b6717364f215876802d9c561f021d934e0ac5718e6600",
+  "seconds": 6.16,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5531,10 +5531,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/caro_davy/3.mp3",
-  "bytes": 44112,
-  "sha256": "df28ac6b1be4c6c18b8c83909650af90c13a88e4fc889234adb389d37fa351fb",
-  "seconds": 4.64,
-  "rtf": 1.57,
+  "bytes": 47832,
+  "sha256": "1e60ebd360eba14db803688a57e1455c1f764e7c18e5a2ad0a151564de3a8878",
+  "seconds": 4.56,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5544,10 +5544,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/charles/1.mp3",
-  "bytes": 66432,
-  "sha256": "7c7155d64692697268b54d0343cd2cf4235dbfb73512d31f5bcb94b396f910b0",
-  "seconds": 5.76,
-  "rtf": 1.58,
+  "bytes": 60624,
+  "sha256": "5567c6db3b65ab5ec250589a1e0b1f9e659ff9d43d44ace7670a583fa35b7317",
+  "seconds": 4.96,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5557,10 +5557,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/charles/2.mp3",
-  "bytes": 57168,
-  "sha256": "70ba0c8fdb493e77d503c32da3c41705a5707674a8150ecacd80d23f5def1ee3",
-  "seconds": 4.88,
-  "rtf": 1.56,
+  "bytes": 63552,
+  "sha256": "d4beb80c504ab837713176ef14d49f5529b24af9cda446066de61747d4a11fe6",
+  "seconds": 4.96,
+  "rtf": 1.37,
   "selfcheck": true
  },
  {
@@ -5570,10 +5570,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/charles/3.mp3",
-  "bytes": 47088,
-  "sha256": "346a4c1669c911cb1ce01b1150ad1b33ec2cd763cbb9ee4534e617092e193df7",
-  "seconds": 3.92,
-  "rtf": 1.58,
+  "bytes": 48264,
+  "sha256": "66657db1fe87e261f30e6c068021047e2fa0afed2a806664f95771689a7ce936",
+  "seconds": 4.16,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5583,10 +5583,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/eponine/1.mp3",
-  "bytes": 55680,
-  "sha256": "7ea4f12cbd469f99c15206f27101a432dc8e047afe6a95fd0e195fbc03a0f5f2",
+  "bytes": 55536,
+  "sha256": "54392008c76feb9d71fbbb4ea261e30d3b5f8c6a763e57516496c909e8b8126c",
   "seconds": 5.12,
-  "rtf": 1.58,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5596,10 +5596,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/eponine/2.mp3",
-  "bytes": 58488,
-  "sha256": "54259945f9538d0fd100e0f70048948bd38888ea7e6d601344d1580b66406ce3",
-  "seconds": 5.36,
-  "rtf": 1.57,
+  "bytes": 55776,
+  "sha256": "01d2284064b67cb77ba7007d783897a1cf33e81e43b70b101ad5357becb6d513",
+  "seconds": 5.2,
+  "rtf": 1.42,
   "selfcheck": true
  },
  {
@@ -5609,10 +5609,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/eponine/3.mp3",
-  "bytes": 44232,
-  "sha256": "d34533a9a4a76cce4d0694f07c8ba53510442a806e17d586427df5ea71eb3704",
-  "seconds": 3.92,
-  "rtf": 1.45,
+  "bytes": 48000,
+  "sha256": "e01d52a2aeebdc70b5169451598317514bda9f0efdc281546e583f5d924f1c8d",
+  "seconds": 4.4,
+  "rtf": 1.38,
   "selfcheck": true
  },
  {
@@ -5622,10 +5622,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/eve/1.mp3",
-  "bytes": 54576,
-  "sha256": "3ac64599c6ddfe3c104dd225e104fa47afa3172a928e1e3251315e95fb03e530",
-  "seconds": 4.96,
-  "rtf": 1.4,
+  "bytes": 52800,
+  "sha256": "ebcaf9ea6f92be2bbb91af772574791646d41ca50b75f4a2e4801ba08817289b",
+  "seconds": 4.64,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5635,10 +5635,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/eve/2.mp3",
-  "bytes": 50136,
-  "sha256": "5d2df4435930500f2afe9d4196d5f467fc040979586815dabab54c4bced1665d",
-  "seconds": 4.56,
-  "rtf": 1.4,
+  "bytes": 53304,
+  "sha256": "3533f9e7bb890c575a7edc7b785eed5df485d69bb5f87f243b24384b20c496d2",
+  "seconds": 4.64,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5648,10 +5648,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/eve/3.mp3",
-  "bytes": 46584,
-  "sha256": "3b937d21d681cdd63eb49c4f3429ca85cc7edbf88310dcc8c454bcf907d2494b",
+  "bytes": 46296,
+  "sha256": "d12e4f05ed9bddeb524cd8bbc395f219c3b0d194f87f37a0057a787606dc4497",
   "seconds": 4.16,
-  "rtf": 1.38,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5661,10 +5661,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/fantine/1.mp3",
-  "bytes": 49056,
-  "sha256": "20342bf3cd51b3779e235e4507e6536df0e169deeb91fba2ac727f3c8eb4fcce",
+  "bytes": 50616,
+  "sha256": "0cdecd6dcdd999ddb2c886424a21d39d5736423b46ad6c150ee98a7a89a97e32",
   "seconds": 4.72,
-  "rtf": 1.6,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5674,10 +5674,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/fantine/2.mp3",
-  "bytes": 52200,
-  "sha256": "69e423063847d14dafcced2941c2ff84700fa025b48b3cff01b86689f20455b2",
-  "seconds": 4.8,
-  "rtf": 1.48,
+  "bytes": 52512,
+  "sha256": "209b54c5dddd333caa8172006f6e55a37c41128111f786797977e52a6e033a1e",
+  "seconds": 4.96,
+  "rtf": 1.42,
   "selfcheck": true
  },
  {
@@ -5687,10 +5687,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/fantine/3.mp3",
-  "bytes": 42168,
-  "sha256": "e44c59a7adda29942f343c6446bd1a2568f4b52d33c6c335c1d7bd789f617554",
-  "seconds": 4,
-  "rtf": 1.46,
+  "bytes": 44160,
+  "sha256": "691eec3cbebdeaa4ccb999924008f8e8bbdf20d6c910ab3df722b61432aee2d2",
+  "seconds": 4.08,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5700,10 +5700,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/george/1.mp3",
-  "bytes": 52488,
-  "sha256": "b63dfa6ba59b89dff909985df9297ff28756068485b002e350030fe995ce8f4a",
-  "seconds": 4.64,
-  "rtf": 1.43,
+  "bytes": 57528,
+  "sha256": "fb195d65f713879f33af8ffcb5c049cdf1c7f2622a6c296003d9b00af5a68afb",
+  "seconds": 4.88,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5713,10 +5713,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/george/2.mp3",
-  "bytes": 55656,
-  "sha256": "470a6d9997d9c3e287a38d7f76c084af0adad76bbbdad7cb1bb2313cf0e22980",
+  "bytes": 55992,
+  "sha256": "1916bb9645ed56ecc20f83827299ba64301fadfe570ad0ebd92035b9faaaf09d",
   "seconds": 4.64,
-  "rtf": 1.4,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5726,10 +5726,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/george/3.mp3",
-  "bytes": 43224,
-  "sha256": "8d7a09f224a307d83589a5ae5bf961170169db04719264e4804bd9884372ea71",
-  "seconds": 3.92,
-  "rtf": 1.4,
+  "bytes": 44808,
+  "sha256": "846b2d0e4a8b2d61ada14818ad8d2891b5045ecebe27788a6db8bc5492697a81",
+  "seconds": 3.84,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5739,10 +5739,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/jane/1.mp3",
-  "bytes": 54720,
-  "sha256": "1be9a79a5063fea4f29409c44321c7bfdd8b1320b430a8b83b8656a3a32f2549",
-  "seconds": 5.12,
-  "rtf": 1.4,
+  "bytes": 56160,
+  "sha256": "c53c2ce7ea70942792576441c032cb3957e5164aa86d6ffc30711f84b178f46e",
+  "seconds": 5.2,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5752,10 +5752,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/jane/2.mp3",
-  "bytes": 56472,
-  "sha256": "be148f3e4a2cca1342e94238e88e8c5b6af0d108d7bc648de45bbc8b3247689e",
-  "seconds": 5.2,
-  "rtf": 1.4,
+  "bytes": 60240,
+  "sha256": "3c59decc58d64c7e0669fe8b3377559c24d64d8903a22538b154cd78e59813e0",
+  "seconds": 5.44,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5765,9 +5765,9 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/jane/3.mp3",
-  "bytes": 49056,
-  "sha256": "3cfae1fe55468c0fa3e3d468cafcdbeba414faae4c8ec51bb77c953095070302",
-  "seconds": 4.48,
+  "bytes": 49896,
+  "sha256": "579cd43d5081d1d519f4b98996b172fcf6115d6163eb01c5ac4a6b1037a112a8",
+  "seconds": 4.64,
   "rtf": 1.39,
   "selfcheck": true
  },
@@ -5778,10 +5778,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/javert/1.mp3",
-  "bytes": 71952,
-  "sha256": "6500bafdc6f5b953fff39e84a7de3f84303c0156b1429341a10dda531c1a732d",
-  "seconds": 6.96,
-  "rtf": 1.36,
+  "bytes": 75984,
+  "sha256": "805caade6fde810a0eb12f5911c4284e835d550579e03bbd8f8e5c029f37fcc0",
+  "seconds": 6.88,
+  "rtf": 1.37,
   "selfcheck": true
  },
  {
@@ -5791,10 +5791,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/javert/2.mp3",
-  "bytes": 81408,
-  "sha256": "f7519830d125573379ef81f877d3ae2a5ebd993abaa4ad03004cd6b9d0c19296",
-  "seconds": 8,
-  "rtf": 1.37,
+  "bytes": 95496,
+  "sha256": "1cd1560cb1c4f86e5304da336f45c245e4eba6a6281bc27d7999ebf492a7699d",
+  "seconds": 8.8,
+  "rtf": 1.35,
   "selfcheck": true
  },
  {
@@ -5804,10 +5804,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/javert/3.mp3",
-  "bytes": 60816,
-  "sha256": "fbccd500ab56a0f4f8ed306b707dc7f340de127463ae5bbf41f5eb2cf60ec6b2",
-  "seconds": 5.6,
-  "rtf": 1.34,
+  "bytes": 71928,
+  "sha256": "0e212bb113f994ccd883b4d5b3fa20a15e4290fa3e5f66512dd9b603594a8041",
+  "seconds": 6.56,
+  "rtf": 1.36,
   "selfcheck": true
  },
  {
@@ -5817,10 +5817,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/marius/1.mp3",
-  "bytes": 44976,
-  "sha256": "b018b74eb89d0c47a611dbcd5291089aa9f0c819cc33b224244117123ab6a2ed",
-  "seconds": 4.4,
-  "rtf": 1.36,
+  "bytes": 47208,
+  "sha256": "b06bf4c4c7004d3103a1c9d4f3fcd41a79ffe2007777ef69591f1e348a4f4ac9",
+  "seconds": 4.48,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5830,10 +5830,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/marius/2.mp3",
-  "bytes": 43032,
-  "sha256": "849d828eaa2a2d3828c0c56eb3925e7bb8849f23a7567691a7ce557a9a908e3e",
-  "seconds": 4,
-  "rtf": 1.36,
+  "bytes": 46608,
+  "sha256": "53d265c52d409ecdd1a8ddbd0f623f93602132db2d1caabe57c05eeb88812c22",
+  "seconds": 4.16,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5843,10 +5843,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/marius/3.mp3",
-  "bytes": 38832,
-  "sha256": "e63bb4f155ef5804730e47c1823eacb94eee7894880a8b8018a80c7f1c046ec4",
-  "seconds": 4.32,
-  "rtf": 1.35,
+  "bytes": 42072,
+  "sha256": "e20415ded3accf124526c761ca1978e0401ebfec03d76ca823d29f3b30ad9296",
+  "seconds": 3.84,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5856,10 +5856,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/mary/1.mp3",
-  "bytes": 54456,
-  "sha256": "38d4ce9e1318a20168116a417134ae84803040641a99d405caac4ab44afe06da",
-  "seconds": 5.12,
-  "rtf": 1.34,
+  "bytes": 52800,
+  "sha256": "185c89bb1fc8db8cfece5a4be836e27c37cbe8f1b0201ef82dd380a86a8b60b6",
+  "seconds": 4.88,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5869,10 +5869,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/mary/2.mp3",
-  "bytes": 55392,
-  "sha256": "8b6ada11464750c66c44dbb03bdf2672abb3882b479e014ecd0d80f6bd9753f1",
-  "seconds": 5.12,
-  "rtf": 1.34,
+  "bytes": 53112,
+  "sha256": "7c4038720e0d186a758a2f0b6d997a875bf1804787597ec0e31ac5fdbae2eecd",
+  "seconds": 4.88,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5882,10 +5882,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/mary/3.mp3",
-  "bytes": 43080,
-  "sha256": "1e3a556a82c7b80126912ac78917bfcfb6ad5b1db87541aafae6b0935d1ab4f3",
+  "bytes": 44184,
+  "sha256": "419292ac06faf8185a491be42f47ada90f7c2ef0f33e771c03900c93ea0bd87d",
   "seconds": 4.08,
-  "rtf": 1.37,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5895,10 +5895,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/michael/1.mp3",
-  "bytes": 58296,
-  "sha256": "9d674569a83cfc170e9be3c4bfc181155ce6331aa1c0012083407aa1a2424506",
-  "seconds": 4.8,
-  "rtf": 1.38,
+  "bytes": 55536,
+  "sha256": "d45ca8a38bf329adaa0ac5e9aaa3f131aa4e8c5bc29ea091089698b12580bc9f",
+  "seconds": 4.64,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5908,10 +5908,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/michael/2.mp3",
-  "bytes": 55584,
-  "sha256": "866afd1e217979c0fc255608987721d136e11acc3c0a6ff2d16ba9e512603ae1",
+  "bytes": 57360,
+  "sha256": "54c6e31fe315482068eac3a096a28c5d15628d095e9bb0c0c170347c82ef0503",
   "seconds": 4.72,
-  "rtf": 1.35,
+  "rtf": 1.38,
   "selfcheck": true
  },
  {
@@ -5921,10 +5921,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/michael/3.mp3",
-  "bytes": 47112,
-  "sha256": "bbc7b7c206f2328e9f9d9d8c7287ff83a4f90537e731650e136c59f36e823754",
-  "seconds": 4.08,
-  "rtf": 1.37,
+  "bytes": 52368,
+  "sha256": "08ab21ef464bdd895310497240f13268aa9bbfa05b2bf43d379af4b8f8341f73",
+  "seconds": 4.4,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5935,9 +5935,9 @@
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/paul/1.mp3",
   "bytes": 61968,
-  "sha256": "3b9b3af57787ca42cbebe4caa0c88459cc6a00810aa38ff6634500f003a6665c",
-  "seconds": 5.52,
-  "rtf": 1.35,
+  "sha256": "9a575a8785a285301f574e732fcc78a5f66045142eacbfdf143a4413dac9e77a",
+  "seconds": 5.44,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5947,10 +5947,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/paul/2.mp3",
-  "bytes": 59784,
-  "sha256": "f44e5956a707765242cd1af18820fc186d7d86d8c3ebdc7564e6678d98cd5be9",
-  "seconds": 5.12,
-  "rtf": 1.35,
+  "bytes": 64248,
+  "sha256": "97d95846d8753549415daee03c342cd4fc9d6253c266d4f8292a7162d4dca6c3",
+  "seconds": 5.44,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5960,10 +5960,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/paul/3.mp3",
-  "bytes": 51456,
-  "sha256": "0d986d8d75c7e47403c449fa43a2452098dbb915e789c0b480fb176e016ddcaa",
-  "seconds": 4.56,
-  "rtf": 1.36,
+  "bytes": 53448,
+  "sha256": "eb7682134da02f71c9633de4879c32852d36b07f3b8b312dba043fa5a56a8b91",
+  "seconds": 4.4,
+  "rtf": 1.41,
   "selfcheck": true
  },
  {
@@ -5973,10 +5973,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/peter_yearsley/1.mp3",
-  "bytes": 49272,
-  "sha256": "eee5eb8bb5abe37754ad863e4245b86aba75eeb043866060bfb0351864cd15fb",
-  "seconds": 4.72,
-  "rtf": 1.34,
+  "bytes": 58320,
+  "sha256": "a6dbe492d3eb6b894f47bc67188e55d9c0d3ff253defb900cedf391355e3118d",
+  "seconds": 4.8,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -5986,10 +5986,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/peter_yearsley/2.mp3",
-  "bytes": 51696,
-  "sha256": "14b76f03c898e1fbfdfe325f77260769bd8cf27fd5db14d23608028224799712",
-  "seconds": 4.96,
-  "rtf": 1.33,
+  "bytes": 55344,
+  "sha256": "5319fbc23fe002595d921ea7b6bd8258701b89fc493a55fa55d6bada06af1dad",
+  "seconds": 4.64,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -5999,10 +5999,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/peter_yearsley/3.mp3",
-  "bytes": 38928,
-  "sha256": "5993b2742ad86c649d7895436088bc07d5ca2d581d561e3e66f82408aabf0d21",
-  "seconds": 3.6,
-  "rtf": 1.34,
+  "bytes": 46056,
+  "sha256": "a0049c3550899de1d5a2843662dcf067c9adfa9a8b0c55178c9b8f0a7357f8b3",
+  "seconds": 3.76,
+  "rtf": 1.4,
   "selfcheck": true
  },
  {
@@ -6012,10 +6012,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/stuart_bell/1.mp3",
-  "bytes": 58848,
-  "sha256": "04cecbbaf21cc36b794b63d58ea06356abf9bbd4c965c0330b3741ad7fcfa497",
-  "seconds": 6,
-  "rtf": 1.35,
+  "bytes": 64512,
+  "sha256": "f43749c1300be45735a27ccf576039a4a873fb76f8e8ef4cc9eb5ef498579e5d",
+  "seconds": 5.76,
+  "rtf": 1.45,
   "selfcheck": true
  },
  {
@@ -6025,10 +6025,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/stuart_bell/2.mp3",
-  "bytes": 63000,
-  "sha256": "ba095282fd9e93a3444ca93c179fe9c12c8a96d1fb926d1bf8d11fcec0ac1136",
-  "seconds": 6.32,
-  "rtf": 1.36,
+  "bytes": 70968,
+  "sha256": "a23df80de072e13b642ff981b6508f745ef5847fc7c5b241fef7e4e63d5f56c0",
+  "seconds": 6.56,
+  "rtf": 1.44,
   "selfcheck": true
  },
  {
@@ -6038,10 +6038,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/stuart_bell/3.mp3",
-  "bytes": 49272,
-  "sha256": "a0b216061a2bef5f6f133fdf4684a3e7471c861e0b37f182b0213e8fd96c1d5a",
-  "seconds": 5.12,
-  "rtf": 1.36,
+  "bytes": 58560,
+  "sha256": "40baaf9971b62e4fa76dfa5611301121ca880a7372249a318662c3a1993383f7",
+  "seconds": 5.28,
+  "rtf": 1.42,
   "selfcheck": true
  },
  {
@@ -6051,10 +6051,10 @@
   "language": "en",
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/vera/1.mp3",
-  "bytes": 51888,
-  "sha256": "69cf8ac3bcd793a0288ab9bc74762423933d9388e49204ee93469c7abcd74af3",
-  "seconds": 4.88,
-  "rtf": 1.38,
+  "bytes": 49320,
+  "sha256": "979d5b118230848eda6056294ae0af4a36320bf8913625c86dcf3fcde076e9d1",
+  "seconds": 4.64,
+  "rtf": 1.47,
   "selfcheck": true
  },
  {
@@ -6064,10 +6064,10 @@
   "language": "en",
   "text": "Please call me back at 5:30 tomorrow, because the meeting moved from Tuesday to Thursday.",
   "file": "samples/pocket-tts/vera/2.mp3",
-  "bytes": 53328,
-  "sha256": "7c3544247baa027e19ea7275c4d23ec96665200f300cc247871f1be7e7d238b7",
+  "bytes": 52704,
+  "sha256": "653f71ae25fa50292033bb968e1bb7b5586621bc0394bb0463292650d4f99814",
   "seconds": 4.96,
-  "rtf": 1.36,
+  "rtf": 1.46,
   "selfcheck": true
  },
  {
@@ -6077,10 +6077,10 @@
   "language": "en",
   "text": "Have you ever wondered why the sea is salty, while the rivers that feed it are not?",
   "file": "samples/pocket-tts/vera/3.mp3",
-  "bytes": 42408,
-  "sha256": "286bf82aa8f0694c85ed6ce56bc6a5361705ef2e8d1a53f1b96eab67a63f73ce",
-  "seconds": 3.92,
-  "rtf": 1.37,
+  "bytes": 45096,
+  "sha256": "76d9b0233b74d3cc86cb529403cdc78677d06209c86cec03104c16f434d78ad2",
+  "seconds": 4.32,
+  "rtf": 1.44,
   "selfcheck": true
  }
 ]

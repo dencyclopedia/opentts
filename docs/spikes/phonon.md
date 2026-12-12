@@ -6,7 +6,7 @@ Weights: `gradium/phonon-31m-en` at `0a1604157a6c659480e779361a61f809451d0d49`; 
 
 - **Ship the English 31m model on CPU/WASM** (registry status stays `hidden` until the browser matrix is run and a person has listened). It runs through the `phonon-tts` npm package (v0.8.5, MIT or Apache-2.0): Rust compiled to WebAssembly, plus a WebGPU path.
 - **The 40m models stay excluded** (CC BY-NC).
-- **12 "characters" voices are hidden** until their licence and likeness status is confirmed [Verify]. 25 en-us/en-gb voices are listed.
+- **All 37 English voices are listed (2026-12-12).** The 12 "characters" voices (Captain Silas Blackwater, Morwenna of the Deep, ...) were held back for licence and likeness. The voices repository (`gradium/phonon-voices`, `license: apache-2.0`) says they are "English character voices made with Gradium Voice Design", i.e. generated from a text description, and `voices.jsonl` holds each description (fictional archetypes, no real person named). So the licence is the repository's Apache-2.0 and there is no likeness of a real person. Two names come from public-domain fairy tales ("The Snow Queen", "Fairy Godmother"). Clips for all 12 pass the audio self-check and a Whisper `small.en` check (36 clips, word error 0.0); [Unverified] by a human listener.
 
 ## How it is wired
 

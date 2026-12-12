@@ -1071,6 +1071,90 @@
       "medianPitchHz": 143,
       "wordsPerMinute": 248,
       "voicedFrames": 352
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "xPDpsV3F592srkjA",
+      "medianPitchHz": 97,
+      "wordsPerMinute": 173,
+      "voicedFrames": 336
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "nOykTmcH9ydsGGIc",
+      "medianPitchHz": 150,
+      "wordsPerMinute": 154,
+      "voicedFrames": 599
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "lX3LavMNdlIbgEHH",
+      "medianPitchHz": 90,
+      "wordsPerMinute": 169,
+      "voicedFrames": 428
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "dGyGDKo2osj7h3s7",
+      "medianPitchHz": 88,
+      "wordsPerMinute": 150,
+      "voicedFrames": 344
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "cXoIXJ2llS8S0WOW",
+      "medianPitchHz": 138,
+      "wordsPerMinute": 189,
+      "voicedFrames": 382
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "GXaSqMEmOg12OIYb",
+      "medianPitchHz": 90,
+      "wordsPerMinute": 163,
+      "voicedFrames": 404
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "xO8xQo3BrB8FuI6J",
+      "medianPitchHz": 93,
+      "wordsPerMinute": 156,
+      "voicedFrames": 356
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "cYtsRSxV5q9IMehn",
+      "medianPitchHz": 157,
+      "wordsPerMinute": 164,
+      "voicedFrames": 458
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "gSgG5Tor0GPEnqzC",
+      "medianPitchHz": 138,
+      "wordsPerMinute": 158,
+      "voicedFrames": 486
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "NIWoEurJHMJjyUTe",
+      "medianPitchHz": 184,
+      "wordsPerMinute": 188,
+      "voicedFrames": 437
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "y2eiKxtQo2B67deU",
+      "medianPitchHz": 131,
+      "wordsPerMinute": 182,
+      "voicedFrames": 267
+    },
+    {
+      "model": "phonon-31m-en",
+      "voice": "QXNr0SvkukLB4wPq",
+      "medianPitchHz": 174,
+      "wordsPerMinute": 153,
+      "voicedFrames": 504
     }
   ]
 }

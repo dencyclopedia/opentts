@@ -80,9 +80,6 @@
   flex: 0 1 220px;
   min-width: 150px;
 }
-.tool__top .tool__count {
-  margin-left: auto;
-}
 .tool__actions {
   display: flex;
   align-items: center;
@@ -450,8 +447,16 @@ kbd {
 }
 
 /* Phone: voice on its own line, speed and More share the next, Speak is a full-width button. */
+/* The character count lives in the text box's bottom-right corner. */
 .tool__count--below {
-  display: none;
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  pointer-events: none;
+  font-size: 12px;
+}
+.tool__text textarea {
+  padding-bottom: 30px;
 }
 @media (max-width: 600px) {
   .tool__top {
@@ -473,20 +478,6 @@ kbd {
   .tool__main-setting {
     flex: 1 1 0;
     min-width: 0;
-  }
-  .tool__top .tool__count {
-    display: none;
-  }
-  .tool__count--below {
-    display: block;
-    position: absolute;
-    right: 14px;
-    bottom: 10px;
-    pointer-events: none;
-    font-size: 12px;
-  }
-  .tool__text textarea {
-    padding-bottom: 30px;
   }
   .tool__speak {
     flex: 1 1 100%;

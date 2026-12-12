@@ -828,7 +828,7 @@ main:focus {
 /* The tool island renders on the client only. Its fallback reserves the height the idle tool
    takes (measured), so the sections below do not jump when it appears (CLS budget, docs/SEO.md §7). */
 .tool-fallback {
-  min-height: 496px;
+  min-height: 510px;
   margin: 0;
 }
 @media (max-width: 767px) {

@@ -260,10 +260,6 @@ function ToolInner({
         >
           {u.more} {more ? "▴" : "▾"}
         </button>
-        <span className="tool__count tabular" data-testid="char-count">
-          {s.text.length.toLocaleString(u.locale)} /{" "}
-          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
-        </span>
       </div>
 
       {more && (
@@ -319,7 +315,7 @@ function ToolInner({
         <HighlightOverlay controller={controller} state={s} area={area} />
         <span
           className="tool__count tool__count--below tabular"
-          aria-hidden="true"
+          data-testid="char-count"
         >
           {s.text.length.toLocaleString(u.locale)} /{" "}
           {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}

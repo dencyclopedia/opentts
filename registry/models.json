@@ -4297,9 +4297,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/xPDpsV3F592srkjA/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 97,
+            "wordsPerMinute": 173
+          }
         },
         {
           "id": "nOykTmcH9ydsGGIc",
@@ -4314,9 +4317,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/nOykTmcH9ydsGGIc/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 150,
+            "wordsPerMinute": 154
+          }
         },
         {
           "id": "lX3LavMNdlIbgEHH",
@@ -4331,9 +4337,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/lX3LavMNdlIbgEHH/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 90,
+            "wordsPerMinute": 169
+          }
         },
         {
           "id": "dGyGDKo2osj7h3s7",
@@ -4348,9 +4357,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/dGyGDKo2osj7h3s7/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 88,
+            "wordsPerMinute": 150
+          }
         },
         {
           "id": "cXoIXJ2llS8S0WOW",
@@ -4365,9 +4377,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/cXoIXJ2llS8S0WOW/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 138,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "GXaSqMEmOg12OIYb",
@@ -4382,9 +4397,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/GXaSqMEmOg12OIYb/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 90,
+            "wordsPerMinute": 163
+          }
         },
         {
           "id": "xO8xQo3BrB8FuI6J",
@@ -4399,9 +4417,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/xO8xQo3BrB8FuI6J/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 93,
+            "wordsPerMinute": 156
+          }
         },
         {
           "id": "cYtsRSxV5q9IMehn",
@@ -4416,9 +4437,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/cYtsRSxV5q9IMehn/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 157,
+            "wordsPerMinute": 164
+          }
         },
         {
           "id": "gSgG5Tor0GPEnqzC",
@@ -4433,9 +4457,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/gSgG5Tor0GPEnqzC/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 138,
+            "wordsPerMinute": 158
+          }
         },
         {
           "id": "NIWoEurJHMJjyUTe",
@@ -4450,9 +4477,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/NIWoEurJHMJjyUTe/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 184,
+            "wordsPerMinute": 188
+          }
         },
         {
           "id": "y2eiKxtQo2B67deU",
@@ -4467,9 +4497,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/y2eiKxtQo2B67deU/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 131,
+            "wordsPerMinute": 182
+          }
         },
         {
           "id": "QXNr0SvkukLB4wPq",
@@ -4484,9 +4517,12 @@
             "commercialUse": true,
             "attribution": "Phonon 31m by Gradium, Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/phonon-31m-en/QXNr0SvkukLB4wPq/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 174,
+            "wordsPerMinute": 153
+          }
         }
       ],
       "notes": "Only the 31m English model is Apache-2.0; the 40m models are CC BY-NC and excluded. The weights are the q8 GGUF (64.5 MB). Voices come from gradium/phonon-voices (apache-2.0 tag); 37 English voices, the 12 'characters' voices (fictional characters made with Gradium Voice Design from text descriptions, so no real person's voice, same Apache-2.0 repository) are shown. Run through the phonon-tts package (Rust WASM, single thread). No word timing is exposed, so the estimated timing is used."

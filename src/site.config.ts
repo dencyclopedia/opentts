@@ -29,6 +29,9 @@ export const MODELS_BASE = (): string =>
 /** Same-origin API Worker (votes, run reports). */
 export const API_BASE = "/api";
 
+/** Turnstile site key (public by design). The secret is the Worker secret TURNSTILE_SECRET. */
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGsLwD_iWXEunITg";
+
 export const LOCALES = ["en", "de", "es", "pt", "fr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";

@@ -250,6 +250,10 @@ for (const theme of ["dark", "light"] as const) {
     test.use({ colorScheme: theme });
     for (const s of specs) {
       test(`${s.path}`, async ({ page }) => {
+        // The arena loads Turnstile from Cloudflare; keep the test offline-safe.
+        await page.route("https://challenges.cloudflare.com/**", (r) =>
+          r.abort(),
+        );
         await page.goto(s.path);
         await page.waitForLoadState("networkidle");
         const r = await new AxeBuilder({ page }).analyze();

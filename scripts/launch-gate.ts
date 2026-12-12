@@ -41,7 +41,8 @@ add(
 add(
   "turnstile",
   "Turnstile site key and secret set",
-  Boolean(process.env["PUBLIC_TURNSTILE_SITE_KEY"]),
+  Boolean(process.env["PUBLIC_TURNSTILE_SITE_KEY"]) ||
+    /TURNSTILE_SITE_KEY = "0x/.test(read("src/site.config.ts")),
   "Create a Turnstile widget; set PUBLIC_TURNSTILE_SITE_KEY at build and `wrangler secret put TURNSTILE_SECRET`",
 );
 add(

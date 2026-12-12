@@ -1,3 +1,4 @@
+import { TURNSTILE_SITE_KEY } from "../../site.config";
 import { track } from "../../core/events";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { voiceColor, type Theme } from "../../design/voiceColor";
@@ -48,8 +49,9 @@ interface Pair {
   textLen: string | null;
 }
 
-const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as
-  string | undefined;
+const SITE_KEY =
+  (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) ||
+  TURNSTILE_SITE_KEY;
 
 function fnv(s: string): string {
   let h = 0x811c9dc5;

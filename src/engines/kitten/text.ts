@@ -69,7 +69,8 @@ function hindiBefore(t: string): string {
 function hindiAfter(ph: string, source: string): string {
   let s = ph.replaceAll("r.h", "ɽʰ");
   s = s.replace(/(\p{L})r\.(?=\p{L})/gu, "$1ɽ");
-  if (/[ड़ढ़]/u.test(source)) s = s.replace(/r\.(?=\s|$|[.,!?;:])/g, "ɽ");
+  if (/\u095C|\u095D|[डढ]\u093C/u.test(source))
+    s = s.replace(/r\.(?=\s|$|[.,!?;:])/g, "ɽ");
   return s;
 }
 

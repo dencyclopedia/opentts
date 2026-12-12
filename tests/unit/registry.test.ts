@@ -96,10 +96,10 @@ describe("the real registry", () => {
     expect(real.models.find((m: Model) => m.id === "pocket-tts")?.status).toBe(
       "experimental",
     );
-    // KittenTTS pico and mini are not offered.
+    // KittenTTS Mini is offered (without Japanese); Pico is not built.
     expect(
       real.models.find((m: Model) => m.id === "kitten-tts-2-mini")?.status,
-    ).toBe("hidden");
+    ).toBe("experimental");
   });
 
   it("never lists the excluded models", () => {

@@ -124,7 +124,7 @@ describe("catalog", () => {
   it("shows only non-hidden registry models, and the fake model has settings and voices", () => {
     expect(catalogFromRegistry().length).toBeGreaterThan(0);
     expect(catalogFromRegistry().map((m) => m.id)).not.toContain(
-      "kitten-tts-2-mini",
+      "kitten-tts-2-pico",
     );
     const f = fakeModel();
     expect(f.fake).toBe(true);

@@ -27,6 +27,22 @@ import {
   statusText,
 } from "./format";
 
+/** One-click starters for an empty box, so a first visit can hear a voice without typing. */
+const EXAMPLES = [
+  {
+    label: "A greeting",
+    text: "Hello! This voice is running right here in your browser, and nothing you type leaves your device.",
+  },
+  {
+    label: "A story opening",
+    text: "The lighthouse keeper climbed the last step, lit the lamp, and watched the fog roll slowly out to sea.",
+  },
+  {
+    label: "A tongue twister",
+    text: "She sells seashells by the seashore, and the shells she sells are surely seashells.",
+  },
+];
+
 export interface ToolProps {
   models: ToolModel[];
   /** Add the fake engine (dev pages and tests only). */
@@ -280,7 +296,32 @@ function ToolInner({
         <HighlightOverlay controller={controller} state={s} area={area} />
       </div>
 
+      {!s.text && u.locale.startsWith("en") && (
+        <div className="tool__examples" data-testid="examples">
+          <span className="tool__examples-label">Try one:</span>
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex.label}
+              type="button"
+              className="chip"
+              onClick={() => {
+                controller.setText(ex.text);
+                area.current?.focus();
+              }}
+            >
+              {ex.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="tool__actions">
+        <VoiceFieldView
+          ref={fieldRef}
+          state={s}
+          onKind={setFieldKind}
+          {...(forceRenderer ? { force: forceRenderer } : {})}
+        />
         <button
           type="button"
           className={`btn btn-primary tool__speak${s.phase === "starting" ? " is-pulsing" : ""}`}
@@ -388,13 +429,6 @@ function ToolInner({
           onManage={() => setManager(true)}
         />
       )}
-
-      <VoiceFieldView
-        ref={fieldRef}
-        state={s}
-        onKind={setFieldKind}
-        {...(forceRenderer ? { force: forceRenderer } : {})}
-      />
 
       <p className="tool__status" data-testid="status">
         {s.phase !== "downloading" && s.phase !== "preparing"

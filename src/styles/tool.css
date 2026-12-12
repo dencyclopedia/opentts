@@ -75,6 +75,15 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+/* The Voice Field is a small living orb beside Speak: it breathes at rest, ripples as you type
+   and follows the voice while it plays. */
+.tool__actions .voice-field {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
 .tool__speak {
   min-width: 160px;
 }
@@ -446,4 +455,28 @@ kbd {
   margin: 0;
   font-size: 0.8125rem;
   color: var(--text-muted);
+}
+
+.tool__examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: -4px;
+}
+.tool__examples-label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.tool__examples .chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.tool__examples .chip:hover {
+  border-color: var(--accent);
 }

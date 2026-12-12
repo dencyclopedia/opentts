@@ -298,6 +298,10 @@ export class ToolController {
     this.set({ settings });
     saveSettings(this.deps.kv, this.state.modelId, settings);
   }
+  /** Start a language page in its language without saving it as the visitor's own choice. */
+  presetSetting(key: string, value: unknown): void {
+    this.set({ settings: { ...this.state.settings, [key]: value } });
+  }
   resetSettings(): void {
     const settings = resetSettings(this.model.settings);
     this.set({ settings });

@@ -443,3 +443,18 @@ test("the island's JavaScript is under 200 KB gzipped before any engine loads (t
   expect(lazy).toBeGreaterThan(0);
   expect(lazy).toBeLessThan(160 * 1024);
 });
+
+test("a language page opens a Supertonic voice in that language without saving it", async ({
+  page,
+}) => {
+  await page.goto("/japanese-text-to-speech/");
+  await expect(page.getByTestId("voice-chip")).toContainText("Supertonic");
+  await expect(page.getByTestId("voice-chip")).toContainText("Japanese");
+  const stored = await page.evaluate(() =>
+    Object.entries(localStorage)
+      .filter(([k]) => k.includes("supertonic"))
+      .map(([, v]) => v)
+      .join(" "),
+  );
+  expect(stored).not.toContain('"ja"');
+});

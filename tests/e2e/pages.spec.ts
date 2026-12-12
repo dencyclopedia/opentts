@@ -178,10 +178,7 @@ test.describe("content pages without JavaScript", () => {
 test("pages that must not exist yet are not built (no voice passed the language test)", async ({
   request,
 }) => {
-  for (const p of [
-    "/chinese-text-to-speech/",
-    "/models/pocket-tts/",
-  ])
+  for (const p of ["/chinese-text-to-speech/", "/models/pocket-tts/"])
     expect((await request.get(p)).status()).toBe(404);
 });
 

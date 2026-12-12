@@ -231,7 +231,13 @@ function ToolInner({
           <Dot modelId={model.id} voiceId={voice.id} />
           <span className="voice-chip__name">{voice.name}</span>
           <span className="voice-chip__meta">
-            {model.name} · {languageName(voice.languages[0] ?? "en", u.locale)}
+            {model.name} ·{" "}
+            {languageName(
+              typeof s.settings["language"] === "string"
+                ? s.settings["language"]
+                : (voice.languages[0] ?? "en"),
+              u.locale,
+            )}
           </span>
           <span aria-hidden="true">▾</span>
           <span className="sr-only">{u.changeVoice}</span>

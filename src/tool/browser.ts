@@ -235,5 +235,16 @@ export function createBrowserController(
     modelId: opts.presetModelId,
     language: opts.language,
   });
-  return new ToolController(deps, { ...init, text: opts.text ?? "" });
+  const controller = new ToolController(deps, {
+    ...init,
+    text: opts.text ?? "",
+  });
+  // A language page on a model that takes a language setting (Supertonic) speaks that language.
+  const lang = opts.language;
+  if (lang && lang !== "en") {
+    const setting = controller.model.settings.find((x) => x.key === "language");
+    if (setting?.options?.some((o) => o.value === lang))
+      controller.presetSetting("language", lang);
+  }
+  return controller;
 }

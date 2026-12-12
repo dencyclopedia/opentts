@@ -1,8 +1,11 @@
 ---
 // Tool layout (docs/DESIGN.md §3.6): tool surface in columns 1-8, 300 px rail in columns 9-12.
 // Below 1280 px the rail content moves under the tool and the ad zone is not shown.
+// While ads are off the rail column is not reserved: the tool takes the full width and the house
+// panel sits under it. Turning ads on brings the column back (docs/ADS.md).
 import Base from "./Base.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
+import { ADS_ENABLED } from "../site.config";
 
 interface Props {
   title: string;
@@ -17,7 +20,7 @@ const { lang, anchor = true, ...head } = Astro.props;
 ---
 
 <Base {...head} {...(lang ? { lang } : {})}>
-  <div class="shell" data-layout="tool" data-rail="true">
+  <div class="shell" data-layout="tool" data-rail={ADS_ENABLED ? "true" : "false"}>
     <div class="shell__main">
       <section aria-label="Text to speech tool" class="tool-surface">
         <slot name="tool" />

@@ -417,7 +417,7 @@ kbd {
   font-size: 0.875rem;
 }
 .tool__examples .chip {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;

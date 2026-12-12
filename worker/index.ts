@@ -3,7 +3,6 @@
 // checked against its pinned size and SHA-256; the upload route has been removed.
 import { handleApi, type ApiEnv } from "./api";
 import { DOMAIN } from "../src/site.config";
-import { INGEST_TMP } from "./ingest-tmp";
 
 interface Env extends ApiEnv {
   MODELS: R2Bucket;
@@ -16,33 +15,6 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { "content-type": "application/json" },
   });
-
-async function ingestTmp(env: Env, key: string, req: Request): Promise<Response> {
-  const f = INGEST_TMP.find((x) => x.key === key);
-  if (!f) return json({ error: "unknown_key" }, 400);
-  const have = await env.MODELS.head(f.key);
-  if (have && have.size === f.bytes) return json({ key, status: "exists" });
-  if (!req.body) return json({ error: "body_required" }, 400);
-  const fixed = new FixedLengthStream(f.bytes);
-  const piped = req.body.pipeTo(fixed.writable);
-  const stored = env.MODELS.put(f.key, fixed.readable, {
-    httpMetadata: {
-      contentType: f.key.endsWith(".mp3")
-        ? "audio/mpeg"
-        : f.key.endsWith(".json")
-          ? "application/json"
-          : "application/octet-stream",
-    },
-    sha256: f.sha256,
-  });
-  try {
-    await Promise.all([piped, stored]);
-  } catch (e) {
-    await env.MODELS.delete(f.key);
-    return json({ error: "store_failed", detail: String(e) }, 502);
-  }
-  return json({ key, status: "stored", bytes: f.bytes });
-}
 
 async function serveModel(
   env: Env,
@@ -101,8 +73,6 @@ async function route(req: Request, env: Env): Promise<Response> {
       );
     const api = await handleApi(req, env);
     if (api) return api;
-    if (url.pathname === "/api/ingest" && req.method === "POST")
-      return ingestTmp(env, url.searchParams.get("key") ?? "", req);
     if (url.pathname.startsWith("/api/"))
       return json({ error: "not_implemented" }, 501);
     // Everything else is the static site.

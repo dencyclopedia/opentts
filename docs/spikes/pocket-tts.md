@@ -58,4 +58,4 @@ Measured on this machine, one CPU thread, int8, English: 3.12 s of audio in 1.47
 ## Still to do
 1. Owner decision: mirror the weights on our bucket under the gate's prohibited-use terms (a short notice is on the model page), and add the same wording to the terms page.
 2. Speed, accuracy, tricky-text and device labs for Pocket; a listening check before moving it from `experimental` (no person has listened to any Pocket voice).
-3. Spanish and French need a better export (or the 24-layer models if a phone can run them).
+3. Decision (2026-12-12): Spanish and French stay with the other models (Kokoro, Piper, KittenTTS, Supertonic all speak both and measured better). Revisit only if Kyutai or a third party publishes a better 6-layer export.

@@ -17,7 +17,7 @@ import {
   sentences,
   voicesForLanguage,
   mediaUrl,
-  sampleOf,
+  clipPeaks,
 } from "../../content/data";
 
 export function getStaticPaths() {
@@ -39,8 +39,7 @@ const clips = voices.flatMap(({ model, voice }) => {
       r.n === 1,
   );
   if (!row) return [];
-  const s = sampleOf(model.id, voice.id, 1);
-  return [{ model, voice, row, peaks: s?.peaks ?? [] }];
+  return [{ model, voice, row, peaks: clipPeaks(model.id, voice.id, code) }];
 });
 const accents = [
   ...new Set(voices.map(({ voice }) => voice.accent).filter(Boolean)),
@@ -53,6 +52,10 @@ const localized: Record<string, string> = {
   pt: "/pt/",
 };
 const byModel = [...new Set(voices.map((v) => v.model.name))];
+const modelRows = byModel.map((name) => {
+  const vs = voices.filter((v) => v.model.name === name);
+  return { name, n: vs.length, slug: vs[0]?.model.pageSlug ?? null };
+});
 ---
 
 <ToolLayout title={meta.title} description={meta.description}>
@@ -117,6 +120,25 @@ const byModel = [...new Set(voices.map((v) => v.model.name))];
   </section>
 
   <AdSlot zone="inline" id={`lang-${code}-inline-1`} class="mt-10" />
+
+  <section class="sec" aria-labelledby="models-h">
+    <h2 id="models-h">Which models speak {L}</h2>
+    <p>
+      {L} is spoken by {byModel.length}{" "}
+      {byModel.length === 1 ? "model" : "models"}
+      on this site. Each is open source and runs on your own device; the licence
+      of every model is on its own page and in the
+      <a href="/licenses/">licence table</a>.
+    </p>
+    <ul>
+      {modelRows.map((r) => (
+        <li>
+          {r.slug ? <a href={`/models/${r.slug}/`}>{r.name}</a> : r.name}: {r.n}{" "}
+          {r.n === 1 ? "voice" : "voices"} with a {L} clip.
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="sec" aria-labelledby="dialect-h">
     <h2 id="dialect-h">Accents and dialects</h2>

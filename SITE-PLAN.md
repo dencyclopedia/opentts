@@ -143,10 +143,12 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/models/phonon/` | phonon tts (not measured; new model) | |
 | `/voices/` | tts voices 2,900 | ai voices, voice names, male voice tts 110 |
 | `/spanish-text-to-speech/` | spanish text to speech 1,300 · text to speech in spanish 880 (US) | spanish pronunciation 480 (links to `/pronunciation/`) |
-| `/japanese-text-to-speech/` | japanese text to speech / japanese tts 1,000 (US) | japanese text to voice |
+| `/japanese-text-to-speech/` | japanese text to speech / japanese tts 1,000 (US) | japanese text to voice. Built 2026-12-12 from Supertonic clips (two voices) |
 | `/chinese-text-to-speech/` | chinese tts 720 (US) | chinese to speech 590 |
 | `/french-text-to-speech/` | french text to speech 480 (US) | |
 | `/hindi-text-to-speech/` | text to speech hindi 9,900 · hindi text to speech 5,400 · hindi voice generator 1,600 (IN) | ai voice generator hindi 1,000 |
+| `/korean-text-to-speech/` | korean text to speech 210 (US, 2026-12-12) | Supertonic only (two voices, Korean clips self-checked); below threshold, built on the owner's request |
+| `/arabic-text-to-speech/` | arabic text to speech 210 (US, 2026-12-12) | Same |
 | `/italian-text-to-speech/` | italian text to speech 90 · text to speech italian 40 (US, 2026-12-12) | Built on the owner's request; below the ~500 threshold, kept because four models have tested Italian clips |
 | `/german-text-to-speech/` | german text to speech 210 · text to speech german 70 (US, 2026-12-12) | Same: below threshold; the localized `/de/` page serves German-language searches |
 | `/portuguese-text-to-speech/` | portuguese text to speech 40 (US, 2026-12-12) | Same; the localized `/pt/` page serves "texto para voz" |

@@ -34,6 +34,8 @@ export const LANGUAGE_PAGES: (NavLink & { code: string })[] = [
   { code: "zh", href: "/chinese-text-to-speech/", label: "Chinese" },
   { code: "fr", href: "/french-text-to-speech/", label: "French" },
   { code: "hi", href: "/hindi-text-to-speech/", label: "Hindi" },
+  { code: "ko", href: "/korean-text-to-speech/", label: "Korean" },
+  { code: "ar", href: "/arabic-text-to-speech/", label: "Arabic" },
   { code: "it", href: "/italian-text-to-speech/", label: "Italian" },
   { code: "de", href: "/german-text-to-speech/", label: "German" },
   { code: "pt", href: "/portuguese-text-to-speech/", label: "Portuguese" },

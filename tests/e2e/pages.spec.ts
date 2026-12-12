@@ -88,6 +88,21 @@ const specs: Spec[] = [
     zones: ["rail", "inline"],
   },
   {
+    path: "/japanese-text-to-speech/",
+    text: "Japanese text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/korean-text-to-speech/",
+    text: "Korean text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/arabic-text-to-speech/",
+    text: "Arabic text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
     path: "/italian-text-to-speech/",
     text: "Italian text to speech",
     zones: ["rail", "inline"],
@@ -165,7 +180,6 @@ test("pages that must not exist yet are not built (no voice passed the language 
 }) => {
   for (const p of [
     "/chinese-text-to-speech/",
-    "/japanese-text-to-speech/",
     "/models/pocket-tts/",
   ])
     expect((await request.get(p)).status()).toBe(404);

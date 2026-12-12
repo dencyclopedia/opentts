@@ -175,8 +175,25 @@ export const CATEGORY_ORDER = [
 
 type SampleRow = (typeof samplesManifest)[number];
 const sampleIndex = new Map<string, SampleRow>();
-for (const s of samplesManifest)
-  sampleIndex.set(`${s.model}/${s.voice}/${s.n}`, s);
+// The first row of a voice and sentence is its primary-language clip; clips in extra languages
+// (render-samples.ts EXTRA) come later and must not replace it.
+for (const s of samplesManifest) {
+  const k = `${s.model}/${s.voice}/${s.n}`;
+  if (!sampleIndex.has(k)) sampleIndex.set(k, s);
+}
+
+/** Waveform peaks of a clip in a given language (extra-language clips are stored as "<lang>:<n>"). */
+export function clipPeaks(
+  modelId: string,
+  voiceId: string,
+  language: string,
+  n = 1,
+): number[] {
+  const byClip = peaksFor(modelId)[voiceId] ?? {};
+  return (byClip[`${language}:${n}`] ?? byClip[String(n)] ?? []).map(
+    (p) => p / 100,
+  );
+}
 
 /** The pre-rendered clip of a voice (sentence 1 unless given) with its waveform peaks. */
 export function sampleOf(modelId: string, voiceId: string, n = 1) {

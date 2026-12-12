@@ -1,12 +1,15 @@
 // Upload rendered samples through the Worker's ingest route (PUT body, checked against the
-// manifest). Usage: node scripts/upload-samples.ts https://opentts.khusharavdigiweb.workers.dev
+// manifest). Usage: node scripts/upload-samples.ts https://opentts.khusharavdigiweb.workers.dev [key-prefix]
 import { readFileSync } from "node:fs";
 
 const base = process.argv[2];
 if (!base) throw new Error("usage: upload-samples.ts <site url>");
+const only = process.argv[3]; // optional: upload only files whose key starts with this
 const clips = (
   ["data/samples/manifest.json", "data/tricky/clips.json"] as const
-).flatMap((f) => JSON.parse(readFileSync(f, "utf8")) as { file: string }[]);
+)
+  .flatMap((f) => JSON.parse(readFileSync(f, "utf8")) as { file: string }[])
+  .filter((c) => !only || c.file.startsWith(only));
 let done = 0,
   failed = 0;
 const queue = [...clips];

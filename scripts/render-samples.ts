@@ -43,6 +43,14 @@ const ENGINE: Record<string, string> = {
 };
 /** Supertonic speaks 31 languages with one voice set; previews are rendered in English only. */
 const ENGLISH_ONLY = new Set(["supertonic-3"]);
+/**
+ * Extra languages rendered for a few voices of a multilingual model, so a language page can
+ * hear them. Clips live at samples/<model>/<voice>/<language>/<n>.mp3 and peaks are stored under
+ * "<language>:<n>"; the primary clips keep their old paths and keys.
+ */
+const EXTRA: Record<string, { languages: string[]; voices: string[] }> = {
+  "supertonic-3": { languages: ["ja", "ko", "ar"], voices: ["F1", "M1"] },
+};
 
 const sentences = JSON.parse(
   readFileSync("data/samples/sentences.json", "utf8"),
@@ -78,14 +86,28 @@ async function renderModel(model: Model) {
   const engine = ENGINE[model.id];
   if (!engine) return;
   const voices = model.voices.filter((v) => !v.hidden);
-  const todo = voices.filter(
-    (v) =>
-      ![1, 2, 3].every((n) =>
-        manifest.some(
-          (c) => c.model === model.id && c.voice === v.id && c.n === n,
-        ),
-      ),
-  );
+  const has = (v: string, language: string, n: number, primary: boolean) =>
+    manifest.some(
+      (c) =>
+        c.model === model.id &&
+        c.voice === v &&
+        c.n === n &&
+        (primary || c.language === language),
+    );
+  const jobs: { v: Voice; language: string; primary: boolean }[] = [];
+  for (const v of voices) {
+    const language = ENGLISH_ONLY.has(model.id)
+      ? "en"
+      : v.languages[0]!.split("-")[0]!;
+    if (![1, 2, 3].every((n) => has(v.id, language, n, true)))
+      jobs.push({ v, language, primary: true });
+    const extra = EXTRA[model.id];
+    if (extra && extra.voices.includes(v.id))
+      for (const l of extra.languages)
+        if (![1, 2, 3].every((n) => has(v.id, l, n, false)))
+          jobs.push({ v, language: l, primary: false });
+  }
+  const todo = jobs;
   if (!todo.length)
     return console.log(`${model.id}: all ${voices.length} voices done`);
   const page: Page = await browser.newPage();
@@ -105,15 +127,11 @@ async function renderModel(model: Model) {
   );
   if (!opened.ok) throw new Error(`${model.id}: engine did not load`);
   const peaksFile = `data/samples/peaks/${model.id}.json`;
-  const peaksAll: Record<string, Record<number, number[]>> = existsSync(
-    peaksFile,
-  )
-    ? JSON.parse(readFileSync(peaksFile, "utf8"))
-    : {};
-  for (const v of todo) {
-    const language = ENGLISH_ONLY.has(model.id)
-      ? "en"
-      : v.languages[0]!.split("-")[0]!;
+  const peaksAll: Record<
+    string,
+    Record<string | number, number[]>
+  > = existsSync(peaksFile) ? JSON.parse(readFileSync(peaksFile, "utf8")) : {};
+  for (const { v, language, primary } of todo) {
     const texts = sentences[language];
     if (!texts) {
       console.warn(`${model.id}/${v.id}: no sentences for ${language}`);
@@ -144,7 +162,7 @@ async function renderModel(model: Model) {
       );
       const f32 = Float32Array.from(pcm, (x) => x / 32767);
       const mp3 = await encodeMp3(f32, r.sampleRate);
-      const dir = `.models/samples/${model.id}/${v.id}`;
+      const dir = `.models/samples/${model.id}/${v.id}${primary ? "" : `/${language}`}`;
       mkdirSync(dir, { recursive: true });
       writeFileSync(`${dir}/${n}.mp3`, mp3);
       const seconds = pcm.length / r.sampleRate;
@@ -154,7 +172,7 @@ async function renderModel(model: Model) {
         n,
         language,
         text,
-        file: `samples/${model.id}/${v.id}/${n}.mp3`,
+        file: `samples/${model.id}/${v.id}/${primary ? "" : `${language}/`}${n}.mp3`,
         bytes: mp3.length,
         sha256: sha(mp3),
         seconds: Math.round(seconds * 100) / 100,
@@ -162,18 +180,22 @@ async function renderModel(model: Model) {
         selfcheck: r.check.ok,
       };
       const i = manifest.findIndex(
-        (c) => c.model === clip.model && c.voice === clip.voice && c.n === n,
+        (c) =>
+          c.model === clip.model &&
+          c.voice === clip.voice &&
+          c.n === n &&
+          c.language === language,
       );
       if (i >= 0) manifest[i] = clip;
       else manifest.push(clip);
-      (peaksAll[v.id] ??= {})[n] = peaks(pcm);
+      (peaksAll[v.id] ??= {})[primary ? n : `${language}:${n}`] = peaks(pcm);
       if (!clip.selfcheck)
         console.warn(`  self-check FAILED ${model.id}/${v.id}/${n}`);
     }
     mkdirSync("data/samples/peaks", { recursive: true });
     writeFileSync(peaksFile, JSON.stringify(peaksAll));
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + "\n");
-    console.log(`${model.id}/${v.id} done`);
+    console.log(`${model.id}/${v.id}/${language} done`);
   }
   await page.close();
 }

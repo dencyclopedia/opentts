@@ -14,12 +14,15 @@ const add = (id: string, what: string, done: boolean, how: string) =>
   items.push({ id, what, done, how });
 
 const review = JSON.parse(read("data/i18n-review.json") || "{}") as {
-  locales?: Record<string, { reviewer: string | null; date: string | null }>;
+  locales?: Record<
+    string,
+    { reviewer: string | null; date: string | null; kind?: string }
+  >;
 };
 for (const [l, r] of Object.entries(review.locales ?? {}))
   add(
     `i18n-${l}`,
-    `Native review of /${l}/ recorded`,
+    `Review of /${l}/ recorded${r.kind === "ai" ? " (AI review accepted by the owner, not a native speaker)" : ""}`,
     Boolean(r.reviewer && r.date),
     `A native speaker reads /${l}/ and the tool strings; then fill reviewer and date in data/i18n-review.json`,
   );

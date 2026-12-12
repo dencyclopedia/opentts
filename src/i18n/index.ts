@@ -121,7 +121,7 @@ export const STRINGS: Record<Locale, Strings> = {
   de: {
     title: "Text vorlesen lassen – kostenlos, ohne Anmeldung",
     description:
-      "Text vorlesen lassen mit KI-Stimmen direkt im Browser: kostenlos, ohne Anmeldung, ohne Limit, als MP3 speichern. Ihr Text wird von uns nicht hochgeladen.",
+      "Text vorlesen lassen mit KI-Stimmen direkt im Browser: kostenlos, ohne Anmeldung, ohne Limit, Download als MP3. Ihr Text wird von uns nicht hochgeladen.",
     h1: "Text vorlesen lassen – kostenlos im Browser",
     sub: "Natürliche Stimmen, die auf Ihrem Gerät laufen. Keine Anmeldung, kein Upload durch uns, kein Tageslimit.",
     privacyLine:
@@ -131,14 +131,14 @@ export const STRINGS: Record<Locale, Strings> = {
     proofVoices: "Stimmen",
     proofLanguages: "Sprachen",
     proofModels: "offene Modelle",
-    proofNote: "Beim Bauen der Seite aus dem Stimmenregister gezählt.",
+    proofNote: "Beim Erstellen der Seite aus dem Stimmenregister gezählt.",
     voicesTitle: "Die Stimmen",
     voicesAll: "Alle Stimmen ansehen",
     howTitle: "So funktioniert es",
     how: [
       "Stimme wählen",
-      "Sie wird einmal geladen und im Browser gespeichert",
-      "Die Sprache entsteht auf Ihrem Gerät",
+      "Sie wird einmal vorbereitet und Ihr Browser merkt sie sich",
+      "Die Sprachausgabe entsteht auf Ihrem Gerät",
     ],
     arenaTitle: "Welche Stimme klingt am besten?",
     arenaText:
@@ -186,7 +186,7 @@ export const STRINGS: Record<Locale, Strings> = {
       },
       {
         q: "Wird mein Text hochgeladen?",
-        a: "Von uns nicht. Die Stimme läuft in Ihrem Browser; getippter Text und erzeugtes Audio verlassen das Gerät nicht über unseren Code.",
+        a: "Von uns nicht. Die Stimme läuft in Ihrem Browser; getippter Text und erzeugtes Audio werden durch unseren Code nicht vom Gerät gesendet.",
       },
       {
         q: "Kann ich MP3 herunterladen?",
@@ -205,26 +205,25 @@ export const STRINGS: Record<Locale, Strings> = {
       "Entwurf: Übersetzung noch nicht von einer Muttersprachlerin oder einem Muttersprachler geprüft.",
   },
   es: {
-    title: "Texto a voz gratis online – voces IA en MP3",
+    title: "Texto a voz gratis – voces de IA y MP3",
     description:
-      "Convierte texto a voz gratis en tu navegador: voces de IA naturales en español y más idiomas, descarga MP3, sin registro y sin límite.",
+      "Convierte texto a voz o a audio gratis en tu navegador: voces de IA naturales en español y más idiomas, descarga MP3, sin registro y sin límite.",
     h1: "Texto a voz gratis, en tu navegador",
-    sub: "Voces naturales que se ejecutan en tu dispositivo. Sin registro, sin subida por nuestra parte, sin límite diario.",
-    privacyLine:
-      "Se ejecuta en tu dispositivo. Tu texto nunca lo subimos nosotros.",
+    sub: "Voces naturales que se ejecutan en tu dispositivo. Sin registro, sin que subamos nada nosotros, sin límite diario.",
+    privacyLine: "Se ejecuta en tu dispositivo. Nunca subimos tu texto.",
     toolLabel: "Herramienta de texto a voz",
     proofTitle: "Qué hay aquí",
     proofVoices: "voces",
     proofLanguages: "idiomas",
     proofModels: "modelos abiertos",
-    proofNote: "Contado desde el registro de voces al compilar la página.",
+    proofNote: "Cifras tomadas del registro de voces al compilar la página.",
     voicesTitle: "Las voces",
     voicesAll: "Ver todas las voces",
     howTitle: "Cómo funciona",
     how: [
       "Elige una voz",
-      "Se descarga una vez y se guarda en tu navegador",
-      "La voz se genera en tu dispositivo",
+      "Se prepara una sola vez y tu navegador la recuerda",
+      "El audio se genera en tu dispositivo",
     ],
     arenaTitle: "¿Qué voz suena mejor?",
     arenaText:
@@ -271,7 +270,7 @@ export const STRINGS: Record<Locale, Strings> = {
       },
       {
         q: "¿Se sube mi texto?",
-        a: "Por nuestra parte no. La voz se ejecuta en tu navegador; el texto y el audio generado no salen del dispositivo a través de nuestro código.",
+        a: "Por nuestra parte no. La síntesis se ejecuta en tu navegador; el texto y el audio generado no salen del dispositivo a través de nuestro código.",
       },
       {
         q: "¿Puedo descargar MP3?",
@@ -284,7 +283,8 @@ export const STRINGS: Record<Locale, Strings> = {
     ],
     switchTitle: "Otros idiomas",
     railTitle: "Tu dispositivo",
-    railText: "La página usa WebGPU si tu navegador lo tiene y, si no, la CPU.",
+    railText:
+      "La página usa WebGPU si tu navegador es compatible y, si no, la CPU.",
     draftNote: "Borrador: traducción aún sin revisar por un hablante nativo.",
   },
   pt: {
@@ -292,20 +292,21 @@ export const STRINGS: Record<Locale, Strings> = {
     description:
       "Converta texto em voz grátis no navegador: vozes de IA naturais em português e outros idiomas, baixe em MP3, sem cadastro e sem limite.",
     h1: "Texto para voz grátis, no seu navegador",
-    sub: "Vozes naturais que rodam no seu dispositivo. Sem cadastro, sem envio por nossa parte, sem limite diário.",
+    sub: "Vozes naturais que rodam no seu dispositivo. Sem cadastro, sem upload feito por nós, sem limite diário.",
     privacyLine: "Roda no seu dispositivo. Seu texto nunca é enviado por nós.",
     toolLabel: "Ferramenta de texto para voz",
-    proofTitle: "O que há aqui",
+    proofTitle: "O que você encontra aqui",
     proofVoices: "vozes",
     proofLanguages: "idiomas",
     proofModels: "modelos abertos",
-    proofNote: "Contado a partir do registro de vozes ao compilar a página.",
-    voicesTitle: "As vozes",
+    proofNote:
+      "Contado a partir do registro de vozes na hora da compilação do site.",
+    voicesTitle: "Conheça as vozes",
     voicesAll: "Ver todas as vozes",
     howTitle: "Como funciona",
     how: [
       "Escolha uma voz",
-      "Ela é baixada uma vez e guardada no navegador",
+      "Ela fica pronta uma só vez e o navegador a lembra",
       "A fala é gerada no seu dispositivo",
     ],
     arenaTitle: "Qual voz soa melhor?",
@@ -349,11 +350,11 @@ export const STRINGS: Record<Locale, Strings> = {
     faq: [
       {
         q: "É mesmo grátis e ilimitado?",
-        a: "Sim: sem cadastro e sem conta. Cada execução aceita {limit} caracteres; textos maiores podem ser lidos em partes.",
+        a: "Sim: sem cadastro e sem conta. Cada geração aceita até {limit} caracteres; textos maiores podem ser lidos em partes.",
       },
       {
         q: "Meu texto é enviado?",
-        a: "Por nós, não. A voz roda no seu navegador; o texto digitado e o áudio gerado não saem do dispositivo pelo nosso código.",
+        a: "Não por nós. A voz roda no seu navegador; o texto digitado e o áudio gerado não saem do seu dispositivo por meio do nosso código.",
       },
       {
         q: "Posso baixar MP3?",
@@ -366,7 +367,8 @@ export const STRINGS: Record<Locale, Strings> = {
     ],
     switchTitle: "Outros idiomas",
     railTitle: "Seu dispositivo",
-    railText: "A página usa WebGPU quando o navegador tem e, senão, a CPU.",
+    railText:
+      "A página usa WebGPU quando o navegador oferece suporte e, caso contrário, usa a CPU.",
     draftNote: "Rascunho: tradução ainda não revisada por um falante nativo.",
   },
   fr: {
@@ -374,22 +376,23 @@ export const STRINGS: Record<Locale, Strings> = {
     description:
       "Synthèse vocale gratuite dans votre navigateur : voix IA naturelles en français et d'autres langues, téléchargement MP3, sans inscription ni limite.",
     h1: "Synthèse vocale gratuite, dans votre navigateur",
-    sub: "Des voix naturelles qui tournent sur votre appareil. Sans inscription, sans envoi de notre part, sans limite quotidienne.",
+    sub: "Des voix naturelles qui tournent sur votre appareil. Sans inscription, sans envoi de texte de notre part, sans limite quotidienne.",
     privacyLine:
-      "Fonctionne sur votre appareil. Votre texte n'est jamais envoyé par nous.",
+      "Fonctionne sur votre appareil. Nous n'envoyons jamais votre texte.",
     toolLabel: "Outil de synthèse vocale",
-    proofTitle: "Ce qu'il y a ici",
+    proofTitle: "En un coup d'œil",
     proofVoices: "voix",
     proofLanguages: "langues",
     proofModels: "modèles ouverts",
-    proofNote: "Compté depuis le registre des voix à la construction du site.",
+    proofNote:
+      "Chiffres tirés du registre des voix lors de la génération du site.",
     voicesTitle: "Les voix",
     voicesAll: "Voir toutes les voix",
     howTitle: "Comment ça marche",
     how: [
       "Choisissez une voix",
-      "Elle se télécharge une fois et reste dans votre navigateur",
-      "La parole est produite sur votre appareil",
+      "Elle se prépare une seule fois et votre navigateur s'en souvient",
+      "La voix est générée sur votre appareil",
     ],
     arenaTitle: "Quelle voix sonne le mieux ?",
     arenaText:
@@ -410,12 +413,12 @@ export const STRINGS: Record<Locale, Strings> = {
       {
         href: "/pronunciation/",
         name: "Prononciation",
-        text: "Écoutez un mot lentement, avec l'API (page en anglais).",
+        text: "Écoutez un mot lentement, avec l'alphabet phonétique (page en anglais).",
       },
       {
         href: "/audiobook-maker/",
         name: "Créateur de livres audio",
-        text: "EPUB ou long texte en un MP3 par chapitre (page en anglais).",
+        text: "Un EPUB ou un long texte devient un MP3 par chapitre (page en anglais).",
       },
       {
         href: "/voice-over-generator/",
@@ -436,7 +439,7 @@ export const STRINGS: Record<Locale, Strings> = {
       },
       {
         q: "Mon texte est-il envoyé ?",
-        a: "Pas par nous. La voix tourne dans votre navigateur ; le texte saisi et l'audio produit ne quittent pas l'appareil par notre code.",
+        a: "Pas par nous. La voix est générée dans votre navigateur ; le texte saisi et l'audio produit ne quittent jamais l'appareil via notre code.",
       },
       {
         q: "Puis-je télécharger en MP3 ?",
@@ -450,7 +453,7 @@ export const STRINGS: Record<Locale, Strings> = {
     switchTitle: "Autres langues",
     railTitle: "Votre appareil",
     railText:
-      "La page utilise WebGPU si votre navigateur l'a, sinon le processeur.",
+      "La page utilise WebGPU si votre navigateur la prend en charge, sinon le processeur.",
     draftNote: "Brouillon : traduction pas encore relue par un locuteur natif.",
   },
 };

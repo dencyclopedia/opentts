@@ -25,8 +25,23 @@ The gate also asks for company or university and "Work / Studies / Fun". Weights
 
 Languages: English, French, German, Portuguese, Italian, Spanish (24-layer variants such as `italian_24l` are higher quality and slower; the repo also holds Dutch embeddings that the README does not list).
 
-## Still to do
+## Result (2026-12-12): it runs, and a browser port is feasible
 
-1. Hugging Face read token (owner, via the credential form), then download `tts_b6369a24.safetensors`, tokenizer files and the chosen voice embeddings, pin hashes in the registry.
-2. Find or build a browser runtime: `pocket-tts-fast` (ORT Web, CPU only) or sherpa-onnx `modelType` 5. Measure real-time factor single-threaded (no cross-origin isolation).
-3. Adapter, tests, samples, then the model page and registry entry; keep `hidden` until a listening check.
+Files used (all downloaded with the owner's Hugging Face token; none is committed):
+- Weights: `kyutai/pocket-tts`, English bundle `english_2026-04` (6 layers). The ONNX export is third party: `KevinAHM/pocket-tts-onnx` rev `58a6d00cf13d239b6748cb0769f35c580a8f606c`, CC-BY-4.0, ungated. Int8 sizes: `flow_lm_main` 76.3 MB, `flow_lm_flow` 10.0 MB, `mimi_decoder` 22.7 MB, `text_conditioner` 16.4 MB: **about 125 MB** for a first run. `mimi_encoder` (voice cloning) is not needed and not shipped.
+- Voices: `kyutai/pocket-tts-without-voice-cloning`, which is **not gated** and is Kyutai's own build without cloning (our policy). `embeddings/<name>.safetensors` hold a 125 x 1024 float32 audio prompt per voice (512 KB).
+- Tokenizer: SentencePiece `tokenizer.model` (59 KB). A TypeScript unigram tokenizer must be written.
+
+Pipeline (checked against the official `pocket-tts` 4.0.1 source and by listening-by-machine): `scripts/spikes/pocket-tts-onnx.py`
+1. Text: capitalise the first letter, add a final full stop if missing, tokenise, run `text_conditioner`.
+2. Zero the 18 `flow_lm_main` states from `bundle.json`; feed `[bos_before_voice, voice prompt]` as `text_embeddings` with an empty `sequence` (fills the KV cache), then the text embeddings the same way.
+3. Loop: `sequence` = previous latent (NaN row for the first = BOS); `flow_lm_main` returns `conditioning` and `eos_logit`; draw noise with std sqrt(0.7) clamped to +-3; one Euler step with `flow_lm_flow(c, s=0, t=1, x)`; stop 3 frames after the first `eos_logit` above -4 (not before frame 3).
+4. Decode each latent (times `emb_std` plus `emb_mean`, both 32 values from the original weights) with `mimi_decoder`, carrying its 56 states; 12.5 latents per second, 24 kHz, 1920 samples per frame.
+
+Measured on this machine, one CPU thread, int8, English: 3.12 s of audio in 1.47 s (**real-time factor about 0.47**, so faster than real time here). Whisper small.en transcribed "Hello, this is a short test of the browser speech model" word for word. Not yet measured: browser WASM (ORT Web), phones, the 24-layer bundles (1.2 GB fp32, 305 MB int8) and the other languages.
+
+## Still to do
+1. (English done) Download the ONNX bundle, tokenizer and voice embeddings; pin their hashes in the registry. The original `tts_b6369a24.safetensors` was not needed.
+2. Browser runtime: ORT Web (WASM, single thread). Measure real-time factor in headless Chromium and on a phone.
+3. Adapter (`src/engines/pocket/`): SentencePiece tokenizer, state handling, sampling loop, text chunking (50 tokens), tests; registry entry with per-voice licences; pin hashes; upload to the bucket; samples; model page; keep `hidden` until a listening check.
+4. Decide which language bundles to ship (6-layer English, German, Italian, Portuguese, Spanish are about 125 MB each; French only has `french_24l`).

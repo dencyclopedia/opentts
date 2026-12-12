@@ -1155,6 +1155,482 @@
       "medianPitchHz": 174,
       "wordsPerMinute": 153,
       "voicedFrames": 504
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-eleanor",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 175,
+      "voicedFrames": 500
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-martha",
+      "medianPitchHz": 157,
+      "wordsPerMinute": 193,
+      "voicedFrames": 501
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-serena",
+      "medianPitchHz": 271,
+      "wordsPerMinute": 185,
+      "voicedFrames": 474
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-iris",
+      "medianPitchHz": 180,
+      "wordsPerMinute": 177,
+      "voicedFrames": 427
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-grace",
+      "medianPitchHz": 205,
+      "wordsPerMinute": 185,
+      "voicedFrames": 450
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-edith",
+      "medianPitchHz": 163,
+      "wordsPerMinute": 174,
+      "voicedFrames": 469
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-diana",
+      "medianPitchHz": 222,
+      "wordsPerMinute": 187,
+      "voicedFrames": 454
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-otis",
+      "medianPitchHz": 95,
+      "wordsPerMinute": 168,
+      "voicedFrames": 302
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-vincent",
+      "medianPitchHz": 136,
+      "wordsPerMinute": 180,
+      "voicedFrames": 466
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-max",
+      "medianPitchHz": 139,
+      "wordsPerMinute": 145,
+      "voicedFrames": 481
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "en-danny",
+      "medianPitchHz": 133,
+      "wordsPerMinute": 167,
+      "voicedFrames": 541
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "de-lena",
+      "medianPitchHz": 184,
+      "wordsPerMinute": 154,
+      "voicedFrames": 439
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "de-greta",
+      "medianPitchHz": 165,
+      "wordsPerMinute": 174,
+      "voicedFrames": 383
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "de-jonas",
+      "medianPitchHz": 110,
+      "wordsPerMinute": 174,
+      "voicedFrames": 354
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "de-felix",
+      "medianPitchHz": 121,
+      "wordsPerMinute": 159,
+      "voicedFrames": 346
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "es-lucia",
+      "medianPitchHz": 200,
+      "wordsPerMinute": 199,
+      "voicedFrames": 492
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "es-carmen",
+      "medianPitchHz": 188,
+      "wordsPerMinute": 186,
+      "voicedFrames": 450
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "es-javier",
+      "medianPitchHz": 120,
+      "wordsPerMinute": 186,
+      "voicedFrames": 391
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "es-diego",
+      "medianPitchHz": 106,
+      "wordsPerMinute": 189,
+      "voicedFrames": 447
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "it-giulia",
+      "medianPitchHz": 225,
+      "wordsPerMinute": 164,
+      "voicedFrames": 613
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "it-chiara",
+      "medianPitchHz": 203,
+      "wordsPerMinute": 172,
+      "voicedFrames": 545
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "it-marco",
+      "medianPitchHz": 98,
+      "wordsPerMinute": 163,
+      "voicedFrames": 477
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "it-luca",
+      "medianPitchHz": 90,
+      "wordsPerMinute": 164,
+      "voicedFrames": 333
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "pt-beatriz",
+      "medianPitchHz": 208,
+      "wordsPerMinute": 168,
+      "voicedFrames": 572
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "pt-camila",
+      "medianPitchHz": 208,
+      "wordsPerMinute": 164,
+      "voicedFrames": 555
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "pt-rafael",
+      "medianPitchHz": 132,
+      "wordsPerMinute": 166,
+      "voicedFrames": 580
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "pt-thiago",
+      "medianPitchHz": 105,
+      "wordsPerMinute": 186,
+      "voicedFrames": 487
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ru-anastasia",
+      "medianPitchHz": 178,
+      "wordsPerMinute": 133,
+      "voicedFrames": 439
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ru-natasha",
+      "medianPitchHz": 203,
+      "wordsPerMinute": 123,
+      "voicedFrames": 601
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ru-dmitri",
+      "medianPitchHz": 101,
+      "wordsPerMinute": 126,
+      "voicedFrames": 377
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ru-ivan",
+      "medianPitchHz": 86,
+      "wordsPerMinute": 120,
+      "voicedFrames": 407
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "hi-priya",
+      "medianPitchHz": 213,
+      "wordsPerMinute": 146,
+      "voicedFrames": 770
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "hi-ananya",
+      "medianPitchHz": 186,
+      "wordsPerMinute": 162,
+      "voicedFrames": 662
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "hi-arjun",
+      "medianPitchHz": 133,
+      "wordsPerMinute": 161,
+      "voicedFrames": 713
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "hi-vikram",
+      "medianPitchHz": 208,
+      "wordsPerMinute": 178,
+      "voicedFrames": 588
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-camille",
+      "medianPitchHz": 193,
+      "wordsPerMinute": 182,
+      "voicedFrames": 437
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-chloe",
+      "medianPitchHz": 205,
+      "wordsPerMinute": 183,
+      "voicedFrames": 477
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-manon",
+      "medianPitchHz": 195,
+      "wordsPerMinute": 183,
+      "voicedFrames": 446
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-louis",
+      "medianPitchHz": 122,
+      "wordsPerMinute": 187,
+      "voicedFrames": 362
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-antoine",
+      "medianPitchHz": 131,
+      "wordsPerMinute": 181,
+      "voicedFrames": 423
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-julien",
+      "medianPitchHz": 109,
+      "wordsPerMinute": 213,
+      "voicedFrames": 248
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-mathis",
+      "medianPitchHz": 143,
+      "wordsPerMinute": 214,
+      "voicedFrames": 327
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-etienne",
+      "medianPitchHz": 145,
+      "wordsPerMinute": 212,
+      "voicedFrames": 305
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "da-freja",
+      "medianPitchHz": 180,
+      "wordsPerMinute": 213,
+      "voicedFrames": 461
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "da-mads",
+      "medianPitchHz": 123,
+      "wordsPerMinute": 214,
+      "voicedFrames": 344
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "da-rasmus",
+      "medianPitchHz": 119,
+      "wordsPerMinute": 204,
+      "voicedFrames": 366
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fi-aino",
+      "medianPitchHz": 160,
+      "wordsPerMinute": 121,
+      "voicedFrames": 475
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fi-helmi",
+      "medianPitchHz": 176,
+      "wordsPerMinute": 149,
+      "voicedFrames": 322
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fi-eero",
+      "medianPitchHz": 133,
+      "wordsPerMinute": 134,
+      "voicedFrames": 357
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fi-juho",
+      "medianPitchHz": 106,
+      "wordsPerMinute": 115,
+      "voicedFrames": 351
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fi-ville",
+      "medianPitchHz": 104,
+      "wordsPerMinute": 116,
+      "voicedFrames": 381
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "nl-sanne",
+      "medianPitchHz": 180,
+      "wordsPerMinute": 171,
+      "voicedFrames": 534
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "nl-fenna",
+      "medianPitchHz": 195,
+      "wordsPerMinute": 198,
+      "voicedFrames": 391
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "nl-daan",
+      "medianPitchHz": 129,
+      "wordsPerMinute": 193,
+      "voicedFrames": 358
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "nl-bram",
+      "medianPitchHz": 123,
+      "wordsPerMinute": 207,
+      "voicedFrames": 314
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "nl-joris",
+      "medianPitchHz": 136,
+      "wordsPerMinute": 178,
+      "voicedFrames": 371
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sv-astrid",
+      "medianPitchHz": 170,
+      "wordsPerMinute": 162,
+      "voicedFrames": 471
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sv-elsa",
+      "medianPitchHz": 155,
+      "wordsPerMinute": 161,
+      "voicedFrames": 541
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sv-oskar",
+      "medianPitchHz": 116,
+      "wordsPerMinute": 189,
+      "voicedFrames": 378
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sw-zawadi",
+      "medianPitchHz": 184,
+      "wordsPerMinute": 152,
+      "voicedFrames": 707
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sw-neema",
+      "medianPitchHz": 186,
+      "wordsPerMinute": 132,
+      "voicedFrames": 801
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sw-baraka",
+      "medianPitchHz": 125,
+      "wordsPerMinute": 135,
+      "voicedFrames": 713
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "sw-juma",
+      "medianPitchHz": 110,
+      "wordsPerMinute": 145,
+      "voicedFrames": 413
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "tr-elif",
+      "medianPitchHz": 205,
+      "wordsPerMinute": 130,
+      "voicedFrames": 449
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "tr-zeynep",
+      "medianPitchHz": 198,
+      "wordsPerMinute": 119,
+      "voicedFrames": 536
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ko-seoyeon",
+      "medianPitchHz": 211,
+      "wordsPerMinute": 135,
+      "voicedFrames": 277
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ko-minjun",
+      "medianPitchHz": 140,
+      "wordsPerMinute": 123,
+      "voicedFrames": 466
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ko-jihoon",
+      "medianPitchHz": 133,
+      "wordsPerMinute": 122,
+      "voicedFrames": 367
     }
   ]
 }

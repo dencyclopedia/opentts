@@ -9280,5 +9280,44 @@
   "seconds": 4.47,
   "rtf": 1.89,
   "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "ko-jihoon",
+  "n": 1,
+  "language": "ko",
+  "text": "재빠른 갈색 여우가 게으른 개를 뛰어넘은 다음, 앉아서 뉴스를 읽었습니다.",
+  "file": "samples/kitten-tts-2-mini/ko-jihoon/1.mp3",
+  "bytes": 48192,
+  "sha256": "240b90a34ef8437868c944f65bfed99cdbbe47b2aac11ef9581f8cbcf03d855f",
+  "seconds": 4.95,
+  "rtf": 1.89,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "ko-jihoon",
+  "n": 2,
+  "language": "ko",
+  "text": "내일 다섯 시 반에 전화해 주세요. 회의가 화요일에서 목요일로 바뀌었습니다.",
+  "file": "samples/kitten-tts-2-mini/ko-jihoon/2.mp3",
+  "bytes": 45888,
+  "sha256": "0c9514ef72acd2ffd75b2e5868d682dcccb60c1c1bf9524f1d1906987fc0c0a9",
+  "seconds": 4.9,
+  "rtf": 1.94,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "ko-jihoon",
+  "n": 3,
+  "language": "ko",
+  "text": "바다는 짜지만 강은 그렇지 않은 이유가 궁금했던 적이 있나요?",
+  "file": "samples/kitten-tts-2-mini/ko-jihoon/3.mp3",
+  "bytes": 42816,
+  "sha256": "920e1a29e4bf93f0b33e29eb86e813c1cc96ac05ffd3635945b12977af3a5647",
+  "seconds": 4.47,
+  "rtf": 1.92,
+  "selfcheck": true
  }
 ]

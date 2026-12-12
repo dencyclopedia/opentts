@@ -3587,9 +3587,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-eleanor/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 175
+          }
         },
         {
           "id": "en-martha",
@@ -3604,9 +3607,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-martha/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 157,
+            "wordsPerMinute": 193
+          }
         },
         {
           "id": "en-serena",
@@ -3621,9 +3627,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-serena/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 271,
+            "wordsPerMinute": 185
+          }
         },
         {
           "id": "en-iris",
@@ -3638,9 +3647,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-iris/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 180,
+            "wordsPerMinute": 177
+          }
         },
         {
           "id": "en-grace",
@@ -3655,9 +3667,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-grace/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 205,
+            "wordsPerMinute": 185
+          }
         },
         {
           "id": "en-edith",
@@ -3672,9 +3687,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-edith/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 163,
+            "wordsPerMinute": 174
+          }
         },
         {
           "id": "en-diana",
@@ -3689,9 +3707,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-diana/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 222,
+            "wordsPerMinute": 187
+          }
         },
         {
           "id": "en-otis",
@@ -3706,9 +3727,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-otis/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 95,
+            "wordsPerMinute": 168
+          }
         },
         {
           "id": "en-vincent",
@@ -3723,9 +3747,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-vincent/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 136,
+            "wordsPerMinute": 180
+          }
         },
         {
           "id": "en-max",
@@ -3740,9 +3767,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-max/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 139,
+            "wordsPerMinute": 145
+          }
         },
         {
           "id": "en-danny",
@@ -3757,9 +3787,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/en-danny/1.mp3",
+          "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
+          "measured": {
+            "medianPitchHz": 133,
+            "wordsPerMinute": 167
+          }
         },
         {
           "id": "de-lena",
@@ -3774,9 +3807,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/de-lena/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 184,
+            "wordsPerMinute": 154
+          }
         },
         {
           "id": "de-greta",
@@ -3791,9 +3827,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/de-greta/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 165,
+            "wordsPerMinute": 174
+          }
         },
         {
           "id": "de-jonas",
@@ -3808,9 +3847,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/de-jonas/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 110,
+            "wordsPerMinute": 174
+          }
         },
         {
           "id": "de-felix",
@@ -3825,9 +3867,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/de-felix/1.mp3",
+          "sampleText": "Der schnelle braune Fuchs springt über den faulen Hund und setzt sich dann zum Lesen hin.",
+          "measured": {
+            "medianPitchHz": 121,
+            "wordsPerMinute": 159
+          }
         },
         {
           "id": "es-lucia",
@@ -3842,9 +3887,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/es-lucia/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 200,
+            "wordsPerMinute": 199
+          }
         },
         {
           "id": "es-carmen",
@@ -3859,9 +3907,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/es-carmen/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 188,
+            "wordsPerMinute": 186
+          }
         },
         {
           "id": "es-javier",
@@ -3876,9 +3927,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/es-javier/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 120,
+            "wordsPerMinute": 186
+          }
         },
         {
           "id": "es-diego",
@@ -3893,9 +3947,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/es-diego/1.mp3",
+          "sampleText": "El rápido zorro marrón salta sobre el perro perezoso y luego se sienta a leer las noticias.",
+          "measured": {
+            "medianPitchHz": 106,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "it-giulia",
@@ -3910,9 +3967,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/it-giulia/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 225,
+            "wordsPerMinute": 164
+          }
         },
         {
           "id": "it-chiara",
@@ -3927,9 +3987,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/it-chiara/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 203,
+            "wordsPerMinute": 172
+          }
         },
         {
           "id": "it-marco",
@@ -3944,9 +4007,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/it-marco/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 98,
+            "wordsPerMinute": 163
+          }
         },
         {
           "id": "it-luca",
@@ -3961,9 +4027,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/it-luca/1.mp3",
+          "sampleText": "La rapida volpe marrone salta sopra il cane pigro e poi si siede a leggere le notizie.",
+          "measured": {
+            "medianPitchHz": 90,
+            "wordsPerMinute": 164
+          }
         },
         {
           "id": "pt-beatriz",
@@ -3978,9 +4047,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/pt-beatriz/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 208,
+            "wordsPerMinute": 168
+          }
         },
         {
           "id": "pt-camila",
@@ -3995,9 +4067,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/pt-camila/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 208,
+            "wordsPerMinute": 164
+          }
         },
         {
           "id": "pt-rafael",
@@ -4012,9 +4087,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/pt-rafael/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 132,
+            "wordsPerMinute": 166
+          }
         },
         {
           "id": "pt-thiago",
@@ -4029,9 +4107,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/pt-thiago/1.mp3",
+          "sampleText": "A rápida raposa marrom pula sobre o cachorro preguiçoso e depois senta para ler as notícias.",
+          "measured": {
+            "medianPitchHz": 105,
+            "wordsPerMinute": 186
+          }
         },
         {
           "id": "ru-anastasia",
@@ -4046,9 +4127,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ru-anastasia/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 178,
+            "wordsPerMinute": 133
+          }
         },
         {
           "id": "ru-natasha",
@@ -4063,9 +4147,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ru-natasha/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 203,
+            "wordsPerMinute": 123
+          }
         },
         {
           "id": "ru-dmitri",
@@ -4080,9 +4167,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ru-dmitri/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 101,
+            "wordsPerMinute": 126
+          }
         },
         {
           "id": "ru-ivan",
@@ -4097,9 +4187,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ru-ivan/1.mp3",
+          "sampleText": "Быстрая коричневая лиса прыгает через ленивую собаку, а потом садится читать утренние новости.",
+          "measured": {
+            "medianPitchHz": 86,
+            "wordsPerMinute": 120
+          }
         },
         {
           "id": "hi-priya",
@@ -4114,9 +4207,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/hi-priya/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 213,
+            "wordsPerMinute": 146
+          }
         },
         {
           "id": "hi-ananya",
@@ -4131,9 +4227,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/hi-ananya/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 186,
+            "wordsPerMinute": 162
+          }
         },
         {
           "id": "hi-arjun",
@@ -4148,9 +4247,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/hi-arjun/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 133,
+            "wordsPerMinute": 161
+          }
         },
         {
           "id": "hi-vikram",
@@ -4165,9 +4267,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/hi-vikram/1.mp3",
+          "sampleText": "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है और फिर सुबह की ख़बरें पढ़ने बैठ जाती है।",
+          "measured": {
+            "medianPitchHz": 208,
+            "wordsPerMinute": 178
+          }
         },
         {
           "id": "fr-camille",
@@ -4182,9 +4287,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-camille/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 193,
+            "wordsPerMinute": 182
+          }
         },
         {
           "id": "fr-chloe",
@@ -4199,9 +4307,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-chloe/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 205,
+            "wordsPerMinute": 183
+          }
         },
         {
           "id": "fr-manon",
@@ -4216,9 +4327,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-manon/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 195,
+            "wordsPerMinute": 183
+          }
         },
         {
           "id": "fr-louis",
@@ -4233,9 +4347,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-louis/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 122,
+            "wordsPerMinute": 187
+          }
         },
         {
           "id": "fr-antoine",
@@ -4250,9 +4367,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-antoine/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 131,
+            "wordsPerMinute": 181
+          }
         },
         {
           "id": "fr-julien",
@@ -4267,9 +4387,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-julien/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 109,
+            "wordsPerMinute": 213
+          }
         },
         {
           "id": "fr-mathis",
@@ -4284,9 +4407,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-mathis/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 143,
+            "wordsPerMinute": 214
+          }
         },
         {
           "id": "fr-etienne",
@@ -4301,9 +4427,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fr-etienne/1.mp3",
+          "sampleText": "Le rapide renard brun saute par-dessus le chien paresseux, puis s'assoit pour lire les nouvelles.",
+          "measured": {
+            "medianPitchHz": 145,
+            "wordsPerMinute": 212
+          }
         },
         {
           "id": "da-freja",
@@ -4318,9 +4447,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/da-freja/1.mp3",
+          "sampleText": "Den hurtige brune ræv springer over den dovne hund og sætter sig så ned for at læse morgennyhederne.",
+          "measured": {
+            "medianPitchHz": 180,
+            "wordsPerMinute": 213
+          }
         },
         {
           "id": "da-mads",
@@ -4335,9 +4467,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/da-mads/1.mp3",
+          "sampleText": "Den hurtige brune ræv springer over den dovne hund og sætter sig så ned for at læse morgennyhederne.",
+          "measured": {
+            "medianPitchHz": 123,
+            "wordsPerMinute": 214
+          }
         },
         {
           "id": "da-rasmus",
@@ -4352,9 +4487,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/da-rasmus/1.mp3",
+          "sampleText": "Den hurtige brune ræv springer over den dovne hund og sætter sig så ned for at læse morgennyhederne.",
+          "measured": {
+            "medianPitchHz": 119,
+            "wordsPerMinute": 204
+          }
         },
         {
           "id": "fi-aino",
@@ -4369,9 +4507,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fi-aino/1.mp3",
+          "sampleText": "Nopea ruskea kettu hyppää laiskan koiran yli ja istuu sitten lukemaan aamun uutisia.",
+          "measured": {
+            "medianPitchHz": 160,
+            "wordsPerMinute": 121
+          }
         },
         {
           "id": "fi-helmi",
@@ -4386,9 +4527,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fi-helmi/1.mp3",
+          "sampleText": "Nopea ruskea kettu hyppää laiskan koiran yli ja istuu sitten lukemaan aamun uutisia.",
+          "measured": {
+            "medianPitchHz": 176,
+            "wordsPerMinute": 149
+          }
         },
         {
           "id": "fi-eero",
@@ -4403,9 +4547,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fi-eero/1.mp3",
+          "sampleText": "Nopea ruskea kettu hyppää laiskan koiran yli ja istuu sitten lukemaan aamun uutisia.",
+          "measured": {
+            "medianPitchHz": 133,
+            "wordsPerMinute": 134
+          }
         },
         {
           "id": "fi-juho",
@@ -4420,9 +4567,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fi-juho/1.mp3",
+          "sampleText": "Nopea ruskea kettu hyppää laiskan koiran yli ja istuu sitten lukemaan aamun uutisia.",
+          "measured": {
+            "medianPitchHz": 106,
+            "wordsPerMinute": 115
+          }
         },
         {
           "id": "fi-ville",
@@ -4437,9 +4587,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/fi-ville/1.mp3",
+          "sampleText": "Nopea ruskea kettu hyppää laiskan koiran yli ja istuu sitten lukemaan aamun uutisia.",
+          "measured": {
+            "medianPitchHz": 104,
+            "wordsPerMinute": 116
+          }
         },
         {
           "id": "nl-sanne",
@@ -4454,9 +4607,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/nl-sanne/1.mp3",
+          "sampleText": "De snelle bruine vos springt over de luie hond en gaat dan zitten om het ochtendnieuws te lezen.",
+          "measured": {
+            "medianPitchHz": 180,
+            "wordsPerMinute": 171
+          }
         },
         {
           "id": "nl-fenna",
@@ -4471,9 +4627,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/nl-fenna/1.mp3",
+          "sampleText": "De snelle bruine vos springt over de luie hond en gaat dan zitten om het ochtendnieuws te lezen.",
+          "measured": {
+            "medianPitchHz": 195,
+            "wordsPerMinute": 198
+          }
         },
         {
           "id": "nl-daan",
@@ -4488,9 +4647,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/nl-daan/1.mp3",
+          "sampleText": "De snelle bruine vos springt over de luie hond en gaat dan zitten om het ochtendnieuws te lezen.",
+          "measured": {
+            "medianPitchHz": 129,
+            "wordsPerMinute": 193
+          }
         },
         {
           "id": "nl-bram",
@@ -4505,9 +4667,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/nl-bram/1.mp3",
+          "sampleText": "De snelle bruine vos springt over de luie hond en gaat dan zitten om het ochtendnieuws te lezen.",
+          "measured": {
+            "medianPitchHz": 123,
+            "wordsPerMinute": 207
+          }
         },
         {
           "id": "nl-joris",
@@ -4522,9 +4687,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/nl-joris/1.mp3",
+          "sampleText": "De snelle bruine vos springt over de luie hond en gaat dan zitten om het ochtendnieuws te lezen.",
+          "measured": {
+            "medianPitchHz": 136,
+            "wordsPerMinute": 178
+          }
         },
         {
           "id": "sv-astrid",
@@ -4539,9 +4707,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sv-astrid/1.mp3",
+          "sampleText": "Den snabba bruna räven hoppar över den lata hunden och sätter sig sedan ner för att läsa morgonnyheterna.",
+          "measured": {
+            "medianPitchHz": 170,
+            "wordsPerMinute": 162
+          }
         },
         {
           "id": "sv-elsa",
@@ -4556,9 +4727,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sv-elsa/1.mp3",
+          "sampleText": "Den snabba bruna räven hoppar över den lata hunden och sätter sig sedan ner för att läsa morgonnyheterna.",
+          "measured": {
+            "medianPitchHz": 155,
+            "wordsPerMinute": 161
+          }
         },
         {
           "id": "sv-oskar",
@@ -4573,9 +4747,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sv-oskar/1.mp3",
+          "sampleText": "Den snabba bruna räven hoppar över den lata hunden och sätter sig sedan ner för att läsa morgonnyheterna.",
+          "measured": {
+            "medianPitchHz": 116,
+            "wordsPerMinute": 189
+          }
         },
         {
           "id": "sw-zawadi",
@@ -4590,9 +4767,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sw-zawadi/1.mp3",
+          "sampleText": "Mbweha mwepesi wa kahawia anaruka juu ya mbwa mvivu, kisha anakaa chini kusoma habari za asubuhi.",
+          "measured": {
+            "medianPitchHz": 184,
+            "wordsPerMinute": 152
+          }
         },
         {
           "id": "sw-neema",
@@ -4607,9 +4787,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sw-neema/1.mp3",
+          "sampleText": "Mbweha mwepesi wa kahawia anaruka juu ya mbwa mvivu, kisha anakaa chini kusoma habari za asubuhi.",
+          "measured": {
+            "medianPitchHz": 186,
+            "wordsPerMinute": 132
+          }
         },
         {
           "id": "sw-baraka",
@@ -4624,9 +4807,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sw-baraka/1.mp3",
+          "sampleText": "Mbweha mwepesi wa kahawia anaruka juu ya mbwa mvivu, kisha anakaa chini kusoma habari za asubuhi.",
+          "measured": {
+            "medianPitchHz": 125,
+            "wordsPerMinute": 135
+          }
         },
         {
           "id": "sw-juma",
@@ -4641,9 +4827,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/sw-juma/1.mp3",
+          "sampleText": "Mbweha mwepesi wa kahawia anaruka juu ya mbwa mvivu, kisha anakaa chini kusoma habari za asubuhi.",
+          "measured": {
+            "medianPitchHz": 110,
+            "wordsPerMinute": 145
+          }
         },
         {
           "id": "tr-elif",
@@ -4658,9 +4847,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/tr-elif/1.mp3",
+          "sampleText": "Hızlı kahverengi tilki tembel köpeğin üzerinden atlar, sonra oturup sabah haberlerini okur.",
+          "measured": {
+            "medianPitchHz": 205,
+            "wordsPerMinute": 130
+          }
         },
         {
           "id": "tr-zeynep",
@@ -4675,9 +4867,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/tr-zeynep/1.mp3",
+          "sampleText": "Hızlı kahverengi tilki tembel köpeğin üzerinden atlar, sonra oturup sabah haberlerini okur.",
+          "measured": {
+            "medianPitchHz": 198,
+            "wordsPerMinute": 119
+          }
         },
         {
           "id": "ko-seoyeon",
@@ -4692,9 +4887,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ko-seoyeon/1.mp3",
+          "sampleText": "재빠른 갈색 여우가 게으른 개를 뛰어넘은 다음, 앉아서 뉴스를 읽었습니다.",
+          "measured": {
+            "medianPitchHz": 211,
+            "wordsPerMinute": 135
+          }
         },
         {
           "id": "ko-minjun",
@@ -4709,9 +4907,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ko-minjun/1.mp3",
+          "sampleText": "재빠른 갈색 여우가 게으른 개를 뛰어넘은 다음, 앉아서 뉴스를 읽었습니다.",
+          "measured": {
+            "medianPitchHz": 140,
+            "wordsPerMinute": 123
+          }
         },
         {
           "id": "ko-jihoon",
@@ -4726,9 +4927,12 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Mini by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": null,
-          "sampleText": null,
-          "measured": null
+          "sample": "samples/kitten-tts-2-mini/ko-jihoon/1.mp3",
+          "sampleText": "재빠른 갈색 여우가 게으른 개를 뛰어넘은 다음, 앉아서 뉴스를 읽었습니다.",
+          "measured": {
+            "medianPitchHz": 133,
+            "wordsPerMinute": 122
+          }
         }
       ],
       "notes": "Mini 82M parameters, one int8 model of 82.7 MB for every language plus a voice pack of 1 to 7 MB per language; 68 voices in 15 languages. Japanese is not shipped: the vendor front end for it is misaki, which we do not run in the browser. Each language other than English also lists English-character voices that the vendor says speak it; those are not shown until a listener has checked them. All languages use eSpeak NG (our own build) as the front end, with the vendor's v2 folds for Hindi and punctuation; the vendor uses misaki and a BART G2P for English, so English words may differ (docs/spikes/kitten.md). The 1.7B kitten-tts-2 is excluded (Stellon Labs Community License). Audio self-check pass; [Unverified] by a native listener."

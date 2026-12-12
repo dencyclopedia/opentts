@@ -96,7 +96,8 @@ export function catalogFromRegistry(reg = registry): ToolModel[] {
       accent: v.accent,
       gender: v.gender,
       commercialUse: v.license.commercialUse,
-      sample: v.sample,
+      // The registry keeps the path inside the models bucket; the Worker serves it under /models/.
+      sample: v.sample ? `/models/${v.sample}` : null,
       tested: [...(TESTED.get(`${m.id}/${v.id}`) ?? [])],
     }));
     return {

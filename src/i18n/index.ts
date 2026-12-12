@@ -83,7 +83,7 @@ export const STRINGS: Record<Locale, Strings> = {
     howTitle: "How it works",
     how: [
       "Pick a voice",
-      "It downloads once and is kept in your browser",
+      "It gets ready once and your browser remembers it",
       "Speech is made on your device",
     ],
     arenaTitle: "Which voice sounds best?",

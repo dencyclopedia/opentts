@@ -6,23 +6,20 @@ import {
   speakLabel,
   statusText,
 } from "../../src/islands/tool/format";
-import { fakeModel } from "../../src/tool/catalog";
+
 import { makeRig } from "../helpers/tool";
 
 const base = () => ({ ...makeRig().controller.state });
-const model = fakeModel(82_000_000);
 
 describe("tool text", () => {
-  it("the Speak label shows the download size until the model is cached", () => {
-    expect(speakLabel({ ...base(), cached: false }, model)).toBe(
-      "Download 82 MB and speak",
-    );
-    expect(speakLabel({ ...base(), cached: true }, model)).toBe("Speak");
-    expect(speakLabel({ ...base(), cached: true, phase: "done" }, model)).toBe(
+  it("the Speak label never mentions a download or a size", () => {
+    expect(speakLabel({ ...base(), cached: false })).toBe("Speak");
+    expect(speakLabel({ ...base(), cached: true })).toBe("Speak");
+    expect(speakLabel({ ...base(), cached: true, phase: "done" })).toBe(
       "Speak again",
     );
-    expect(speakLabel({ ...base(), cached: false, phase: "done" }, model)).toBe(
-      "Download 82 MB and speak",
+    expect(speakLabel({ ...base(), cached: false, phase: "done" })).toBe(
+      "Speak again",
     );
   });
   it("status lines", () => {
@@ -33,7 +30,7 @@ describe("tool text", () => {
         loadedBytes: 41_000_000,
         totalBytes: 82_000_000,
       }),
-    ).toBe("Downloading 41.0 of 82.0 MB");
+    ).toBe("Getting the voice ready for the first time…");
     expect(statusText({ ...base(), phase: "preparing" })).toBe(
       "Getting the voice ready…",
     );
@@ -54,7 +51,7 @@ describe("tool text", () => {
         loadedBytes: 49,
         totalBytes: 100,
       }),
-    ).toBe("Downloading 40%");
+    ).toBe("Getting the voice ready, 40%");
     expect(
       liveText({
         ...base(),
@@ -62,7 +59,7 @@ describe("tool text", () => {
         loadedBytes: 50,
         totalBytes: 100,
       }),
-    ).toBe("Downloading 50%");
+    ).toBe("Getting the voice ready, 50%");
     expect(
       liveText({ ...base(), phase: "playing", chunkIndex: 2, chunkTotal: 5 }),
     ).toBe("Playing");

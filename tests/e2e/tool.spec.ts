@@ -35,31 +35,36 @@ async function axe(page: Page) {
 test.use({ viewport: { width: 1366, height: 900 } });
 
 test.describe("tool states", () => {
-  test("idle, model not cached: size is visible before the click", async ({
+  test("idle, model not cached: a quiet first-time line, no size, no download wording", async ({
     page,
   }) => {
     await open(page, { modelBytes: 40_000_000 });
-    await expect(page.getByTestId("download-card")).toContainText("40 MB");
-    await expect(speak(page)).toHaveText("Download 40 MB and speak");
+    const note = page.getByTestId("first-use-note");
+    await expect(note).toContainText("First time with this voice");
+    await expect(note).not.toContainText(/MB|download/i);
+    await expect(speak(page)).toHaveText("Speak");
     await axe(page);
   });
 
-  test("download, prepare, play, done: progress, MB counter, then measured speed and enabled downloads", async ({
+  test("download, prepare, play, done: a progress line without sizes, then measured speed and enabled downloads", async ({
     page,
   }) => {
     await open(page, { downloadMs: 1500, modelBytes: 40_000_000 });
     await speak(page).click();
     await expect(page.getByTestId("progress")).toBeVisible();
     await expect(page.getByTestId("progress")).toContainText(
-      /Downloading [\d.]+ of 40\.0 MB/,
+      "Getting the voice ready for the first time",
+    );
+    await expect(page.getByTestId("progress")).not.toContainText(
+      /MB|download/i,
     );
     await expect(
-      page.getByRole("progressbar", { name: "Download progress" }),
+      page.getByRole("progressbar", { name: "Getting the voice ready" }),
     ).toBeVisible();
     await axe(page);
     await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
     await expect(page.getByTestId("live")).toContainText(
-      /Downloading \d+%|Playing|Getting|Starting/,
+      /Getting the voice ready|Playing|Starting/,
     );
     await expect(speak(page)).toHaveText(/Pause|Play/, { timeout: 8000 });
     await expect(page.getByRole("button", { name: "WAV" })).toBeDisabled(); // not while playing
@@ -81,7 +86,7 @@ test.describe("tool states", () => {
     await expect(status(page)).toContainText("Generated", { timeout: 15_000 });
     await page.reload();
     await expect(page.getByTestId("tool")).toBeVisible();
-    await expect(page.getByTestId("download-card")).toHaveCount(0);
+    await expect(page.getByTestId("first-use-note")).toHaveCount(0);
     await expect(speak(page)).toHaveText("Speak");
   });
 
@@ -94,7 +99,7 @@ test.describe("tool states", () => {
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(page.getByTestId("progress")).toHaveCount(0);
     await expect(page.getByTestId("error")).toHaveCount(0);
-    await expect(page.getByTestId("download-card")).toBeVisible();
+    await expect(page.getByTestId("first-use-note")).toBeVisible();
     await expect(speak(page)).toBeEnabled();
   });
 
@@ -247,7 +252,7 @@ test.describe("tool controls", () => {
     await expect(dlg.getByText("Nothing is downloaded.")).toBeVisible();
     await axe(page);
     await page.keyboard.press("Escape");
-    await expect(speak(page)).toContainText("Download");
+    await expect(speak(page)).toHaveText("Speak again");
   });
 
   test("speed setting is remembered across reloads", async ({ page }) => {

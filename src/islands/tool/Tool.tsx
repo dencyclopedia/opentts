@@ -3,12 +3,7 @@ import { ToastProvider, useToast } from "../../components/react/Toast";
 import { Sheet } from "../../components/react/Sheet";
 import { useStore } from "../../core/store-react";
 import { createBrowserController, readUrlParams } from "../../tool/browser";
-import {
-  fakeModel,
-  formatBytes,
-  settingTier,
-  type ToolModel,
-} from "../../tool/catalog";
+import { fakeModel, settingTier, type ToolModel } from "../../tool/catalog";
 import { isBusy } from "../../tool/controller";
 import { TOOL_TEXT_LIMIT } from "../../site.config";
 import {
@@ -24,7 +19,6 @@ import { Dot, VoicePicker } from "./VoicePicker";
 import {
   deviceName,
   errorText,
-  eta,
   languageName,
   liveText,
   speakLabel,
@@ -213,7 +207,7 @@ function ToolInner({
       ? "Pause"
       : s.phase === "paused"
         ? "Play"
-        : speakLabel(s, model);
+        : speakLabel(s);
 
   return (
     <div className="tool" data-phase={s.phase} data-testid="tool">
@@ -245,9 +239,9 @@ function ToolInner({
       </div>
 
       {s.phase === "idle" && !s.cached && model.bytes > 0 && (
-        <p className="tool__card" data-testid="download-card">
-          <strong>{model.name}</strong> · {formatBytes(model.bytes)} · downloads
-          once, then works offline
+        <p className="tool__note" data-testid="first-use-note">
+          First time with this voice, it takes a moment to get ready. It stays
+          on your device.
         </p>
       )}
 
@@ -371,7 +365,7 @@ function ToolInner({
             <div
               className="progress__bar"
               role="progressbar"
-              aria-label="Download progress"
+              aria-label="Getting the voice ready"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(pct)}
@@ -387,12 +381,7 @@ function ToolInner({
               <span />
             </div>
           )}
-          <p className="progress__text tabular">
-            {statusText(s)}
-            {s.phase === "downloading" && eta(s.etaSeconds)
-              ? ` · ${eta(s.etaSeconds)}`
-              : ""}
-          </p>
+          <p className="progress__text tabular">{statusText(s)}</p>
         </div>
       )}
 

@@ -1,9 +1,6 @@
 // Plain-language text for the tool's states (docs/DESIGN.md §7.3). Kept out of the components so
 // it can be unit-tested and, later, moved to i18n keys.
-import { formatBytes, type ToolModel } from "../../tool/catalog";
 import type { ToolError, ToolState } from "../../tool/controller";
-
-const mb = (n: number) => (n / 1e6).toFixed(n >= 1e8 ? 0 : 1);
 
 export function languageName(tag: string): string {
   try {
@@ -33,7 +30,7 @@ export function eta(seconds: number | null): string {
 export function statusText(s: ToolState): string {
   switch (s.phase) {
     case "downloading":
-      return `Downloading ${mb(s.loadedBytes)} of ${mb(s.totalBytes)} MB`;
+      return "Getting the voice ready for the first time…";
     case "preparing":
       return "Getting the voice ready…";
     case "starting":
@@ -59,16 +56,14 @@ export function liveText(s: ToolState): string {
     const pct = s.totalBytes
       ? Math.floor((s.loadedBytes / s.totalBytes) * 10) * 10
       : 0;
-    return `Downloading ${pct}%`;
+    return `Getting the voice ready, ${pct}%`;
   }
   if (s.phase === "playing") return "Playing";
   if (s.phase === "error") return "";
   return statusText(s).replace(/ · generated.*$/, "");
 }
 
-export function speakLabel(s: ToolState, model: ToolModel): string {
-  if (!s.cached && model.bytes > 0)
-    return `Download ${formatBytes(model.bytes)} and speak`;
+export function speakLabel(s: ToolState): string {
   if (s.phase === "done") return "Speak again";
   return "Speak";
 }

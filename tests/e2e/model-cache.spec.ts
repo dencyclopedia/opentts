@@ -1,5 +1,5 @@
 // A model downloaded on one page counts as downloaded on every other page of the site: no
-// download notice again (the cache is keyed by the address the engine fetched).
+// first-use line again (the cache is keyed by the address the engine fetched).
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import {
@@ -20,7 +20,7 @@ test("after downloading on the home page, other pages do not ask again", async (
   await routeModels(page, server.port);
   await page.goto("/?voice=kitten-tts-2-nano:en-eleanor");
   await page.waitForLoadState("networkidle");
-  await expect(page.getByTestId("download-card")).toBeVisible();
+  await expect(page.getByTestId("first-use-note")).toBeVisible();
   await page.getByRole("textbox").first().fill("Cache check.");
   await page.getByTestId("speak").click();
   await expect(page.getByTestId("tool")).toHaveAttribute("data-phase", "done", {
@@ -34,6 +34,6 @@ test("after downloading on the home page, other pages do not ask again", async (
     await page.goto(path);
     await page.waitForLoadState("networkidle");
     await expect(page.getByTestId("tool")).toBeVisible();
-    await expect(page.getByTestId("download-card"), path).toHaveCount(0);
+    await expect(page.getByTestId("first-use-note"), path).toHaveCount(0);
   }
 });

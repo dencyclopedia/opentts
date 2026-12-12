@@ -224,9 +224,12 @@ export default function Battle({
     };
   }, []);
 
-  // Turnstile (only when a site key is set): the token is requested once, reset after each vote.
+  // Turnstile (only when a site key is set): loaded when the first clip is played, so a visitor
+  // who only looks at the page makes no request to Cloudflare. The token is requested once and
+  // reset after each vote.
+  const listening = playing !== null || played.a || played.b;
   useEffect(() => {
-    if (!SITE_KEY) return;
+    if (!SITE_KEY || !listening) return;
     const w = window as unknown as {
       turnstile?: {
         render: (el: HTMLElement, o: Record<string, unknown>) => string;
@@ -252,7 +255,7 @@ export default function Battle({
       s.onload = mount;
       document.head.append(s);
     }
-  }, []);
+  }, [listening]);
 
   const playSide = (side: "a" | "b") => {
     if (!pair) return;

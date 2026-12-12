@@ -219,6 +219,8 @@ test("arena battle needs both voices played, then reveals the models", async ({
       body: Buffer.alloc(44),
     }),
   );
+  // No real Turnstile here: without a token the vote is revealed but not counted.
+  await page.route("https://challenges.cloudflare.com/**", (r) => r.abort());
   await page.goto("/arena/");
   const vote = page.getByRole("button", { name: /A is better/ });
   await expect(vote).toBeDisabled();
@@ -238,7 +240,9 @@ test("arena battle needs both voices played, then reveals the models", async ({
   await expect(vote).toBeEnabled();
   await vote.click();
   await expect(
-    page.getByText(/Revealed\. Voting is not open yet/),
+    page.getByText(
+      /Revealed\. The check that lets us accept votes did not finish/,
+    ),
   ).toBeVisible();
   await expect(page.locator("[data-side='a'] .tile__name")).not.toHaveText(
     "Voice A",

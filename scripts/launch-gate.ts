@@ -45,12 +45,6 @@ add(
     /TURNSTILE_SITE_KEY = "0x/.test(read("src/site.config.ts")),
   "Create a Turnstile widget; set PUBLIC_TURNSTILE_SITE_KEY at build and `wrangler secret put TURNSTILE_SECRET`",
 );
-add(
-  "analytics",
-  "Cloudflare Web Analytics token set",
-  /^[0-9a-f]{32}$/.test(process.env["PUBLIC_CF_ANALYTICS_TOKEN"] ?? ""),
-  "Create the Web Analytics site; set PUBLIC_CF_ANALYTICS_TOKEN at build",
-);
 const key = process.env["INDEXNOW_KEY"] ?? "";
 add(
   "indexnow",

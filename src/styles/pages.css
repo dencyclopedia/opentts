@@ -391,3 +391,16 @@ main select,
   min-width: 0;
   box-sizing: border-box;
 }
+
+/* Tool pages: the tool comes first, so the heading is one compact line above it. */
+.tool-surface .page-head {
+  padding-block: 0 12px;
+}
+.tool-surface .page-head h1 {
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+  max-width: none;
+}
+.tool-surface .page-head__sub {
+  margin-top: 6px;
+  font-size: 1rem;
+}

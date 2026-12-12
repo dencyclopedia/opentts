@@ -214,12 +214,6 @@ function ToolInner({
 
   return (
     <div className="tool" data-phase={s.phase} data-testid="tool">
-      <VoiceFieldView
-        ref={fieldRef}
-        state={s}
-        onKind={setFieldKind}
-        {...(forceRenderer ? { force: forceRenderer } : {})}
-      />
       <div className="tool__top">
         <button
           type="button"
@@ -285,47 +279,6 @@ function ToolInner({
         />
         <HighlightOverlay controller={controller} state={s} area={area} />
       </div>
-
-      <div className="tool__bar">
-        <span className="tool__count tabular" data-testid="char-count">
-          {s.text.length.toLocaleString(u.locale)} /{" "}
-          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
-        </span>
-        {mainSettings.map((setting) => (
-          <div key={setting.key} className="tool__main-setting">
-            <SettingControl
-              setting={setting}
-              value={s.settings[setting.key]}
-              onChange={(v) => controller.setSetting(setting.key, v)}
-              text={u}
-            />
-          </div>
-        ))}
-        <button
-          type="button"
-          className="btn btn-ghost"
-          aria-expanded={more}
-          aria-controls="tool-more"
-          onClick={() => setMore((m) => !m)}
-        >
-          {u.more} {more ? "▴" : "▾"}
-        </button>
-      </div>
-
-      {more && (
-        <MorePanel
-          model={model}
-          state={s}
-          text={u}
-          gpuAvailable={gpu}
-          onSetting={(k, v) => controller.setSetting(k, v)}
-          onReset={() => controller.resetSettings()}
-          onFormat={(f) => controller.setFormat(f)}
-          onPause={(ms) => controller.setPauseMs(ms)}
-          onCpu={(cpu) => controller.setDevicePreference(cpu ? "cpu" : "auto")}
-          onManage={() => setManager(true)}
-        />
-      )}
 
       <div className="tool__actions">
         <button
@@ -394,6 +347,54 @@ function ToolInner({
           <p className="progress__text tabular">{statusText(s, u)}</p>
         </div>
       )}
+
+      <div className="tool__bar">
+        <span className="tool__count tabular" data-testid="char-count">
+          {s.text.length.toLocaleString(u.locale)} /{" "}
+          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
+        </span>
+        {mainSettings.map((setting) => (
+          <div key={setting.key} className="tool__main-setting">
+            <SettingControl
+              setting={setting}
+              value={s.settings[setting.key]}
+              onChange={(v) => controller.setSetting(setting.key, v)}
+              text={u}
+            />
+          </div>
+        ))}
+        <button
+          type="button"
+          className="btn btn-ghost"
+          aria-expanded={more}
+          aria-controls="tool-more"
+          onClick={() => setMore((m) => !m)}
+        >
+          {u.more} {more ? "▴" : "▾"}
+        </button>
+      </div>
+
+      {more && (
+        <MorePanel
+          model={model}
+          state={s}
+          text={u}
+          gpuAvailable={gpu}
+          onSetting={(k, v) => controller.setSetting(k, v)}
+          onReset={() => controller.resetSettings()}
+          onFormat={(f) => controller.setFormat(f)}
+          onPause={(ms) => controller.setPauseMs(ms)}
+          onCpu={(cpu) => controller.setDevicePreference(cpu ? "cpu" : "auto")}
+          onManage={() => setManager(true)}
+        />
+      )}
+
+      <VoiceFieldView
+        ref={fieldRef}
+        state={s}
+        onKind={setFieldKind}
+        {...(forceRenderer ? { force: forceRenderer } : {})}
+      />
 
       <p className="tool__status" data-testid="status">
         {s.phase !== "downloading" && s.phase !== "preparing"

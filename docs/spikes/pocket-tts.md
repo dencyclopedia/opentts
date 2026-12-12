@@ -40,8 +40,13 @@ Pipeline (checked against the official `pocket-tts` 4.0.1 source and by listenin
 
 Measured on this machine, one CPU thread, int8, English: 3.12 s of audio in 1.47 s (**real-time factor about 0.47**, so faster than real time here). Whisper small.en transcribed "Hello, this is a short test of the browser speech model" word for word. Not yet measured: browser WASM (ORT Web), phones, the 24-layer bundles (1.2 GB fp32, 305 MB int8) and the other languages.
 
+## Browser engine (2026-12-12)
+- `src/engines/pocket/`: ORT Web WASM (single thread), TypeScript SentencePiece tokenizer (ids match Python sentencepiece on 10 test strings), safetensors voice states, sampling loop, 160-character limit per request. Registered as `experimental` with 19 English voices (per-voice licences in the registry). Cloning is not offered; the Kyutai no-cloning voice repo is used.
+- Headless Chromium on this sandbox (slow shared CPU): 4.2 s of audio in 7.3 s on the live preview, about 1.7 times real time; first use including the download took 17 s. Phones not measured.
+- Files are on the preview bucket (sha256 checked against the local copies); 57 sample clips uploaded; Whisper WER mean 0.026 over the clips.
+- Genders are not published by Kyutai: assigned from the VCTK list or measured pitch [Unverified].
+
 ## Still to do
-1. (English done) Download the ONNX bundle, tokenizer and voice embeddings; pin their hashes in the registry. The original `tts_b6369a24.safetensors` was not needed.
-2. Browser runtime: ORT Web (WASM, single thread). Measure real-time factor in headless Chromium and on a phone.
-3. Adapter (`src/engines/pocket/`): SentencePiece tokenizer, state handling, sampling loop, text chunking (50 tokens), tests; registry entry with per-voice licences; pin hashes; upload to the bucket; samples; model page; keep `hidden` until a listening check.
-4. Decide which language bundles to ship (6-layer English, German, Italian, Portuguese, Spanish are about 125 MB each; French only has `french_24l`).
+1. Owner decision: mirror the weights on our bucket under the gate's prohibited-use terms (a short notice is on the model page), and add the same wording to the terms page.
+2. Speed, accuracy, tricky-text and device labs for Pocket; a listening check before moving it from `experimental`.
+3. Other language bundles (German, Italian, Portuguese, Spanish are about 125 MB each; French only has `french_24l`).

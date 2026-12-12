@@ -135,7 +135,8 @@ const groups = [
             aria-controls="menu-locale"
             data-dropdown-button
           >
-            {u.nav.language}
+            <span aria-hidden="true">🌐 {lang.toUpperCase()}</span>
+            <span class="sr-only">{u.nav.language}</span>
             <span aria-hidden="true">▾</span>
           </button>
           <ul id="menu-locale" class="dropdown__menu">

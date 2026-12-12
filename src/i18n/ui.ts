@@ -65,7 +65,7 @@ const EN: Ui = {
     models: "Models",
     arena: "Arena",
     tools: "Tools",
-    languages: "Languages",
+    languages: "By language",
     language: "Language",
   },
   links: {},
@@ -114,7 +114,7 @@ const DE: Ui = {
     models: "Modelle",
     arena: "Arena",
     tools: "Werkzeuge",
-    languages: "Sprachen",
+    languages: "Nach Sprache",
     language: "Sprache",
   },
   links: {
@@ -191,7 +191,7 @@ const ES: Ui = {
     models: "Modelos",
     arena: "Arena",
     tools: "Herramientas",
-    languages: "Idiomas",
+    languages: "Por idioma",
     language: "Idioma",
   },
   links: {
@@ -268,7 +268,7 @@ const PT: Ui = {
     models: "Modelos",
     arena: "Arena",
     tools: "Ferramentas",
-    languages: "Idiomas",
+    languages: "Por idioma",
     language: "Idioma",
   },
   links: {
@@ -345,7 +345,7 @@ const FR: Ui = {
     models: "Modèles",
     arena: "Arène",
     tools: "Outils",
-    languages: "Langues",
+    languages: "Par langue",
     language: "Langue",
   },
   links: {

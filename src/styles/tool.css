@@ -1,7 +1,11 @@
 /* ---------- The tool (docs/DESIGN.md §7) ---------- */
 .tool {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+.tool > * {
+  min-width: 0;
 }
 .tool__top {
   display: flex;
@@ -443,4 +447,54 @@ kbd {
 }
 .tool__examples .chip:hover {
   border-color: var(--accent);
+}
+
+/* Phone: voice on its own line, speed and More share the next, Speak is a full-width button. */
+.tool__count--below {
+  display: none;
+}
+@media (max-width: 600px) {
+  .tool__top {
+    gap: 8px 12px;
+  }
+  .tool__top .voice-chip {
+    width: 100%;
+    min-width: 0;
+  }
+  .voice-chip__meta {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .voice-chip__meta + [aria-hidden="true"] {
+    margin-left: auto;
+  }
+  .tool__main-setting {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .tool__top .tool__count {
+    display: none;
+  }
+  .tool__count--below {
+    display: block;
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    pointer-events: none;
+    font-size: 12px;
+  }
+  .tool__text textarea {
+    padding-bottom: 30px;
+  }
+  .tool__speak {
+    flex: 1 1 100%;
+  }
+  .tool__actions .btn:not(.tool__speak):not([data-testid="stop"]) {
+    flex: 1 1 0;
+  }
+  .tool__private {
+    display: none;
+  }
 }

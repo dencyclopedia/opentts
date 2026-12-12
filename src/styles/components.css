@@ -833,7 +833,7 @@ main:focus {
 }
 @media (max-width: 767px) {
   .tool-fallback {
-    min-height: 733px;
+    min-height: 687px;
   }
 }
 

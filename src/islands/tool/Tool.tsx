@@ -317,6 +317,13 @@ function ToolInner({
           }}
         />
         <HighlightOverlay controller={controller} state={s} area={area} />
+        <span
+          className="tool__count tool__count--below tabular"
+          aria-hidden="true"
+        >
+          {s.text.length.toLocaleString(u.locale)} /{" "}
+          {(controller.textLimit || TOOL_TEXT_LIMIT).toLocaleString(u.locale)}
+        </span>
       </div>
 
       {!s.text && u.locale.startsWith("en") && (

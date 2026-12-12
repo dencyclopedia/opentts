@@ -27,7 +27,7 @@ For every request the Worker also: redirects `www.{Domain}` and plain `http` to 
 2. Turn on "Always Use HTTPS" (the Worker also redirects `http` for non-local hosts).
 3. R2: attach the custom domain `models.{Domain}` to bucket `opentts-models`; CORS: allow `GET`, `HEAD` and the `Range` header from `https://{Domain}`; cache rule: cache everything, edge TTL one year (keys contain the model revision, so they never change). Until then the site loads models from its own `/models/` path, which already works.
 4. Set the build variables above; `wrangler secret put TURNSTILE_SECRET`.
-5. Delete the `/api/ingest` route and `worker/ingest-*.ts` once every file is in R2 and hash-verified.
+5. Done 2026-12-12: all 827 files were hash-verified in R2 and the `/api/ingest` route, `worker/ingest-*.ts` and the upload scripts were deleted (restore them from git history if a new model needs uploading).
 
 ## Verify
 

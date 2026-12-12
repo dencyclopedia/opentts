@@ -1,10 +1,7 @@
 // The site's Worker. /models/* serves files from the R2 bucket (same origin, so no CORS and no
-// extra domain is needed for the preview). /api/ingest copies pinned model files into the bucket
-// once; it only accepts keys in ingest-manifest.ts and rejects anything whose size or SHA-256
-// differs. Votes and run reports arrive in step 11.
+// extra domain is needed for the preview). The files were copied into the bucket once, each
+// checked against its pinned size and SHA-256; the upload route has been removed.
 import { handleApi, type ApiEnv } from "./api";
-import { INGEST } from "./ingest-manifest";
-import { INGEST_SAMPLES } from "./ingest-samples";
 import { DOMAIN } from "../src/site.config";
 
 interface Env extends ApiEnv {
@@ -18,46 +15,6 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { "content-type": "application/json" },
   });
-
-async function ingest(env: Env, key: string, req: Request): Promise<Response> {
-  const f = [...INGEST, ...INGEST_SAMPLES].find((x) => x.key === key);
-  if (!f) return json({ error: "unknown_key" }, 400);
-  const have = await env.MODELS.head(f.key);
-  if (have && have.size === f.bytes) return json({ key, status: "exists" });
-
-  // Files we build ourselves have no public source: the build uploads them in the request body.
-  let source: ReadableStream | null;
-  if (f.url) {
-    const res = await fetch(f.url);
-    if (!res.ok || !res.body)
-      return json({ error: "source_failed", status: res.status }, 502);
-    source = res.body;
-  } else {
-    source = req.body;
-    if (!source) return json({ error: "body_required" }, 400);
-  }
-  // R2 checks the SHA-256 itself and refuses the object when it differs; FixedLengthStream makes
-  // the size exact. No second pass over the data is needed.
-  const fixed = new FixedLengthStream(f.bytes);
-  const piped = source.pipeTo(fixed.writable);
-  const stored = env.MODELS.put(f.key, fixed.readable, {
-    httpMetadata: {
-      contentType: f.key.endsWith(".wasm")
-        ? "application/wasm"
-        : f.key.endsWith(".mjs")
-          ? "text/javascript"
-          : "application/octet-stream",
-    },
-    sha256: f.sha256,
-  });
-  try {
-    await Promise.all([piped, stored]);
-  } catch (e) {
-    await env.MODELS.delete(f.key);
-    return json({ error: "store_failed", detail: String(e) }, 502);
-  }
-  return json({ key, status: "stored", bytes: f.bytes });
-}
 
 async function serveModel(
   env: Env,
@@ -116,8 +73,6 @@ async function route(req: Request, env: Env): Promise<Response> {
       );
     const api = await handleApi(req, env);
     if (api) return api;
-    if (url.pathname === "/api/ingest" && req.method === "POST")
-      return ingest(env, url.searchParams.get("key") ?? "", req);
     if (url.pathname.startsWith("/api/"))
       return json({ error: "not_implemented" }, 501);
     // Everything else is the static site.

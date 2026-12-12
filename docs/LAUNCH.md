@@ -36,7 +36,7 @@ One list for `SITE-PLAN.md` §5, `docs/SEO.md` §14, the device matrix (`PLAN.md
 8. **Native review** of `/de/ /es/ /pt/ /fr/` (copy and tool strings); record reviewer and date in `data/i18n-review.json`. The tool UI is still English on those pages until strings are translated.
 9. **Licence check by a person**: read each licence text linked on `/licenses/`; set `humanChecked` once confirmed. Pocket TTS stays hidden until its gate text is approved.
 10. **Seed listener panel** (`SITE-PLAN.md` §5, step 12g) so the arena shows preference data on day one; until then the page says ratings start after 200 votes.
-11. **Remove `/api/ingest`** from the Worker once every model file is in R2 and hash-checked.
+11. ~~Remove `/api/ingest`~~ done 2026-12-12 (827 files verified in R2).
 12. **Real-device matrix** (`PLAN.md` §9.3): Chrome and Edge on Windows with and without a discrete GPU, Chrome on macOS, Safari on macOS and iOS, Firefox desktop, Chrome on a mid-range Android. For each: speak a sentence on the default model, download WAV and MP3, run the arena once, and confirm the self-check chooses a working backend. Record the results in `data/devices/` (the device guide on `/arena/` fills from it).
 13. **Screen reader pass** (VoiceOver and NVDA): tool page generate, play, download; arena vote. Not covered by the automated tests.
 14. **Launch posts** (`docs/SEO.md` §13), each with a real finding from `data/`: Show HN, r/LocalLLaMA, r/TextToSpeech, r/opensource, Product Hunt; ask each model's maintainers about a README link; publish the CC-BY data on Hugging Face and Kaggle.

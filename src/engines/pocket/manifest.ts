@@ -1,7 +1,7 @@
 // Pinned files for Pocket TTS (English, 6 layers, int8). The ONNX export is Kevin AHM's
 // (CC-BY-4.0, https://huggingface.co/KevinAHM/pocket-tts-onnx) of Kyutai's Pocket TTS weights
 // (CC-BY-4.0). Voice states come from Kyutai's ungated no-cloning repo. Sizes and hashes are
-// verified on download; `url` is where worker/ingest-manifest.ts copies each file from once.
+// verified on download; `url` is where each file was copied from once (the upload route is gone).
 export const POCKET_REVISION = "58a6d00cf13d239b6748cb0769f35c580a8f606c";
 export const POCKET_VOICES_REVISION =
   "0fc18535ef60b43603130f82832a2b6dbbe6b04b";

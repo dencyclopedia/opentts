@@ -47,8 +47,8 @@ if (prod)
     "every sitemap URL is on the production host",
   );
 
-const key = /key: "([^"]+\.bin)"/.exec(
-  readFileSync("worker/ingest-manifest.ts", "utf8"),
+const key = /https:\/\/models\.[^/"]+\/([^"]+\.bin)"/.exec(
+  readFileSync("registry/models.json", "utf8"),
 )?.[1];
 if (key) {
   const r = await get(`/models/${key}`, { headers: { range: "bytes=0-15" } });

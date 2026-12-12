@@ -1,6 +1,7 @@
 // Real browser dependencies for the controller (storage, audio, files). Everything here is
 // guarded so that importing it on the server does not touch browser globals.
 import { track } from "../core/events";
+import { MODELS_BASE, R2_BASE } from "../site.config";
 import { createKittenClient } from "../engines/kitten";
 import { createEspeakClient } from "../engines/espeak";
 import { createPiperClient } from "../engines/piper";
@@ -74,11 +75,18 @@ export function browserDeps({
   const store = new ModelStore();
   let ctx: AudioContextLike | null = null;
 
+  // The registry lists the bucket's public address, but the engines download from MODELS_BASE()
+  // (this site's own /models path until the bucket has a custom domain), and the cache is keyed by
+  // the address that was fetched. Look up the same address, or the model never counts as downloaded.
+  const local = (u: string) =>
+    u.startsWith(R2_BASE) ? MODELS_BASE() + u.slice(R2_BASE.length) : u;
   const isCached = async (m: ToolModel): Promise<boolean> => {
     if (m.fake) return kv?.getItem(`cached:${m.id}`) === "1";
     if (m.weightUrls.length === 0) return false;
-    const has = await Promise.all(m.weightUrls.map((u) => store.has(u)));
-    return has.every(Boolean);
+    // An engine fetches only the files for the language or voice in use, so a model counts as
+    // downloaded once any of its files is stored; it fetches the rest on demand.
+    const has = await Promise.all(m.weightUrls.map((u) => store.has(local(u))));
+    return has.some(Boolean);
   };
 
   return {
@@ -127,7 +135,7 @@ export function browserDeps({
     },
     removeDownloaded: async (m) => {
       if (m.fake) kv?.removeItem(`cached:${m.id}`);
-      else for (const u of m.weightUrls) await store.remove(u);
+      else for (const u of m.weightUrls) await store.remove(local(u));
     },
     encodeMp3: async (audio, rate) =>
       (await import("../core/audio/mp3")).encodeMp3(audio, rate),

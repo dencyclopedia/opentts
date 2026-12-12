@@ -1,5 +1,5 @@
 ---
-// The five English language pages (docs/SITE-PLAN.md §3.5). A page is built only when a shipped
+// The English language pages (docs/SITE-PLAN.md §3.5). A page is built only when a shipped
 // voice has a clip in that language that passed the audio self-check.
 import ToolFallback from "../../components/ToolFallback.astro";
 import ToolLayout from "../../layouts/Tool.astro";
@@ -46,7 +46,12 @@ const accents = [
   ...new Set(voices.map(({ voice }) => voice.accent).filter(Boolean)),
 ] as string[];
 const sample = (sentences.languages as Record<string, string[]>)[code]?.[0];
-const localized: Record<string, string> = { es: "/es/", fr: "/fr/" };
+const localized: Record<string, string> = {
+  es: "/es/",
+  fr: "/fr/",
+  de: "/de/",
+  pt: "/pt/",
+};
 const byModel = [...new Set(voices.map((v) => v.model.name))];
 ---
 

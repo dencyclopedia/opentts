@@ -88,6 +88,26 @@ const specs: Spec[] = [
     zones: ["rail", "inline"],
   },
   {
+    path: "/italian-text-to-speech/",
+    text: "Italian text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/german-text-to-speech/",
+    text: "German text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/portuguese-text-to-speech/",
+    text: "Portuguese text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
+    path: "/russian-text-to-speech/",
+    text: "Russian text to speech",
+    zones: ["rail", "inline"],
+  },
+  {
     path: "/arena/",
     text: "TTS Arena",
     zones: ["rail", "inline", "inline"],

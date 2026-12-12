@@ -147,6 +147,10 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/chinese-text-to-speech/` | chinese tts 720 (US) | chinese to speech 590 |
 | `/french-text-to-speech/` | french text to speech 480 (US) | |
 | `/hindi-text-to-speech/` | text to speech hindi 9,900 · hindi text to speech 5,400 · hindi voice generator 1,600 (IN) | ai voice generator hindi 1,000 |
+| `/italian-text-to-speech/` | italian text to speech 90 · text to speech italian 40 (US, 2026-12-12) | Built on the owner's request; below the ~500 threshold, kept because four models have tested Italian clips |
+| `/german-text-to-speech/` | german text to speech 210 · text to speech german 70 (US, 2026-12-12) | Same: below threshold; the localized `/de/` page serves German-language searches |
+| `/portuguese-text-to-speech/` | portuguese text to speech 40 (US, 2026-12-12) | Same; the localized `/pt/` page serves "texto para voz" |
+| `/russian-text-to-speech/` | russian text to speech 390 (US, 2026-12-12) | |
 | `/arena/` | tts arena 320 · tts leaderboard 210 (+86%) · open source tts 320 · open source text to speech 320 | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
 | `/licenses/` | text to speech commercial use | royalty free text to speech, "can I use … on YouTube" |
 | `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | text to speech robot voice 720 · robotic voice text to speech 1,300 · text to robot speech online 1,300 |

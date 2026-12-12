@@ -27,13 +27,17 @@ export const TOOLS: NavLink[] = [
   { href: "/voice-over-generator/", label: "Voice-over generator" },
 ];
 
-/** The five English language pages. A page is only built when a shipped voice speaks the language. */
+/** The English language pages. A page is only built when a shipped voice speaks the language. */
 export const LANGUAGE_PAGES: (NavLink & { code: string })[] = [
   { code: "es", href: "/spanish-text-to-speech/", label: "Spanish" },
   { code: "ja", href: "/japanese-text-to-speech/", label: "Japanese" },
   { code: "zh", href: "/chinese-text-to-speech/", label: "Chinese" },
   { code: "fr", href: "/french-text-to-speech/", label: "French" },
   { code: "hi", href: "/hindi-text-to-speech/", label: "Hindi" },
+  { code: "it", href: "/italian-text-to-speech/", label: "Italian" },
+  { code: "de", href: "/german-text-to-speech/", label: "German" },
+  { code: "pt", href: "/portuguese-text-to-speech/", label: "Portuguese" },
+  { code: "ru", href: "/russian-text-to-speech/", label: "Russian" },
 ].filter((l) => (counts.perLanguage[l.code] ?? 0) > 0);
 
 export const LANGUAGES: NavLink[] = LANGUAGE_PAGES;

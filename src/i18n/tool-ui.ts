@@ -535,7 +535,7 @@ const FR: ToolUi = {
     },
     storage: {
       title: "Cet appareil n'a plus de stockage",
-      body: "L'audio de ce long texte ne tient plus dans le stockage de ce navigateur. Ce qui est terminé est conservé : téléchargez-le, ou libérez de l'espace et relancez le reste.",
+      body: "L'audio de ce long texte ne tient plus dans le stockage de ce navigateur. Ce qui est terminé est conservé : téléchargez-le, ou libérez de l'espace et relancez le reste.",
     },
     other: {
       title: "Un problème est survenu",
@@ -544,13 +544,13 @@ const FR: ToolUi = {
   },
   long: {
     estimate:
-      "Un long texte : environ {audio} d'audio. Vous pouvez écouter pendant la génération ; gardez cet onglet ouvert jusqu'à la fin.",
+      "Un long texte : environ {audio} d'audio. Vous pouvez écouter pendant la génération ; gardez cet onglet ouvert jusqu'à la fin.",
     need: " Il faut environ {need} d'espace libre sur cet appareil.",
-    low: " Il faut environ {need}, mais seulement {free} sont libres : libérez de l'espace ou raccourcissez le texte.",
+    low: " Il faut environ {need}, mais seulement {free} sont libres : libérez de l'espace ou raccourcissez le texte.",
     trimmed: "Le texte a été coupé à {limit} caractères.",
-    progress: "{pct} % généré · {elapsed} écoulées · encore environ {eta}",
-    progressNoEta: "{pct} % généré · {elapsed} écoulées",
-    exporting: "Préparation du fichier… {pct} %",
+    progress: "{pct} % généré · depuis {elapsed} · encore environ {eta}",
+    progressNoEta: "{pct} % généré · depuis {elapsed}",
+    exporting: "Préparation du fichier… {pct} %",
     resumeTitle: "Une longue lecture est encore sur cet appareil",
     resumeBody: "{done} caractères sur {total} ont été lus.",
     resumeDone: "{total} caractères, audio prêt à écouter ou à télécharger.",

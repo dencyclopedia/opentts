@@ -5,28 +5,28 @@
       "reviewer": "AI review (general-purpose subagent), accepted by the owner",
       "kind": "ai",
       "date": "2026-12-12",
-      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block",
+      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block ; 2026-12-13: the long-text interface strings (`long`, `errors.storage`) and the \"no fixed text limit\" FAQ answer, by an AI review (not a native speaker)",
       "open": "Interface translated (header, footer, tool panel, voice cards, language names) by the same AI review, not native speakers; the ad label shown only when ads are on, persona voice names and the task-tool pages (robot, PDF, pronunciation, audiobook, voice-over, labelled as English pages) stay English"
     },
     "es": {
       "reviewer": "AI review (general-purpose subagent), accepted by the owner",
       "kind": "ai",
       "date": "2026-12-12",
-      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block",
+      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block ; 2026-12-13: the long-text interface strings (`long`, `errors.storage`) and the \"no fixed text limit\" FAQ answer, by an AI review (not a native speaker)",
       "open": "Interface translated (header, footer, tool panel, voice cards, language names) by the same AI review, not native speakers; the ad label shown only when ads are on, persona voice names and the task-tool pages (robot, PDF, pronunciation, audiobook, voice-over, labelled as English pages) stay English"
     },
     "pt": {
       "reviewer": "AI review (general-purpose subagent), accepted by the owner",
       "kind": "ai",
       "date": "2026-12-12",
-      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block",
+      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block ; 2026-12-13: the long-text interface strings (`long`, `errors.storage`) and the \"no fixed text limit\" FAQ answer, by an AI review (not a native speaker)",
       "open": "Interface translated (header, footer, tool panel, voice cards, language names) by the same AI review, not native speakers; the ad label shown only when ads are on, persona voice names and the task-tool pages (robot, PDF, pronunciation, audiobook, voice-over, labelled as English pages) stay English"
     },
     "fr": {
       "reviewer": "AI review (general-purpose subagent), accepted by the owner",
       "kind": "ai",
       "date": "2026-12-12",
-      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block",
+      "scope": "the i18n block of the localized home page (title, description, h1, sub, FAQ, tool cards) against the English block ; 2026-12-13: the long-text interface strings (`long`, `errors.storage`) and the \"no fixed text limit\" FAQ answer, by an AI review (not a native speaker)",
       "open": "Interface translated (header, footer, tool panel, voice cards, language names) by the same AI review, not native speakers; the ad label shown only when ads are on, persona voice names and the task-tool pages (robot, PDF, pronunciation, audiobook, voice-over, labelled as English pages) stay English"
     }
   }

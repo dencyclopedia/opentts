@@ -711,7 +711,9 @@ main:focus {
   flex: 0 1 160px;
   min-width: 48px;
 }
-.badge {
-  max-width: 100%;
-  white-space: normal;
+@media (max-width: 480px) {
+  .badge {
+    max-width: 100%;
+    white-space: normal;
+  }
 }

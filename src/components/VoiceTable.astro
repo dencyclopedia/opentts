@@ -1,6 +1,6 @@
 ---
 // Every voice as a table row (all rows in the server HTML), with a filter bar, sortable columns and
-// a play button per row. Filters dispatch "voices:filter" so the Galaxy dims non-matching dots.
+// a play button per row.
 import Badge from "./Badge.astro";
 import AdSlot from "./ads/AdSlot.astro";
 import {
@@ -251,7 +251,6 @@ const modelOptions = [
       }
       count.textContent = `${ids.length} of ${rows.length} voices`;
       empty.hidden = ids.length > 0;
-      document.dispatchEvent(new CustomEvent("voices:filter", { detail: ids }));
     };
     root.querySelectorAll("[data-f]").forEach((el) => {
       el.addEventListener("input", apply);

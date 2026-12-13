@@ -54,15 +54,6 @@ describe("JavaScript before interaction", () => {
       ).toBeLessThanOrEqual((tool ? 200 : 120) * KB);
     }
   });
-  it("keeps three.js out of the first load of every page except through lazy imports", () => {
-    for (const p of builtPages()) {
-      const names = [...scriptsOf(p.html)].join(" ");
-      expect(
-        /three\.module/.test(names),
-        `${p.path} loads three.js up front`,
-      ).toBe(false);
-    }
-  });
 });
 
 describe("fonts", () => {

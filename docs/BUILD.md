@@ -35,7 +35,7 @@ src/
   seo/                    Head.astro, jsonld.ts, hreflang.ts, og template
   layouts/                Base.astro, Page.astro (with rail), Tool.astro
   components/             Astro + React UI kit (Button, Badge, DataTable, charts/, AudioPlayer, Header, Footer, ads/AdSlot …)
-  islands/                Tool.tsx, VoicePicker.tsx, Duel.tsx, Galaxy.tsx, RobotBench.tsx, PdfReader.tsx,
+  islands/                Tool.tsx, VoicePicker.tsx, Duel.tsx, RobotBench.tsx, PdfReader.tsx,
                           Pronounce.tsx, Bookshelf.tsx, Timeline.tsx
   visual/                 VoiceField.ts, VoiceFieldIsland.tsx, field2d.ts, poster/
   core/                   adapter.ts, engine-client.ts, store.ts, device.ts, selfcheck.ts, chunker.ts,
@@ -172,7 +172,7 @@ Read `SITE-PLAN.md` §1 (all) and §4. Each lab is a script that writes versione
 - **12b Speed lab:** time to first audio and real-time factor per model × backend × device class; desktop runs automated; phones measured manually with a dedicated `/_dev/bench` page and the results committed.
 - **12c Accuracy lab:** ASR round-trip WER per model × category (numbers, dates, names, abbreviations, long sentences). Choose an open ASR (e.g. Whisper large-v3 via a local Python script) and record the choice.
 - **12d Tricky text:** fixed inputs × models audio + transcripts + flags.
-- **12e Voice measurements:** median pitch and words per minute per voice (for the Galaxy axes and filters).
+- **12e Voice measurements:** median pitch and words per minute per voice (for the filters and table columns).
 - **12f License audit:** human-checked table for `/licenses/` from each spike file; links to source license text.
 - **12g Seed listening panel:** the arena with an invite token to collect the first votes before launch so the leaderboard is not empty (PLAN §5.7 thresholds apply; below threshold show "not enough data yet").
 
@@ -184,7 +184,7 @@ Read `SITE-PLAN.md` §3, DESIGN §6 and §8, SEO §3, §10, §11, ADS §2. Build
 1. Home `/` (tool, hero field, proof strip, voices, tools grid, FAQ).
 2. Localized tools `/de/ /es/ /pt/ /fr/` from the same component with `src/i18n/` (drafts; native review in step 20).
 3. Model pages (one template, six instances, only engines that passed step 10).
-4. `/voices/` with the Galaxy island and full table.
+4. `/voices/` with the filter bar and full table (the 3D Galaxy was removed, 2026-12-13).
 5. Five language pages.
 6. `/arena/` (race, duel, tricky grid, device guide, per-language filters).
 7. `/licenses/`.

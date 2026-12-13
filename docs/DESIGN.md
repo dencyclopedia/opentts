@@ -146,7 +146,7 @@ export const spring = { snappy: { type: 'spring', stiffness: 520, damping: 34 },
 
 ---
 
-> **Owner decision 2026-12-12: the Voice Field (orb) is removed from the site.** The tool pages, the loading placeholder, the head preloads, the dev playground, the posters and their tests are gone. The tool comes first: a one-line heading, the voice chip, the text box, Speak/MP3/WAV, then speed and More. Wherever this document says "Voice Field" for the tool, battle or page heroes, read it as removed; ignore §5 except `src/visual/logic.ts`, which the voices Galaxy still uses.
+> **Owner decision 2026-12-12: the Voice Field (orb) is removed from the site.** The tool pages, the loading placeholder, the head preloads, the dev playground, the posters and their tests are gone. The tool comes first: a one-line heading, the voice chip, the text box, Speak/MP3/WAV, then speed and More. Wherever this document says "Voice Field" for the tool, battle or page heroes, read it as removed; ignore §5 (`src/visual/` is gone). The 3D Voice Galaxy on `/voices/` is removed too (owner decision 2026-12-13, §6.3).
 
 ## 5. The Voice Field (shared 3D component)
 
@@ -200,14 +200,9 @@ While audio plays, the currently spoken word glows in the text area (accent unde
 
 First use of a model: a card states the size ("Kokoro · 82 MB · downloads once, then works offline") with a "Download and play" button. During download: the Voice Field assembles (5.1), a slim progress line, MB counter in mono, and an estimated time. Cancel is always visible. On completion, the first audio plays automatically (the user already pressed Play).
 
-### 6.3 Voice Galaxy (`/voices/`)
+### 6.3 Voice Galaxy (removed)
 
-Every voice as a star in a 3D space: **x = median pitch, y = speaking rate, z = model** (layers), colour = voice signature. Measured axes (`SITE-PLAN.md` §1.6), so the visual is real data.
-- Hover (or tap) a star → it brightens, a label appears, a 2-second pre-rendered sample plays (muted until the user's first interaction with the page, per browser autoplay rules).
-- Filters (language, gender as published, model, commercial use) make non-matching stars drift back and dim; matching stars pull forward.
-- Click → side sheet with the voice card (samples, stats, license, "Use this voice").
-- Camera: slow orbit when idle; drag to rotate; scroll-wheel zoom only when the pointer is over the canvas and the user clicked into it (never capture page scroll).
-- **The full HTML table of voices is always rendered below the galaxy** (it is the SEO and accessibility version); on mobile the table is the primary view and the galaxy is a smaller 2D scatter.
+**Owner decision 2026-12-13: the 3D Voice Galaxy is removed.** `/voices/` is the filter bar and the full sortable HTML table of voices (the former SEO and accessibility version, now the whole page). `three` is no longer a dependency; `src/visual/` and `src/islands/voices/` are gone.
 
 ### 6.4 Arena: battle, ratings, race (`/arena/`)
 
@@ -402,7 +397,7 @@ Same as home, fully translated, default voices for that language, sections 2–9
 
 ### 8.4 Voices `/voices/`
 
-Hero (H1 "Every free TTS voice, measured"), filter bar (sticky under the header), **Voice Galaxy** (6.3), then the full sortable table, `Z-INLINE-1` after the first 30 table rows on mobile, rail with `Z-RAIL` on desktop.
+Hero (H1 "Every free TTS voice, measured"), filter bar (sticky under the header), then the full sortable table, `Z-INLINE-1` after the first 30 table rows on mobile, rail with `Z-RAIL` on desktop.
 
 ### 8.5 Language pages `/spanish-text-to-speech/` etc.
 
@@ -441,7 +436,7 @@ Reading layout, no 3D. Methodology has collapsible protocol sections, data downl
 ## 10. Accessibility (WCAG 2.2 AA, mandatory)
 
 - Everything keyboard-operable with visible focus rings (2 px `--accent` + 2 px offset).
-- Canvas/WebGL elements are `aria-hidden`; all their information exists in DOM text or tables. The Voice Galaxy table is the accessible equivalent.
+- Canvas/WebGL elements are `aria-hidden`; all their information exists in DOM text or tables.
 - Live regions announce state changes ("Downloading 40%", "Playing", "Done") politely, throttled.
 - Word glow does not rely on colour alone (underline + weight).
 - Touch targets ≥ 44 px. Text resizable to 200% without loss.

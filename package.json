@@ -16,6 +16,7 @@
     "lhci": "lhci autorun --config=lighthouserc.cjs",
     "test:seo": "vitest run --config vitest.seo.config.ts",
     "test:e2e": "playwright test --trace off",
+    "test:soak": "LONG_SOAK=1 NODE_OPTIONS=--expose-gc vitest run tests/unit/long-soak.test.ts",
     "test:ads": "playwright test --config playwright.ads.config.ts --trace off",
     "lint": "eslint . && prettier --check .",
     "check": "astro check && tsc --noEmit && node scripts/check-registry.ts",

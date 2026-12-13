@@ -136,9 +136,10 @@ export class StreamingPlayer {
     }
     // Report the chunk start at its scheduled time.
     const delay = Math.max(0, (when - now) * 1000);
+    const index = chunk.index; // not the chunk: its audio must not stay alive until the timer fires
     const timer = setTimeout(() => {
       this.timers = this.timers.filter((t) => t !== timer);
-      this.events.onChunkStart?.(chunk.index);
+      this.events.onChunkStart?.(index);
     }, delay);
     this.timers.push(timer);
   }

@@ -218,6 +218,27 @@ describe("long text", () => {
       expect(metas[i]!.start).toBeGreaterThanOrEqual(metas[i - 1]!.end);
   });
 
+  it("a browser that blocks storage still speaks the long text, from memory", async () => {
+    const store = new FakeDeviceStore();
+    store.saveJob = async () => {
+      throw new Error("SecurityError");
+    };
+    store.loadJob = async () => {
+      throw new Error("SecurityError");
+    };
+    const { r } = rigWith(store);
+    rig = r;
+    await rig.controller.init(); // nothing to resume, and no crash
+    expect(rig.controller.state.resumable).toBeNull();
+    await rig.controller.speak();
+    await until(() => !rig.controller.state.generating, 15_000);
+    expect(store.puts).toBe(0); // fell back to memory
+    await playThrough(rig);
+    expect(rig.controller.state.phase).toBe("done");
+    await rig.controller.download("wav");
+    expect(rig.saved).toHaveLength(1);
+  });
+
   it("discarding removes the saved run", async () => {
     const store = new FakeDeviceStore();
     const first = rigWith(store, longText, 20);

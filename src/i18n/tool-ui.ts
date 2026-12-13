@@ -27,8 +27,9 @@ const DE: ToolUi = {
     "Ihre Grafikkarte hat mit diesem Modell Rauschen erzeugt; es wurde auf den Prozessor umgestellt. Langsamer, aber es funktioniert.",
   status: {
     gettingReady: "Die Stimme wird zum ersten Mal vorbereitet…",
-    preparing: "Die Stimme wird vorbereitet…",
-    starting: "Startet…",
+    preparing:
+      "Die Stimme wird von diesem Gerät geladen, nichts wird heruntergeladen…",
+    starting: "Die ersten Worte werden erzeugt…",
     playing: "Wiedergabe",
     playingParts: "Wiedergabe · {i} von {n} Teilen erzeugt",
     paused: "Pausiert",
@@ -188,8 +189,8 @@ const ES: ToolUi = {
     "Tu tarjeta gráfica produjo ruido con este modelo y se cambió al procesador. Es más lento, pero funciona.",
   status: {
     gettingReady: "Preparando la voz por primera vez…",
-    preparing: "Preparando la voz…",
-    starting: "Iniciando…",
+    preparing: "Cargando la voz desde este dispositivo, no se descarga nada…",
+    starting: "Generando las primeras palabras…",
     playing: "Reproduciendo",
     playingParts: "Reproduciendo · {i} de {n} partes generadas",
     paused: "En pausa",
@@ -347,8 +348,8 @@ const PT: ToolUi = {
     "Sua placa de vídeo gerou ruído com este modelo, e passamos para o processador. É mais lento, mas funciona.",
   status: {
     gettingReady: "Preparando a voz pela primeira vez…",
-    preparing: "Preparando a voz…",
-    starting: "Iniciando…",
+    preparing: "Carregando a voz deste dispositivo, nada é baixado…",
+    starting: "Gerando as primeiras palavras…",
     playing: "Tocando",
     playingParts: "Tocando · {i} de {n} partes geradas",
     paused: "Pausado",
@@ -506,8 +507,9 @@ const FR: ToolUi = {
     "Votre carte graphique a produit du bruit avec ce modèle ; passage au processeur. Plus lent, mais cela fonctionne.",
   status: {
     gettingReady: "Préparation de la voix pour la première fois…",
-    preparing: "Préparation de la voix…",
-    starting: "Démarrage…",
+    preparing:
+      "Chargement de la voix depuis cet appareil, rien n’est téléchargé…",
+    starting: "Création des premiers mots…",
     playing: "Lecture en cours",
     playingParts: "Lecture · {i} sur {n} parties générées",
     paused: "En pause",

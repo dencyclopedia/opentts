@@ -9,7 +9,7 @@ import type {
   LoadResult,
   SpeakRequest,
 } from "../../core/adapter";
-import { prepareChunks } from "../../core/chunker";
+import { prepareChunks, FIRST_CHUNK_CHARS } from "../../core/chunker";
 import { normalize } from "../../core/normalize";
 import { selfCheck } from "../../core/selfcheck";
 import { ModelStore, IntegrityError } from "../../core/storage";
@@ -287,6 +287,7 @@ export class PocketAdapter implements Adapter {
     if (req.signal.aborted) return;
     const chunks = prepareChunks(req.text, (x) => normalize(x, language), {
       maxChars: this.limits.maxChars,
+      firstMaxChars: FIRST_CHUNK_CHARS,
     });
     for (const c of chunks) {
       if (req.signal.aborted) return;

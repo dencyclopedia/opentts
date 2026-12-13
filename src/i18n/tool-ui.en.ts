@@ -157,8 +157,8 @@ export const TOOL_UI_EN: ToolUi = {
     "Your graphics card produced noise with this model, switched to the processor. Slower, but it works.",
   status: {
     gettingReady: "Getting the voice ready for the first time…",
-    preparing: "Getting the voice ready…",
-    starting: "Starting…",
+    preparing: "Loading the voice from this device, nothing is downloaded…",
+    starting: "Making the first words…",
     playing: "Playing",
     playingParts: "Playing · generated {i} of {n} parts",
     paused: "Paused",

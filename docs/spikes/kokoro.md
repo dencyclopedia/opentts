@@ -39,3 +39,13 @@ All 57 files are in the bucket `opentts-models` (R2 checked the SHA-256 on each 
 ## Update: multilingual front end (step 10h)
 
 The `phonemizer` package is replaced by our own eSpeak NG build (`docs/spikes/espeak-ng.md`). Voices e, f, h, i and p now run (`tests/e2e/multilingual.spec.ts`, self-check passes, RTF 1.2 to 1.4 on WASM int8) and are no longer hidden; [Unverified] by native listeners. British English uses eSpeak voice `en-gb`. Japanese (j) and Mandarin (z) stay hidden: they need a separate G2P.
+
+## Update: where the wait before the first sound goes (2026-12-13)
+
+Measured in real Chromium (processor path, int8 model, cached files, scratch script; headless build has no WebGPU):
+
+- Loading on a page whose files are already cached: files read about 0.1 s, eSpeak and runtime about 0.02 s, ONNX session about 1.0 s. Total about 1.1 s. First visit adds the download.
+- The long wait on the status line is the first sentence being made, not the model being prepared: about 75 ms per character, so a 46-character sentence took 3.5 s and a 150-character one about 10 s (real-time factor about 1.1).
+- `graphOptimizationLevel` `all`, `extended` and `basic` gave the same session time (1.02 s) and the same speed; no change made.
+- Fix: `chunkText` has `firstMaxChars` (`FIRST_CHUNK_CHARS` = 70, `FIRST_CHUNK_CHARS_SLOW` = 45 for Kitten Mini), used by every synthesising engine, which cuts only the first chunk at a clause so playback starts sooner. Same 150-character first sentence, time to first sound before then after: Kokoro 10.7 to 5.6 s, Kitten Nano 4.5 to 3.3, Kitten Mini 17.6 to 8.4, Supertonic 9.0 to 5.0, Pocket 10.9 to 5.2, Phonon 4.0 to 2.2, Piper 3.6 to 2.7; total generation time unchanged. Loading a cached model: 0.1 s (Piper) to 2.2 s (Kitten Mini).
+- Not built: a shared worker to keep the session alive across pages. Preparation is only 0.1 to 2.2 s across engines, so it could save at most that, against the risk of ONNX Runtime inside a shared worker [Unverified].

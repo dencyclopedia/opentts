@@ -109,6 +109,29 @@ describe("chunkText", () => {
   });
 });
 
+describe("firstMaxChars", () => {
+  const long =
+    "When the evening came down over the harbour, the old fisherman, who had waited all day for the tide, finally pushed his boat out into the grey water. Then it rained.";
+
+  it("shortens only the first chunk, at clause punctuation, and stays contiguous", () => {
+    const out = chunkText(long, { maxChars: 300, firstMaxChars: 70 });
+    expect(out.length).toBe(3);
+    expect(out[0]!.text.length).toBeLessThanOrEqual(70);
+    expect(out[0]!.text.endsWith(",")).toBe(true);
+    for (const c of out) expect(long.slice(c.start, c.end)).toBe(c.text);
+    expect(out.map((c) => c.text).join(" ")).toBe(long);
+    expect(out[1]!.text.length).toBeGreaterThan(70);
+  });
+
+  it("leaves a short first sentence and the default behaviour alone", () => {
+    const short = "Hello there. This is the second sentence of the text.";
+    expect(chunkText(short, { firstMaxChars: 70, minChars: 0 })).toEqual(
+      chunkText(short, { minChars: 0 }),
+    );
+    expect(chunkText(long, { maxChars: 300 })).toHaveLength(2);
+  });
+});
+
 describe("prepareChunks", () => {
   it("adds index, total and the normalized spoken text", () => {
     const out = prepareChunks(

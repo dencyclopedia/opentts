@@ -9,7 +9,11 @@ import type {
   LoadResult,
   SpeakRequest,
 } from "../../core/adapter";
-import { prepareChunks } from "../../core/chunker";
+import {
+  prepareChunks,
+  FIRST_CHUNK_CHARS,
+  FIRST_CHUNK_CHARS_SLOW,
+} from "../../core/chunker";
 import { normalize } from "../../core/normalize";
 import { IntegrityError, ModelStore } from "../../core/storage";
 import type { Phonemizer, Vocab } from "../kokoro/text";
@@ -247,6 +251,8 @@ export class KittenAdapter implements Adapter {
       typeof req.settings["speed"] === "number" ? req.settings["speed"] : 1;
     const chunks = prepareChunks(req.text, (t) => normalize(t, v.lang), {
       maxChars: this.limits.maxChars,
+      firstMaxChars:
+        this.variant === "mini" ? FIRST_CHUNK_CHARS_SLOW : FIRST_CHUNK_CHARS,
     });
     for (const c of chunks) {
       if (req.signal.aborted) return;

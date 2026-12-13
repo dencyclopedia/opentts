@@ -11,7 +11,7 @@ import type {
   LoadResult,
   SpeakRequest,
 } from "../../core/adapter";
-import { prepareChunks } from "../../core/chunker";
+import { prepareChunks, FIRST_CHUNK_CHARS } from "../../core/chunker";
 import { normalize } from "../../core/normalize";
 import { selfCheck } from "../../core/selfcheck";
 import { IntegrityError, ModelStore } from "../../core/storage";
@@ -206,6 +206,7 @@ export class PhononAdapter implements Adapter {
       typeof t === "number" ? Math.min(1, Math.max(0, t)) : 0.3;
     const chunks = prepareChunks(req.text, (x) => normalize(x, "en"), {
       maxChars: this.limits.maxChars,
+      firstMaxChars: FIRST_CHUNK_CHARS,
     });
     for (const c of chunks) {
       if (req.signal.aborted) return;

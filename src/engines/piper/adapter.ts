@@ -9,7 +9,7 @@ import type {
   LoadResult,
   SpeakRequest,
 } from "../../core/adapter";
-import { prepareChunks } from "../../core/chunker";
+import { prepareChunks, FIRST_CHUNK_CHARS } from "../../core/chunker";
 import { normalize } from "../../core/normalize";
 import { IntegrityError, ModelStore } from "../../core/storage";
 import type { Espeak, EspeakDeps } from "../espeak/phonemizer";
@@ -194,6 +194,7 @@ export class PiperAdapter implements Adapter {
     const lang = voice.language.split("-")[0]!;
     const chunks = prepareChunks(req.text, (t) => normalize(t, lang), {
       maxChars: this.limits.maxChars,
+      firstMaxChars: FIRST_CHUNK_CHARS,
     });
     for (const c of chunks) {
       if (req.signal.aborted) return;

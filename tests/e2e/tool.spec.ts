@@ -64,7 +64,7 @@ test.describe("tool states", () => {
     await axe(page);
     await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
     await expect(page.getByTestId("live")).toContainText(
-      /Getting the voice ready|Playing|Starting/,
+      /Getting the voice ready|Loading the voice|Playing|Making the first/,
     );
     await expect(speak(page)).toHaveText(/Pause|Play/, { timeout: 8000 });
     await expect(page.getByRole("button", { name: "WAV" })).toBeDisabled(); // not while playing

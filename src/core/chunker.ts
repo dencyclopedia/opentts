@@ -8,11 +8,22 @@ export interface TextChunk {
   end: number;
 }
 
+/** First-chunk cap for engines that are slow to start (about 5 s of work at most on a processor). */
+export const FIRST_CHUNK_CHARS = 70;
+/** The same for the slowest engine on a processor (KittenTTS 2 Mini: about 2x slower than real time). */
+export const FIRST_CHUNK_CHARS_SLOW = 45;
+
 export interface ChunkOptions {
   /** Hard limit per chunk (the engine's limit). Default 300. */
   maxChars?: number;
   /** Sentences shorter than this are merged with the next one when they fit. Default 40. */
   minChars?: number;
+  /**
+   * Cap on the FIRST chunk only. Slow engines (a processor takes about as long to make a sentence
+   * as it takes to say it) start playing sooner when the first piece is short; the rest of that
+   * sentence follows as one chunk. Cuts at clause punctuation, then spaces.
+   */
+  firstMaxChars?: number;
 }
 
 const ABBREVIATIONS = new Set([
@@ -189,6 +200,24 @@ export function chunkText(text: string, opts: ChunkOptions = {}): TextChunk[] {
         end: s.end,
       };
     } else out.push(s);
+  }
+
+  const cap = opts.firstMaxChars;
+  const first = out[0];
+  if (cap && first && first.text.length > cap) {
+    const [head] = splitLong(text, first.start, first.end, cap);
+    if (head && head.end < first.end) {
+      const raw = text.slice(head.end, first.end);
+      const rest = raw.trim();
+      if (rest) {
+        const lead = raw.length - raw.trimStart().length;
+        out.splice(0, 1, head, {
+          text: rest,
+          start: head.end + lead,
+          end: head.end + lead + rest.length,
+        });
+      }
+    }
   }
   return out;
 }

@@ -32,7 +32,10 @@ describe("tool text", () => {
       }),
     ).toBe("Getting the voice ready for the first time…");
     expect(statusText({ ...base(), phase: "preparing" })).toBe(
-      "Getting the voice ready…",
+      "Loading the voice from this device, nothing is downloaded…",
+    );
+    expect(statusText({ ...base(), phase: "starting" })).toBe(
+      "Making the first words…",
     );
     expect(
       statusText({

@@ -14,6 +14,23 @@ const DE: ToolUi = {
     "Beim ersten Mal mit dieser Stimme dauert die Vorbereitung einen Moment. Sie bleibt auf Ihrem Gerät.",
   textLabel: "Text zum Vorlesen",
   placeholder: "Text eingeben oder einfügen, den Sie hören möchten.",
+  examples: {
+    label: "Probieren Sie eines:",
+    items: [
+      {
+        label: "Eine Begrüßung",
+        text: "Hallo! Diese Stimme läuft direkt hier in Ihrem Browser, und nichts, was Sie eingeben, verlässt Ihr Gerät.",
+      },
+      {
+        label: "Ein Geschichtenanfang",
+        text: "Der Leuchtturmwärter stieg die letzte Stufe hinauf, zündete die Lampe an und sah zu, wie der Nebel langsam aufs Meer hinauszog.",
+      },
+      {
+        label: "Ein Zungenbrecher",
+        text: "Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz.",
+      },
+    ],
+  },
   more: "Mehr",
   speak: "Vorlesen",
   speakAgain: "Noch einmal vorlesen",
@@ -176,6 +193,23 @@ const ES: ToolUi = {
     "La primera vez con esta voz tarda un momento en prepararse. Se queda en tu dispositivo.",
   textLabel: "Texto para leer",
   placeholder: "Escribe o pega el texto que quieres escuchar.",
+  examples: {
+    label: "Prueba uno:",
+    items: [
+      {
+        label: "Un saludo",
+        text: "¡Hola! Esta voz se está ejecutando aquí mismo, en tu navegador, y nada de lo que escribes sale de tu dispositivo.",
+      },
+      {
+        label: "El inicio de un cuento",
+        text: "El farero subió el último escalón, encendió la lámpara y vio cómo la niebla se alejaba despacio hacia el mar.",
+      },
+      {
+        label: "Un trabalenguas",
+        text: "Tres tristes tigres tragaban trigo en un trigal, en tres tristes trastos.",
+      },
+    ],
+  },
   more: "Más",
   speak: "Leer",
   speakAgain: "Leer otra vez",
@@ -335,6 +369,23 @@ const PT: ToolUi = {
     "Na primeira vez com esta voz, ela leva um instante para ficar pronta. Ela fica no seu dispositivo.",
   textLabel: "Texto para ler",
   placeholder: "Digite ou cole o texto que você quer ouvir.",
+  examples: {
+    label: "Experimente um:",
+    items: [
+      {
+        label: "Uma saudação",
+        text: "Olá! Esta voz está funcionando bem aqui no seu navegador, e nada do que você digita sai do seu dispositivo.",
+      },
+      {
+        label: "O início de uma história",
+        text: "O faroleiro subiu o último degrau, acendeu a lâmpada e viu a névoa se afastar devagar em direção ao mar.",
+      },
+      {
+        label: "Um trava-língua",
+        text: "O rato roeu a roupa do rei de Roma, e a rainha de raiva roeu o resto.",
+      },
+    ],
+  },
   more: "Mais",
   speak: "Ler",
   speakAgain: "Ler de novo",
@@ -494,6 +545,23 @@ const FR: ToolUi = {
     "La première fois avec cette voix, la préparation prend un instant. Elle reste sur votre appareil.",
   textLabel: "Texte à lire",
   placeholder: "Saisissez ou collez le texte que vous voulez entendre.",
+  examples: {
+    label: "Essayez-en un :",
+    items: [
+      {
+        label: "Une salutation",
+        text: "Bonjour ! Cette voix fonctionne ici même, dans votre navigateur, et rien de ce que vous saisissez ne quitte votre appareil.",
+      },
+      {
+        label: "Un début d’histoire",
+        text: "Le gardien du phare gravit la dernière marche, alluma la lampe et regarda la brume s’éloigner lentement vers la mer.",
+      },
+      {
+        label: "Un virelangue",
+        text: "Les chaussettes de l’archiduchesse sont-elles sèches, archi-sèches ?",
+      },
+    ],
+  },
   more: "Plus",
   speak: "Lire",
   speakAgain: "Lire à nouveau",

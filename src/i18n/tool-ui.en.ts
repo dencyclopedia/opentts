@@ -13,6 +13,8 @@ export interface ToolUi {
   firstUse: string;
   textLabel: string;
   placeholder: string;
+  /** One-click starter texts for an empty box (a short natural sentence in the page language). */
+  examples: { label: string; items: { label: string; text: string }[] };
   more: string;
   speak: string;
   speakAgain: string;
@@ -144,6 +146,23 @@ export const TOOL_UI_EN: ToolUi = {
     "First time with this voice, it takes a moment to get ready. It stays on your device.",
   textLabel: "Text to speak",
   placeholder: "Type or paste the text you want to hear.",
+  examples: {
+    label: "Try one:",
+    items: [
+      {
+        label: "A greeting",
+        text: "Hello! This voice is running right here in your browser, and nothing you type leaves your device.",
+      },
+      {
+        label: "A story opening",
+        text: "The lighthouse keeper climbed the last step, lit the lamp, and watched the fog roll slowly out to sea.",
+      },
+      {
+        label: "A tongue twister",
+        text: "She sells seashells by the seashore, and the shells she sells are surely seashells.",
+      },
+    ],
+  },
   more: "More",
   speak: "Speak",
   speakAgain: "Speak again",

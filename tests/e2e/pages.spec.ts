@@ -292,4 +292,23 @@ test.describe("interface language", () => {
       );
     });
   }
+
+  const CHIPS: [string, string, string][] = [
+    ["/de/", "Probieren Sie eines:", "Hallo! Diese Stimme"],
+    ["/es/", "Prueba uno:", "¡Hola! Esta voz"],
+    ["/pt/", "Experimente um:", "Olá! Esta voz"],
+    ["/fr/", "Essayez-en un :", "Bonjour ! Cette voix"],
+  ];
+  for (const [path, label, start] of CHIPS) {
+    test(`${path} example chips are in the page language`, async ({ page }) => {
+      await page.goto(path);
+      const box = page.getByTestId("examples");
+      await expect(box).toContainText(label);
+      await box.getByRole("button").first().click();
+      await expect(page.locator("textarea")).toHaveValue(
+        new RegExp(`^${start}`),
+      );
+      await expect(box).toBeHidden();
+    });
+  }
 });

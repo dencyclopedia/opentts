@@ -1,6 +1,7 @@
 // The five task pages in a real browser with the real eSpeak NG engine (skipped without .models/).
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { strToU8, zipSync } from "fflate";
 import {
   routeModels,
   startModelServer,
@@ -139,6 +140,106 @@ test("audiobook: makes chapters, downloads an MP3, and remembers finished chapte
     timeout: 15_000,
   });
   expect(bad).toEqual([]);
+});
+
+test("audiobook: reads an EPUB file in spine order, skips the cover and makes an MP3", async ({
+  page,
+}) => {
+  const para = (t: string) => `<p>${(t + " ").repeat(12)}</p>`;
+  const epub = zipSync({
+    mimetype: strToU8("application/epub+zip"),
+    "META-INF/container.xml": strToU8(
+      `<?xml version="1.0"?><container><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`,
+    ),
+    "OEBPS/content.opf": strToU8(
+      `<package><metadata><dc:title>The Test Book</dc:title></metadata><manifest>
+        <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
+        <item id="c1" href="one.xhtml" media-type="application/xhtml+xml"/>
+        <item id="c2" href="two.xhtml" media-type="application/xhtml+xml"/>
+      </manifest><spine><itemref idref="cover"/><itemref idref="c1"/><itemref idref="c2"/></spine></package>`,
+    ),
+    "OEBPS/cover.xhtml": strToU8("<html><body><h1>Cover</h1></body></html>"),
+    "OEBPS/one.xhtml": strToU8(
+      `<html><body><h1>The Harbour</h1>${para("The boats came in with the tide and the gulls followed them home.")}</body></html>`,
+    ),
+    "OEBPS/two.xhtml": strToU8(
+      `<html><body><h1>The Hill</h1>${para("A narrow path climbed the hill past the old mill and the quiet farm.")}</body></html>`,
+    ),
+  });
+  const bad = watch(page, ["boats came in with the tide"]);
+  await routeModels(page, server.port);
+  await page.goto("/audiobook-maker/");
+  await page.waitForLoadState("networkidle");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "book.epub",
+    mimeType: "application/epub+zip",
+    buffer: Buffer.from(epub),
+  });
+  await expect(
+    page.getByRole("heading", { name: "The Test Book" }),
+  ).toBeVisible();
+  await expect(page.getByText("The Harbour").first()).toBeVisible();
+  await expect(page.getByText("The Hill").first()).toBeVisible();
+  await expect(page.getByText("Cover", { exact: true })).toHaveCount(0);
+  await pickEspeak(page);
+  await page.getByRole("button", { name: "Make the audiobook" }).click();
+  await expect(page.getByText(/2 of 2 chapters done/)).toBeVisible({
+    timeout: 120_000,
+  });
+  const [dl] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download MP3" }).first().click(),
+  ]);
+  const mp3 = readFileSync((await dl.path())!);
+  expect(mp3.length).toBeGreaterThan(5_000);
+  expect(bad).toEqual([]);
+});
+
+test("audiobook: works with other engines too (Piper and Kokoro, real voices)", async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  test.skip(
+    !existsSync(".models/piper") || !existsSync(".models/kokoro-82m"),
+    "model files not downloaded",
+  );
+  const text = `Chapter 1\n${"The boats came in with the tide and the gulls followed them home. ".repeat(3)}`;
+  await routeModels(page, server.port);
+  await page.goto("/audiobook-maker/");
+  await page.waitForLoadState("networkidle");
+  for (const [group] of [["Piper"], ["Kokoro"]] as const) {
+    await page.getByLabel("Text to turn into an audiobook").fill(text);
+    await page.getByRole("button", { name: "Use this text" }).click();
+    const sel = page.getByLabel("Voice").first();
+    await expect(sel.locator("optgroup")).not.toHaveCount(0, {
+      timeout: 60_000,
+    });
+    const value = await sel.evaluate((el, g) => {
+      const grp = [
+        ...(el as HTMLSelectElement).querySelectorAll("optgroup"),
+      ].find((x) => x.label.toLowerCase().includes(g));
+      const opt = [...(grp?.querySelectorAll("option") ?? [])].find((o) =>
+        /ljspeech|alloy/i.test(o.value + o.textContent),
+      );
+      return opt?.value ?? "";
+    }, group.toLowerCase());
+    expect(value, `${group} voice in the list`).not.toBe("");
+    await sel.selectOption(value);
+    await page.getByRole("button", { name: "Make the audiobook" }).click();
+    await expect(page.getByText(/1 of 1 chapters? done/)).toBeVisible({
+      timeout: 240_000,
+    });
+    const [dl] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Download MP3" }).first().click(),
+    ]);
+    expect(
+      readFileSync((await dl.path())!).length,
+      `${group} MP3`,
+    ).toBeGreaterThan(5_000);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+  }
 });
 
 test("voice-over: generates two lines and exports SRT timing", async ({

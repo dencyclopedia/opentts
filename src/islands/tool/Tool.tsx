@@ -26,22 +26,6 @@ import {
   statusText,
 } from "./format";
 
-/** One-click starters for an empty box, so a first visit can hear a voice without typing. */
-const EXAMPLES = [
-  {
-    label: "A greeting",
-    text: "Hello! This voice is running right here in your browser, and nothing you type leaves your device.",
-  },
-  {
-    label: "A story opening",
-    text: "The lighthouse keeper climbed the last step, lit the lamp, and watched the fog roll slowly out to sea.",
-  },
-  {
-    label: "A tongue twister",
-    text: "She sells seashells by the seashore, and the shells she sells are surely seashells.",
-  },
-];
-
 export interface ToolProps {
   models: ToolModel[];
   /** Add the fake engine (dev pages and tests only). */
@@ -342,10 +326,10 @@ function ToolInner({
         </span>
       </div>
 
-      {!s.text && u.locale.startsWith("en") && (
+      {!s.text && (
         <div className="tool__examples" data-testid="examples">
-          <span className="tool__examples-label">Try one:</span>
-          {EXAMPLES.map((ex) => (
+          <span className="tool__examples-label">{u.examples.label}</span>
+          {u.examples.items.map((ex) => (
             <button
               key={ex.label}
               type="button"

@@ -1,6 +1,6 @@
 ---
 import { SITE_NAME } from "../site.config";
-import { MODELS, TOOLS, LANGUAGES, LOCALE_LINKS } from "../content/nav";
+import { MODELS, TOOLS, LANGUAGE_PAGES, LOCALE_LINKS } from "../content/nav";
 import ThemeToggle from "./ThemeToggle.astro";
 import { ui, linkLabel } from "../i18n/ui";
 
@@ -19,7 +19,7 @@ const current = (href: string) => (path === href ? "page" : undefined);
 const groups = [
   { id: "models", label: u.nav.models, links: MODELS.map(loc) },
   { id: "tools", label: u.nav.tools, links: TOOLS.map(loc) },
-  { id: "languages", label: u.nav.languages, links: LANGUAGES.map(loc) },
+  { id: "languages", label: u.nav.languages, links: LANGUAGE_PAGES.map(loc) },
 ];
 ---
 

@@ -413,7 +413,7 @@ const FR: Ui = {
   noRows: "Aucune ligne ne correspond.",
 };
 
-export const UI: Record<Locale, Ui> = {
+const UI: Record<Locale, Ui> = {
   en: EN,
   de: DE,
   es: ES,

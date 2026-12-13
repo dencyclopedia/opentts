@@ -176,7 +176,7 @@ function dataset(r: Route, files: { file: string; type: string }[]): Node {
   };
 }
 
-export const DATA_FILES = [
+const DATA_FILES = [
   { file: "speed.csv", type: "text/csv" },
   { file: "accuracy.csv", type: "text/csv" },
   { file: "voices.csv", type: "text/csv" },

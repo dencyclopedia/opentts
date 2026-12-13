@@ -32,7 +32,7 @@ export const jobGet = <T>(key: string) =>
   tx<T | undefined>("readonly", (s) => s.get(key));
 export const jobPut = (key: string, value: unknown) =>
   tx("readwrite", (s) => s.put(value, key));
-export const jobDelete = (key: string) => tx("readwrite", (s) => s.delete(key));
+const jobDelete = (key: string) => tx("readwrite", (s) => s.delete(key));
 /** Delete every key that starts with `prefix`. */
 export async function jobDeletePrefix(prefix: string): Promise<void> {
   const keys = await tx<IDBValidKey[]>("readonly", (s) => s.getAllKeys());

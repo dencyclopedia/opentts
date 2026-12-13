@@ -31,7 +31,7 @@ export interface FakeOptions {
   words?: boolean;
 }
 
-export const FAKE_SAMPLE_RATE = 24000;
+const FAKE_SAMPLE_RATE = 24000;
 
 const hash = (s: string) =>
   [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
@@ -45,7 +45,7 @@ const sleep = (ms: number, signal?: AbortSignal) =>
   });
 
 /** Seconds each spoken word takes in `synthesizeFake` (tone plus the gap after it). */
-export function fakeWordSpans(
+function fakeWordSpans(
   spoken: string,
   speed = 1,
 ): { t0: number; t1: number }[] {

@@ -1,10 +1,10 @@
 // Generic audio sanity check (PLAN.md §5.5 step 3): is this plausibly speech, or is the GPU
 // path producing garbage? Scores silence, NaN/Inf, clipping, implausible length and noise.
 
-export type SelfCheckReason =
+type SelfCheckReason =
   "empty" | "nan" | "silent" | "clipped" | "too-short" | "too-long" | "noise";
 
-export interface SelfCheckMetrics {
+interface SelfCheckMetrics {
   durationSec: number;
   peak: number;
   rms: number;

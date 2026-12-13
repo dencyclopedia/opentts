@@ -13,7 +13,7 @@ export interface CacheLike {
 export interface CacheStorageLike {
   open(name: string): Promise<CacheLike>;
 }
-export interface StorageEstimateLike {
+interface StorageEstimateLike {
   estimate(): Promise<{ usage?: number; quota?: number }>;
   persist?(): Promise<boolean>;
 }
@@ -22,12 +22,6 @@ export class IntegrityError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "IntegrityError";
-  }
-}
-export class StorageQuotaError extends Error {
-  constructor(message = "Not enough browser storage to keep this model") {
-    super(message);
-    this.name = "StorageQuotaError";
   }
 }
 

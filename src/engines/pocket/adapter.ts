@@ -70,7 +70,7 @@ const find = (file: string) => {
 
 type Language = "en" | PocketLanguage;
 /** `alba` is English; `alba-de` is the same voice speaking German (also -it, -pt, -es). */
-export function parseVoiceId(id: string): { name: string; language: Language } {
+function parseVoiceId(id: string): { name: string; language: Language } {
   const m = /^(.+)-(de|it|pt|es)$/.exec(id);
   return m
     ? { name: m[1]!, language: m[2] as PocketLanguage }

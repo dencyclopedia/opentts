@@ -2,7 +2,7 @@
 // runs in tests: the package is a zip of XHTML files listed in the OPF "spine".
 import { strFromU8, unzipSync } from "fflate";
 
-export interface Chapter {
+interface Chapter {
   id: string;
   title: string;
   text: string;

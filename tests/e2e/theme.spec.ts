@@ -20,7 +20,7 @@ test.describe("theme", () => {
   test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
     test("falls back to the dark theme", async ({ page }) => {
-      await page.goto("/_dev/tokens/");
+      await page.goto("/about/");
       expect(
         await page.evaluate(
           () => getComputedStyle(document.documentElement).backgroundColor,
@@ -34,7 +34,7 @@ test.describe("theme", () => {
   }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.addInitScript(trackTheme);
-    await page.goto("/_dev/tokens/");
+    await page.goto("/about/");
     expect(await themes(page)).toEqual(["dark"]);
   });
 
@@ -43,13 +43,13 @@ test.describe("theme", () => {
   }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.addInitScript(trackTheme);
-    await page.goto("/_dev/tokens/");
+    await page.goto("/about/");
     expect(await themes(page)).toEqual(["light"]);
   });
 
   test("toggle persists across reload with no flash", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/_dev/tokens/");
+    await page.goto("/about/");
     await page.getByRole("button", { name: "Switch to light theme" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(
@@ -58,25 +58,13 @@ test.describe("theme", () => {
 
     const reloaded = await page.context().newPage();
     await reloaded.addInitScript(trackTheme);
-    await reloaded.goto("/_dev/tokens/");
+    await reloaded.goto("/about/");
     expect(await themes(reloaded)).toEqual(["light"]);
-  });
-
-  test("both themes render side by side with different backgrounds", async ({
-    page,
-  }) => {
-    await page.goto("/_dev/tokens/");
-    const bg = (id: string) =>
-      page
-        .getByTestId(id)
-        .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(await bg("panel-dark")).toBe("rgb(10, 12, 16)");
-    expect(await bg("panel-light")).toBe("rgb(247, 246, 242)");
   });
 });
 
 test("self-hosted fonts load", async ({ page }) => {
-  await page.goto("/_dev/tokens/");
+  await page.goto("/");
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;
     return ["Geist", "Geist Mono", "Instrument Serif"].map((f) =>

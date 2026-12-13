@@ -5,7 +5,7 @@
 import { ADS_ENABLED } from "../../site.config";
 import { ui } from "../../i18n/ui";
 
-export type Zone = "rail" | "inline" | "anchor" | "table";
+type Zone = "rail" | "inline" | "anchor" | "table";
 interface Props {
   zone: Zone;
   /** Stable slot id, e.g. "home-inline-1". */

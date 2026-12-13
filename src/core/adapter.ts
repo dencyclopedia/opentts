@@ -10,7 +10,7 @@ export interface Capabilities {
   wasm: boolean;
 }
 
-export type LoadFailReason =
+type LoadFailReason =
   | "gpu-selfcheck-failed"
   | "download-failed"
   | "out-of-memory"

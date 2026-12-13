@@ -17,7 +17,7 @@ export const KITTEN_LANGS = [
   "ru",
 ] as const;
 /** Languages KittenTTS 2 Mini adds to Nano's eight (all phonemized by eSpeak NG). */
-export const KITTEN_MINI_EXTRA_LANGS = [
+const KITTEN_MINI_EXTRA_LANGS = [
   "da",
   "fi",
   "nl",

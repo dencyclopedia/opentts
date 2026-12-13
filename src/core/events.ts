@@ -4,8 +4,7 @@
 // anything that is not the production or preview site (tests turn it on with `enable`).
 import { API_BASE } from "../site.config";
 
-export type EventName =
-  "model_loaded" | "audio_generated" | "download" | "vote";
+type EventName = "model_loaded" | "audio_generated" | "download" | "vote";
 export interface ProductEvent {
   name: EventName;
   model?: string;

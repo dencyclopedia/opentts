@@ -29,7 +29,7 @@ samples/                  (not committed; generated, uploaded to R2) pre-rendere
 src/
   site.config.ts          SITE_NAME, DOMAIN, ADS_ENABLED, R2_BASE, API_BASE, LOCALES
   styles/                 tokens.css, global.css
-  design/                 motion.ts, voiceColor.ts
+  design/                 color.ts, voiceColor.ts
   i18n/                   en.json de.json es.json pt.json fr.json, t.ts
   content/                seo.ts (titles etc.), faq.ts, copy for pages
   seo/                    Head.astro, jsonld.ts, hreflang.ts, og template
@@ -81,7 +81,7 @@ Read `docs/DESIGN.md` §3–4.
 - `src/styles/tokens.css` exactly as in DESIGN §3.2 (both themes); Tailwind `@theme` mapping to the tokens.
 - Self-host Geist, Geist Mono, Instrument Serif (woff2, subset Latin + Latin-Ext; add their OFL license files to `public/fonts/` and `NOTICE.md`). Preload only the two critical files; `font-display: swap`; metric-matched fallback (`size-adjust`) to avoid layout shift.
 - Theme: inline script in `<head>` sets `data-theme` before paint (from `localStorage` or `prefers-color-scheme`); toggle component.
-- `src/design/motion.ts` (DESIGN §4.1) and `src/design/voiceColor.ts` (§3.3) with unit tests (stable colour per voice id; contrast ≥ 3:1 against `--bg` for dots).
+- `src/design/voiceColor.ts` (§3.3; `motion.ts` was removed 2026-12-13, unused) with unit tests (stable colour per voice id; contrast ≥ 3:1 against `--bg` for dots).
 
 **Done when:** a test page shows both themes with no flash on reload; fonts total ≤ 90 KB; contrast tests pass.
 
@@ -90,10 +90,10 @@ Read `docs/DESIGN.md` §3–4.
 Read DESIGN §3.6, §9, ADS §2–4.
 - `Base.astro` (head via `seo/Head.astro`, header, footer, ClientRouter), `Page.astro` (12-column grid + 300 px rail at ≥1280 px), `Tool.astro`.
 - Components listed in DESIGN §9, including `AdSlot` with house panels (ADS §3–4; `ADS_ENABLED=false` renders house panel only, fixed min-heights per breakpoint).
-- Charts: BarChart, DotPlot, Matrix, Sparkline as Astro components rendering SVG at build; optional island for hover/animation.
-- `src/dev/index.astro` (served at `/_dev/`; see layout note): noindex gallery of every component in every state and both themes.
+- Charts: BarChart as an Astro component rendering SVG at build (DotPlot, Matrix and Sparkline were removed 2026-12-13, unused).
+- `src/dev/engine.astro` and `src/dev/tool.astro` (served at `/_dev/engine/` and `/_dev/tool/`; see layout note): noindex test pages for the real-engine and tool tests. The component gallery, token page and labs page were removed 2026-12-13 (owner: keep the project light).
 
-**Done when:** `/_dev/` renders all components; axe passes on it; keyboard navigation works for Tabs, Sheet, Popover, Slider, Knob.
+**Done when:** the components are used by real pages; axe passes on those pages; keyboard navigation works for Sheet and Slider.
 
 ## Step 5. Registry and checks
 

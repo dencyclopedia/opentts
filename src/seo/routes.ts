@@ -12,7 +12,7 @@ import { PAGES, languageMeta, modelMeta } from "../content/seo";
 import { counts, shown } from "../content/data";
 import changelog from "../../data/changelog.json";
 
-export type RouteKind =
+type RouteKind =
   "home" | "tool" | "model" | "language" | "voices" | "arena" | "data" | "info";
 
 export interface Route {
@@ -36,7 +36,7 @@ export const DATA_DATE: string = [...changelog]
   .sort()
   .at(-1)!;
 /** Last edit of the written pages (about, privacy, terms): bump when their copy changes. */
-export const COPY_DATE = "2026-12-11";
+const COPY_DATE = "2026-12-11";
 
 const slugOf = (path: string) =>
   path === "/" ? "home" : path.replace(/^\/|\/$/g, "").replaceAll("/", "-");

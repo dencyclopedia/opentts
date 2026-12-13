@@ -42,8 +42,6 @@ export const LANGUAGE_PAGES: (NavLink & { code: string })[] = [
   { code: "ru", href: "/russian-text-to-speech/", label: "Russian" },
 ].filter((l) => (counts.perLanguage[l.code] ?? 0) > 0);
 
-export const LANGUAGES: NavLink[] = LANGUAGE_PAGES;
-
 /** Localized tool pages (language switcher links only to these). */
 export const LOCALE_LINKS: (NavLink & { lang: string })[] = [
   { href: "/", label: "English", lang: "en" },

@@ -2,7 +2,7 @@
 import AdSlot from "./ads/AdSlot.astro";
 // Server-rendered <table> (all rows in the HTML) with a sticky header and, on small screens,
 // a card view. Optional client-side enhancement: click a column header to sort, type to filter.
-export interface Column {
+interface Column {
   key: string;
   label: string;
   /** Right-aligned mono, sorted numerically. */

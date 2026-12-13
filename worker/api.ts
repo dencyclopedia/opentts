@@ -9,7 +9,7 @@ export interface ApiEnv {
 }
 
 export const MIN_VOTES_PER_CELL = 200;
-export const MIN_RUNS_PER_CELL = 50;
+const MIN_RUNS_PER_CELL = 50;
 
 const MODELS = new Map(
   (
@@ -51,7 +51,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /** In-memory limiter: counts per key in a sliding window. Keys are never stored or logged. */
 const hits = new Map<string, number[]>();
-export function limited(
+function limited(
   key: string,
   max: number,
   windowMs: number,
@@ -73,12 +73,7 @@ export function limited(
 }
 export const resetLimits = () => hits.clear();
 
-export const EVENT_NAMES = [
-  "model_loaded",
-  "audio_generated",
-  "download",
-  "vote",
-];
+const EVENT_NAMES = ["model_loaded", "audio_generated", "download", "vote"];
 const FORMATS = ["mp3", "wav"];
 
 export interface EventInput {
@@ -262,7 +257,7 @@ export function parseReport(o: unknown): ReportInput | string {
   };
 }
 
-export async function verifyTurnstile(
+async function verifyTurnstile(
   token: unknown,
   secret: string | undefined,
   fetcher: typeof fetch = fetch,
@@ -468,7 +463,7 @@ export async function voteStats(db: D1Database) {
   };
 }
 
-export async function deviceStats(db: D1Database) {
+async function deviceStats(db: D1Database) {
   const { results } = await db
     .prepare(
       "SELECT model, backend, browser_family, os_family, device_class, COUNT(*) AS n, SUM(selfcheck_passed) AS ok, AVG(real_time_factor) AS rtf, AVG(time_to_first_audio_ms) AS ttfa FROM run_reports GROUP BY model, backend, browser_family, os_family, device_class",

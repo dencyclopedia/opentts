@@ -12,7 +12,7 @@ import {
 } from "../kokoro/text";
 import type { KittenLang, KittenVariant } from "./manifest";
 
-export const ESPEAK_VOICE: Record<KittenLang, string> = {
+const ESPEAK_VOICE: Record<KittenLang, string> = {
   en: "en-us",
   de: "de",
   es: "es",
@@ -105,7 +105,7 @@ export async function phonemizeKitten(
 }
 
 /** The end-of-text id the model was trained with. */
-export const END_TOKEN = 10;
+const END_TOKEN = 10;
 
 /** [0] + phoneme ids + [10] + [0]; "(" and ")" are read as a comma. */
 export function tokenizeKitten(phonemes: string, vocab: Vocab): number[] {

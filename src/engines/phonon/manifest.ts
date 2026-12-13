@@ -1,8 +1,6 @@
 // Pinned file list for Phonon 31m English (`gradium/phonon-31m-en` at 0a1604157a6c659480e779361a61f809451d0d49; voices from
 // `gradium/phonon-voices` at bedb08b99d9e5470eb17fc0005b0049c7e54f748). Sizes and hashes are verified on download.
 export const PHONON_REVISION = "0a1604157a6c659480e779361a61f809451d0d49";
-export const PHONON_VOICES_REVISION =
-  "bedb08b99d9e5470eb17fc0005b0049c7e54f748";
 export interface ManifestFile {
   file: string;
   bytes: number;

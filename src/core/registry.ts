@@ -20,10 +20,6 @@ export function visibleVoices(model: Model): Voice[] {
   return model.voices.filter((v) => !v.hidden);
 }
 
-export function modelsBySlug(slug: string, reg: Registry = registry): Model[] {
-  return visibleModels(reg).filter((m) => m.pageSlug === slug);
-}
-
 /** Distinct model page slugs, in registry order (one /models/<slug>/ page each). */
 export function modelPageSlugs(reg: Registry = registry): string[] {
   return [

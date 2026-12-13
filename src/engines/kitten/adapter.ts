@@ -62,7 +62,7 @@ export interface KittenDeps {
   variant?: KittenVariant;
 }
 
-export const KITTEN_SAMPLE_RATE = 24000;
+const KITTEN_SAMPLE_RATE = 24000;
 
 const MINI_MODEL = "kitten_tts_2_mini.onnx";
 

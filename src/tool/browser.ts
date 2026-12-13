@@ -28,7 +28,7 @@ import {
   type DownloadedModel,
 } from "./controller";
 
-export function browserKv(): KeyValueStore | null {
+function browserKv(): KeyValueStore | null {
   try {
     const ls = globalThis.localStorage;
     ls.getItem("probe");
@@ -57,7 +57,7 @@ export function createEngineById(id: string): EngineClient {
   return make();
 }
 
-export function engineFor(model: ToolModel, fake: FakeOptions): EngineClient {
+function engineFor(model: ToolModel, fake: FakeOptions): EngineClient {
   if (model.fake) return createFakeClient({ ...fake, modelBytes: model.bytes });
   const make = ENGINE_FACTORIES[model.id];
   if (!make) throw new Error(`No engine is available for ${model.name}`);
@@ -99,7 +99,7 @@ function keepAwake(): () => void {
   };
 }
 
-export function browserDeps({
+function browserDeps({
   catalog,
   fake = {},
   textLimit,

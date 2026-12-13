@@ -57,7 +57,7 @@ export function rgbToHex([r, g, b]: Rgb): string {
   return "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-export function luminance([r, g, b]: Rgb): number {
+function luminance([r, g, b]: Rgb): number {
   return (
     0.2126 * srgbToLinear(r / 255) +
     0.7152 * srgbToLinear(g / 255) +

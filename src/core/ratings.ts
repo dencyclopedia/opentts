@@ -23,7 +23,7 @@ export interface Rating {
 const LOG_TO_ELO = 400 / Math.LN10;
 
 /** Hunter's minorisation-maximisation for Bradley-Terry; returns log-strength, mean zero. */
-export function fitStrengths(
+function fitStrengths(
   pairs: PairCount[],
   iterations = 300,
 ): Map<string, number> {

@@ -1,10 +1,10 @@
 // Types for registry/models.json (see registry/schema.json and PLAN.md §5.3).
 
-export type ModelStatus = "stable" | "experimental" | "hidden";
-export type Family =
+type ModelStatus = "stable" | "experimental" | "hidden";
+type Family =
   "kokoro" | "supertonic" | "kitten" | "phonon" | "piper" | "pocket" | "espeak";
 
-export interface ModelLicense {
+interface ModelLicense {
   id: string;
   url: string;
   /** null only on a model whose voices carry their own licenses (Piper). */
@@ -13,14 +13,14 @@ export interface ModelLicense {
   restrictions: string | null;
 }
 
-export interface VoiceLicense {
+interface VoiceLicense {
   id: string;
   url?: string;
   commercialUse: boolean;
   attribution: string | null;
 }
 
-export interface Weight {
+interface Weight {
   file: string;
   url: string;
   bytes: number;

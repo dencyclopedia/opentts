@@ -4,7 +4,7 @@ import { ui, linkLabel } from "../i18n/ui";
 import {
   MODELS,
   TOOLS,
-  LANGUAGES,
+  LANGUAGE_PAGES,
   DATA_LINKS,
   ABOUT_LINKS,
 } from "../content/nav";
@@ -29,7 +29,7 @@ const columns = [
   },
   { title: u.nav.models, links: MODELS },
   { title: u.nav.tools, links: TOOLS.map(loc) },
-  { title: u.nav.languages, links: LANGUAGES.map(loc) },
+  { title: u.nav.languages, links: LANGUAGE_PAGES.map(loc) },
   {
     title: u.footer.data,
     links: DATA_LINKS.filter((l) => l.href !== "/arena/").map(loc),

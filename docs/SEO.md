@@ -146,7 +146,7 @@ Field data: Cloudflare Web Analytics shows Core Web Vitals; Search Console's Cor
   Do not block model weights or audio samples from crawlers by robots (samples are useful in search); weights are on the R2 domain and not linked as pages.
 - **AI crawlers:** allow (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) by default: being cited in AI answers brings visitors. Revisit if bandwidth on samples becomes a cost.
 - **Canonical:** every page has a self-referencing absolute canonical with trailing slash. Filtered and parameter URLs canonicalise to the base page.
-- **noindex:** `/_dev/` (component gallery), the 404 page, any preview deployments (preview hostnames send `X-Robots-Tag: noindex` from the Worker).
+- **noindex:** `/_dev/` (engine and tool test pages), the 404 page, any preview deployments (preview hostnames send `X-Robots-Tag: noindex` from the Worker).
 - **404 page:** real 404 status (Cloudflare `not_found_handling: 404-page`), with search-like links to the main pages.
 - **Duplicate content checks:** a CI test fails if two pages share a title or description, or if any page has fewer than about 150 words of visible unique text (tool pages count the tool's labels and the content below).
 - **IndexNow:** on each production deploy, POST the changed URLs to IndexNow (Bing, Yandex and others) with the key file in `public/`. Google does not use IndexNow; it uses the sitemap.

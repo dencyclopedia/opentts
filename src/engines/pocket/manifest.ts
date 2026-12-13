@@ -3,8 +3,6 @@
 // (CC-BY-4.0). Voice states come from Kyutai's ungated no-cloning repo. Sizes and hashes are
 // verified on download; `url` is where each file was copied from once (the upload route is gone).
 export const POCKET_REVISION = "58a6d00cf13d239b6748cb0769f35c580a8f606c";
-export const POCKET_VOICES_REVISION =
-  "0fc18535ef60b43603130f82832a2b6dbbe6b04b";
 export interface ManifestFile {
   file: string;
   bytes: number;

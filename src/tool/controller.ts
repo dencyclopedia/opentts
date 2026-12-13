@@ -63,7 +63,7 @@ export interface ToolError {
   detail?: string;
 }
 
-export type Notice =
+type Notice =
   | { kind: "gpu-fallback" }
   | { kind: "slow"; suggestion: { modelId: string; name: string } | null }
   | { kind: "setting-dropped"; labels: string[] }
@@ -78,7 +78,7 @@ export type Notice =
   | { kind: "text-trimmed"; limit: number };
 
 /** A run left on this device by an earlier visit (long texts are kept so a reload can carry on). */
-export interface ResumeInfo {
+interface ResumeInfo {
   chars: number;
   /** Characters already spoken. */
   done: number;
@@ -96,7 +96,7 @@ const AHEAD_SECONDS = 30;
 /** Audio held in memory for chunks not yet played, before older ones are dropped (floats, bytes). */
 const HOT_LIMIT_BYTES = 16 * 1024 * 1024;
 /** Spoken characters per second at normal speed (about 150 words a minute); only for estimates. */
-export const CHARS_PER_SECOND = 15;
+const CHARS_PER_SECOND = 15;
 
 export interface RunStats {
   audioSeconds: number;

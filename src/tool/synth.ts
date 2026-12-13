@@ -16,7 +16,7 @@ export interface Synth {
   close(): void;
 }
 
-export class SynthError extends Error {}
+class SynthError extends Error {}
 
 export async function openSynth(
   modelId: string,

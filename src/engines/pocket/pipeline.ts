@@ -5,14 +5,14 @@
 import type { Tensor as StoredTensor } from "./safetensors";
 import { POCKET_EMB_MEAN, POCKET_EMB_STD } from "./manifest";
 
-export interface TensorLike {
+interface TensorLike {
   readonly data: ArrayLike<number | bigint>;
   readonly dims: readonly number[];
 }
 export interface SessionLike {
   run(feeds: Record<string, TensorLike>): Promise<Record<string, TensorLike>>;
 }
-export type TensorData = Float32Array | BigInt64Array | Uint8Array;
+type TensorData = Float32Array | BigInt64Array | Uint8Array;
 export interface OrtLike {
   Tensor: new (
     type: "float32" | "int64" | "bool",
@@ -49,7 +49,7 @@ export interface Sessions {
 }
 
 /** Sampling defaults from the model's own config (english_2026-04). */
-export const DEFAULTS = {
+const DEFAULTS = {
   temperature: 0.3,
   eosThreshold: -4,
   minFramesBeforeEos: 6,
@@ -78,7 +78,7 @@ function blank(spec: StateSpec): TensorData {
 }
 
 /** The decoder's starting state: every tensor filled as the bundle says. */
-export function freshState(
+function freshState(
   ort: OrtLike,
   specs: StateSpec[],
 ): Record<string, TensorLike> {
@@ -122,7 +122,7 @@ export function voiceState(
 }
 
 /** A transformer state for one chunk: blank, then the voice written into the cache. */
-export function stateWithVoice(
+function stateWithVoice(
   ort: OrtLike,
   specs: StateSpec[],
   voice: VoiceState,
@@ -234,7 +234,7 @@ export async function voiceFromEmbedding(
 }
 
 /** Standard normal noise from a uniform source (Box-Muller). */
-export function gaussian(rand: () => number): number {
+function gaussian(rand: () => number): number {
   const u1 = Math.max(rand(), 1e-12);
   return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * rand());
 }
@@ -250,7 +250,7 @@ export interface GenerateOptions {
 }
 
 /** Text the model was trained on: capital first letter, a closing full stop, curly quotes straightened. */
-export function prepareText(text: string): {
+function prepareText(text: string): {
   text: string;
   extraFrames: number;
 } {

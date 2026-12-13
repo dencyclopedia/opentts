@@ -2,7 +2,7 @@
 // store-react.ts. High-frequency audio levels live outside the store (see `analyserLevels`) so
 // the visuals can read them every frame without re-rendering anything.
 
-export type Listener = () => void;
+type Listener = () => void;
 
 export interface Store<T> {
   getState(): T;
@@ -39,9 +39,9 @@ export function createStore<T extends object>(initial: T): Store<T> {
   };
 }
 
-export type EngineStatus =
+type EngineStatus =
   "idle" | "checking" | "downloading" | "loading" | "ready" | "error";
-export type AudioStatus =
+type AudioStatus =
   "idle" | "generating" | "playing" | "paused" | "done" | "error";
 
 export interface AppState {

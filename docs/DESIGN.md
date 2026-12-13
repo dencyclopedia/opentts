@@ -126,7 +126,7 @@ Fonts: self-hosted WOFF2, `font-display: swap`, preload only Geist 400 and 600 (
 ### 4.1 Tokens
 
 ```ts
-// src/design/motion.ts
+// motion tokens (the file src/design/motion.ts was removed 2026-12-13: nothing imported it; CSS holds the values)
 export const ease = {
   out:    [0.16, 1, 0.3, 1],     // entrances
   inOut:  [0.65, 0, 0.35, 1],    // morphs
@@ -427,8 +427,8 @@ Reading layout, no 3D. Methodology has collapsible protocol sections, data downl
 - **Footer:** columns (Product, Models, Tools, Languages, Data, About), "Runs on your device" statement, source code link (GPL), licenses link, privacy, terms.
 - **AudioPlayer** (for pre-rendered samples): round play button with progress ring, waveform thumbnail (pre-computed peaks JSON), duration in mono.
 - **DataTable:** server-rendered `<table>` with sticky header, client-side sort/filter enhancement, mobile card view.
-- **Chart primitives:** BarChart, DotPlot, Matrix (heatmap), Sparkline; all SVG, rendered at build with real data, animated on first view.
-- **Badge** (license, status, commercial use), **Toast**, **Sheet/Popover**, **Tabs** (content in DOM), **Tooltip**, **CopyButton**, **Knob**, **Slider**.
+- **Chart primitives:** BarChart (SVG, rendered at build with real data). DotPlot, Matrix and Sparkline were removed 2026-12-13, unused.
+- **Badge** (license, status, commercial use), **Toast**, **Sheet**, **CopyButton**, **Slider**. Button, Tabs, Tooltip, Popover and Knob components were removed 2026-12-13, unused.
 - **AdSlot** (see `docs/ADS.md`): reserves space, renders a house panel until ads are on.
 
 ---

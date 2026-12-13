@@ -9,7 +9,7 @@ export const KOKORO_MAX_TOKENS = 510;
  * Our eSpeak NG build (src/engines/espeak) covers a, b, e, f, h, i and p; j and z (Japanese and
  * Mandarin) need a separate G2P and stay out.
  */
-export const VOICE_LANG: Record<string, string | null> = {
+const VOICE_LANG: Record<string, string | null> = {
   a: "en-us",
   b: "en-gb",
   e: "es",

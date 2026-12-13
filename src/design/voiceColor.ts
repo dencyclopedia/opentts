@@ -32,7 +32,7 @@ export interface VoiceColor {
 }
 
 /** FNV-1a 32-bit hash. */
-export function hash32(s: string): number {
+function hash32(s: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);

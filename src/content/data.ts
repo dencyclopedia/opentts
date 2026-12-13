@@ -3,7 +3,6 @@ import speed from "../../data/speed/results.json";
 import accuracy from "../../data/accuracy/results.json";
 import tricky from "../../data/tricky/clips.json";
 import trickyLines from "../../data/tricky/lines.json";
-import measurements from "../../data/voices/measurements.json";
 import licenses from "../../data/licenses/table.json";
 import samplesManifest from "../../data/samples/manifest.json";
 import sentences from "../../data/samples/sentences.json";
@@ -12,7 +11,6 @@ import votes from "../../data/votes/latest.json";
 import {
   baseLanguage,
   computeCounts,
-  registry,
   visibleModels,
   visibleVoices,
   type Model,
@@ -24,14 +22,13 @@ export {
   accuracy,
   tricky,
   trickyLines,
-  measurements,
   licenses,
   samplesManifest,
   sentences,
   devices,
   votes,
 };
-export { computeCounts, visibleModels, visibleVoices, baseLanguage, registry };
+export { visibleVoices, baseLanguage };
 export type { Model, Voice };
 
 /** Where pre-rendered clips are served from (same origin, see worker/index.ts). */
@@ -143,9 +140,7 @@ export const shown = visibleModels();
 export const modelsOfSlug = (slug: string): Model[] =>
   shown.filter((m) => m.pageSlug === slug);
 
-export function peaksFor(
-  modelId: string,
-): Record<string, Record<string, number[]>> {
+function peaksFor(modelId: string): Record<string, Record<string, number[]>> {
   const files = import.meta.glob("../../data/samples/peaks/*.json", {
     eager: true,
     import: "default",
@@ -238,7 +233,7 @@ export function featuredVoices(n: number, lang?: string) {
 }
 
 /** Languages that have shipped voices, most voices first. */
-export const languagesWithVoices = Object.entries(counts.perLanguage)
+const languagesWithVoices = Object.entries(counts.perLanguage)
   .sort((a, b) => b[1] - a[1])
   .map(([code, voices]) => ({ code, label: languageLabel(code), voices }));
 

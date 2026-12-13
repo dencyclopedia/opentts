@@ -8,8 +8,7 @@
 // Paths start with the language code.
 import type { ManifestFile } from "./manifest";
 
-export const POCKET_LANGUAGES = ["de", "it", "pt"] as const;
-export type PocketLanguage = (typeof POCKET_LANGUAGES)[number];
+export type PocketLanguage = "de" | "it" | "pt";
 
 /**
  * One voice per language: `default`, the model's own voice (no audio prompt). Prompted voices

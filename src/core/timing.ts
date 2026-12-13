@@ -14,7 +14,7 @@ export interface WordTiming {
 }
 
 /** A word on the playback timeline: absolute seconds from the first queued chunk. */
-export interface TimelineWord extends WordTiming {
+interface TimelineWord extends WordTiming {
   chunk: number;
 }
 

@@ -49,7 +49,9 @@ test("speaks English on WASM and no request carries the text", async ({
   console.log(JSON.stringify({ ...en, check: undefined }));
   expect(en["load"]).toMatchObject({ ok: true, device: "wasm" });
   expect(en["sampleRate"]).toBe(24000);
-  expect((en["check"] as { ok: boolean }).ok).toBe(true);
+  expect((en["check"] as { ok: boolean }).ok, JSON.stringify(en["check"])).toBe(
+    true,
+  );
   expect(en["audioSec"] as number).toBeGreaterThan(2);
 
   const origin = new URL(page.url()).origin;

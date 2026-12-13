@@ -44,7 +44,9 @@ for (const [voice, text] of CASES) {
       { engine: "kitten-mini", device: "wasm", voice, text, settings: {} },
     );
     expect(r["load"]).toMatchObject({ ok: true });
-    expect((r["check"] as { ok: boolean }).ok).toBe(true);
+    expect((r["check"] as { ok: boolean }).ok, JSON.stringify(r["check"])).toBe(
+      true,
+    );
     expect(r["audioSec"] as number).toBeGreaterThan(1);
   });
 }

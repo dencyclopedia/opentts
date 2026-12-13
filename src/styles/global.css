@@ -5,29 +5,6 @@
 @import "./tool.css";
 @import "./pages.css";
 
-/* Map tokens to Tailwind utilities (bg-bg, text-muted, border-line, font-display ...). */
-@theme inline {
-  --color-bg: var(--bg);
-  --color-raised: var(--bg-raised);
-  --color-sunken: var(--bg-sunken);
-  --color-line: var(--line);
-  --color-text: var(--text);
-  --color-muted: var(--text-muted);
-  --color-faint: var(--text-faint);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-good: var(--good);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --shadow-glow: var(--glow);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-display: var(--font-display);
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-tool: 28px;
-}
-
 html {
   background: var(--bg);
   color: var(--text);

@@ -57,7 +57,9 @@ for (const [engine, voice, text] of CASES) {
       }),
     );
     expect(r["load"]).toMatchObject({ ok: true });
-    expect((r["check"] as { ok: boolean }).ok).toBe(true);
+    expect((r["check"] as { ok: boolean }).ok, JSON.stringify(r["check"])).toBe(
+      true,
+    );
     expect(r["audioSec"] as number).toBeGreaterThan(1.5);
   });
 }

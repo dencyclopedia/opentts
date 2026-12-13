@@ -47,7 +47,9 @@ test("speaks on WASM (int8) and no request carries the text", async ({
   console.log(JSON.stringify({ ...r, check: undefined }));
   expect(r["load"]).toMatchObject({ ok: true, device: "wasm" });
   expect(r["sampleRate"]).toBe(24000);
-  expect((r["check"] as { ok: boolean }).ok).toBe(true);
+  expect((r["check"] as { ok: boolean }).ok, JSON.stringify(r["check"])).toBe(
+    true,
+  );
   expect(r["audioSec"] as number).toBeGreaterThan(2);
 
   const origin = new URL(page.url()).origin;

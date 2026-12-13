@@ -95,6 +95,14 @@ main:focus {
   border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
 }
 
+/* Spacing above a block (ad slots). */
+.space-above-sm {
+  margin-top: 1.5rem;
+}
+.space-above-lg {
+  margin-top: 2.5rem;
+}
+
 /* ---------- Layout shell ---------- */
 .shell {
   max-width: 1280px;

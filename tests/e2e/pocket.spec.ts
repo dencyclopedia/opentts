@@ -45,7 +45,9 @@ test("speaks on WASM and no request carries the text", async ({ page }) => {
   console.log(JSON.stringify({ ...r, check: undefined }));
   expect(r["load"]).toMatchObject({ ok: true, device: "wasm" });
   expect(r["sampleRate"]).toBe(24000);
-  expect((r["check"] as { ok: boolean }).ok).toBe(true);
+  expect((r["check"] as { ok: boolean }).ok, JSON.stringify(r["check"])).toBe(
+    true,
+  );
   expect(r["audioSec"] as number).toBeGreaterThan(3);
 
   const origin = new URL(page.url()).origin;
@@ -77,7 +79,9 @@ test("a second voice speaks too", async ({ page }) => {
       settings: {},
     }),
   );
-  expect((r["check"] as { ok: boolean }).ok).toBe(true);
+  expect((r["check"] as { ok: boolean }).ok, JSON.stringify(r["check"])).toBe(
+    true,
+  );
 });
 
 test("German, Italian and Portuguese speak with their default voice and switch back to English", async ({

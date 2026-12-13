@@ -64,7 +64,9 @@ for (const [voice, text] of CASES) {
       JSON.stringify({ ...r, check: (r["check"] as { ok: boolean })?.ok }),
     );
     expect(r["load"]).toMatchObject({ ok: true, device: "wasm" });
-    expect((r["check"] as { ok: boolean }).ok).toBe(true);
+    expect((r["check"] as { ok: boolean }).ok, JSON.stringify(r["check"])).toBe(
+      true,
+    );
     expect(r["audioSec"] as number).toBeGreaterThan(1.5);
     const origin = new URL(page.url()).origin;
     for (const q of seen) {

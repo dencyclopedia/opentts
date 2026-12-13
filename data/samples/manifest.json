@@ -5935,8 +5935,8 @@
   "text": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
   "file": "samples/pocket-tts/paul/1.mp3",
   "bytes": 61968,
-  "sha256": "9a575a8785a285301f574e732fcc78a5f66045142eacbfdf143a4413dac9e77a",
-  "seconds": 5.44,
+  "sha256": "3b9b3af57787ca42cbebe4caa0c88459cc6a00810aa38ff6634500f003a6665c",
+  "seconds": 6.27,
   "rtf": 1.39,
   "selfcheck": true
  },

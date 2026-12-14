@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "language": "de",
+  "note": "Tricky German lines for the German accuracy lab and the /de/ page. Written for this site (CC0). `text` is what the model receives; `expected` is the plain spoken form we accept (our choice of one reading; other valid readings count as errors, which the method notes say).",
+  "lines": [
+    {
+      "id": "num-1",
+      "category": "numbers",
+      "text": "Die Rechnung beträgt 1.250,75 €, fällig in 30 Tagen.",
+      "expected": "die rechnung beträgt eintausendzweihundertfünfzig euro und fünfundsiebzig cent fällig in dreißig tagen"
+    },
+    {
+      "id": "num-2",
+      "category": "numbers",
+      "text": "Zimmer 404 liegt im vierten Stock und hat 12 Betten.",
+      "expected": "zimmer vierhundertvier liegt im vierten stock und hat zwölf betten"
+    },
+    {
+      "id": "num-3",
+      "category": "numbers",
+      "text": "Etwa 3,5 Millionen Menschen leben im Umkreis von 20 Kilometern.",
+      "expected": "etwa drei komma fünf millionen menschen leben im umkreis von zwanzig kilometern"
+    },
+    {
+      "id": "num-4",
+      "category": "numbers",
+      "text": "Das Spiel endete 98 zu 87 nach 2 Verlängerungen.",
+      "expected": "das spiel endete achtundneunzig zu siebenundachtzig nach zwei verlängerungen"
+    },
+    {
+      "id": "date-1",
+      "category": "dates",
+      "text": "Der Termin ist am fünften März um 14:30 Uhr.",
+      "expected": "der termin ist am fünften märz um vierzehn uhr dreißig"
+    },
+    {
+      "id": "date-2",
+      "category": "dates",
+      "text": "Das Büro ist montags bis freitags von 9 bis 17 Uhr geöffnet.",
+      "expected": "das büro ist montags bis freitags von neun bis siebzehn uhr geöffnet"
+    },
+    {
+      "id": "date-3",
+      "category": "dates",
+      "text": "Sie wurde 1995 in Hamburg geboren.",
+      "expected": "sie wurde neunzehnhundertfünfundneunzig in hamburg geboren"
+    },
+    {
+      "id": "date-4",
+      "category": "dates",
+      "text": "Im Jahr 2030 sind es noch 3 Monate bis Neujahr.",
+      "expected": "im jahr zweitausenddreißig sind es noch drei monate bis neujahr"
+    },
+    {
+      "id": "name-1",
+      "category": "names",
+      "text": "Frau Schmidt trifft Herrn Müller in Würzburg.",
+      "expected": "frau schmidt trifft herrn müller in würzburg"
+    },
+    {
+      "id": "name-2",
+      "category": "names",
+      "text": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
+      "expected": "die weihnachtsmärkte in nürnberg und köln sind berühmt"
+    },
+    {
+      "id": "name-3",
+      "category": "names",
+      "text": "Goethe und Schiller lebten in Weimar.",
+      "expected": "goethe und schiller lebten in weimar"
+    },
+    {
+      "id": "name-4",
+      "category": "names",
+      "text": "Die Bundeskanzlerin besuchte das Brandenburger Tor in Berlin.",
+      "expected": "die bundeskanzlerin besuchte das brandenburger tor in berlin"
+    },
+    {
+      "id": "abbr-1",
+      "category": "abbreviations",
+      "text": "Das kostet ca. 20 € inkl. Versand.",
+      "expected": "das kostet circa zwanzig euro inklusive versand"
+    },
+    {
+      "id": "abbr-2",
+      "category": "abbreviations",
+      "text": "Wir treffen uns z. B. am Dienstag, d. h. morgen.",
+      "expected": "wir treffen uns zum beispiel am dienstag das heißt morgen"
+    },
+    {
+      "id": "abbr-3",
+      "category": "abbreviations",
+      "text": "Dr. Meier und Prof. Weber sprechen über die EU.",
+      "expected": "doktor meier und professor weber sprechen über die e u"
+    },
+    {
+      "id": "abbr-4",
+      "category": "abbreviations",
+      "text": "Die Bahnhofstr. liegt nahe der U-Bahn.",
+      "expected": "die bahnhofstraße liegt nahe der u bahn"
+    },
+    {
+      "id": "long-1",
+      "category": "long sentences",
+      "text": "Obwohl es seit dem frühen Morgen regnete, beschlossen die Kinder, trotzdem in den Park zu gehen, um dort mit ihren Freunden Fußball zu spielen.",
+      "expected": "obwohl es seit dem frühen morgen regnete beschlossen die kinder trotzdem in den park zu gehen um dort mit ihren freunden fußball zu spielen"
+    },
+    {
+      "id": "long-2",
+      "category": "long sentences",
+      "text": "Wenn du morgen Zeit hast, könnten wir gemeinsam ins Kino gehen und danach noch etwas essen, falls du hungrig bist.",
+      "expected": "wenn du morgen zeit hast könnten wir gemeinsam ins kino gehen und danach noch etwas essen falls du hungrig bist"
+    },
+    {
+      "id": "long-3",
+      "category": "long sentences",
+      "text": "Die Wissenschaftlerin erklärte, dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
+      "expected": "die wissenschaftlerin erklärte dass die neuen messergebnisse ihre ursprüngliche vermutung zwar bestätigen aber weitere untersuchungen nötig sind"
+    },
+    {
+      "id": "long-4",
+      "category": "long sentences",
+      "text": "Der Zug nach Hamburg fährt heute ausnahmsweise von Gleis neun ab, weil auf Gleis sieben gebaut wird.",
+      "expected": "der zug nach hamburg fährt heute ausnahmsweise von gleis neun ab weil auf gleis sieben gebaut wird"
+    }
+  ]
+}

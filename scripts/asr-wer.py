@@ -1,15 +1,16 @@
 """Accuracy lab (BUILD.md step 12c): transcribe the tricky-text clips with an open ASR model and
 score word error rate against the expected spoken form. Usage:
-    python3 scripts/asr-wer.py            # needs: pip install faster-whisper jiwer
+    python3 scripts/asr-wer.py [--lang=de]   # needs: pip install faster-whisper jiwer
 Output: data/accuracy/results.json, data/accuracy/method.md, and transcripts in data/tricky/."""
 import json, re, datetime, sys
 from num2words import num2words
 from faster_whisper import WhisperModel
 import jiwer
 
-MODEL = "small.en"  # Systran/faster-whisper-small.en, MIT; int8 on CPU. See method.md.
-lines = {l["id"]: l for l in json.load(open("data/tricky/lines.json"))["lines"]}
-clips = json.load(open("data/tricky/clips.json"))
+DE = "--lang=de" in sys.argv  # German run: multilingual `small`, German lines, results.de.json
+MODEL = "small" if DE else "small.en"  # Systran/faster-whisper-small(.en), MIT; int8 on CPU. See method.md.
+lines = {l["id"]: l for l in json.load(open("data/tricky/lines.de.json" if DE else "data/tricky/lines.json"))["lines"]}
+clips = json.load(open("data/tricky/clips.de.json" if DE else "data/tricky/clips.json"))
 asr = WhisperModel(MODEL, device="cpu", compute_type="int8")
 
 def digits_to_words(s: str) -> str:
@@ -25,6 +26,24 @@ def digits_to_words(s: str) -> str:
     s = re.sub(r"\b\d+\b", lambda m: num2words(int(m[0])), s)
     return s
 
+def digits_to_words_de(s: str) -> str:
+    """German: the references spell numbers out; convert what the recogniser writes as digits."""
+    n = lambda x, **k: num2words(int(x), lang="de", **k)
+    s = re.sub(r"([\d.]+),(\d\d)\s?(€|euro)", lambda m: f"{n(m[1].replace('.', ''))} euro und {n(m[2])} cent", s, flags=re.I)
+    s = re.sub(r"([\d.]+)\s?(€|euro)", lambda m: f"{n(m[1].replace('.', ''))} euro", s, flags=re.I)
+    months = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember"
+    s = re.sub(rf"\b(\d{{1,2}})\.\s?(?=(?:{months})\b)", lambda m: n(m[1], to="ordinal") + "n ", s, flags=re.I)
+    s = re.sub(r"\b(\d{1,2}):(\d\d)(?:\s?uhr)?\b", lambda m: n(m[1]) + " uhr" + ("" if m[2] == "00" else " " + n(m[2])), s, flags=re.I)
+    s = re.sub(r"\b(1[1-9]\d\d|20\d\d)\b", lambda m: n(m[1], to="year"), s)
+    s = re.sub(r"\b(\d+),(\d+)\b", lambda m: n(m[1]) + " komma " + " ".join(n(d) for d in m[2]), s)
+    s = re.sub(r"\d+(?:\.\d{3})*", lambda m: n(m[0].replace(".", "")), s)
+    return s
+
+def norm_de(s: str) -> str:
+    s = s.lower().replace("-", " ")
+    s = re.sub(r"[^a-zäöüß0-9 ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
 def norm(s: str) -> str:
     s = s.lower().replace("-", " ")
     s = re.sub(r"[^a-z0-9' ]+", " ", s).replace("'", "")
@@ -32,10 +51,10 @@ def norm(s: str) -> str:
 
 rows = []
 for c in clips:
-    segs, _ = asr.transcribe(f".models/{c['file']}", language="en", beam_size=5, temperature=0)
+    segs, _ = asr.transcribe(f".models/{c['file']}", language="de" if DE else "en", beam_size=5, temperature=0)
     heard = " ".join(s.text.strip() for s in segs)
-    ref = norm(lines[c["line"]]["expected"])
-    hyp = norm(digits_to_words(heard))
+    ref = (norm_de if DE else norm)(lines[c["line"]]["expected"])
+    hyp = (norm_de(digits_to_words_de(heard)) if DE else norm(digits_to_words(heard)))
     wer = jiwer.wer(ref, hyp) if hyp else 1.0
     rows.append({"model": c["model"], "line": c["line"], "category": lines[c["line"]]["category"],
                  "heard": heard, "wer": round(wer, 3), "flag": wer > 0.3, "file": c["file"], "seconds": c["seconds"]})
@@ -50,7 +69,10 @@ for m in models:
 import os
 os.makedirs("data/accuracy", exist_ok=True)
 json.dump({"measured": datetime.date.today().isoformat(), "asr": MODEL, "cells": table, "lines": rows},
-          open("data/accuracy/results.json", "w"), indent=1, ensure_ascii=False)
+          open("data/accuracy/results.de.json" if DE else "data/accuracy/results.json", "w"), indent=1, ensure_ascii=False)
+if DE:
+    print("done", len(rows))
+    sys.exit(0)
 open("data/accuracy/method.md", "w").write(f"""# Accuracy lab
 
 Round trip: the model reads a fixed English line, an open speech recogniser transcribes it, and we score the word error rate (WER) against the spoken form we expect.

@@ -269,6 +269,22 @@ for (const theme of ["dark", "light"] as const) {
   });
 }
 
+test("/de/ shows the German comparison: voices by model, error rates and what was heard", async ({
+  page,
+}) => {
+  await page.goto("/de/");
+  const lab = page.locator("#de-lab-h").locator("xpath=..");
+  await expect(lab.getByRole("heading", { level: 2 })).toContainText(
+    "Text to Speech Deutsch",
+  );
+  await expect(lab.getByRole("table")).toHaveCount(5);
+  await expect(lab.getByRole("table").nth(1)).toContainText("Fehlerrate");
+  await expect(lab).toContainText("Noch hat kein Muttersprachler");
+  // Other languages do not get the German block.
+  await page.goto("/fr/");
+  await expect(page.locator("#de-lab-h")).toHaveCount(0);
+});
+
 test.describe("interface language", () => {
   const CASES: [string, string, string][] = [
     ["/de/", "Vorlesen", "Stimme ändern"],

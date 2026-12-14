@@ -179,6 +179,7 @@ Source code: linked to the repository from the footer, no page needed. Not count
 - Whole UI translated and reviewed by a native speaker; title and H1 use the main native search (e.g. Brazil: "Texto para voz grátis, sem cadastro, no seu navegador").
 - Default voices: the ones our listener panel rated best for that language.
 - Below the tool: the language's coverage and accuracy table (§1.2, §1.4) and its tricky-text examples (§1.3), in that language.
+  - **Built for `/de/` (2026-12-14):** voices by model (registry), error rates on 20 German test lines per voice (`data/accuracy/results.de.json`, method in `data/accuracy/method.de.md`), and what the recogniser heard on the three hardest lines. Still to do: the same for `/es/`, `/pt/`, `/fr/` (each needs its own 20 lines, references and voices).
 - `hreflang` between `/`, `/de/`, `/es/`, `/pt/`, `/fr/` (`x-default` → `/`).
 - Spanish defaults: check Mexico and other Latin American volumes before choosing a dialect (§8).
 

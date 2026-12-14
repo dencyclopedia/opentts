@@ -15,6 +15,7 @@ import {
 import type { Locale } from "../../site.config";
 import { LANGUAGE_PAGES } from "../../content/nav";
 import { fill } from "./fill";
+import GermanLab from "./GermanLab.astro";
 
 interface Props {
   locale: Locale;
@@ -113,6 +114,8 @@ const fastest = [...speed.results]
     ))}
   </div>
 </section>
+
+{locale === "de" && <GermanLab />}
 
 <AdSlot
   zone="inline"

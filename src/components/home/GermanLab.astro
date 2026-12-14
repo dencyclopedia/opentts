@@ -1,0 +1,132 @@
+---
+// German-only block under the tool on /de/ (docs/SITE-PLAN.md §3.2): which models speak German,
+// how accurately they read tricky German lines, and what each one actually said. Every number
+// comes from the registry or data/accuracy/results.de.json; nothing is typed in by hand.
+import DataTable from "../DataTable.astro";
+import {
+  accuracyDe,
+  trickyLinesDe,
+  voicesForLanguage,
+  shown,
+} from "../../content/data";
+
+const voices = voicesForLanguage("de");
+const byModel = [...new Set(voices.map((v) => v.model.id))].map((id) => {
+  const vs = voices.filter((v) => v.model.id === id);
+  const model = vs[0]!.model;
+  const licences = [...new Set(vs.map((v) => v.voice.license.id))];
+  const commercial = vs.every((v) => v.voice.license.commercialUse)
+    ? "Ja"
+    : vs.some((v) => v.voice.license.commercialUse)
+      ? "Teils"
+      : "Nein";
+  return { model, n: vs.length, licences, commercial };
+});
+const coverage = byModel.map((r) => ({
+  name: r.model.name,
+  voices: r.n,
+  licence: r.licences.join(", "),
+  commercial: r.commercial,
+}));
+
+const CATS: [string, string][] = [
+  ["numbers", "Zahlen"],
+  ["dates", "Datum, Uhrzeit"],
+  ["names", "Namen"],
+  ["long sentences", "Lange Sätze"],
+  ["abbreviations", "Abkürzungen*"],
+];
+const pct = (x: number) => `${Math.round(x * 100)} %`;
+const name = (id: string) => shown.find((m) => m.id === id)?.name ?? id;
+const cell = (m: string, c: string) =>
+  accuracyDe.cells.find((x) => x.model === m && x.category === c)?.meanWer ?? 1;
+const models = [...new Set(accuracyDe.cells.map((c) => c.model))];
+const reliable = CATS.map(([c]) => c).filter((c) => c !== "abbreviations");
+const mean = (m: string) =>
+  reliable.reduce((a, c) => a + cell(m, c), 0) / reliable.length;
+const accRows = models
+  .sort((a, b) => mean(a) - mean(b))
+  .map((m) => ({
+    name: name(m),
+    mean: pct(mean(m)),
+    ...Object.fromEntries(CATS.map(([c]) => [c, pct(cell(m, c))])),
+  }));
+
+// The three non-abbreviation lines on which the models differ most: show what each one said.
+const spread = trickyLinesDe.lines
+  .filter((l) => l.category !== "abbreviations")
+  .map((l) => {
+    const rows = accuracyDe.lines.filter((r) => r.line === l.id);
+    return { l, rows, max: Math.max(...rows.map((r) => r.wer)) };
+  })
+  .sort((a, b) => b.max - a.max)
+  .slice(0, 3);
+---
+
+<section class="sec" aria-labelledby="de-lab-h">
+  <h2 id="de-lab-h">Text to Speech Deutsch: Stimmen im Vergleich</h2>
+  <p>
+    Diese Modelle sprechen Deutsch und laufen auf Ihrem Gerät. Die Lizenz jeder
+    Stimme steht in der Stimmenliste und auf der{" "}
+    <a href="/licenses/">Lizenzseite</a> (englisch).
+  </p>
+  <DataTable
+    caption="Deutsche Stimmen nach Modell"
+    columns={[
+      { key: "name", label: "Modell" },
+      { key: "voices", label: "Stimmen", numeric: true },
+      { key: "licence", label: "Lizenz" },
+      { key: "commercial", label: "Kommerziell nutzbar" },
+    ]}
+    rows={coverage}
+  />
+
+  <h3 style="font-weight:600;margin-top:28px">
+    Wie genau lesen die Stimmen schwierige Sätze?
+  </h3>
+  <p class="note">
+    Fehlerrate je Kategorie, niedriger ist besser. Gemessen am{" "}
+    {accuracyDe.measured}: Jede Stimme liest 20 deutsche Sätze (4 je Kategorie),
+    ein Spracherkenner schreibt mit, und wir vergleichen mit der erwarteten
+    Lesart. Pro Zelle sind es nur 4 Sätze, Unterschiede von wenigen
+    Prozentpunkten sind Rauschen.
+  </p>
+  <DataTable
+    caption="Fehlerrate bei deutschen Testsätzen"
+    columns={[
+      { key: "name", label: "Modell" },
+      { key: "mean", label: "Mittel", numeric: true },
+      ...CATS.map(([c, label]) => ({ key: c, label, numeric: true })),
+    ]}
+    rows={accRows}
+  />
+  <p class="note">
+    Mittel ohne Abkürzungen. *Bei Abkürzungen misst die Zahl vor allem, wie der
+    Spracherkenner schreibt („ca.“ oder „circa“), nicht wie gut die Stimme
+    liest; sie ist nicht belastbar. Spracherkenner: Whisper „small“ (MIT-Lizenz)
+    mit Int8 auf der CPU. Das Erkennungsmodell macht eigene Fehler. Gemessen mit
+    je einer Stimme pro Modell: Kitten „Anna“ und „Lena“, Piper „Thorsten“,
+    eSpeak NG „de“, Pocket TTS „Default (German)“. Noch hat kein Muttersprachler
+    die Stimmen bewertet. Das Verfahren steht auf der{" "}
+    <a href="/methodology/">Methodikseite</a> (englisch).
+  </p>
+
+  <h3 style="font-weight:600;margin-top:28px">
+    So klang es bei den schwierigsten Sätzen
+  </h3>
+  {spread.map(({ l, rows }) => (
+    <DataTable
+      caption={`„${l.text}“`}
+      columns={[
+        { key: "name", label: "Modell" },
+        { key: "heard", label: "Vom Spracherkenner gehört" },
+        { key: "wer", label: "Fehlerrate", numeric: true },
+      ]}
+      rows={rows.map((r) => ({
+        name: name(r.model),
+        heard: r.heard,
+        wer: pct(r.wer),
+      }))}
+    />
+  ))}
+</section>

@@ -1,6 +1,9 @@
 // Build-time loaders over registry/ and data/ (docs/SEO.md §3: numbers come from here, never typed in).
 import speed from "../../data/speed/results.json";
 import accuracy from "../../data/accuracy/results.json";
+import accuracyDe from "../../data/accuracy/results.de.json";
+import trickyLinesDe from "../../data/tricky/lines.de.json";
+import trickyDe from "../../data/tricky/clips.de.json";
 import tricky from "../../data/tricky/clips.json";
 import trickyLines from "../../data/tricky/lines.json";
 import licenses from "../../data/licenses/table.json";
@@ -20,8 +23,11 @@ import {
 export {
   speed,
   accuracy,
+  accuracyDe,
   tricky,
+  trickyDe,
   trickyLines,
+  trickyLinesDe,
   licenses,
   samplesManifest,
   sentences,

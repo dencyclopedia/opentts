@@ -4,6 +4,67 @@ import Pronounce from "../islands/tasks/Pronounce";
 import { PAGES } from "../content/seo";
 import { TASK_COPY } from "../content/task-pages";
 import { espeakVoices } from "../content/voices";
+import DataTable from "../components/DataTable.astro";
+import { accuracy, langLab, languageLabel } from "../content/data";
+
+// Where eSpeak NG is weaker: for every language and kind of text we tested, its word error next to the
+// median of the other models. Word error comes from an open speech recogniser transcribing the audio, so
+// it also contains recogniser mistakes: read the gap to the other models, not the absolute number.
+interface Cell {
+  model: string;
+  category: string;
+  meanWer: number;
+  reliable: boolean;
+}
+const labs: [string, Cell[]][] = [
+  ["en", accuracy.cells as Cell[]],
+  ...Object.entries(langLab).map(
+    ([l, v]) => [l, v.accuracy.cells as Cell[]] as [string, Cell[]],
+  ),
+];
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+};
+const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
+const weakRows = labs.flatMap(([lang, cells]) =>
+  cells
+    .filter((c) => c.model === "espeak-ng" && c.reliable)
+    .flatMap((c) => {
+      const others = cells.filter(
+        (o) =>
+          o.category === c.category && o.model !== "espeak-ng" && o.reliable,
+      );
+      if (others.length < 2) return [];
+      const ref = median(others.map((o) => o.meanWer));
+      return [
+        {
+          language: languageLabel(lang),
+          kind: c.category,
+          espeak: pct(c.meanWer),
+          others: pct(ref),
+          gap: c.meanWer - ref,
+          verdict:
+            c.meanWer - ref > 0.1
+              ? "Weaker"
+              : c.meanWer - ref < -0.1
+                ? "Stronger"
+                : "About the same",
+        },
+      ];
+    }),
+);
+const weak = weakRows.filter((r) => r.verdict === "Weaker").length;
+const rows = weakRows
+  .sort((a, b) => b.gap - a.gap)
+  .map((r) => ({
+    language: r.language,
+    kind: r.kind,
+    espeak: r.espeak,
+    others: r.others,
+    verdict: r.verdict,
+  }));
 
 const voices = espeakVoices().map((v) => ({
   id: v.id,
@@ -21,4 +82,31 @@ const voices = espeakVoices().map((v) => ({
   adId="pron"
 >
   <Pronounce slot="tool" client:load voices={voices} />
+  <section class="sec" aria-labelledby="weak-h">
+    <h2 id="weak-h">Where this voice gets words wrong</h2>
+    <p>
+      eSpeak NG follows pronunciation rules, so it is quick and small but
+      stumbles on some kinds of text. We had each model read fixed test lines
+      and an open speech recogniser write down what it heard. Here is eSpeak NG
+      next to the middle of the other models. In {weak} of {rows.length} cases
+      it is clearly weaker; rows run from the largest gap down.
+    </p>
+    <DataTable
+      caption="eSpeak NG word error compared with the other models (lower is better)"
+      columns={[
+        { key: "language", label: "Language" },
+        { key: "kind", label: "Kind of text" },
+        { key: "espeak", label: "eSpeak NG", numeric: true },
+        { key: "others", label: "Other models (middle)", numeric: true },
+        { key: "verdict", label: "Verdict" },
+      ]}
+      rows={rows}
+    />
+    <p class="note">
+      A gap of more than 10 points counts as weaker or stronger. The recogniser
+      makes mistakes too, and each cell is only a few lines, so use this to
+      decide where to double-check a word, not as a grade. Method:{" "}
+      <a href="/methodology/">how we test</a>.
+    </p>
+  </section>
 </TaskPage>

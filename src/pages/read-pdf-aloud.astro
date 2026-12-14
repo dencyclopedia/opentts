@@ -1,6 +1,7 @@
 ---
 import ToolFallback from "../components/ToolFallback.astro";
 import TaskPage from "../components/TaskPage.astro";
+import LengthCalculator from "../components/LengthCalculator.astro";
 import PdfLoader from "../islands/tasks/PdfLoader";
 import Tool from "../islands/tool/Tool";
 import { catalogFromRegistry } from "../tool/catalog";
@@ -21,4 +22,5 @@ import { TASK_COPY } from "../content/task-pages";
       <ToolFallback slot="fallback" label="Text to speech tool" />
     </Tool>
   </Fragment>
+  <LengthCalculator kind="document" words={10000} id="calc" />
 </TaskPage>

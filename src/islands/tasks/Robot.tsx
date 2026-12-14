@@ -6,6 +6,7 @@ import {
 } from "../../core/audio/effects";
 import { encodeWav } from "../../core/audio/wav";
 import { openSynth, type Synth } from "../../tool/synth";
+import { RECIPES } from "../../content/robot-recipes";
 import {
   mmss,
   peaksOf,
@@ -20,22 +21,7 @@ export interface RobotVoice {
   name: string;
 }
 
-const PRESETS: {
-  name: string;
-  fx: Partial<RobotEffects>;
-  rate: number;
-  pitch: number;
-}[] = [
-  { name: "Clean", fx: {}, rate: 175, pitch: 50 },
-  { name: "Dalek-style ring", fx: { ringHz: 30 }, rate: 150, pitch: 30 },
-  { name: "Old computer", fx: { bits: 5, hold: 6 }, rate: 160, pitch: 40 },
-  {
-    name: "Cave robot",
-    fx: { echoSec: 0.18, echoFeedback: 0.55 },
-    rate: 150,
-    pitch: 35,
-  },
-];
+const PRESETS = RECIPES;
 
 /** Robot voice lab (docs/DESIGN.md §6.6): eSpeak NG speech, then effects on the waveform. */
 export default function Robot({ voices }: { voices: RobotVoice[] }) {
@@ -56,6 +42,17 @@ export default function Robot({ voices }: { voices: RobotVoice[] }) {
   const synth = useRef<Synth | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const raf = useRef(0);
+
+  // A recipe card links here with ?recipe=<slug>: start with that recipe's exact settings.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("recipe");
+    const r = RECIPES.find((x) => x.slug === slug);
+    if (!r) return;
+    setRate(r.rate);
+    setPitch(r.pitch);
+    setFx({ ...NO_EFFECTS, ...r.fx });
+    if (voices.some((v) => v.id === r.voice)) setVoice(r.voice);
+  }, [voices]);
 
   useEffect(
     () => () => {

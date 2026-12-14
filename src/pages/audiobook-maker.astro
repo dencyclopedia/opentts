@@ -1,5 +1,6 @@
 ---
 import TaskPage from "../components/TaskPage.astro";
+import LengthCalculator from "../components/LengthCalculator.astro";
 import Audiobook from "../islands/tasks/Audiobook";
 import { PAGES } from "../content/seo";
 import { TASK_COPY } from "../content/task-pages";
@@ -14,4 +15,5 @@ import { taskVoices } from "../content/voices";
   anchor={false}
 >
   <Audiobook slot="tool" client:load voices={taskVoices()} />
+  <LengthCalculator kind="document" words={80000} id="calc" />
 </TaskPage>

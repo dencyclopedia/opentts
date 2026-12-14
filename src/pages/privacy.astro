@@ -45,6 +45,16 @@ const reports = [
       can check this: open your browser's network panel while you use the tool.
       The only requests are for the page, the model files and the sample clips.
     </p>
+    <p>
+      You do not need developer tools for a quick check: every tool page has a
+      link under it, "See every network request this page made", that lists
+      where your browser sent requests, grouped by address. Your browser does
+      not show what a request carried, so that list shows where requests went,
+      not what they held. What they held is covered by an automated test in our
+      code: it runs real speech in a real browser and fails if the page makes
+      any request that is not a plain download, or if the typed sentence appears
+      in an address.
+    </p>
     <h2>What your browser stores</h2>
     <ul>
       <li>

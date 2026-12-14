@@ -5,14 +5,12 @@ import HousePanel from "../components/ads/HousePanel.astro";
 import DataTable from "../components/DataTable.astro";
 import BarChart from "../components/charts/BarChart.astro";
 import TrickyGrid from "../components/TrickyGrid.astro";
-import Battle, {
-  type BattleClip,
-  type BattleNames,
-  type VoiceOption,
-} from "../islands/arena/Battle";
+import Battle from "../islands/arena/Battle";
 import Race from "../islands/arena/Race";
+import Bench, { type BenchModel } from "../islands/arena/Bench";
 import { ratings, publishable, type PairCount } from "../core/ratings";
 import { catalogFromRegistry } from "../tool/catalog";
+import { battleData } from "../content/battle-data";
 import { PAGES } from "../content/seo";
 import {
   accuracy,
@@ -22,7 +20,6 @@ import {
   languageLabel,
   mb,
   modelBytes,
-  samplesManifest,
   sentences,
   shown,
   speed,
@@ -34,40 +31,8 @@ import {
 /** Ratings start at this many votes per model pair in a language (worker/api.ts MIN_VOTES_PER_CELL). */
 const MIN_VOTES = 200;
 const meta = PAGES.arena;
-const live = new Set(
-  allVoices().map(({ model, voice }) => `${model.id}/${voice.id}`),
-);
-const clips: BattleClip[] = samplesManifest
-  .filter((r) => r.selfcheck && live.has(`${r.model}/${r.voice}`))
-  .map((r) => ({ l: r.language, n: r.n, m: r.model, v: r.voice, f: r.file }));
+const { clips, names, options } = battleData();
 const bytesOf = new Map(catalogFromRegistry().map((m) => [m.id, m.bytes]));
-const options: VoiceOption[] = allVoices().map(({ model, voice }) => ({
-  m: model.id,
-  v: voice.id,
-  label: `${voice.name} (${model.name})`,
-  family: model.family,
-  bytes: bytesOf.get(model.id) ?? 0,
-  languages: testedLanguagesOf(model.id, voice.id),
-}));
-const names: BattleNames = {
-  models: Object.fromEntries(
-    shown.map((m) => [m.id, { name: m.name, family: m.family }]),
-  ),
-  voices: Object.fromEntries(
-    allVoices().map(({ model, voice }) => [
-      `${model.id}/${voice.id}`,
-      voice.name,
-    ]),
-  ),
-  languages: Object.fromEntries(
-    [...new Set(clips.map((c) => c.l))].map((l) => [l, languageLabel(l)]),
-  ),
-  texts: Object.fromEntries(
-    Object.entries(sentences.languages as Record<string, string[]>).flatMap(
-      ([l, ts]) => ts.map((t, i) => [`${l}.${i + 1}`, t]),
-    ),
-  ),
-};
 const modelName = (id: string) => shown.find((m) => m.id === id)?.name ?? id;
 
 // Ratings: per language, from the vote snapshot (pair win counts). Cells without a published rate
@@ -264,6 +229,24 @@ const deviceCell = (model: string, browser: string) => {
     : "Not enough data yet";
 };
 const hasDevice = deviceCells.some((c) => c.n >= 20);
+const benchModels: BenchModel[] = shown.flatMap((m) => {
+  const v = allVoices().find(
+    (x) =>
+      x.model.id === m.id && testedLanguagesOf(m.id, x.voice.id)[0] === "en",
+  );
+  if (!v) return [];
+  return [
+    {
+      id: m.id,
+      name: m.name,
+      voice: v.voice.id,
+      neural: m.family !== "espeak",
+      bytes: bytesOf.get(m.id) ?? 0,
+      lab: speedOf(m.id)?.medianRealTimeFactor ?? null,
+    },
+  ];
+});
+const benchText = (sentences.languages as Record<string, string[]>).en![0]!;
 const speedDevice = `${speed.environment.device}, WASM`;
 ---
 
@@ -429,6 +412,19 @@ const speedDevice = `${speed.environment.device}, WASM`;
     </p>
     <div style="margin-top:12px">
       <Race client:visible rows={race} device={speedDevice} />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="bench-h" id="bench">
+    <h2 id="bench-h">How fast is my device?</h2>
+    <p>
+      Our speed numbers come from one cloud CPU. Yours may be quicker or slower,
+      so test it: pick the models, press the button and your browser reads one
+      sentence with each, timing itself. The result tells you which model suits
+      this device. It runs here and nothing is uploaded or stored.
+    </p>
+    <div style="margin-top:12px">
+      <Bench client:visible models={benchModels} text={benchText} />
     </div>
   </section>
 

@@ -1,0 +1,351 @@
+---
+// Two small calculators built on numbers we measured ourselves (docs/SEO.md §"Own data").
+//  kind="document": words in a document -> listening time, time to make the audio and MP3 size, per model.
+//  kind="script":   words in a script   -> seconds of speech, per voice of one model (and the reverse).
+// Every number comes from data/voices/measurements.json (speaking rate of each voice), data/speed/results.json
+// (real-time factor) and data/samples/manifest.json (size of our own MP3 clips). The default result is
+// server-rendered so it is in the HTML without JavaScript.
+import {
+  allVoices,
+  samplesManifest,
+  shown,
+  speed,
+  testedLanguagesOf,
+} from "../content/data";
+import DataTable from "./DataTable.astro";
+
+interface Props {
+  kind: "document" | "script";
+  /** Starting number of words. */
+  words: number;
+  id: string;
+}
+const { kind, words, id } = Astro.props;
+
+const median = (xs: number[]): number => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+};
+const english = allVoices().flatMap(({ model, voice }) => {
+  const wpm = voice.measured?.wordsPerMinute;
+  return wpm && testedLanguagesOf(model.id, voice.id)[0] === "en"
+    ? [{ model, voice, wpm }]
+    : [];
+});
+const kbpsOf = (modelId: string): number | null => {
+  const rows = samplesManifest.filter(
+    (s) => s.model === modelId && s.seconds > 0,
+  );
+  return rows.length
+    ? median(rows.map((s) => (s.bytes * 8) / s.seconds / 1000))
+    : null;
+};
+const models = shown.flatMap((m) => {
+  const mine = english.filter((e) => e.model.id === m.id);
+  const rtf = speed.results.find((r) => r.model === m.id)?.medianRealTimeFactor;
+  const kbps = kbpsOf(m.id);
+  if (!mine.length || rtf === undefined || kbps === null) return [];
+  return [
+    {
+      id: m.id,
+      name: m.name,
+      wpm: Math.round(median(mine.map((e) => e.wpm))),
+      rtf,
+      kbps,
+      neural: m.family !== "espeak",
+    },
+  ];
+});
+const voices = english.map((e) => ({
+  m: e.model.id,
+  n: e.voice.name,
+  w: e.wpm,
+}));
+const mainModel = models.find((m) => m.id === "kokoro-82m") ?? models[0]!;
+
+const fmt = (sec: number): string => {
+  if (sec < 90) return `${Math.round(sec)} s`;
+  const min = sec / 60;
+  if (min < 90) return `${Math.round(min)} min`;
+  const h = Math.floor(min / 60);
+  const r = Math.round(min - h * 60);
+  return `${h} h ${r} min`;
+};
+const fmtSec = (sec: number): string =>
+  sec < 120 ? `${sec.toFixed(1)} s` : fmt(sec);
+const size = (bytes: number): string =>
+  bytes < 1e6
+    ? `${Math.round(bytes / 1000)} KB`
+    : `${(bytes / 1e6).toFixed(1)} MB`;
+const docRows = (w: number) =>
+  models
+    .filter((m) => m.neural)
+    .map((m) => {
+      const listen = (w / m.wpm) * 60;
+      return {
+        model: m.name,
+        listen: fmt(listen),
+        make: fmt(listen * m.rtf),
+        mp3: size((listen * m.kbps * 1000) / 8),
+      };
+    });
+const scriptRows = (w: number) =>
+  voices
+    .filter((v) => v.m === mainModel.id)
+    .map((v) => ({ voice: v.n, sec: (w / v.w) * 60, wpm: v.w }))
+    .sort((a, b) => a.sec - b.sec)
+    .map((v) => ({
+      voice: v.voice,
+      sec: fmtSec(v.sec),
+      wpm: String(Math.round(v.wpm)),
+    }));
+const data = { models, voices, main: mainModel.id };
+---
+
+<section class="sec calc" aria-labelledby={`${id}-h`} data-calc={kind}>
+  {kind === "document" ? (
+    <>
+      <h2 id={`${id}-h`}>How long will my document take?</h2>
+      <p class="lead">
+        Type the number of words. You see how long it takes to listen to, how
+        long your device needs to make the audio, and how big the MP3 file is,
+        for each voice model. The numbers come from our own measurements of
+        every voice.
+      </p>
+    </>
+  ) : (
+    <>
+      <h2 id={`${id}-h`}>How many seconds will my script be?</h2>
+      <p class="lead">
+        Type the number of words in your script, pick a model, and see how long
+        each of its English voices takes to read it. Voices differ by more than
+        you may expect: the quickest reads the same script in noticeably less
+        time than the slowest.
+      </p>
+    </>
+  )}
+  <div class="calc__inputs">
+    <label>
+      Words
+      <input
+        type="number"
+        min="1"
+        max="2000000"
+        step="1"
+        value={words}
+        data-words
+        inputmode="numeric"
+      />
+    </label>
+    {kind === "script" && (
+      <label>
+        Model
+        <select data-model>
+          {models
+            .filter((m) => m.neural)
+            .map((m) => (
+              <option value={m.id} selected={m.id === mainModel.id}>
+                {m.name}
+              </option>
+            ))}
+        </select>
+      </label>
+    )}
+    {kind === "script" && (
+      <label>
+        Or: seconds you have
+        <input
+          type="number"
+          min="1"
+          max="7200"
+          step="1"
+          placeholder="30"
+          data-seconds
+          inputmode="numeric"
+        />
+      </label>
+    )}
+  </div>
+  {kind === "script" && (
+    <p class="calc__fit" data-fit hidden>
+      <span />
+    </p>
+  )}
+  <div data-out>
+    {kind === "document" ? (
+      <DataTable
+        caption="Listening time, time to make the audio and MP3 size, by model"
+        columns={[
+          { key: "model", label: "Model" },
+          { key: "listen", label: "Listening time", numeric: true },
+          { key: "make", label: "Time to make it", numeric: true },
+          { key: "mp3", label: "MP3 size", numeric: true },
+        ]}
+        rows={docRows(words)}
+      />
+    ) : (
+      <DataTable
+        caption={`Time to read the script, by ${mainModel.name} voice`}
+        columns={[
+          { key: "voice", label: "Voice" },
+          { key: "sec", label: "Time", numeric: true },
+          { key: "wpm", label: "Words per minute", numeric: true },
+        ]}
+        rows={scriptRows(words)}
+      />
+    )}
+  </div>
+  <p class="note">
+    {kind === "document" ? (
+      <>
+        Listening time uses the median speaking rate of each model's English
+        voices. Time to make it uses the speed we measured on one shared cloud
+        CPU: a phone or laptop will differ, so use it to compare models, not as
+        a promise. MP3 size is the median of our own clips from that model,
+        encoded the way the tool encodes. See the{" "}
+        <a href="/methodology/">method</a>.
+      </>
+    ) : (
+      <>
+        Speaking rate was measured on three clips per voice; see the{" "}
+        <a href="/methodology/">method</a>. Punctuation, numbers and the speed
+        slider change the real length a little: treat it as a good first
+        estimate and check the final audio.
+      </>
+    )}
+  </p>
+  <script
+    type="application/json"
+    data-calc-data
+    set:html={JSON.stringify(data)}
+  />
+</section>
+
+<script>
+  const fmt = (sec: number): string => {
+    if (sec < 90) return `${Math.round(sec)} s`;
+    const min = sec / 60;
+    if (min < 90) return `${Math.round(min)} min`;
+    const h = Math.floor(min / 60);
+    return `${h} h ${Math.round(min - h * 60)} min`;
+  };
+  const fmtSec = (sec: number): string =>
+    sec < 120 ? `${sec.toFixed(1)} s` : fmt(sec);
+  const size = (b: number): string =>
+    b < 1e6 ? `${Math.round(b / 1000)} KB` : `${(b / 1e6).toFixed(1)} MB`;
+  type M = {
+    id: string;
+    name: string;
+    wpm: number;
+    rtf: number;
+    kbps: number;
+    neural: boolean;
+  };
+  document.querySelectorAll<HTMLElement>("[data-calc]").forEach((root) => {
+    const data = JSON.parse(
+      root.querySelector("[data-calc-data]")!.textContent!,
+    ) as {
+      models: M[];
+      voices: { m: string; n: string; w: number }[];
+      main: string;
+    };
+    const words = root.querySelector<HTMLInputElement>("[data-words]")!;
+    const out = root.querySelector<HTMLElement>("[data-out]")!;
+    const kind = root.dataset.calc;
+    const rowsOf = (tbody: Element, cells: string[][]) => {
+      tbody.replaceChildren(
+        ...cells.map((cs) => {
+          const tr = document.createElement("tr");
+          cs.forEach((c, i) => {
+            const cell = document.createElement(i === 0 ? "th" : "td");
+            if (i === 0) cell.setAttribute("scope", "row");
+            cell.textContent = c;
+            const th = out.querySelectorAll("thead th")[i];
+            cell.dataset.label = th?.textContent?.trim() ?? "";
+            if (i > 0) cell.className = "is-num";
+            tr.append(cell);
+          });
+          return tr;
+        }),
+      );
+    };
+    const update = () => {
+      const w = Math.max(0, Number(words.value) || 0);
+      const tbody = out.querySelector("tbody");
+      if (!tbody) return;
+      if (kind === "document") {
+        rowsOf(
+          tbody,
+          data.models
+            .filter((m) => m.neural)
+            .map((m) => {
+              const listen = (w / m.wpm) * 60;
+              return [
+                m.name,
+                fmt(listen),
+                fmt(listen * m.rtf),
+                size((listen * m.kbps * 1000) / 8),
+              ];
+            }),
+        );
+        return;
+      }
+      const sel = root.querySelector<HTMLSelectElement>("[data-model]")!;
+      const secs = root.querySelector<HTMLInputElement>("[data-seconds]")!;
+      const fit = root.querySelector<HTMLElement>("[data-fit]")!;
+      const model = data.models.find((m) => m.id === sel.value)!;
+      const list = data.voices
+        .filter((v) => v.m === sel.value)
+        .map((v) => ({ n: v.n, w: v.w, s: (w / v.w) * 60 }))
+        .sort((a, b) => a.s - b.s);
+      rowsOf(
+        tbody,
+        list.map((v) => [v.n, fmtSec(v.s), String(Math.round(v.w))]),
+      );
+      const cap = out.querySelector("caption");
+      if (cap)
+        cap.textContent = `Time to read the script, by ${model.name} voice`;
+      const s = Number(secs.value);
+      if (s > 0) {
+        const lo = Math.floor((s * Math.min(...list.map((v) => v.w))) / 60);
+        const hi = Math.floor((s * Math.max(...list.map((v) => v.w))) / 60);
+        fit.hidden = false;
+        fit.textContent = `In ${s} seconds, ${model.name} voices read about ${lo} to ${hi} words (typical: ${Math.floor((s * model.wpm) / 60)}).`;
+      } else fit.hidden = true;
+    };
+    root.addEventListener("input", update);
+    root.addEventListener("change", update);
+  });
+</script>
+
+<style>
+  .calc__inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: end;
+    margin-bottom: 16px;
+  }
+  .calc__inputs label {
+    display: grid;
+    gap: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .calc__inputs input,
+  .calc__inputs select {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line, #d6d3cc);
+    border-radius: 8px;
+    font: inherit;
+    background: var(--surface, #fff);
+    color: inherit;
+    min-width: 9rem;
+  }
+  .calc__fit {
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+</style>

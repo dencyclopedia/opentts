@@ -4,6 +4,25 @@ import Robot from "../islands/tasks/Robot";
 import { PAGES } from "../content/seo";
 import { TASK_COPY } from "../content/task-pages";
 import { espeakVoices } from "../content/voices";
+import AudioPlayer from "../components/AudioPlayer.astro";
+import { RECIPES, RECIPE_TEXT } from "../content/robot-recipes";
+import rendered from "../content/robot-recipes.generated.json";
+
+const FX_LABEL: [keyof (typeof RECIPES)[number]["fx"], string, string][] = [
+  ["ringHz", "Ring modulation", " Hz"],
+  ["bits", "Bit depth", " bits"],
+  ["hold", "Sample hold", ""],
+  ["echoSec", "Echo delay", " s"],
+  ["echoFeedback", "Echo feedback", ""],
+];
+const settingsOf = (r: (typeof RECIPES)[number]) => [
+  ["Speed", `${r.rate} wpm`],
+  ["Pitch", String(r.pitch)],
+  ...FX_LABEL.filter(([k]) => r.fx[k] !== undefined).map(([k, l, u]) => [
+    l,
+    `${r.fx[k]}${u}`,
+  ]),
+];
 
 const voices = espeakVoices().map((v) => ({
   id: v.id,
@@ -18,4 +37,39 @@ const voices = espeakVoices().map((v) => ({
   adId="robot"
 >
   <Robot slot="tool" client:load voices={voices} />
+  <section class="sec" id="recipes" aria-labelledby="recipes-h">
+    <h2 id="recipes-h">Robot voice recipes with the exact settings</h2>
+    <p class="lead">
+      Six sounds, each one made with this tool. Press play to hear it, see the
+      settings used, and open the tool with those settings already set. Every
+      clip says: “{RECIPE_TEXT}”
+    </p>
+    <div class="card-grid">
+      {RECIPES.map((r) => {
+        const g = rendered[r.slug as keyof typeof rendered];
+        return (
+          <div class="card recipe">
+            <span class="card__title">{r.name}</span>
+            <p class="card__text">{r.use}</p>
+            <AudioPlayer
+              src={`/robot/${r.slug}.mp3`}
+              title={`${r.name} robot voice`}
+              peaks={g.peaks.map((p) => p / 100)}
+              duration={g.seconds}
+            />
+            <dl class="kv spec">
+              {settingsOf(r).flatMap(([k, v]) => [<dt>{k}</dt>, <dd>{v}</dd>])}
+            </dl>
+            <a href={`/robot-voice-generator/?recipe=${r.slug}`}>
+              Open with these settings
+            </a>
+          </div>
+        );
+      })}
+    </div>
+    <p class="note">
+      Made with eSpeak NG's English (US) voice and the same effects as the tool
+      above, so what you hear is what you get. Effects not listed are off.
+    </p>
+  </section>
 </TaskPage>

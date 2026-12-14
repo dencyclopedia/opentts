@@ -198,6 +198,16 @@ Anchor text describes the target ("Kokoro TTS voices", not "click here"). Every 
 - **Data pages:** every chart has a caption with sample size, date and method link; every table has a CSV download.
 - Text is written by a person or carefully edited; facts from the registry and data files only. Dates shown as "Updated {date}" from data.
 - Images and audio: descriptive `alt`; samples have a visible transcript.
+- **Own-data sections (what only this site has).** Each page type carries something built from our measurements, never typed by hand:
+  - Model pages: "What we found testing {Name}" (`src/content/model-findings.ts`, facts from `docs/spikes/<model>.md`, link to the note, a "Not tested yet" list).
+  - `/voices/`: the voice map (`VoiceMap.astro`): pitch against speaking rate of every voice from `data/voices/measurements.json`, with the closest voices; Japanese and Chinese are left out because words per minute is meaningless there.
+  - `/read-pdf-aloud/`, `/audiobook-maker/`, `/voice-over-generator/`: calculators (`LengthCalculator.astro`) using the median speaking rate per model, the lab real-time factor (`data/speed/results.json`) and the median MP3 bitrate of our own sample clips (`data/samples/manifest.json`).
+  - `/robot-voice-generator/`: six recipes (`src/content/robot-recipes.ts`) with exact settings and clips rendered by `node scripts/render-robot.ts` through the real engine and effect code into `public/robot/`; the tool's presets read the same list and `?recipe=<slug>` opens the tool with one. Re-run the script after changing a recipe.
+  - `/pronunciation/`: where eSpeak NG is weaker, from the accuracy results of all five lab languages (a gap of more than 10 points to the median of the other models).
+  - `/licenses/`: audit table (pinned revision, voices offered and left out, date, checked by a person) from `data/licenses/table.json`.
+  - Language pages: a blind listening test (`Battle`, clips of that language only, via `src/content/battle-data.ts`) that feeds the arena ratings.
+  - `/arena/#bench`: a local-only "How fast is my device?" benchmark (`Bench.tsx`): nothing is uploaded or stored.
+  - Every tool page: "See every network request this page made" (`NetworkProof.astro`), read from the browser's Performance API; it shows where requests went, not their contents.
 
 ---
 

@@ -35,7 +35,12 @@ describe("Content-Security-Policy", () => {
     for (const p of pages) {
       const script = directive(csp(p.html), "script-src") ?? "";
       for (const m of p.html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
-        if (/\bsrc=/.test(m[1]!) || /ld\+json/.test(m[1]!)) continue;
+        // Data blocks (JSON-LD, JSON for the page's own script) are never executed, so no hash is needed.
+        if (
+          /\bsrc=/.test(m[1]!) ||
+          /type="application\/(ld\+)?json"/.test(m[1]!)
+        )
+          continue;
         const h = createHash("sha256").update(m[2]!).digest("base64");
         expect(
           script,

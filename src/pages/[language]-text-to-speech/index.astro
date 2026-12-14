@@ -9,6 +9,8 @@ import AdSlot from "../../components/ads/AdSlot.astro";
 import HousePanel from "../../components/ads/HousePanel.astro";
 import DataTable from "../../components/DataTable.astro";
 import VoiceBrowser from "../../components/VoiceBrowser.astro";
+import Battle from "../../islands/arena/Battle";
+import { battleData } from "../../content/battle-data";
 import { catalogFromRegistry } from "../../tool/catalog";
 import { languageMeta } from "../../content/seo";
 import { LANGUAGE_PAGES } from "../../content/nav";
@@ -32,6 +34,8 @@ export function getStaticPaths() {
 }
 const { code } = Astro.props as { code: string };
 const meta = languageMeta(code);
+const battle = battleData(code);
+const canBattle = new Set(battle.clips.map((c) => c.m)).size >= 2;
 const L = languageLabel(code);
 const voices = voicesForLanguage(code);
 const modelIds = [...new Set(voices.map((v) => v.model.id))];
@@ -281,6 +285,26 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
   </section>
 
   <AdSlot zone="inline" id={`lang-${code}-inline-1`} class="space-above-lg" />
+
+  {canBattle && (
+    <section class="sec" id="blind" aria-labelledby="blind-h">
+      <h2 id="blind-h">Which sounds better in {L}? Listen blind</h2>
+      <p class="lead">
+        Two voices read the same {L} sentence and you do not see who is who.
+        Pick the one you prefer, then see which models they were. Your vote is
+        one of the votes that will become the first listener ratings: none are
+        published yet, so yours counts.{" "}
+        <a href="/arena/">Open the full arena</a>.
+      </p>
+      <Battle
+        client:visible
+        clips={battle.clips}
+        names={battle.names}
+        options={battle.options}
+        minVotes={200}
+      />
+    </section>
+  )}
 
   <section class="sec" aria-labelledby="models-h">
     <h2 id="models-h">Which models speak {L}</h2>

@@ -1,0 +1,138 @@
+---
+// "Prove it": a live list of every network request this page made, grouped by address, read from the
+// browser's own Performance API in the visitor's browser. It cannot show the method or the contents of
+// a request (the browser does not expose them), so it says so; the contents are proved by the automated
+// privacy test described on /privacy/.
+---
+
+<div class="proof" data-proof>
+  <button
+    type="button"
+    class="proof__toggle"
+    aria-expanded="false"
+    aria-controls="proof-panel"
+    data-proof-toggle
+  >
+    See every network request this page made
+  </button>
+  <div id="proof-panel" class="proof__panel" hidden data-proof-panel>
+    <p class="proof__sum" data-proof-sum aria-live="polite"></p>
+    <ul class="proof__list" data-proof-list></ul>
+    <p class="proof__note">
+      This list is read from your browser as you look at it, so it is not
+      something we can edit. Your browser does not show what each request
+      carried, so this lists where requests went, not what they held; typed
+      text, files and audio are never uploaded by us, and an automated test in
+      our code checks that (<a href="/privacy/">how</a>).
+    </p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-proof]").forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>("[data-proof-toggle]")!;
+    const panel = root.querySelector<HTMLElement>("[data-proof-panel]")!;
+    const sum = root.querySelector<HTMLElement>("[data-proof-sum]")!;
+    const list = root.querySelector<HTMLElement>("[data-proof-list]")!;
+    const seen = new Map<string, { count: number; bytes: number }>();
+    const add = (e: PerformanceResourceTiming) => {
+      let host: string;
+      try {
+        host = new URL(e.name).host || e.name.split(":")[0]!;
+      } catch {
+        return;
+      }
+      if (!/^https?:/.test(e.name)) return;
+      const cur = seen.get(host) ?? { count: 0, bytes: 0 };
+      cur.count += 1;
+      cur.bytes += e.transferSize || 0;
+      seen.set(host, cur);
+    };
+    const draw = () => {
+      const own = location.host;
+      const rows = [...seen.entries()].sort(
+        (a, b) =>
+          Number(b[0] === own) - Number(a[0] === own) ||
+          b[1].count - a[1].count,
+      );
+      const other = rows.filter(([h]) => h !== own);
+      const total = rows.reduce((n, [, v]) => n + v.count, 0);
+      const otherN = other.reduce((n, [, v]) => n + v.count, 0);
+      sum.textContent = other.length
+        ? `${total} requests so far: ${total - otherN} to this site and ${otherN} to ${other.length} other ${other.length === 1 ? "address" : "addresses"}.`
+        : `${total} requests so far, all to this site.`;
+      list.replaceChildren(
+        ...rows.map(([host, v]) => {
+          const li = document.createElement("li");
+          const kb = v.bytes / 1000;
+          li.textContent = `${host === own ? "This site" : host}: ${v.count} ${v.count === 1 ? "request" : "requests"}${v.bytes ? `, ${kb < 1000 ? Math.round(kb) + " KB" : (kb / 1000).toFixed(1) + " MB"} received` : ""}`;
+          if (host !== own) li.dataset.other = "";
+          return li;
+        }),
+      );
+    };
+    performance
+      .getEntriesByType("resource")
+      .forEach((e) => add(e as PerformanceResourceTiming));
+    let queued = false;
+    try {
+      new PerformanceObserver((l) => {
+        l.getEntries().forEach((e) => add(e as PerformanceResourceTiming));
+        if (!panel.hidden && !queued) {
+          queued = true;
+          setTimeout(() => {
+            queued = false;
+            draw();
+          }, 300);
+        }
+      }).observe({ type: "resource", buffered: true });
+    } catch {
+      /* the observer is optional */
+    }
+    btn.addEventListener("click", () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) draw();
+    });
+  });
+</script>
+
+<style>
+  .proof {
+    margin-top: 24px;
+  }
+  .proof__toggle {
+    background: none;
+    border: 0;
+    padding: 8px 0;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent, #4f46e5);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .proof__panel {
+    border: 1px solid var(--line, #d6d3cc);
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 68ch;
+  }
+  .proof__sum {
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .proof__list {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.85rem;
+  }
+  .proof__note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted, #5b6270);
+  }
+</style>

@@ -5,6 +5,7 @@
 // panel sits under it. Turning ads on brings the column back (docs/ADS.md).
 import Base from "./Base.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
+import NetworkProof from "../components/NetworkProof.astro";
 import { ADS_ENABLED } from "../site.config";
 
 interface Props {
@@ -30,6 +31,7 @@ const { lang, anchor = true, ...head } = Astro.props;
         <slot name="tool" />
       </section>
       <slot />
+      <NetworkProof />
     </div>
     <aside class="shell__rail" aria-label="Sidebar">
       <slot name="rail" />

@@ -3,11 +3,24 @@ import Page from "../layouts/Page.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import Badge from "../components/Badge.astro";
+import DataTable from "../components/DataTable.astro";
 import { PAGES } from "../content/seo";
 import { allVoices, counts, licenses, shown } from "../content/data";
 import { REPO_URL } from "../site.config";
 
 const meta = PAGES.licenses;
+// The audit trail: for each model the exact revision we read the licence from, when, and how many
+// voices we left out. All from data/licenses/table.json.
+const auditRows = licenses.models
+  .filter((m) => shown.some((x) => x.id === m.model))
+  .map((m) => ({
+    model: m.name,
+    licence: m.modelLicence,
+    revision: m.revision.slice(0, 7),
+    shown: all.filter((v) => v.model.id === m.model).length,
+    left: m.voicesHidden,
+    checked: `${licenses.generated}${m.humanChecked ? ", by a person" : ""}`,
+  }));
 const all = allVoices();
 const total = all.length;
 const humanChecked = licenses.models.every((m) => m.humanChecked);
@@ -328,6 +341,32 @@ const faq = [
         No voice matches.
       </p>
     </div>
+  </section>
+
+  <section class="sec" aria-labelledby="audit-h">
+    <h2 id="audit-h">What we checked, and when</h2>
+    <p>
+      Every model is pinned to one exact revision of its files, and its license
+      was read from that revision. If a model changes its license later, our
+      copy does not change under you: we re-check and date the new result.
+    </p>
+    <DataTable
+      caption="License audit by model"
+      columns={[
+        { key: "model", label: "Model" },
+        { key: "licence", label: "Model license" },
+        { key: "revision", label: "Revision read" },
+        { key: "shown", label: "Voices offered", numeric: true },
+        { key: "left", label: "Voices left out", numeric: true },
+        { key: "checked", label: "Checked" },
+      ]}
+      rows={auditRows}
+    />
+    <p class="note">
+      Revision is the first seven characters of the pinned commit. The full
+      audit, with voice-level licenses, is in{" "}
+      <a href="/data/licenses.json">licenses.json</a>.
+    </p>
   </section>
 
   <section class="sec" aria-labelledby="left-h">

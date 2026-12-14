@@ -90,7 +90,7 @@ describe("per page head", () => {
   it("<html lang> matches the locale of the page", () => {
     for (const p of indexable) {
       const lang = /<html lang="([^"]+)"/.exec(p.html)?.[1];
-      const want = /^\/(de|es|pt|fr)\/$/.exec(p.path)?.[1] ?? "en";
+      const want = /^\/(de|es|pt|fr)\//.exec(p.path)?.[1] ?? "en";
       expect(lang, p.path).toBe(want);
     }
   });
@@ -130,39 +130,67 @@ describe("per page head", () => {
 });
 
 describe("hreflang", () => {
-  const tool = ["/", "/de/", "/es/", "/pt/", "/fr/"];
-  it("the five tool pages list each other, themselves and x-default", () => {
-    for (const path of tool) {
-      const html = byPath.get(path)!.html;
-      const alt = new Map(
-        [
-          ...html.matchAll(
-            /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g,
-          ),
-        ].map((m) => [m[1]!, m[2]!]),
-      );
-      expect([...alt.keys()].sort(), path).toEqual([
-        "de",
-        "en",
-        "es",
-        "fr",
-        "pt",
-        "x-default",
-      ]);
-      expect(alt.get("x-default")).toBe(`${SITE}/`);
-      for (const [lang, url] of alt) {
-        if (lang === "x-default") continue;
-        const target = byPath.get(url.replace(SITE, ""))!;
-        expect(target, url).toBeDefined();
-        // Reciprocal: the target points back here.
-        expect(target.html).toContain(
-          `hreflang="${tool.indexOf(path) === 0 ? "en" : path.slice(1, 3)}" href="${SITE}${path}"`,
+  // Two groups of equivalent pages: the home pages and the Read-PDF-aloud pages.
+  const groups = [
+    {
+      name: "home",
+      pages: [
+        ["en", "/"],
+        ["de", "/de/"],
+        ["es", "/es/"],
+        ["pt", "/pt/"],
+        ["fr", "/fr/"],
+      ],
+    },
+    {
+      name: "read PDF aloud",
+      pages: [
+        ["en", "/read-pdf-aloud/"],
+        ["de", "/de/pdf-vorlesen-lassen/"],
+        ["es", "/es/leer-pdf-en-voz-alta/"],
+        ["pt", "/pt/ler-pdf-em-voz-alta/"],
+        ["fr", "/fr/pdf-en-audio/"],
+      ],
+    },
+  ] as const;
+  const grouped = groups.flatMap((g) => g.pages.map(([, p]) => p as string));
+  it("each group lists every member, itself and x-default (the English page)", () => {
+    for (const g of groups)
+      for (const [self, path] of g.pages) {
+        const html = byPath.get(path)!.html;
+        const alt = new Map(
+          [
+            ...html.matchAll(
+              /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g,
+            ),
+          ].map((m) => [m[1]!, m[2]!]),
         );
+        expect([...alt.keys()].sort(), path).toEqual([
+          "de",
+          "en",
+          "es",
+          "fr",
+          "pt",
+          "x-default",
+        ]);
+        expect(alt.get("x-default"), path).toBe(`${SITE}${g.pages[0][1]}`);
+        for (const [lang, url] of alt) {
+          if (lang === "x-default") continue;
+          expect(url, `${g.name} ${path} ${lang}`).toBe(
+            `${SITE}${g.pages.find(([l]) => l === lang)![1]}`,
+          );
+          const target = byPath.get(url.replace(SITE, ""))!;
+          expect(target, url).toBeDefined();
+          // Reciprocal: the target points back here.
+          expect(target.html).toContain(
+            `hreflang="${self}" href="${SITE}${path}"`,
+          );
+        }
+        expect(html).toContain(`<html lang="${self}"`);
       }
-    }
   });
   it("no other page has hreflang", () => {
-    for (const p of indexable.filter((x) => !tool.includes(x.path)))
+    for (const p of indexable.filter((x) => !grouped.includes(x.path)))
       expect(p.html.includes('<link rel="alternate" hreflang='), p.path).toBe(
         false,
       );

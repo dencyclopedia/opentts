@@ -10,6 +10,7 @@ import { STRINGS } from "../i18n";
 import { LANGUAGE_PAGES } from "../content/nav";
 import { PAGES, languageMeta, modelMeta } from "../content/seo";
 import { counts, shown } from "../content/data";
+import { PDF_EN_PATH, PDF_PAGES, pdfAlternates } from "../content/pdf-pages";
 import changelog from "../../data/changelog.json";
 
 type RouteKind =
@@ -119,7 +120,7 @@ export function indexableRoutes(): Route[] {
       DATA_DATE,
     ),
     make("/robot-voice-generator/", "tool", PAGES.robot, voices, DATA_DATE),
-    make("/read-pdf-aloud/", "tool", PAGES.pdf, voices, DATA_DATE),
+    make(PDF_EN_PATH, "tool", PAGES.pdf, voices, DATA_DATE),
     make(
       "/pronunciation/",
       "tool",
@@ -158,6 +159,8 @@ export function indexableRoutes(): Route[] {
       COPY_DATE,
     ),
   );
+  for (const [l, p] of Object.entries(PDF_PAGES))
+    out.push(make(p.path, "tool", p.meta, voices, DATA_DATE, l as Locale));
   return out;
 }
 
@@ -168,7 +171,23 @@ export function routeFor(path: string): Route | undefined {
   return byPath.get(path);
 }
 
-/** The five tool pages with translations (docs/SEO.md §6). */
+/** The pages in every language that are equivalents of `path` (hreflang group), or none. */
+export function alternatesOf(path: string): { lang: Locale; path: string }[] {
+  if (routeFor(path)?.kind === "home") return hreflangPaths();
+  if (pdfAlternates().some((a) => a.path === path)) return pdfAlternates();
+  return [];
+}
+
+/** Link to a page in the reader's language when a translation of it exists, else the English one. */
+export function pageHref(href: string, locale: string): string {
+  if (locale === "en") return href;
+  return (
+    pdfAlternates().find((a) => a.lang === locale && href === PDF_EN_PATH)
+      ?.path ?? href
+  );
+}
+
+/** The home pages in every language (docs/SEO.md §6). */
 export const hreflangPaths = (): { lang: Locale; path: string }[] =>
   LOCALES.map((l) => ({
     lang: l,

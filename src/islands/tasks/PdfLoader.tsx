@@ -8,6 +8,10 @@ import {
   type PdfLine,
 } from "../../core/pdf-text";
 import { TOOL_TEXT_CEILING } from "../../site.config";
+import { PDF_TEXT_EN, type PdfText } from "./pdf-text";
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
 /** A whole document goes to the tool at once; it generates long texts piece by piece. */
 const SECTION = TOOL_TEXT_CEILING - 1_000;
@@ -16,7 +20,7 @@ const SECTION = TOOL_TEXT_CEILING - 1_000;
  * Reads a PDF in the browser (pdf.js) and hands one section at a time to the tool below, which does
  * the speaking, the sentence highlight and the MP3 export. The file is never uploaded.
  */
-export default function PdfLoader() {
+export default function PdfLoader({ text = PDF_TEXT_EN }: { text?: PdfText }) {
   const [name, setName] = useState("");
   const [pages, setPages] = useState<PdfLine[][]>([]);
   const [busy, setBusy] = useState(false);
@@ -80,11 +84,7 @@ export default function PdfLoader() {
       setTo(out.length);
       setAt(0);
     } catch (e) {
-      setError(
-        e instanceof Error
-          ? e.message
-          : "This file could not be read as a PDF.",
-      );
+      setError(e instanceof Error ? e.message : text.error);
     }
     setBusy(false);
   };
@@ -92,7 +92,7 @@ export default function PdfLoader() {
   return (
     <div className="task" style={{ marginBottom: 16 }}>
       <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
-        Choose a PDF
+        {text.choose}
         <input
           type="file"
           accept="application/pdf,.pdf"
@@ -101,9 +101,7 @@ export default function PdfLoader() {
         />
       </label>
       <span className="note" style={{ marginLeft: 12 }}>
-        {busy
-          ? "Reading the file on your device…"
-          : name || "The file stays on your device."}
+        {busy ? text.reading : name || text.stays}
       </span>
       {error && (
         <p className="note" role="alert" style={{ color: "var(--bad)" }}>
@@ -117,7 +115,7 @@ export default function PdfLoader() {
             style={{ position: "static", border: 0, padding: 0 }}
           >
             <label>
-              From page
+              {text.from}
               <input
                 type="number"
                 min={1}
@@ -143,7 +141,7 @@ export default function PdfLoader() {
               />
             </label>
             <label>
-              To page
+              {text.to}
               <input
                 type="number"
                 min={1}
@@ -177,37 +175,41 @@ export default function PdfLoader() {
                   setAt(0);
                 }}
               />
-              Skip headers, footers and page numbers
+              {text.skip}
             </label>
           </div>
           <p className="note" role="status">
-            {pages.length} pages · {full.length.toLocaleString()} characters
-            selected
+            {fill(text.summary, {
+              pages: pages.length,
+              chars: full.length.toLocaleString(),
+            })}
             {furniture.size && skip
-              ? ` · ${furniture.size} repeated header or footer line${furniture.size === 1 ? "" : "s"} removed`
+              ? fill(furniture.size === 1 ? text.furniture1 : text.furnitureN, {
+                  n: furniture.size,
+                })
               : ""}
             {blank
-              ? ` · ${blank} page${blank === 1 ? " has" : "s have"} no text (scanned pages cannot be read: there is no OCR)`
+              ? fill(blank === 1 ? text.blank1 : text.blankN, { n: blank })
               : ""}
           </p>
           {empty ? (
-            <p className="empty">
-              This PDF has no selectable text. It is probably a scan, and the
-              reader cannot do OCR.
-            </p>
+            <p className="empty">{text.scan}</p>
           ) : (
             parts.length > 1 && (
-              <div className="row-fx" role="group" aria-label="Reading section">
+              <div className="row-fx" role="group" aria-label={text.group}>
                 <button
                   type="button"
                   className="btn btn-secondary"
                   disabled={at === 0}
                   onClick={() => setAt(at - 1)}
                 >
-                  ← Previous
+                  {text.prev}
                 </button>
                 <span aria-live="polite">
-                  Section {Math.min(at, parts.length - 1) + 1} of {parts.length}
+                  {fill(text.section, {
+                    n: Math.min(at, parts.length - 1) + 1,
+                    total: parts.length,
+                  })}
                 </span>
                 <button
                   type="button"
@@ -215,7 +217,7 @@ export default function PdfLoader() {
                   disabled={at >= parts.length - 1}
                   onClick={() => setAt(at + 1)}
                 >
-                  Next →
+                  {text.next}
                 </button>
               </div>
             )

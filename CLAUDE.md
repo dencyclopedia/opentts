@@ -12,7 +12,7 @@ Name: **OpenTTS**, domain **opentts.app** (decided). In code always use `SITE_NA
 
 ## Documents
 - `PLAN.md` – architecture, model catalogue, licensing, hosting, testing, risks, open questions
-- `SITE-PLAN.md` – the 28 pages, keyword map, research labs, page contents, launch checklist
+- `SITE-PLAN.md` – the 32 pages, keyword map, research labs, page contents, launch checklist
 - `docs/DESIGN.md` – visual system, Voice Field (Three.js), interactions, tool states, page layouts
 - `docs/SEO.md` – titles/descriptions, JSON-LD, hreflang, sitemap, budgets, linking, launch + monthly checks
 - `docs/ADS.md` – slot zones, AdSlot/house panels, placement rules, switch-on checklist

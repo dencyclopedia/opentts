@@ -62,6 +62,10 @@ Rules:
 | `/licenses/` | Text to Speech Commercial Use – License Checker · {Brand} | Can you use these AI voices commercially, on YouTube or in a game? Every model and voice's license, checked from the source. | Can I use it commercially? |
 | `/robot-voice-generator/` | Robot Voice Generator – Free Text to Robot Speech · {Brand} | Make a robot voice from text, free and online. Tune pitch, speed and effects, hear it live and download MP3. No sign-up. | Robot voice generator |
 | `/read-pdf-aloud/` | Read PDF Aloud – Free PDF to Audio, Private · {Brand} | Open a PDF and have it read aloud with natural voices. Follow the highlighted text, skip around, export to MP3. The file stays on your device. | Read a PDF aloud |
+| `/de/pdf-vorlesen-lassen/` | PDF vorlesen lassen – kostenlos, privat, MP3 · {Brand} | PDF vorlesen lassen mit natürlichen KI-Stimmen: Datei öffnen, Seiten wählen, Kopf- und Fußzeilen überspringen, als MP3 speichern. Die Datei bleibt auf Ihrem Gerät. | PDF vorlesen lassen – kostenlos im Browser |
+| `/es/leer-pdf-en-voz-alta/` | Leer PDF en voz alta – gratis, privado, MP3 · {Brand} | Leer PDF en voz alta con voces de IA naturales: elige las páginas, omite encabezados y pies de página y guarda el audio en MP3. El archivo se queda en tu dispositivo. | Leer PDF en voz alta, gratis y en tu navegador |
+| `/pt/ler-pdf-em-voz-alta/` | Ler PDF em voz alta – grátis, privado, MP3 · {Brand} | Ler PDF em voz alta com vozes de IA naturais: abra o arquivo, escolha as páginas, pule cabeçalhos e rodapés e baixe o áudio em MP3. O arquivo fica no seu dispositivo. | Ler PDF em voz alta, grátis e no navegador |
+| `/fr/pdf-en-audio/` | PDF en audio – lire un PDF à voix haute, gratuit · {Brand} | PDF en audio avec des voix IA naturelles : choisissez les pages, ignorez en-têtes et pieds de page, téléchargez en MP3. Le fichier reste sur votre appareil. | PDF en audio : lire un PDF à voix haute, gratuit |
 | `/pronunciation/` | Pronunciation Generator – Hear Any Word Spoken · {Brand} | Hear how to pronounce any word in {n_pron_languages} languages, slowed down, with IPA and several voices to compare. Free, no sign-up. | Pronunciation generator |
 | `/audiobook-maker/` | Free Audiobook Maker – EPUB & Text to MP3 · {Brand} | Turn an EPUB or long text into an audiobook in your browser: chapters, natural voices, MP3 per chapter. Nothing is uploaded by us. | Audiobook maker |
 | `/voice-over-generator/` | Free Voice Over Generator – AI Narrator · {Brand} | Free AI voice-over for videos: write lines, pick voices, set pauses on a timeline and export MP3 or WAV. Commercial-use voices marked. | Voice-over generator |
@@ -108,6 +112,7 @@ Rules: values come from the registry and lab data, never hand-typed; `dateModifi
 - Pages with translations: `/` (en), `/de/`, `/es/`, `/pt/`, `/fr/`. All five are tool pages with the same function.
 - Each of the five has `<link rel="alternate" hreflang="…">` to all five plus `hreflang="x-default"` → `/`. Codes: `en`, `de`, `es`, `pt`, `fr` (language only; `pt` targets Brazil in content and examples, which is where demand is). Self-reference included. Also add the same in the sitemap (`xhtml:link`) [Either one is enough; doing both is fine if consistent].
 - `<html lang>` matches each page. All English pages: `lang="en"`.
+- The Read-PDF-aloud page has the same set: `/read-pdf-aloud/` (en, `x-default`) and `/de/pdf-vorlesen-lassen/`, `/es/leer-pdf-en-voz-alta/`, `/pt/ler-pdf-em-voz-alta/`, `/fr/pdf-en-audio/`, each self-referencing and listing all five (`alternatesOf()` in `src/seo/routes.ts` feeds `<head>` and the sitemap).
 - English language pages (`/spanish-text-to-speech/` etc.) are **not** translations of `/es/`; they target English searchers and have no hreflang. They link to the matching localized tool ("Prefer Spanish? → /es/") where one exists.
 - No automatic redirects by browser language or IP (bad for crawlers and users). A dismissible banner may suggest the localized page.
 - Localized pages need localized: UI, title/description, H1, example text, default voice in that language, alt texts, FAQ, OG image text, and internal link anchor text.
@@ -134,7 +139,7 @@ Field data: Cloudflare Web Analytics shows Core Web Vitals; Search Console's Cor
 
 ## 8. Crawling and indexing
 
-- **Sitemap:** `@astrojs/sitemap` generating `/sitemap-index.xml` + `/sitemap-0.xml`, containing exactly the 28 indexable pages (+ hreflang links). `lastmod` from the content/data date, not the build date (fake freshness is ignored or penalised).
+- **Sitemap:** `@astrojs/sitemap` generating `/sitemap-index.xml` + `/sitemap-0.xml`, containing exactly the 32 indexable pages (+ hreflang links). `lastmod` from the content/data date, not the build date (fake freshness is ignored or penalised).
 - **robots.txt** (in `public/`):
   ```
   User-agent: *
@@ -214,10 +219,10 @@ No paid links, no link schemes. Earn them with the data:
 
 ## 14. SEO launch checklist
 
-- [ ] All 28 pages render with unique title, description, H1, canonical; test passes.
+- [ ] All 32 pages render with unique title, description, H1, canonical; test passes.
 - [ ] hreflang set on the 5 tool pages, validated (e.g. with Search Data `multilingual_check` after launch, or a crawler before).
 - [ ] JSON-LD valid on every page type; Rich Results Test on one of each.
-- [ ] Sitemap has exactly 28 URLs; robots.txt correct; `/api/` and `/_dev/` blocked/noindexed.
+- [ ] Sitemap has exactly 32 URLs; robots.txt correct; `/api/` and `/_dev/` blocked/noindexed.
 - [ ] Lighthouse CI passes budgets (§7) on all page types.
 - [ ] No broken internal links; every page within 2 clicks.
 - [ ] OG images exist for all pages; share preview checked.
@@ -228,7 +233,7 @@ No paid links, no link schemes. Earn them with the data:
 
 ## 15. After launch (repeat monthly)
 
-- Week 1–4: check indexing of all 28 URLs (Search Console URL inspection or Search Data `indexing_watchlist`); fix any "Discovered – not indexed" by improving content and internal links.
+- Week 1–4: check indexing of all 32 URLs (Search Console URL inspection or Search Data `indexing_watchlist`); fix any "Discovered – not indexed" by improving content and internal links.
 - Monthly: queries per page (are pages ranking for their mapped keywords from `SITE-PLAN.md` §2.2?); new queries with impressions but no page (candidates for a new section or, if large and distinct, a new page); CTR below expectation → rewrite title/description; Core Web Vitals field data.
 - Data freshness: re-run the labs when a model or browser updates (`SITE-PLAN.md` §1.8); update `dateModified`.
 - Add a page only when Search Console shows a distinct intent with real demand (e.g. a single voice with hundreds of impressions).

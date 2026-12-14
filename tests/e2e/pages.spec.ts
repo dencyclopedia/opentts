@@ -143,6 +143,30 @@ const specs: Spec[] = [
     zones: TOOLISH,
   },
   { path: "/read-pdf-aloud/", text: "Is my PDF uploaded?", zones: TOOLISH },
+  {
+    path: "/de/pdf-vorlesen-lassen/",
+    lang: "de",
+    text: "Wird meine PDF-Datei hochgeladen?",
+    zones: TOOLISH,
+  },
+  {
+    path: "/es/leer-pdf-en-voz-alta/",
+    lang: "es",
+    text: "¿Se sube mi PDF?",
+    zones: TOOLISH,
+  },
+  {
+    path: "/pt/ler-pdf-em-voz-alta/",
+    lang: "pt",
+    text: "Meu PDF é enviado?",
+    zones: TOOLISH,
+  },
+  {
+    path: "/fr/pdf-en-audio/",
+    lang: "fr",
+    text: "Mon PDF est-il envoyé ?",
+    zones: TOOLISH,
+  },
   { path: "/pronunciation/", text: "Pronunciation generator", zones: TOOLISH },
   { path: "/audiobook-maker/", text: "Audiobook maker", zones: TOOLISH },
   {

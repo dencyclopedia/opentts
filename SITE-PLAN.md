@@ -101,12 +101,16 @@ This is the core of the content strategy. Each programme produces a dataset; pag
 /licenses/                         "Can I use it commercially?"                    1
 /robot-voice-generator/            Task tools                                      5
 /read-pdf-aloud/
+/de/pdf-vorlesen-lassen/           Read PDF aloud, localized (keyword data 2026-12-14)  4
+/es/leer-pdf-en-voz-alta/
+/pt/ler-pdf-em-voz-alta/
+/fr/pdf-en-audio/
 /pronunciation/
 /audiobook-maker/
 /voice-over-generator/
 /methodology/                      Methods + raw data downloads + changelog        1
 /about/  /privacy/  /terms/        Trust and legal                                 3
-                                                                          Total: 28
+                                                                          Total: 32
 ```
 
 Source code: linked to the repository from the footer, no page needed. Not counted: 404 page, sitemap, `/api/` endpoints, audio sample files.
@@ -157,6 +161,10 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/licenses/` | text to speech commercial use | royalty free text to speech, "can I use … on YouTube" |
 | `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | text to speech robot voice 720 · robotic voice text to speech 1,300 · text to robot speech online 1,300 |
 | `/read-pdf-aloud/` | read aloud pdf 3,600 | pdf to audio 1,000 · read pdf text to speech 1,000 · text to speech pdf reader 720 |
+| `/de/pdf-vorlesen-lassen/` | pdf vorlesen lassen 2,400 (DE, 2026-12-14) | pdf vorlesen 720 |
+| `/es/leer-pdf-en-voz-alta/` | leer pdf en voz alta 720 (ES, 2026-12-14) | pdf a audio 260 |
+| `/pt/ler-pdf-em-voz-alta/` | ler pdf em voz alta 1,000 (BR, 2026-12-14) | ler pdf 1,300 (intent unclear) |
+| `/fr/pdf-en-audio/` | pdf en audio 140 (FR, 2026-12-14) | lire un pdf à voix haute (no data); built on request although demand is small |
 | `/pronunciation/` | pronunciation generator 2,900 | spanish/french pronunciation generator 480/320 |
 | `/audiobook-maker/` | audiobook maker 480 | ebook to audiobook 110 · epub to mp3 90 |
 | `/voice-over-generator/` | free voice over 1,000 · voice over generator 880 | ai narrator |
@@ -181,6 +189,7 @@ Source code: linked to the repository from the footer, no page needed. Not count
 - Below the tool: the language's coverage and accuracy table (§1.2, §1.4) and its tricky-text examples (§1.3), in that language.
   - **Built for `/de/` (2026-12-14):** voices by model (registry), error rates on 20 German test lines per voice (`data/accuracy/results.de.json`, method in `data/accuracy/method.de.md`), and what the recogniser heard on the three hardest lines. Built for `/es/`, `/pt/` and `/fr/` the same day (one shared block, `src/components/home/LanguageLab.astro`).
 - `hreflang` between `/`, `/de/`, `/es/`, `/pt/`, `/fr/` (`x-default` → `/`).
+- The Read-PDF-aloud tool is also translated (only tool with measured demand in those languages, 2026-12-14): `/de/pdf-vorlesen-lassen/`, `/es/leer-pdf-en-voz-alta/`, `/pt/ler-pdf-em-voz-alta/`, `/fr/pdf-en-audio/`, with `hreflang` to `/read-pdf-aloud/` (`x-default`). Copy in `src/content/pdf-pages.ts`. The other task tools stay English.
 - Spanish defaults: check Mexico and other Latin American volumes before choosing a dialect (§8).
 
 ### 3.3 Model pages (`/models/<model>/`)
@@ -250,7 +259,7 @@ Each must do a job the homepage cannot.
 
 ## 5. Launch: everything at once
 
-All 28 pages ship together, with every engine that passed its spike (`PLAN.md` §7 phases become build order, not release dates). Launch checklist:
+All 32 pages ship together, with every engine that passed its spike (`PLAN.md` §7 phases become build order, not release dates). Launch checklist:
 
 - [ ] All 6 model pages: engine working, voices pre-rendered, speed and accuracy labs run on the full device panel.
 - [ ] Seed listener panel done for English, German, Spanish, Portuguese, French, Japanese, Chinese, Hindi, so the leaderboard and language pages have preference data on day one.
@@ -269,7 +278,7 @@ All 28 pages ship together, with every engine that passed its spike (`PLAN.md` �
 - Static HTML for every page; the tool island loads after first paint (`PLAN.md` §5.1). Largest Contentful Paint target under 2.0 s on mid-range mobile.
 - One canonical per page; `hreflang` across localized tool pages (`x-default` → `/`).
 - Structured data: `WebApplication` (tool pages), `Dataset` (leaderboard and the data downloads on `/methodology/`), `AudioObject` (samples). FAQ markup only for questions users actually ask (Search Console queries), never invented.
-- One sitemap is enough for 28 pages; submit it in Search Console and check each URL is indexed.
+- One sitemap is enough for 32 pages; submit it in Search Console and check each URL is indexed.
 - Titles state the concrete promise and the number: "Kokoro TTS: 54 voices, tested in your browser (speed, accuracy, license)".
 - Internal links: every model page → its languages, the voices directory filtered to that model, and its leaderboard row; language pages → the models and voices that speak them; tools → the voices best suited to them (e.g. pronunciation → the slowest clear voices per language); every page → `/licenses/` where voices appear.
 - Ads must not push the tool below the fold on mobile, and must not cause layout shift (reserve slot sizes).
@@ -280,7 +289,7 @@ All 28 pages ship together, with every engine that passed its spike (`PLAN.md` �
 
 - Search Console from day one, with a property per localized folder for clean reporting. Track: impressions and clicks per page type; indexing per sitemap.
 - Analytics (if any, `PLAN.md` §16.9): page views and tool events only (model loaded, audio generated, download), **never the text**. Checked by the privacy test in `PLAN.md` §9.4.
-- 3-month targets (set after launch, from real baselines): all 28 pages indexed; top-10 positions for at least 3 model-name searches; robot voice tool top-10; first localized page top-10 in its country.
+- 3-month targets (set after launch, from real baselines): all 32 pages indexed; top-10 positions for at least 3 model-name searches; robot voice tool top-10; first localized page top-10 in its country.
 - Monthly review: which page types earn impressions; double down on the type that works, prune pages with no impressions after 6 months (merge or improve, do not leave them).
 
 ---

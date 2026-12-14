@@ -1,6 +1,7 @@
 ---
 import { SITE_NAME, REPO_URL } from "../site.config";
 import { ui, linkLabel } from "../i18n/ui";
+import { pageHref } from "../seo/routes";
 import {
   MODELS,
   TOOLS,
@@ -16,6 +17,7 @@ const { lang = "en" } = Astro.props;
 const u = ui(lang);
 const loc = (l: { href: string; label: string }) => ({
   ...l,
+  href: pageHref(l.href, lang),
   label: linkLabel(u, l.href, l.label),
 });
 const columns = [

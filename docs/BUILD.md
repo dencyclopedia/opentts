@@ -6,7 +6,7 @@
 
 Documents:
 - `PLAN.md`: architecture, models, licenses, hosting, testing, risks.
-- `SITE-PLAN.md`: the 28 pages, keyword map, research programme (labs), page contents.
+- `SITE-PLAN.md`: the 32 pages, keyword map, research programme (labs), page contents.
 - `docs/DESIGN.md`: visual system, Voice Field, interactions, tool states, page layouts.
 - `docs/SEO.md`: titles, structured data, hreflang, budgets, sitemap, linking, launch checklist.
 - `docs/ADS.md`: slot zones, AdSlot, house panels, switch-on checklist.

@@ -321,3 +321,40 @@ test("read PDF aloud: extracts text without headers and footers, fills the tool,
   await expect(box).toHaveValue(/Annual Report/);
   expect(bad).toEqual([]);
 });
+
+for (const [path, label, pagesText, skip] of [
+  [
+    "/de/pdf-vorlesen-lassen/",
+    "Text zum Vorlesen",
+    /4 Seiten/,
+    /Kopf- und Fußzeilen/,
+  ],
+  ["/es/leer-pdf-en-voz-alta/", "Texto para leer", /4 páginas/, /encabezados/],
+  ["/pt/ler-pdf-em-voz-alta/", "Texto para ler", /4 páginas/, /cabeçalhos/],
+  ["/fr/pdf-en-audio/", "Texte à lire", /4 pages/, /en-têtes/],
+] as const) {
+  test(`read PDF aloud ${path}: translated loader fills the tool`, async ({
+    page,
+  }) => {
+    await routeModels(page, server.port);
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const pages = [1, 2, 3, 4].map((n) => [
+      `H:Annual Report 2025`,
+      `Body line of page ${n} says something useful.`,
+      `Second body line ${n} continues here.`,
+      `#${n}`,
+    ]);
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "test.pdf",
+      mimeType: "application/pdf",
+      buffer: pdf(pages),
+    });
+    await expect(page.getByText(pagesText)).toBeVisible({ timeout: 30_000 });
+    const box = page.getByLabel(label);
+    await expect(box).toHaveValue(/Body line of page 1 says something useful/);
+    await expect(box).not.toHaveValue(/Annual Report/);
+    await page.getByLabel(skip).uncheck();
+    await expect(box).toHaveValue(/Annual Report/);
+  });
+}

@@ -3,6 +3,7 @@ import { SITE_NAME } from "../site.config";
 import { MODELS, TOOLS, LANGUAGE_PAGES, LOCALE_LINKS } from "../content/nav";
 import ThemeToggle from "./ThemeToggle.astro";
 import { ui, linkLabel } from "../i18n/ui";
+import { alternatesOf, pageHref } from "../seo/routes";
 
 interface Props {
   lang?: string;
@@ -11,11 +12,17 @@ const { lang = "en" } = Astro.props;
 const u = ui(lang);
 const loc = (l: { href: string; label: string }) => ({
   ...l,
+  href: pageHref(l.href, lang),
   label: linkLabel(u, l.href, l.label),
 });
 
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href ? "page" : undefined);
+const equivalents = alternatesOf(path);
+const localeLinks = LOCALE_LINKS.map((l) => ({
+  ...l,
+  href: equivalents.find((a) => a.lang === l.lang)?.path ?? l.href,
+}));
 const groups = [
   { id: "models", label: u.nav.models, links: MODELS.map(loc) },
   { id: "tools", label: u.nav.tools, links: TOOLS.map(loc) },
@@ -140,7 +147,7 @@ const groups = [
             <span aria-hidden="true">▾</span>
           </button>
           <ul id="menu-locale" class="dropdown__menu">
-            {LOCALE_LINKS.map((l) => (
+            {localeLinks.map((l) => (
               <li>
                 <a
                   href={l.href}

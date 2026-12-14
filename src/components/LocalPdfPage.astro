@@ -1,0 +1,92 @@
+---
+// The Read-PDF-aloud page in German, Spanish, Portuguese or French. Same layout and ad zones as
+// the English TaskPage (no anchor ad while working with a file); the copy is in content/pdf-pages.
+import ToolFallback from "./ToolFallback.astro";
+import ToolLayout from "../layouts/Tool.astro";
+import AdSlot from "./ads/AdSlot.astro";
+import HousePanel from "./ads/HousePanel.astro";
+import PdfLoader from "../islands/tasks/PdfLoader";
+import Tool from "../islands/tool/Tool";
+import { catalogFromRegistry } from "../tool/catalog";
+import { PDF_PAGES, PDF_EN_PATH, type PdfLocale } from "../content/pdf-pages";
+import { TOOLS } from "../content/nav";
+import { ui, linkLabel } from "../i18n/ui";
+import { toolUi } from "../i18n/tool-ui";
+import { pageHref } from "../seo/routes";
+
+interface Props {
+  locale: PdfLocale;
+}
+const { locale } = Astro.props;
+const p = PDF_PAGES[locale];
+const u = ui(locale);
+const related = TOOLS.filter((t) => t.href !== PDF_EN_PATH);
+---
+
+<ToolLayout
+  title={p.meta.title}
+  description={p.meta.description}
+  lang={locale}
+  faq={p.faq}
+  anchor={false}
+>
+  <Fragment slot="tool">
+    <header class="page-head">
+      <h1>{p.meta.h1}</h1>
+      <p class="page-head__sub">{p.lead}</p>
+    </header>
+    <PdfLoader client:load text={p.loader} />
+    <Tool
+      client:only="react"
+      models={catalogFromRegistry()}
+      language={locale}
+      text={toolUi(locale)}
+    >
+      <ToolFallback slot="fallback" label={p.frame.toolLabel} />
+    </Tool>
+    <noscript>
+      <p class="noscript-note">
+        {u.noscript.replace("{label}", p.frame.toolLabel)}
+      </p>
+    </noscript>
+    <p class="note tag-draft" lang={locale}>
+      {p.frame.draftNote}
+    </p>
+  </Fragment>
+  <Fragment slot="rail">
+    <HousePanel title={p.frame.railTitle}>
+      <p>{p.frame.railText}</p>
+    </HousePanel>
+  </Fragment>
+
+  <section class="sec" aria-labelledby="how-h">
+    <h2 id="how-h">{p.frame.how}</h2>
+    <ol class="steps">
+      {p.steps.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ol>
+  </section>
+
+  <AdSlot zone="inline" id="pdf-inline-1" lang={locale} />
+
+  <section class="sec faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">{p.frame.faqTitle}</h2>
+    {p.faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="sec" aria-labelledby="rel-h">
+    <h2 id="rel-h">{p.frame.more}</h2>
+    <div class="chips">
+      <a href={`/${locale}/`}>{p.frame.home}</a>
+      {related.map((t) => (
+        <a href={pageHref(t.href, locale)}>{linkLabel(u, t.href, t.label)}</a>
+      ))}
+    </div>
+  </section>
+</ToolLayout>

@@ -4,7 +4,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import { SITE_NAME, SITE_URL } from "../site.config";
 import { graph, type Faq } from "./jsonld";
-import { hreflangPaths, routeFor } from "./routes";
+import { alternatesOf, routeFor } from "./routes";
 import { beaconAttrs } from "./analytics";
 
 interface Props {
@@ -17,7 +17,7 @@ const { title, description, noindex = false, faq = [] } = Astro.props;
 const path = Astro.url.pathname;
 const route = noindex ? undefined : routeFor(path);
 const canonical = `${SITE_URL}${path}`;
-const alternates = route?.kind === "home" ? hreflangPaths() : [];
+const alternates = route ? alternatesOf(path) : [];
 const ogImage = route ? `${SITE_URL}/og/${route.slug}.png` : "";
 const beacon = noindex
   ? null
@@ -56,7 +56,11 @@ const OG_LOCALE: Record<string, string> = {
       <link rel="alternate" hreflang={a.lang} href={`${SITE_URL}${a.path}`} />
     ))}
     {alternates.length > 0 && (
-      <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={`${SITE_URL}${alternates[0]!.path}`}
+      />
     )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />

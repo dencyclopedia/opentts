@@ -13,7 +13,8 @@ import {
   speed,
 } from "../../content/data";
 import type { Locale } from "../../site.config";
-import { LANGUAGE_PAGES } from "../../content/nav";
+import { LANGUAGE_PAGES, MODELS } from "../../content/nav";
+import { pageHref } from "../../seo/routes";
 import { fill } from "./fill";
 import LanguageLab from "./LanguageLab.astro";
 
@@ -85,7 +86,7 @@ const nativeName = (code: string) => {
   <h2 id="tools-h">{t.toolsTitle}</h2>
   <div class="card-grid">
     {t.tools.map((x) => (
-      <a class="card" href={x.href}>
+      <a class="card" href={pageHref(x.href, locale)}>
         <span class="card__title">{x.name}</span>
         <p class="card__text">{x.text}</p>
       </a>
@@ -151,6 +152,13 @@ const nativeName = (code: string) => {
       {t.arenaCta}
     </a>
   </p>
+  <h3 style="font-weight:600">{u.nav.models}</h3>
+  <div class="chips" style="margin-top:10px">
+    {MODELS.map((m) => (
+      <a href={m.href}>{m.label}</a>
+    ))}
+    <a href="/licenses/">{u.footer.licenses}</a>
+  </div>
   <h3 style="font-weight:600">{u.fastest.title}</h3>
   <p class="note">{u.fastest.note}</p>
   <DataTable

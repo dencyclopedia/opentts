@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
 import { PAGES } from "../content/seo";
 import { SITE_NAME } from "../site.config";
 
@@ -48,4 +49,16 @@ const meta = PAGES.terms;
       here.
     </p>
   </div>
+  <RelatedLinks
+    groups={[
+      {
+        label: "Related pages",
+        links: [
+          { href: "/privacy/", label: "Privacy: what stays on your device" },
+          { href: "/licenses/", label: "Voice and model licenses" },
+          { href: "/about/", label: "About this project" },
+        ],
+      },
+    ]}
+  />
 </Page>

@@ -21,6 +21,15 @@ const { locale } = Astro.props;
 const p = PDF_PAGES[locale];
 const u = ui(locale);
 const related = TOOLS.filter((t) => t.href !== PDF_EN_PATH);
+const others = (
+  Object.entries(PDF_PAGES) as [PdfLocale, (typeof PDF_PAGES)[PdfLocale]][]
+)
+  .filter(([l]) => l !== locale)
+  .map(([l, pg]) => ({
+    lang: l,
+    path: pg.path,
+    label: linkLabel(ui(l), PDF_EN_PATH, pg.meta.h1),
+  }));
 ---
 
 <ToolLayout
@@ -88,8 +97,23 @@ const related = TOOLS.filter((t) => t.href !== PDF_EN_PATH);
     <h2 id="rel-h">{p.frame.more}</h2>
     <div class="chips">
       <a href={`/${locale}/`}>{p.frame.home}</a>
+      <a href="/voices/">{u.nav.voices}</a>
+      <a href="/arena/">{u.nav.arena}</a>
       {related.map((t) => (
         <a href={pageHref(t.href, locale)}>{linkLabel(u, t.href, t.label)}</a>
+      ))}
+    </div>
+    <h3 class="note" style="margin-top:16px">
+      {u.nav.language}
+    </h3>
+    <div class="chips">
+      <a href={PDF_EN_PATH} lang="en" hreflang="en">
+        Read PDF aloud (English)
+      </a>
+      {others.map((o) => (
+        <a href={o.path} lang={o.lang} hreflang={o.lang}>
+          {o.label}
+        </a>
       ))}
     </div>
   </section>

@@ -1,5 +1,7 @@
 ---
 import Page from "../layouts/Page.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import { modelLinks, toolLinks } from "../content/related";
 import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import Badge from "../components/Badge.astro";
@@ -405,6 +407,21 @@ const faq = [
       <a href="/voices/?commercial=1#browse">voices page</a>.
     </p>
   </section>
+  <RelatedLinks
+    groups={[
+      { label: "Models", links: modelLinks() },
+      {
+        label: "Pages that use these licenses",
+        links: [
+          { href: "/voices/", label: "All voices" },
+          { href: "/arena/", label: "Model arena and leaderboard" },
+          { href: "/privacy/", label: "Privacy" },
+          { href: "/terms/", label: "Terms of use" },
+        ],
+      },
+      { label: "Tools", links: toolLinks() },
+    ]}
+  />
 </Page>
 
 <style>

@@ -186,6 +186,8 @@ Field data: Cloudflare Web Analytics shows Core Web Vitals; Search Console's Cor
 | Task tools | Best voices for the job (from data), the language pages, `/licenses/` (voice-over especially) |
 | Methodology | Leaderboard sections, data downloads, GitHub |
 
+Contextual layer (`RelatedLinks`, `src/content/related.ts`): every page ends with a "Keep exploring" block built from the registry, so a link exists exactly when its target page does. The graph must not depend on the header and footer: `tests/seo/links.test.ts` checks that every indexable page is within two clicks of `/` using content links only, receives at least three contextual links from other pages, links onward to at least three pages, has no vague anchors ("here", "how"), and that equivalent pages in other languages (the PDF tool) link to each other and from their localized home.
+
 Anchor text describes the target ("Kokoro TTS voices", not "click here"). Every indexable page must be reachable within 2 clicks of `/`; a build test crawls `dist/` and checks this and that there are no broken internal links (also no links to `/api/` in content).
 
 ---

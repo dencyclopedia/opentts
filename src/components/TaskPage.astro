@@ -7,6 +7,10 @@ import AdSlot from "./ads/AdSlot.astro";
 import HousePanel from "./ads/HousePanel.astro";
 import DataTable from "./DataTable.astro";
 import { TOOLS } from "../content/nav";
+import RelatedLinks from "./RelatedLinks.astro";
+import { modelLinks, languageLinks } from "../content/related";
+import { PDF_EN_PATH, PDF_PAGES, type PdfLocale } from "../content/pdf-pages";
+import { ui, linkLabel } from "../i18n/ui";
 import { shown, speed } from "../content/data";
 import type { Meta } from "../content/seo";
 import type { TaskCopy } from "../content/task-pages";
@@ -177,4 +181,38 @@ const speedRows = copy.speed
       ))}
     </div>
   </section>
+
+  <RelatedLinks
+    groups={[
+      {
+        label: "Models and voices",
+        links: [...modelLinks(), { href: "/voices/", label: "All voices" }],
+      },
+      { label: "Text to speech by language", links: languageLinks() },
+      {
+        label: "Data and licensing",
+        links: [
+          { href: "/arena/", label: "Model arena and leaderboard" },
+          { href: "/licenses/", label: "Voice and model licenses" },
+          { href: "/methodology/", label: "How we test" },
+        ],
+      },
+      ...(path === PDF_EN_PATH
+        ? [
+            {
+              label: "Read PDFs aloud in your language",
+              links: (
+                Object.entries(PDF_PAGES) as [
+                  PdfLocale,
+                  (typeof PDF_PAGES)[PdfLocale],
+                ][]
+              ).map(([l, pg]) => ({
+                href: pg.path,
+                label: linkLabel(ui(l), PDF_EN_PATH, pg.meta.h1),
+              })),
+            },
+          ]
+        : []),
+    ]}
+  />
 </ToolLayout>

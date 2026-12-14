@@ -25,6 +25,8 @@ import {
   voicesForLanguage,
 } from "../../content/data";
 import { espeakVoices } from "../../content/voices";
+import RelatedLinks from "../../components/RelatedLinks.astro";
+import { modelsForLanguage, toolLinks } from "../../content/related";
 
 export function getStaticPaths() {
   return LANGUAGE_PAGES.map((l) => ({
@@ -361,6 +363,14 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
       ))}
     </div>
   </section>
+
+  <RelatedLinks
+    title={`More for ${L} speech`}
+    groups={[
+      { label: `Models with ${L} voices`, links: modelsForLanguage(code) },
+      { label: "Tools", links: toolLinks() },
+    ]}
+  />
 </ToolLayout>
 
 <style>

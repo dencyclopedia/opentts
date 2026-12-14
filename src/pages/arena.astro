@@ -1,5 +1,7 @@
 ---
 import Page from "../layouts/Page.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import { modelLinks, languageLinks, toolLinks } from "../content/related";
 import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import DataTable from "../components/DataTable.astro";
@@ -520,4 +522,18 @@ const speedDevice = `${speed.environment.device}, WASM`;
       <a href="/methodology/#data">methodology and data</a>.
     </p>
   </section>
+  <RelatedLinks
+    groups={[
+      { label: "Models", links: modelLinks() },
+      { label: "Text to speech by language", links: languageLinks() },
+      { label: "Tools", links: toolLinks() },
+      {
+        label: "Voices and licenses",
+        links: [
+          { href: "/voices/", label: "All voices" },
+          { href: "/licenses/", label: "Voice and model licenses" },
+        ],
+      },
+    ]}
+  />
 </Page>

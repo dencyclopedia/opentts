@@ -174,11 +174,11 @@ export const STRINGS: Record<Locale, Strings> = {
     draftNote: "",
   },
   de: {
-    title: "Text vorlesen lassen – kostenlos, ohne Anmeldung",
+    title: "Text vorlesen lassen – kostenlos, KI-Stimme, MP3",
     description:
-      "Text vorlesen lassen mit KI-Stimmen direkt im Browser: kostenlos, ohne Anmeldung, ohne Tageslimit, Download als MP3. Ihr Text wird von uns nicht hochgeladen.",
+      "Text vorlesen lassen und Text zu Sprache umwandeln: KI-Stimmen im Browser, kostenlos, ohne Anmeldung, MP3-Download. Ihr Text wird von uns nicht hochgeladen.",
     h1: "Text vorlesen lassen – kostenlos im Browser",
-    sub: "Natürliche Stimmen, die auf Ihrem Gerät laufen. Keine Anmeldung, kein Upload durch uns, kein Tageslimit.",
+    sub: "Text zu Sprache mit natürlichen KI-Stimmen, die auf Ihrem Gerät laufen. Text einfügen, vorlesen lassen, als MP3 oder WAV speichern.",
     privacyLine:
       "Läuft auf Ihrem Gerät. Ihr Text wird von uns nie hochgeladen.",
     points: [
@@ -207,7 +207,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Speichern Sie das Ergebnis für Videos, Folien, E-Learning oder Hörbücher, vorbehaltlich der Lizenz der Stimme.",
       },
     ],
-    voicesTitle: "Die Stimmen",
+    voicesTitle: "KI-Stimmen zum Anhören",
     voicesAll: "Alle Stimmen ansehen",
     howTitle: "So funktioniert es",
     howText: [
@@ -254,7 +254,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Zeilen, Stimmen und Pausen auf einer Zeitleiste (englische Seite).",
       },
     ],
-    languagesTitle: "Sprachen",
+    languagesTitle: "Text zu Sprache in {languages} Sprachen",
     languagesText: "Sprachen mit Stimmen im Register:",
     coverageTitle: "Deutsch im Überblick",
     coverageText: "Stimmen, die Deutsch sprechen, nach Modell:",
@@ -311,11 +311,11 @@ export const STRINGS: Record<Locale, Strings> = {
       "Entwurf: Übersetzung noch nicht von einer Muttersprachlerin oder einem Muttersprachler geprüft.",
   },
   es: {
-    title: "Texto a voz gratis – voces de IA y MP3",
+    title: "Texto a voz gratis online – voces de IA y MP3",
     description:
-      "Convierte texto a voz o a audio gratis en tu navegador: voces de IA naturales en español y más idiomas, descarga MP3, sin registro y sin límite diario.",
+      "Texto a voz online: pasa texto a audio o léelo en voz alta con voces de IA naturales. Gratis, sin registro, descarga MP3. Nunca subimos tu texto.",
     h1: "Texto a voz gratis, en tu navegador",
-    sub: "Voces naturales que se ejecutan en tu dispositivo. Sin registro, sin subidas por nuestra parte, sin límite diario.",
+    sub: "Voces de IA naturales que funcionan en tu dispositivo. Escribe o pega el texto, pulsa Leer y descarga el audio en MP3 o WAV.",
     privacyLine: "Se ejecuta en tu dispositivo. Nunca subimos tu texto.",
     points: [
       "Sin registro",
@@ -328,31 +328,31 @@ export const STRINGS: Record<Locale, Strings> = {
     why: [
       {
         title: "Privado por diseño",
-        text: "La voz funciona dentro de su navegador. Lo que escribe y el audio que genera nunca los subimos nosotros.",
+        text: "La voz funciona dentro de tu navegador. Lo que escribes y el audio que generas nunca los subimos nosotros.",
       },
       {
         title: "Sin límites, sin cuenta",
-        text: "Sin registro, sin créditos, sin límite diario. Los textos largos se generan por partes en su dispositivo.",
+        text: "Sin registro, sin créditos, sin límite diario. Los textos largos se generan por partes en tu dispositivo.",
       },
       {
         title: "{voices} voces en {languages} idiomas",
-        text: "De {models} modelos abiertos, cada una con su licencia visible, para que sepa qué puede hacer con el audio.",
+        text: "De {models} modelos abiertos, cada una con su licencia visible, para que sepas qué puedes hacer con el audio.",
       },
       {
         title: "Descarga en MP3 o WAV",
-        text: "Guarde el resultado para vídeos, presentaciones, e-learning o audiolibros, según la licencia de la voz.",
+        text: "Guarda el resultado para vídeos, presentaciones, e-learning o audiolibros, según la licencia de la voz.",
       },
     ],
-    voicesTitle: "Las voces",
+    voicesTitle: "Voces de IA para texto a voz: escucha antes de elegir",
     voicesAll: "Ver todas las voces",
     howTitle: "Cómo funciona",
     howText: [
-      "Elija entre {voices} voces, filtradas por idioma, o deje la predeterminada.",
-      "La primera vez, los archivos de la voz se descargan una vez en su navegador (el tamaño depende de la voz) y se guardan para la próxima.",
-      "Su propio dispositivo convierte el texto en voz; no se envía nada a un servidor de voz.",
+      "Elige entre {voices} voces, filtradas por idioma, o deja la predeterminada.",
+      "La primera vez, los archivos de la voz se descargan una vez en tu navegador (el tamaño depende de la voz) y se guardan para la próxima.",
+      "Tu propio dispositivo convierte el texto en voz; no se envía nada a un servidor de voz.",
     ],
     howNote:
-      "La velocidad depende de su dispositivo: un portátil o móvil reciente va bien; en uno antiguo las voces más grandes pueden ser lentas. Las voces más pequeñas arrancan antes.",
+      "La velocidad depende de tu dispositivo: un portátil o móvil reciente va bien; en uno antiguo las voces más grandes pueden ser lentas. Las voces más pequeñas arrancan antes.",
     how: [
       "Elige una voz",
       "Se prepara una sola vez y tu navegador la recuerda",
@@ -362,7 +362,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaText:
       "Vota en duelos a ciegas entre voces y mira cómo se comparan los modelos en velocidad y precisión.",
     arenaCta: "Abrir la arena",
-    toolsTitle: "¿Necesita algo concreto?",
+    toolsTitle: "¿Necesitas algo concreto?",
     tools: [
       {
         href: "/robot-voice-generator/",
@@ -390,7 +390,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Líneas, voces y pausas en una línea de tiempo (página en inglés).",
       },
     ],
-    languagesTitle: "Idiomas",
+    languagesTitle: "Texto a voz en {languages} idiomas",
     languagesText: "Idiomas con voces en el registro:",
     coverageTitle: "El español de un vistazo",
     coverageText: "Voces que hablan español, por modelo:",
@@ -415,7 +415,7 @@ export const STRINGS: Record<Locale, Strings> = {
       },
       {
         q: "¿Qué idiomas y voces hay?",
-        a: "{voices} voces en {languages} idiomas de {models} modelos abiertos. Elija el idioma en la lista de voces o vea todas las voces.",
+        a: "{voices} voces en {languages} idiomas de {models} modelos abiertos. Elige el idioma en la lista de voces o mira todas las voces.",
       },
       {
         q: "¿Puedo usar el audio con fines comerciales?",
@@ -423,15 +423,15 @@ export const STRINGS: Record<Locale, Strings> = {
       },
       {
         q: "¿Por qué la primera vez tarda más?",
-        a: "La primera vez, los archivos de la voz se guardan en su navegador; el tamaño depende de la voz. Después arranca desde su dispositivo, sin volver a descargar.",
+        a: "La primera vez, los archivos de la voz se guardan en tu navegador; el tamaño depende de la voz. Después arranca desde tu dispositivo, sin volver a descargar.",
       },
       {
         q: "¿Por qué es gratis?",
-        a: "La voz se genera en su dispositivo, así que no mantenemos servidores de voz ni tenemos un coste por uso que trasladar.",
+        a: "La voz se genera en tu dispositivo, así que no mantenemos servidores de voz ni tenemos un coste por uso que trasladar.",
       },
       {
         q: "¿Son voces de IA?",
-        a: "Sí. Son modelos neuronales (IA) de código abierto que funcionan en su navegador, no grabaciones.",
+        a: "Sí. Son modelos neuronales (IA) de código abierto que funcionan en tu navegador, no grabaciones.",
       },
       {
         q: "¿Hay voces masculinas, femeninas o británicas?",
@@ -445,11 +445,11 @@ export const STRINGS: Record<Locale, Strings> = {
     draftNote: "Borrador: traducción aún sin revisar por un hablante nativo.",
   },
   pt: {
-    title: "Texto para voz grátis – gerador de voz IA",
+    title: "Texto para voz grátis – leitor de texto e voz IA",
     description:
-      "Converta texto para voz grátis no navegador: vozes de IA naturais em português e outros idiomas, baixe em MP3, sem cadastro e sem limite diário.",
+      "Converta texto em voz ou em áudio: leitor de texto com vozes de IA naturais no navegador. Grátis, sem cadastro, baixe em MP3. Nunca enviamos seu texto.",
     h1: "Texto para voz grátis, no seu navegador",
-    sub: "Vozes naturais que rodam no seu dispositivo. Sem cadastro, sem upload feito por nós, sem limite diário.",
+    sub: "Vozes de IA naturais que rodam no seu dispositivo. Cole o texto, clique em Ler e baixe o áudio em MP3 ou WAV.",
     privacyLine: "Roda no seu dispositivo. Seu texto nunca é enviado por nós.",
     points: [
       "Sem cadastro",
@@ -477,7 +477,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Salve o resultado para vídeos, apresentações, e-learning ou audiolivros, conforme a licença da voz.",
       },
     ],
-    voicesTitle: "Conheça as vozes",
+    voicesTitle: "Vozes de IA para ouvir antes de escolher",
     voicesAll: "Ver todas as vozes",
     howTitle: "Como funciona",
     howText: [
@@ -524,7 +524,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Linhas, vozes e pausas numa linha do tempo (página em inglês).",
       },
     ],
-    languagesTitle: "Idiomas",
+    languagesTitle: "Texto para voz em {languages} idiomas",
     languagesText: "Idiomas com vozes no registro:",
     coverageTitle: "O português em resumo",
     coverageText: "Vozes que falam português, por modelo:",
@@ -579,11 +579,11 @@ export const STRINGS: Record<Locale, Strings> = {
     draftNote: "Rascunho: tradução ainda não revisada por um falante nativo.",
   },
   fr: {
-    title: "Synthèse vocale gratuite en ligne – voix IA",
+    title: "Synthèse vocale gratuite – voix IA en ligne, MP3",
     description:
-      "Synthèse vocale gratuite dans votre navigateur : voix IA naturelles en français et d'autres langues, téléchargement MP3, sans inscription ni limite.",
-    h1: "Synthèse vocale gratuite, dans votre navigateur",
-    sub: "Des voix naturelles qui fonctionnent sur votre appareil. Sans inscription, sans envoi de texte de notre part, sans limite quotidienne.",
+      "Synthèse vocale gratuite\u202f: texte en voix avec des voix IA naturelles dans votre navigateur. Sans inscription, MP3, sans limite. Texte jamais envoyé par nous.",
+    h1: "Synthèse vocale gratuite avec voix IA, dans votre navigateur",
+    sub: "Des voix IA naturelles qui fonctionnent sur votre appareil. Collez votre texte, cliquez sur Lire, puis téléchargez en MP3 ou WAV.",
     privacyLine:
       "Fonctionne sur votre appareil. Nous n'envoyons jamais votre texte.",
     points: [
@@ -612,7 +612,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Enregistrez le résultat pour vos vidéos, présentations, e-learning ou livres audio, selon la licence de la voix.",
       },
     ],
-    voicesTitle: "Les voix",
+    voicesTitle: "Voix IA à écouter avant de choisir",
     voicesAll: "Voir toutes les voix",
     howTitle: "Comment ça marche",
     howText: [
@@ -659,7 +659,7 @@ export const STRINGS: Record<Locale, Strings> = {
         text: "Lignes, voix et pauses sur une frise (page en anglais).",
       },
     ],
-    languagesTitle: "Langues",
+    languagesTitle: "Synthèse vocale en {languages} langues",
     languagesText: "Langues avec des voix dans le registre :",
     coverageTitle: "Le français en bref",
     coverageText: "Voix qui parlent français, par modèle :",

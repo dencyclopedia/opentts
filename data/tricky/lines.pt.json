@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "language": "pt",
+  "note": "Tricky Portuguese (Brazil) lines for the Portuguese accuracy lab and the page for that language. Written for this site (CC0). `text` is what the model receives; `expected` is the plain spoken form we accept (our choice of one reading; other valid readings count as errors, which the method notes say).",
+  "lines": [
+    {
+      "id": "num-1",
+      "category": "numbers",
+      "text": "A fatura é de R$ 1.250,75, com vencimento em 30 dias.",
+      "expected": "a fatura é de mil duzentos e cinquenta reais e setenta e cinco centavos com vencimento em trinta dias"
+    },
+    {
+      "id": "num-2",
+      "category": "numbers",
+      "text": "O quarto 404 fica no quarto andar e tem 12 camas.",
+      "expected": "o quarto quatrocentos e quatro fica no quarto andar e tem doze camas"
+    },
+    {
+      "id": "num-3",
+      "category": "numbers",
+      "text": "Cerca de 3,5 milhões de pessoas vivem a menos de 20 quilômetros.",
+      "expected": "cerca de três vírgula cinco milhões de pessoas vivem a menos de vinte quilômetros"
+    },
+    {
+      "id": "num-4",
+      "category": "numbers",
+      "text": "O jogo terminou 98 a 87 após 2 períodos extras.",
+      "expected": "o jogo terminou noventa e oito a oitenta e sete após dois períodos extras"
+    },
+    {
+      "id": "date-1",
+      "category": "dates",
+      "text": "A reunião é no dia cinco de março de 2027, às nove da manhã.",
+      "expected": "a reunião é no dia cinco de março de dois mil e vinte e sete às nove da manhã"
+    },
+    {
+      "id": "date-2",
+      "category": "dates",
+      "text": "O escritório abre de segunda a sexta, das 9 às 17 horas.",
+      "expected": "o escritório abre de segunda a sexta das nove às dezessete horas"
+    },
+    {
+      "id": "date-3",
+      "category": "dates",
+      "text": "Ela nasceu em 1995 em Salvador.",
+      "expected": "ela nasceu em mil novecentos e noventa e cinco em salvador"
+    },
+    {
+      "id": "date-4",
+      "category": "dates",
+      "text": "Em 2030 faltarão 3 meses para o Ano Novo.",
+      "expected": "em dois mil e trinta faltarão três meses para o ano novo"
+    },
+    {
+      "id": "name-1",
+      "category": "names",
+      "text": "A senhora Fernandes encontra o senhor Albuquerque em Florianópolis.",
+      "expected": "a senhora fernandes encontra o senhor albuquerque em florianópolis"
+    },
+    {
+      "id": "name-2",
+      "category": "names",
+      "text": "As festas de Parintins e de Salvador são famosas no mundo inteiro.",
+      "expected": "as festas de parintins e de salvador são famosas no mundo inteiro"
+    },
+    {
+      "id": "name-3",
+      "category": "names",
+      "text": "Machado de Assis e Guimarães Rosa escreveram no Brasil.",
+      "expected": "machado de assis e guimarães rosa escreveram no brasil"
+    },
+    {
+      "id": "name-4",
+      "category": "names",
+      "text": "O presidente visitou o Museu do Ipiranga em São Paulo.",
+      "expected": "o presidente visitou o museu do ipiranga em são paulo"
+    },
+    {
+      "id": "abbr-1",
+      "category": "abbreviations",
+      "text": "Custa aprox. 20 reais, incl. frete.",
+      "expected": "custa aproximadamente vinte reais inclusive frete"
+    },
+    {
+      "id": "abbr-2",
+      "category": "abbreviations",
+      "text": "Nos vemos, p. ex., na terça, ou seja, amanhã.",
+      "expected": "nos vemos por exemplo na terça ou seja amanhã"
+    },
+    {
+      "id": "abbr-3",
+      "category": "abbreviations",
+      "text": "O Dr. Silva e a Sra. Costa falam sobre a ONU.",
+      "expected": "o doutor silva e a senhora costa falam sobre a onu"
+    },
+    {
+      "id": "abbr-4",
+      "category": "abbreviations",
+      "text": "A Av. Paulista fica perto do metrô.",
+      "expected": "a avenida paulista fica perto do metrô"
+    },
+    {
+      "id": "long-1",
+      "category": "long sentences",
+      "text": "Embora estivesse chovendo desde cedo, as crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos.",
+      "expected": "embora estivesse chovendo desde cedo as crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos"
+    },
+    {
+      "id": "long-2",
+      "category": "long sentences",
+      "text": "Se você tiver tempo amanhã, poderíamos ir juntos ao cinema e depois comer alguma coisa, caso esteja com fome.",
+      "expected": "se você tiver tempo amanhã poderíamos ir juntos ao cinema e depois comer alguma coisa caso esteja com fome"
+    },
+    {
+      "id": "long-3",
+      "category": "long sentences",
+      "text": "A cientista explicou que os novos resultados confirmam a hipótese inicial, mas que ainda são necessários mais estudos.",
+      "expected": "a cientista explicou que os novos resultados confirmam a hipótese inicial mas que ainda são necessários mais estudos"
+    },
+    {
+      "id": "long-4",
+      "category": "long sentences",
+      "text": "O trem para Curitiba sai hoje, excepcionalmente, da plataforma nove, porque há obras na plataforma sete.",
+      "expected": "o trem para curitiba sai hoje excepcionalmente da plataforma nove porque há obras na plataforma sete"
+    }
+  ]
+}

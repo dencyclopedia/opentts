@@ -1,0 +1,1418 @@
+{
+  "measured": "2026-12-14",
+  "asr": "small",
+  "cells": [
+    {
+      "model": "espeak-ng",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.563,
+      "reliable": false
+    },
+    {
+      "model": "espeak-ng",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.166,
+      "reliable": true
+    },
+    {
+      "model": "espeak-ng",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.208,
+      "reliable": true
+    },
+    {
+      "model": "espeak-ng",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.504,
+      "reliable": true
+    },
+    {
+      "model": "espeak-ng",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.411,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.326,
+      "reliable": false
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.083,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.16,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.372,
+      "reliable": false
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.021,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.049,
+      "reliable": true
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.11,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.428,
+      "reliable": false
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.026,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.0,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.049,
+      "reliable": true
+    },
+    {
+      "model": "kokoro-82m",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.141,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 0.671,
+      "reliable": false
+    },
+    {
+      "model": "piper",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.152,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.265,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.352,
+      "reliable": true
+    },
+    {
+      "model": "piper",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.312,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "abbreviations",
+      "lines": 4,
+      "meanWer": 5.71,
+      "reliable": false
+    },
+    {
+      "model": "pocket-tts",
+      "category": "dates",
+      "lines": 4,
+      "meanWer": 0.021,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "long sentences",
+      "lines": 4,
+      "meanWer": 0.146,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "names",
+      "lines": 4,
+      "meanWer": 0.143,
+      "reliable": true
+    },
+    {
+      "model": "pocket-tts",
+      "category": "numbers",
+      "lines": 4,
+      "meanWer": 0.289,
+      "reliable": true
+    }
+  ],
+  "lines": [
+    {
+      "model": "espeak-ng",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "A faturagem é ao dolar 1.250 vírgula 75, convencimento em 30 dias.",
+      "wer": 0.421,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/num-1.mp3",
+      "seconds": 6.51
+    },
+    {
+      "model": "espeak-ng",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "O quadro, o quadro, o sento, o ziquadro, o fica, o quadro, o andarite, o zicomas.",
+      "wer": 1.154,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/num-2.mp3",
+      "seconds": 4.19
+    },
+    {
+      "model": "espeak-ng",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Sedeca de 3,5 milhões de pessoas vivem a menos de 20 quilômetros.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/num-3.mp3",
+      "seconds": 4.78
+    },
+    {
+      "model": "espeak-ng",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "O jogo terminou noventa e oito a oitenta e sete após dois períodos extras.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/num-4.mp3",
+      "seconds": 4.29
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "A reunião é no dia 5 de março de 2027, às 9 da manhã.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/date-1.mp3",
+      "seconds": 4.53
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "O escritório abrigi Segunda Sexta, das Novias Veseciodas.",
+      "wer": 0.583,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/date-2.mp3",
+      "seconds": 3.88
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Ela nasceu em 1995, em Salvador.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/date-3.mp3",
+      "seconds": 3.55
+    },
+    {
+      "model": "espeak-ng",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Em 2030 faltaram 3 meses para o ano novo.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/date-4.mp3",
+      "seconds": 3.23
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-1",
+      "category": "names",
+      "heard": "A senhora fede não dizem contra o senhora o bocadinho Florianópolis.",
+      "wer": 0.778,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/name-1.mp3",
+      "seconds": 4.02
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-2",
+      "category": "names",
+      "heard": "As festas de Paddington e de Salvador são famosas no mundo inteiro.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/name-2.mp3",
+      "seconds": 3.81
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Machado de assinigimada em hovas escreveu no Brasil.",
+      "wer": 0.556,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/name-3.mp3",
+      "seconds": 3.07
+    },
+    {
+      "model": "espeak-ng",
+      "line": "name-4",
+      "category": "names",
+      "heard": "O presidente lhe tomou o meu doido de danca em São Paulo.",
+      "wer": 0.6,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/name-4.mp3",
+      "seconds": 3.18
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "Custa prox. Vinheteis. Ingle frechi.",
+      "wer": 0.833,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/abbr-1.mp3",
+      "seconds": 2.92
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Nos vemos, pesadena-sa, ou seja, amanhã.",
+      "wer": 0.444,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/abbr-2.mp3",
+      "seconds": 2.95
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "O boto de Silvia está costa falar sobre a ONU.",
+      "wer": 0.545,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/abbr-3.mp3",
+      "seconds": 2.89
+    },
+    {
+      "model": "espeak-ng",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "Ah, Paulista fica perto do metro.",
+      "wer": 0.429,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/abbr-4.mp3",
+      "seconds": 2.43
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "Embora estivesse chovendo desde cedo, as crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/long-1.mp3",
+      "seconds": 7.15
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Se você tiver tempo amanhã, poderíamos ir junto ao cinema e depois comer alguma coisa, caso esteja com fome.",
+      "wer": 0.053,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/long-2.mp3",
+      "seconds": 6.65
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "A cientista explicou que os novos temutados com fibra hipotenílicial, mas que ainda são necessários mais estudos.",
+      "wer": 0.278,
+      "flag": false,
+      "file": "tricky-pt/espeak-ng/long-3.mp3",
+      "seconds": 6.96
+    },
+    {
+      "model": "espeak-ng",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "O trem para que o dicima sai hoje, excepcionalmente, da plataforma 9, poda que a obra da plataforma 7.",
+      "wer": 0.5,
+      "flag": true,
+      "file": "tricky-pt/espeak-ng/long-4.mp3",
+      "seconds": 6.42
+    },
+    {
+      "model": "piper",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "a fatura de Aldo a 1250,75 com vencimento em 30 dias.",
+      "wer": 0.421,
+      "flag": true,
+      "file": "tricky-pt/piper/num-1.mp3",
+      "seconds": 5.48
+    },
+    {
+      "model": "piper",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "4404 fica no Quarathon da Itendoso Cranas.",
+      "wer": 0.615,
+      "flag": true,
+      "file": "tricky-pt/piper/num-2.mp3",
+      "seconds": 3.98
+    },
+    {
+      "model": "piper",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Cerpa de 3,5 milhões de pessoas vivem a menos de 20 quilômetros.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/piper/num-3.mp3",
+      "seconds": 4.24
+    },
+    {
+      "model": "piper",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "O jogo terminou no 98 a 87 após dois períodos estas.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-pt/piper/num-4.mp3",
+      "seconds": 4.23
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "A fatura é de Heldor 1, 250, 75, Convencimento em 30 dias.",
+      "wer": 0.368,
+      "flag": true,
+      "file": "tricky-pt/kitten-tts-2-nano/num-1.mp3",
+      "seconds": 8
+    },
+    {
+      "model": "piper",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "A reunião é no dia 5 de março de 2027 às 9 da manhã.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/piper/date-1.mp3",
+      "seconds": 4.46
+    },
+    {
+      "model": "piper",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "O escritório abre de Segunda Sista das Novas 17 Horas.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky-pt/piper/date-2.mp3",
+      "seconds": 4.33
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "O quarto 404 fica no quarto andar e tem 12 camas.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/num-2.mp3",
+      "seconds": 6.05
+    },
+    {
+      "model": "piper",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Ela nasceu em 1990, em Sequência Salvador.",
+      "wer": 0.273,
+      "flag": false,
+      "file": "tricky-pt/piper/date-3.mp3",
+      "seconds": 3.52
+    },
+    {
+      "model": "piper",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Em 2030, faltarão três meses para o ano novo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/piper/date-4.mp3",
+      "seconds": 3.24
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "A fatura é de que é ao dólar um, duzentos e cinquenta, setenta e cinco, com vencimento em trinta dias.",
+      "wer": 0.421,
+      "flag": true,
+      "file": "tricky-pt/kokoro-82m/num-1.mp3",
+      "seconds": 5.95
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Cerca de 3 ou 5 milhões de pessoas vivem a menos de 20 quilômetros.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/num-3.mp3",
+      "seconds": 7.13
+    },
+    {
+      "model": "piper",
+      "line": "name-1",
+      "category": "names",
+      "heard": "A senhora Fernandes encontrou o senhor Obukere quem fluria anópolis.",
+      "wer": 0.556,
+      "flag": true,
+      "file": "tricky-pt/piper/name-1.mp3",
+      "seconds": 3.66
+    },
+    {
+      "model": "piper",
+      "line": "name-2",
+      "category": "names",
+      "heard": "As festas de parentins e de salvador são famosas no mundo inteiro.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/piper/name-2.mp3",
+      "seconds": 3.91
+    },
+    {
+      "model": "piper",
+      "line": "name-3",
+      "category": "names",
+      "heard": "achado de Assis e de Marães Rosa Esquiveu no base U.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky-pt/piper/name-3.mp3",
+      "seconds": 3.26
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "O jogo terminou 98 a 87 após dois períodos extras.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/num-4.mp3",
+      "seconds": 6.78
+    },
+    {
+      "model": "piper",
+      "line": "name-4",
+      "category": "names",
+      "heard": "O presidente visitou o museu do Ipiramba em São Paulo.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky-pt/piper/name-4.mp3",
+      "seconds": 2.87
+    },
+    {
+      "model": "piper",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "Ustapox, R$ 20,00 dintoflete.",
+      "wer": 1.0,
+      "flag": true,
+      "file": "tricky-pt/piper/abbr-1.mp3",
+      "seconds": 3.35
+    },
+    {
+      "model": "piper",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Os vemos pês na terça, ou seja, amanhã.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky-pt/piper/abbr-2.mp3",
+      "seconds": 3.15
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "O quarto 400 e 4 fica no quarto andar e tem 12 camas.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/num-2.mp3",
+      "seconds": 4.43
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "A reunião é no dia 5 de março de 2027, às 9 da manhã.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/date-1.mp3",
+      "seconds": 6.98
+    },
+    {
+      "model": "piper",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "O doutor, Silvaria Zá, posta falo sobre a INU.",
+      "wer": 0.636,
+      "flag": true,
+      "file": "tricky-pt/piper/abbr-3.mp3",
+      "seconds": 4.42
+    },
+    {
+      "model": "piper",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "Ah, Paulista fica télia, tudo metuou.",
+      "wer": 0.714,
+      "flag": true,
+      "file": "tricky-pt/piper/abbr-4.mp3",
+      "seconds": 3.01
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "O escritório abre de segunda à sexta, das nove às dezessete horas.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/date-2.mp3",
+      "seconds": 6.33
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "A fatura é de Real Dolar 1, 250, 75. Convencimento em 30 dias.",
+      "wer": 0.421,
+      "flag": true,
+      "file": "tricky-pt/kitten-tts-2-mini/num-1.mp3",
+      "seconds": 6.8
+    },
+    {
+      "model": "piper",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "Embora estivesse chovendo desde cedo, as crianças decidiam ir ao páraco do mesmo jeito para jogar futebol com os amigos.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky-pt/piper/long-1.mp3",
+      "seconds": 7.05
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Ela nasceu em 1995 em Salvador.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/date-3.mp3",
+      "seconds": 5.3
+    },
+    {
+      "model": "piper",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Se você tiver tempo amanhã, poderíamos ir juntos ao cinema e depois comer alguma coisa, caso esteja com fome.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/piper/long-2.mp3",
+      "seconds": 6.51
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Cerca de 3, 5 milhões de pessoas vivem a menos de 20 quilômetros.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/num-3.mp3",
+      "seconds": 4.75
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Em 2030, faltarão três meses para o Ano Novo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/date-4.mp3",
+      "seconds": 5.38
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "A fatura é de 50, 75, 70 e 10.",
+      "wer": 0.579,
+      "flag": true,
+      "file": "tricky-pt/pocket-tts/num-1.mp3",
+      "seconds": 11.04
+    },
+    {
+      "model": "piper",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "Acentistas picou que os novos resultados confiram hipóteses. Inicial, mas que ainda são necessários mais estudos.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky-pt/piper/long-3.mp3",
+      "seconds": 7.21
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-1",
+      "category": "names",
+      "heard": "A Senhora Fernandes encontra o Senhor albuquerque em Florianópolis.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/name-1.mp3",
+      "seconds": 6.33
+    },
+    {
+      "model": "piper",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "Doem para Curitibaçaio hoje e seccionalmente da Plataforma Novo. Orcaopas na Plataforma 7.",
+      "wer": 0.625,
+      "flag": true,
+      "file": "tricky-pt/piper/long-4.mp3",
+      "seconds": 6.52
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-2",
+      "category": "names",
+      "heard": "As festas de parentins e de salvador são famosas no mundo inteiro.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/name-2.mp3",
+      "seconds": 6.33
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Machado de Giacis e Guimarães Rosa escreveram no Brasil.",
+      "wer": 0.111,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/name-3.mp3",
+      "seconds": 5.48
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "O quarto 44 fica no quarto andar e tem 12 camas.",
+      "wer": 0.077,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/num-2.mp3",
+      "seconds": 3.04
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "O jogo terminou no 98 a 87 após dois períodos extras.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/num-4.mp3",
+      "seconds": 4.6
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-4",
+      "category": "names",
+      "heard": "O presidente visitou o Museu do Ipiranga em São Paulo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/name-4.mp3",
+      "seconds": 5.45
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "custa a próxima 20 reais em cofrete.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky-pt/kitten-tts-2-nano/abbr-1.mp3",
+      "seconds": 4.4
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "O quarto 404 fica no quarto andar e tem 12. Hamas!",
+      "wer": 0.077,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/num-2.mp3",
+      "seconds": 5.45
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Nos vemos P.S. na terça, ou seja, amanhã.",
+      "wer": 0.222,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/abbr-2.mp3",
+      "seconds": 4.97
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "O Dr. Silva Yasrah, costa falar sobre a ONU.",
+      "wer": 0.455,
+      "flag": true,
+      "file": "tricky-pt/kitten-tts-2-nano/abbr-3.mp3",
+      "seconds": 5.25
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "A que união é no dia 5 de março de 2027, às 9 da manhã.",
+      "wer": 0.105,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/date-1.mp3",
+      "seconds": 4.9
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "A ave paulista fica perto do metrô.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/abbr-4.mp3",
+      "seconds": 3.83
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Cerca de 3,5 milhões de pessoas vivem em menos de 29 anos.",
+      "wer": 0.286,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/num-3.mp3",
+      "seconds": 6
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "Embora estivesse chovendo desde cedo, as crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/long-1.mp3",
+      "seconds": 10.88
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "O escritório abre de segunda a sexta, das 9 às 17 horas.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/date-2.mp3",
+      "seconds": 4.28
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Se você tiver tempo amanhã, poderíamos ir juntos ao cinema e depois comer alguma coisa, caso esteja com fome.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/long-2.mp3",
+      "seconds": 10.18
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Cerca de 3,5 milhões de pessoas vivem há, menos de 20 quilômetros.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/num-3.mp3",
+      "seconds": 5.6
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "O jogo terminou no 98 ao 87 após 20 períodos extras.",
+      "wer": 0.214,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/num-4.mp3",
+      "seconds": 4.48
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Ela nasceu em 1995 em Salvador.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/date-3.mp3",
+      "seconds": 3.68
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "A cientista explicou que os novos resultados confirmam a hipótese inicial, mas que ainda são necessários mais estudos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/long-3.mp3",
+      "seconds": 10.53
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "O trem para Curitiba sai hoje, excepcionalmente, da plataforma 9, porque há obras na plataforma 7.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-nano/long-4.mp3",
+      "seconds": 9.78
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Em 2030, faltarão três meses para o ano novo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/date-4.mp3",
+      "seconds": 3.73
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "A reunião é no dia 5 de março de 2027 às 9 da manhã.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/date-1.mp3",
+      "seconds": 3.92
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "O jogo terminou noventa e oito a oitenta e sete após dois períodos. Estras.",
+      "wer": 0.071,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/num-4.mp3",
+      "seconds": 5.73
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-1",
+      "category": "names",
+      "heard": "A Senhora Fernandes encontra o Senhor Albuquerque em Florianópolis.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/name-1.mp3",
+      "seconds": 4.28
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "O escritório abre de segunda a sexta das nove às dezessete horas.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/date-2.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Ela nasceu em 1995 em Salvador.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/date-3.mp3",
+      "seconds": 2.72
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-2",
+      "category": "names",
+      "heard": "As festas de parentins e de salvador são famosas no mundo inteiro.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/name-2.mp3",
+      "seconds": 4.38
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Machado de Assis e Guimarães, cosa escreveram no Brasil.",
+      "wer": 0.111,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/name-3.mp3",
+      "seconds": 3.53
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Em 2030 faltaram três meses para o ano novo.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/date-4.mp3",
+      "seconds": 3.6
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "A reunião é no dia 5 de março de 2027, às 9 da manhã.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/date-1.mp3",
+      "seconds": 5.98
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "name-4",
+      "category": "names",
+      "heard": "O presidente visitou o Museu do Ipiranga em São Paulo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/name-4.mp3",
+      "seconds": 3.68
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Senhora Fernandes, encontro o senhor Albuquerque em Florianópolis.",
+      "wer": 0.222,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/name-1.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "Custa a Prox R$ 20,00 INCLE FRETCH",
+      "wer": 1.167,
+      "flag": true,
+      "file": "tricky-pt/kokoro-82m/abbr-1.mp3",
+      "seconds": 2.73
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Nos vemos, PS, na terça ou seja, amanhã.",
+      "wer": 0.222,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/abbr-2.mp3",
+      "seconds": 2.98
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-2",
+      "category": "names",
+      "heard": "As festas de parentins e de salvadores são famosos no mundo inteiro.",
+      "wer": 0.25,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/name-2.mp3",
+      "seconds": 3.68
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "O escritório abre de segunda-sexta, das 9h às 17h.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky-pt/kitten-tts-2-mini/date-2.mp3",
+      "seconds": 5.08
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "O Dr. Silva e a SK Costa falam sobre a ONU.",
+      "wer": 0.182,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/abbr-3.mp3",
+      "seconds": 3.5
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Machado de Assis e Guimarães, Rosa escreveram no Brasil?",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/name-3.mp3",
+      "seconds": 3.2
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "A ave paulista fica perto do metrô.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/abbr-4.mp3",
+      "seconds": 2.45
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Ela nasceu em 1995 em Salvador.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/date-3.mp3",
+      "seconds": 4.3
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-4",
+      "category": "names",
+      "heard": "O presidente visitou o Museu do Ipirã em São Paulo.",
+      "wer": 0.1,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/name-4.mp3",
+      "seconds": 2.56
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "Não está próximo, dois mil reais em cofrete.",
+      "wer": 1.167,
+      "flag": true,
+      "file": "tricky-pt/pocket-tts/abbr-1.mp3",
+      "seconds": 3.2
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "Embora estivesse chovendo desde cedo, as crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/long-1.mp3",
+      "seconds": 8.18
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Em 2030, faltarão três meses para o ano novo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/date-4.mp3",
+      "seconds": 4.13
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Se você tiver tempo amanhã, poderíamos ir juntos ao cinema e depois comer alguma coisa, caso esteja com fome.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/long-2.mp3",
+      "seconds": 7.55
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "name-1",
+      "category": "names",
+      "heard": "A Senhora Fernandes encontra o Senhor, albuquerque em Florianópolis.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/name-1.mp3",
+      "seconds": 5.05
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Nos vemos, Peça.",
+      "wer": 0.778,
+      "flag": true,
+      "file": "tricky-pt/pocket-tts/abbr-2.mp3",
+      "seconds": 8.72
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "A cientista explicou que os novos resultados confirmam a hipótese inicial, mas que ainda são necessários mais estudos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/long-3.mp3",
+      "seconds": 7.53
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "name-2",
+      "category": "names",
+      "heard": "As festas de Parintins e de Salvador são famosas no mundo inteiro.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/name-2.mp3",
+      "seconds": 5.45
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "O que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é que é",
+      "wer": 20.182,
+      "flag": true,
+      "file": "tricky-pt/pocket-tts/abbr-3.mp3",
+      "seconds": 8.4
+    },
+    {
+      "model": "kokoro-82m",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "O trem para Curitiba sai hoje, excepcionalmente da plataforma 9, porque há obras na plataforma 7.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kokoro-82m/long-4.mp3",
+      "seconds": 7.03
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "Oh, isso é ficar perto do miniaturro.",
+      "wer": 0.714,
+      "flag": true,
+      "file": "tricky-pt/pocket-tts/abbr-4.mp3",
+      "seconds": 2.24
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Machado de Assis e Guimarães Rosa escreveram. No Brasil!",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/name-3.mp3",
+      "seconds": 4.68
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "A hora tivesse chovendo desde cedo. Os crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos.",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/long-1.mp3",
+      "seconds": 5.84
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "name-4",
+      "category": "names",
+      "heard": "O presidente visitou o museu do Ipiranga, em São Paulo.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/name-4.mp3",
+      "seconds": 4.6
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Se você tiver tempo amanhã, odeie-nos ir juntos ao cinema e depois comer alguma coisa, caso esteja com fome.",
+      "wer": 0.105,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/long-2.mp3",
+      "seconds": 5.76
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "custa a próxima 20 reais em Clifret.",
+      "wer": 0.667,
+      "flag": true,
+      "file": "tricky-pt/kitten-tts-2-mini/abbr-1.mp3",
+      "seconds": 3.13
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Nos vemos, P.S., na terça ou seja, amanhã.",
+      "wer": 0.222,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/abbr-2.mp3",
+      "seconds": 3.4
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "O cientista explicou que os novos resultados confirma hipótese. O inicial, mas que ainda são necessários mais estúdicos.",
+      "wer": 0.278,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/long-3.mp3",
+      "seconds": 6.72
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "O Dr. Silva e Asha Costa falam sobre a ONU.",
+      "wer": 0.273,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/abbr-3.mp3",
+      "seconds": 3.7
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "A ave paulista fica perto do metrô.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/abbr-4.mp3",
+      "seconds": 2.85
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "O trem para Curitiba sai hoje excepcionalmente da plataforma 9, porque há obras na plataforma 7.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/pocket-tts/long-4.mp3",
+      "seconds": 6.72
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "Embora estivesse chovendo desde cedo, as crianças decidiram ir ao parque do mesmo jeito para jogar futebol com os amigos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/long-1.mp3",
+      "seconds": 8.5
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Se você tiver tempo amanhã, poderíamos ir juntos ao cinema e depois comer alguma coisa caso esteja com fome.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/long-2.mp3",
+      "seconds": 8
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "A cientista explicou que os novos resultados confirmam a hipótese inicial, mas que ainda são necessários mais estudos.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/long-3.mp3",
+      "seconds": 7.98
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "O trem para Curitiba sai hoje, excepcionalmente, da Plataforma 9, porque há obras na Plataforma 7.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-pt/kitten-tts-2-mini/long-4.mp3",
+      "seconds": 7.65
+    }
+  ]
+}

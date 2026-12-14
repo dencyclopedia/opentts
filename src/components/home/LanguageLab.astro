@@ -1,0 +1,313 @@
+---
+// Block under the tool on /de/ /es/ /pt/ /fr/ (docs/SITE-PLAN.md §3.2): which models speak the
+// language, how accurately they read tricky lines, and what each one actually said. Every number
+// comes from the registry or data/accuracy/results.<lang>.json; nothing is typed in by hand.
+import DataTable from "../DataTable.astro";
+import { langLab, voicesForLanguage, shown } from "../../content/data";
+
+type Lab = "de" | "es" | "pt" | "fr";
+interface Props {
+  locale: Lab;
+}
+const { locale } = Astro.props;
+
+interface Strings {
+  h2: string;
+  intro: string;
+  licences: string;
+  inEnglish: string;
+  covCaption: string;
+  model: string;
+  voicesCol: string;
+  licence: string;
+  commercial: string;
+  yes: string;
+  partly: string;
+  no: string;
+  accTitle: string;
+  accNote: string;
+  accCaption: string;
+  mean: string;
+  cats: Record<string, string>;
+  accFoot: string;
+  capNote: string;
+  accFoot2: string;
+  methodology: string;
+  heardTitle: string;
+  heard: string;
+  rate: string;
+  nobody: string;
+}
+const T: Record<Lab, Strings> = {
+  de: {
+    h2: "Text to Speech Deutsch: Stimmen im Vergleich",
+    intro:
+      "Diese Modelle sprechen Deutsch und laufen auf Ihrem Gerät. Die Lizenz jeder Stimme steht in der Stimmenliste und auf der",
+    licences: "Lizenzseite",
+    inEnglish: "(englisch)",
+    covCaption: "Deutsche Stimmen nach Modell",
+    model: "Modell",
+    voicesCol: "Stimmen",
+    licence: "Lizenz",
+    commercial: "Kommerziell nutzbar",
+    yes: "Ja",
+    partly: "Teils",
+    no: "Nein",
+    accTitle: "Wie genau lesen die Stimmen schwierige Sätze?",
+    accNote:
+      "Fehlerrate je Kategorie, niedriger ist besser. Gemessen am {date}: Jede Stimme liest 20 deutsche Sätze (4 je Kategorie), ein Spracherkenner schreibt mit, und wir vergleichen mit der erwarteten Lesart. Pro Zelle sind es nur 4 Sätze, Unterschiede von wenigen Prozentpunkten sind Rauschen.",
+    accCaption: "Fehlerrate bei deutschen Testsätzen",
+    mean: "Mittel",
+    cats: {
+      numbers: "Zahlen",
+      dates: "Datum, Uhrzeit",
+      names: "Namen",
+      "long sentences": "Lange Sätze",
+      abbreviations: "Abkürzungen*",
+    },
+    accFoot:
+      "Mittel ohne Abkürzungen. *Bei Abkürzungen misst die Zahl vor allem, wie der Spracherkenner schreibt („ca.“ oder „circa“), nicht wie gut die Stimme liest; sie ist nicht belastbar. Spracherkenner: Whisper „small“ (MIT-Lizenz) mit Int8 auf der CPU. Das Erkennungsmodell macht eigene Fehler. Gemessen mit je einer Stimme pro Modell: {voices}.",
+    capNote:
+      "Werte über 100 % (die Stimme sagt zusätzliche Wörter) zeigen wir als 100 %.",
+    accFoot2: "Das Verfahren steht auf der",
+    methodology: "Methodikseite",
+    heardTitle: "So klang es bei den schwierigsten Sätzen",
+    heard: "Vom Spracherkenner gehört",
+    rate: "Fehlerrate",
+    nobody: "Noch hat kein Muttersprachler die Stimmen bewertet.",
+  },
+  es: {
+    h2: "Texto a voz en español: comparación de voces",
+    intro:
+      "Estos modelos hablan español y funcionan en tu dispositivo. La licencia de cada voz aparece en la lista de voces y en la",
+    licences: "página de licencias",
+    inEnglish: "(en inglés)",
+    covCaption: "Voces en español por modelo",
+    model: "Modelo",
+    voicesCol: "Voces",
+    licence: "Licencia",
+    commercial: "Uso comercial",
+    yes: "Sí",
+    partly: "Parcial",
+    no: "No",
+    accTitle: "¿Con qué precisión leen las voces frases difíciles?",
+    accNote:
+      "Tasa de error por categoría, cuanto más baja mejor. Medido el {date}: cada voz lee 20 frases en español (4 por categoría), un reconocedor de voz las transcribe y comparamos con la lectura esperada. Cada celda se basa en solo 4 frases: las diferencias de pocos puntos son ruido.",
+    accCaption: "Tasa de error en frases de prueba en español",
+    mean: "Media",
+    cats: {
+      numbers: "Números",
+      dates: "Fechas y horas",
+      names: "Nombres",
+      "long sentences": "Frases largas",
+      abbreviations: "Abreviaturas*",
+    },
+    accFoot:
+      "Media sin abreviaturas. *En las abreviaturas la cifra mide sobre todo cómo escribe el reconocedor («aprox.» o «aproximadamente»), no lo bien que lee la voz; no es fiable. Reconocedor: Whisper «small» (licencia MIT), int8 en CPU. El reconocedor comete errores propios. Medido con una voz por modelo: {voices}.",
+    capNote:
+      "Los valores superiores al 100 % (la voz añade palabras) se muestran como 100 %.",
+    accFoot2: "El método está en la",
+    methodology: "página de metodología",
+    heardTitle: "Así sonó en las frases más difíciles",
+    heard: "Lo que oyó el reconocedor",
+    rate: "Tasa de error",
+    nobody: "Todavía ningún hablante nativo ha valorado las voces.",
+  },
+  pt: {
+    h2: "Texto para voz em português: comparação de vozes",
+    intro:
+      "Estes modelos falam português e rodam no seu dispositivo. A licença de cada voz aparece na lista de vozes e na",
+    licences: "página de licenças",
+    inEnglish: "(em inglês)",
+    covCaption: "Vozes em português por modelo",
+    model: "Modelo",
+    voicesCol: "Vozes",
+    licence: "Licença",
+    commercial: "Uso comercial",
+    yes: "Sim",
+    partly: "Parcial",
+    no: "Não",
+    accTitle: "Com que precisão as vozes leem frases difíceis?",
+    accNote:
+      "Taxa de erro por categoria, quanto menor melhor. Medido em {date}: cada voz lê 20 frases em português (4 por categoria), um reconhecedor de fala transcreve e comparamos com a leitura esperada. Cada célula se baseia em apenas 4 frases: diferenças de poucos pontos são ruído.",
+    accCaption: "Taxa de erro em frases de teste em português",
+    mean: "Média",
+    cats: {
+      numbers: "Números",
+      dates: "Datas e horas",
+      names: "Nomes",
+      "long sentences": "Frases longas",
+      abbreviations: "Abreviaturas*",
+    },
+    accFoot:
+      "Média sem abreviaturas. *Nas abreviaturas o número mede sobretudo como o reconhecedor escreve (“aprox.” ou “aproximadamente”), não como a voz lê; não é confiável. Reconhecedor: Whisper “small” (licença MIT), int8 na CPU. O reconhecedor comete erros próprios. Medido com uma voz por modelo: {voices}.",
+    capNote:
+      "Valores acima de 100 % (a voz acrescenta palavras) são mostrados como 100 %.",
+    accFoot2: "O método está na",
+    methodology: "página de metodologia",
+    heardTitle: "Como soou nas frases mais difíceis",
+    heard: "O que o reconhecedor ouviu",
+    rate: "Taxa de erro",
+    nobody: "Ainda nenhum falante nativo avaliou as vozes.",
+  },
+  fr: {
+    h2: "Synthèse vocale en français : comparaison des voix",
+    intro:
+      "Ces modèles parlent français et fonctionnent sur votre appareil. La licence de chaque voix figure dans la liste des voix et sur la",
+    licences: "page des licences",
+    inEnglish: "(en anglais)",
+    covCaption: "Voix françaises par modèle",
+    model: "Modèle",
+    voicesCol: "Voix",
+    licence: "Licence",
+    commercial: "Usage commercial",
+    yes: "Oui",
+    partly: "Partiel",
+    no: "Non",
+    accTitle:
+      "Avec quelle précision les voix lisent-elles des phrases difficiles ?",
+    accNote:
+      "Taux d'erreur par catégorie, plus bas c'est mieux. Mesuré le {date} : chaque voix lit 20 phrases en français (4 par catégorie), un outil de reconnaissance vocale les transcrit et nous comparons avec la lecture attendue. Chaque cellule repose sur 4 phrases seulement : des écarts de quelques points sont du bruit.",
+    accCaption: "Taux d'erreur sur des phrases de test en français",
+    mean: "Moyenne",
+    cats: {
+      numbers: "Nombres",
+      dates: "Dates et heures",
+      names: "Noms",
+      "long sentences": "Phrases longues",
+      abbreviations: "Abréviations*",
+    },
+    accFoot:
+      "Moyenne sans les abréviations. *Pour les abréviations, le chiffre mesure surtout la façon dont l'outil écrit (« env. » ou « environ »), pas la qualité de lecture de la voix ; il n'est pas fiable. Reconnaissance : Whisper « small » (licence MIT), int8 sur CPU. L'outil de reconnaissance fait ses propres erreurs. Mesuré avec une voix par modèle : {voices}.",
+    capNote:
+      "Les valeurs supérieures à 100 % (la voix ajoute des mots) sont affichées comme 100 %.",
+    accFoot2: "La méthode est décrite sur la",
+    methodology: "page méthodologie",
+    heardTitle: "Ce que cela a donné sur les phrases les plus difficiles",
+    heard: "Ce que l'outil a entendu",
+    rate: "Taux d'erreur",
+    nobody: "Aucun locuteur natif n'a encore évalué les voix.",
+  },
+};
+const t = T[locale];
+const lab = langLab[locale];
+
+const voices = voicesForLanguage(locale);
+const coverage = [...new Set(voices.map((v) => v.model.id))].map((id) => {
+  const vs = voices.filter((v) => v.model.id === id);
+  const all = vs.every((v) => v.voice.license.commercialUse);
+  const some = vs.some((v) => v.voice.license.commercialUse);
+  return {
+    name: vs[0]!.model.name,
+    voices: vs.length,
+    licence: [...new Set(vs.map((v) => v.voice.license.id))].join(", "),
+    commercial: all ? t.yes : some ? t.partly : t.no,
+  };
+});
+
+const CAT_ORDER = [
+  "numbers",
+  "dates",
+  "names",
+  "long sentences",
+  "abbreviations",
+];
+const pct = (x: number) => `${Math.round(Math.min(x, 1) * 100)} %`;
+const nameOf = (id: string) => shown.find((m) => m.id === id)?.name ?? id;
+const cell = (m: string, c: string) =>
+  lab.accuracy.cells.find((x) => x.model === m && x.category === c)?.meanWer ??
+  1;
+const models = [...new Set(lab.accuracy.cells.map((c) => c.model))];
+const reliable = CAT_ORDER.filter((c) => c !== "abbreviations");
+const mean = (m: string) =>
+  reliable.reduce((a, c) => a + cell(m, c), 0) / reliable.length;
+const accRows = [...models]
+  .sort((a, b) => mean(a) - mean(b))
+  .map((m) => ({
+    name: nameOf(m),
+    mean: pct(mean(m)),
+    ...Object.fromEntries(CAT_ORDER.map((c) => [c, pct(cell(m, c))])),
+  }));
+
+// The voices measured, named from the registry: "Model “Voice”".
+const used = lab.clips
+  .filter((c, i, all) => all.findIndex((x) => x.model === c.model) === i)
+  .map((c) => {
+    const m = shown.find((x) => x.id === c.model);
+    const v = m?.voices.find((x) => x.id === c.voice);
+    return `${m?.name ?? c.model} “${v?.name ?? c.voice}”`;
+  })
+  .join(", ");
+
+const date = new Date(lab.accuracy.measured).toLocaleDateString(locale, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// The three non-abbreviation lines on which the models differ most: show what each one said.
+const spread = lab.lines.lines
+  .filter((l) => l.category !== "abbreviations")
+  .map((l) => {
+    const rows = lab.accuracy.lines.filter((r) => r.line === l.id);
+    return { l, rows, max: Math.max(...rows.map((r) => r.wer)) };
+  })
+  .sort((a, b) => b.max - a.max)
+  .slice(0, 3);
+const id = `${locale}-lab-h`;
+---
+
+<section class="sec" aria-labelledby={id} data-lang-lab>
+  <h2 id={id}>{t.h2}</h2>
+  <p>
+    {t.intro} <a href="/licenses/">{t.licences}</a> {t.inEnglish}.
+  </p>
+  <DataTable
+    caption={t.covCaption}
+    columns={[
+      { key: "name", label: t.model },
+      { key: "voices", label: t.voicesCol, numeric: true },
+      { key: "licence", label: t.licence },
+      { key: "commercial", label: t.commercial },
+    ]}
+    rows={coverage}
+  />
+
+  <h3 style="font-weight:600;margin-top:28px">{t.accTitle}</h3>
+  <p class="note">{t.accNote.replace("{date}", date)}</p>
+  <DataTable
+    caption={t.accCaption}
+    columns={[
+      { key: "name", label: t.model },
+      { key: "mean", label: t.mean, numeric: true },
+      ...CAT_ORDER.map((c) => ({
+        key: c,
+        label: t.cats[c] ?? c,
+        numeric: true,
+      })),
+    ]}
+    rows={accRows}
+  />
+  <p class="note">
+    {t.accFoot.replace("{voices}", used)} {t.capNote} {t.nobody} {t.accFoot2}{" "}
+    <a href="/methodology/">{t.methodology}</a> {t.inEnglish}.
+  </p>
+
+  <h3 style="font-weight:600;margin-top:28px">{t.heardTitle}</h3>
+  {spread.map(({ l, rows }) => (
+    <DataTable
+      caption={`“${l.text}”`}
+      columns={[
+        { key: "name", label: t.model },
+        { key: "heard", label: t.heard },
+        { key: "wer", label: t.rate, numeric: true },
+      ]}
+      rows={rows.map((r) => ({
+        name: nameOf(r.model),
+        heard: r.heard,
+        wer: pct(r.wer),
+      }))}
+    />
+  ))}
+</section>

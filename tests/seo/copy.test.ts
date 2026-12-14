@@ -4,8 +4,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DIST, builtPages } from "../helpers/dist";
 
-const BAD =
-  /\b(TODO|FIXME|TBD|XXX|lorem ipsum|coming soon|\[Verify\]|\[Unverified\]|undefined|NaN|\[object Object\])\b|lorem ipsum/i;
+// TODO, FIXME, TBD and XXX only count in capitals: "todo" is an ordinary Spanish and Portuguese word.
+const BAD_CAPS = /\b(TODO|FIXME|TBD|XXX)\b/;
+const BAD_ANY =
+  /\b(lorem ipsum|coming soon|\[Verify\]|\[Unverified\]|undefined|NaN|\[object Object\])\b|lorem ipsum/i;
+const BAD = {
+  exec: (t: string) => BAD_CAPS.exec(t) ?? BAD_ANY.exec(t),
+};
 
 /** Visible text and attribute values the visitor or a crawler reads (scripts and styles removed). */
 const visible = (html: string) =>

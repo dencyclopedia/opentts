@@ -1,39 +1,65 @@
 // Render the tricky-text lines (BUILD.md step 12d) with one representative English voice per model.
 // Then run scripts/asr-wer.py to transcribe and score them (step 12c).
-// Usage: node scripts/tricky-lab.ts [--lang=de] [modelId ...]   (needs `pnpm preview --port 4321` and the files in .models/)
+// Usage: node scripts/tricky-lab.ts [--lang=de|es|pt|fr] [modelId ...]   (needs `pnpm preview --port 4321` and the files in .models/)
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { encodeMp3 } from "../src/core/audio/mp3.ts";
 import { routeModels, startModelServer } from "../tests/helpers/model-files.ts";
 
-// `--lang=de` renders the German lines with one German voice per model that speaks German.
-const de = process.argv.includes("--lang=de");
+// `--lang=de|es|pt|fr` renders that language's lines with one voice per model that speaks it.
+const lang =
+  process.argv.find((a) => a.startsWith("--lang="))?.slice(7) ?? "en";
+const suffix = lang === "en" ? "" : `.${lang}`;
 const lines = JSON.parse(
-  readFileSync(
-    de ? "data/tricky/lines.de.json" : "data/tricky/lines.json",
-    "utf8",
-  ),
+  readFileSync(`data/tricky/lines${suffix}.json`, "utf8"),
 ).lines as { id: string; text: string }[];
-const ALL_DE = [
-  { model: "kitten-tts-2-nano", engine: "kitten", voice: "de-anna" },
-  { model: "kitten-tts-2-mini", engine: "kitten-mini", voice: "de-lena" },
-  { model: "piper", engine: "piper", voice: "de_DE-thorsten-medium" },
-  { model: "espeak-ng", engine: "espeak", voice: "de" },
-  { model: "pocket-tts", engine: "pocket", voice: "default-de" },
-];
-const ALL_EN = [
-  { model: "supertonic-3", engine: "supertonic", voice: "F1" },
-  { model: "kokoro-82m", engine: "kokoro", voice: "af_heart" },
-  { model: "kitten-tts-2-nano", engine: "kitten", voice: "en-eleanor" },
-  { model: "phonon-31m-en", engine: "phonon", voice: "NbpkqMVS3CJeq2j8" },
-  { model: "piper", engine: "piper", voice: "en_US-ljspeech-medium" },
-  { model: "espeak-ng", engine: "espeak", voice: "en-us" },
-  { model: "pocket-tts", engine: "pocket", voice: "alba" },
-];
-const ALL = de ? ALL_DE : ALL_EN;
-const dir = de ? "tricky-de" : "tricky";
-const clipsFile = de ? "data/tricky/clips.de.json" : "data/tricky/clips.json";
+const ALL_BY_LANG: Record<
+  string,
+  { model: string; engine: string; voice: string }[]
+> = {
+  en: [
+    { model: "supertonic-3", engine: "supertonic", voice: "F1" },
+    { model: "kokoro-82m", engine: "kokoro", voice: "af_heart" },
+    { model: "kitten-tts-2-nano", engine: "kitten", voice: "en-eleanor" },
+    { model: "phonon-31m-en", engine: "phonon", voice: "NbpkqMVS3CJeq2j8" },
+    { model: "piper", engine: "piper", voice: "en_US-ljspeech-medium" },
+    { model: "espeak-ng", engine: "espeak", voice: "en-us" },
+    { model: "pocket-tts", engine: "pocket", voice: "alba" },
+  ],
+  de: [
+    { model: "kitten-tts-2-nano", engine: "kitten", voice: "de-anna" },
+    { model: "kitten-tts-2-mini", engine: "kitten-mini", voice: "de-lena" },
+    { model: "piper", engine: "piper", voice: "de_DE-thorsten-medium" },
+    { model: "espeak-ng", engine: "espeak", voice: "de" },
+    { model: "pocket-tts", engine: "pocket", voice: "default-de" },
+  ],
+  es: [
+    { model: "kitten-tts-2-nano", engine: "kitten", voice: "es-sofia" },
+    { model: "kitten-tts-2-mini", engine: "kitten-mini", voice: "es-lucia" },
+    { model: "piper", engine: "piper", voice: "es_ES-davefx-medium" },
+    { model: "kokoro-82m", engine: "kokoro", voice: "ef_dora" },
+    { model: "espeak-ng", engine: "espeak", voice: "es" },
+  ],
+  pt: [
+    { model: "kitten-tts-2-nano", engine: "kitten", voice: "pt-juliana" },
+    { model: "kitten-tts-2-mini", engine: "kitten-mini", voice: "pt-beatriz" },
+    { model: "piper", engine: "piper", voice: "pt_BR-faber-medium" },
+    { model: "kokoro-82m", engine: "kokoro", voice: "pf_dora" },
+    { model: "pocket-tts", engine: "pocket", voice: "default-pt" },
+    { model: "espeak-ng", engine: "espeak", voice: "pt-br" },
+  ],
+  fr: [
+    { model: "kitten-tts-2-nano", engine: "kitten", voice: "fr-juliette" },
+    { model: "kitten-tts-2-mini", engine: "kitten-mini", voice: "fr-camille" },
+    { model: "piper", engine: "piper", voice: "fr_FR-siwis-medium" },
+    { model: "kokoro-82m", engine: "kokoro", voice: "ff_siwis" },
+    { model: "espeak-ng", engine: "espeak", voice: "fr" },
+  ],
+};
+const ALL = ALL_BY_LANG[lang]!;
+const dir = lang === "en" ? "tricky" : `tricky-${lang}`;
+const clipsFile = `data/tricky/clips${suffix}.json`;
 // Optional model ids as arguments: render only those and keep the other models' clips.
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const PLAN = only.length ? ALL.filter((p) => only.includes(p.model)) : ALL;

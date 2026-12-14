@@ -1,0 +1,10 @@
+# Accuracy lab, Spanish
+
+Same round trip as the English lab (see `method.md`): the model reads a fixed Spanish line, an open speech recogniser transcribes it, and we score the word error rate (WER) against the spoken form we expect.
+
+- **ASR:** `small` (multilingual) through faster-whisper (CTranslate2, int8, CPU), beam 5, temperature 0, language `es`. Whisper models are MIT-licensed. The recogniser makes errors of its own, so WER is a relative signal between models, not an absolute score.
+- **Lines:** 20 Spanish lines in 5 categories (numbers, dates, names, abbreviations, long sentences) in `data/tricky/lines.es.json`, written for this site (CC0). Four lines per category: **cell means rest on 4 lines each, so differences of a few points are noise.**
+- **Reference:** one accepted spoken form per line, chosen by us. A correct but different reading counts as errors. Both sides are lower-cased and punctuation is removed; digits in the transcript are first spelled out in Spanish (numbers, currency, decimals). Lines avoid clock times and ordinals, whose readings vary too much to score.
+- **Voices:** one Spanish voice per model that speaks it: KittenTTS 2 Nano `es-sofia`, KittenTTS 2 Mini `es-lucia`, Piper `es_ES-davefx-medium`, Kokoro `ef_dora`, eSpeak NG `es`. WASM, rendered by `node scripts/tricky-lab.ts --lang=es` (clips in `data/tricky/clips.es.json`), scored by `python3 scripts/asr-wer.py --lang=es` (results in `data/accuracy/results.es.json`).
+- **Abbreviations are not a reliable score** (the recogniser may write the short form where a voice says the long one); judge that category by listening.
+- No native Spanish speaker has listened to the clips or checked the references.

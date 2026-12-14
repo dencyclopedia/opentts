@@ -1,0 +1,1002 @@
+[
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "num-1",
+    "file": "tricky-es/espeak-ng/num-1.mp3",
+    "bytes": 75417,
+    "sha256": "3dfbfdf95f600f9e24c05844c6ee87e22a7a9d478ef81dc559fdff36358e6046",
+    "seconds": 5.74,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "num-2",
+    "file": "tricky-es/espeak-ng/num-2.mp3",
+    "bytes": 57426,
+    "sha256": "72e01fc108f9c41ac0faa9bff33ee1e71daf6ae9901855cbf6e596138377102f",
+    "seconds": 4.3,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "num-3",
+    "file": "tricky-es/espeak-ng/num-3.mp3",
+    "bytes": 55752,
+    "sha256": "0c846546642416ebda34b510c98e971afa18e6fff3b0edade6e59ed8e5ad2d21",
+    "seconds": 4.12,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "num-4",
+    "file": "tricky-es/espeak-ng/num-4.mp3",
+    "bytes": 49805,
+    "sha256": "66a078a64f31a9846ec7e4ca51dab62d795933bb21bd483ec90857cd0f493ab6",
+    "seconds": 3.69,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "date-1",
+    "file": "tricky-es/espeak-ng/date-1.mp3",
+    "bytes": 54544,
+    "sha256": "b54281234925e8b5f8178c1e73bea39b61d9c9de6ad35755700d118ddbc08278",
+    "seconds": 4.21,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "date-2",
+    "file": "tricky-es/espeak-ng/date-2.mp3",
+    "bytes": 43566,
+    "sha256": "852e05fdac7151f529d6d8361a4c85a7c97dae512301c7c1f011f96a1df2b8a7",
+    "seconds": 3.52,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "date-3",
+    "file": "tricky-es/espeak-ng/date-3.mp3",
+    "bytes": 39009,
+    "sha256": "772dbf4bd34f8634490c0e87f05d924ba30ad38e6b5a52ab23a44a6c280c1ef4",
+    "seconds": 3.16,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "date-4",
+    "file": "tricky-es/espeak-ng/date-4.mp3",
+    "bytes": 38922,
+    "sha256": "ba7e86cf263e7fa78a1f043bbff435ea4bcd9beaa58fd323d8411100f828aaef",
+    "seconds": 3.18,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "name-1",
+    "file": "tricky-es/espeak-ng/name-1.mp3",
+    "bytes": 45411,
+    "sha256": "9777f2f76172d11ac5c404e55c94dbee0a848f7752344d6a632eada115a23601",
+    "seconds": 3.6,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "name-2",
+    "file": "tricky-es/espeak-ng/name-2.mp3",
+    "bytes": 47839,
+    "sha256": "1b9b1f5082ddc80c1c27b83da8069e580397a89de6675a4301276905833a44b8",
+    "seconds": 3.67,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "name-3",
+    "file": "tricky-es/espeak-ng/name-3.mp3",
+    "bytes": 28243,
+    "sha256": "d4a339b6ade4b09e16c02216b792b91fa5fd13d0b0a44ee065c2a0859932ad94",
+    "seconds": 2.05,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "name-4",
+    "file": "tricky-es/espeak-ng/name-4.mp3",
+    "bytes": 36187,
+    "sha256": "2142ddf99929f616d347cff16719fce4fc69d0adfed6238e964907c776fc5825",
+    "seconds": 2.77,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "abbr-1",
+    "file": "tricky-es/espeak-ng/abbr-1.mp3",
+    "bytes": 34002,
+    "sha256": "97ee6b3348f17388beaa652a16f4bbdd117e104509c5b6fc68aec9619107274d",
+    "seconds": 2.87,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "abbr-2",
+    "file": "tricky-es/espeak-ng/abbr-2.mp3",
+    "bytes": 38796,
+    "sha256": "2639d82a8df04f6d0cfd69098760403625bffac51c535bd10b049d87d7d51ee4",
+    "seconds": 3.37,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "abbr-3",
+    "file": "tricky-es/espeak-ng/abbr-3.mp3",
+    "bytes": 34498,
+    "sha256": "bdd33e63c14d79cae980ceb943606b492cf61350632310a6629b410b23ed3138",
+    "seconds": 2.7,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "abbr-4",
+    "file": "tricky-es/espeak-ng/abbr-4.mp3",
+    "bytes": 26880,
+    "sha256": "034dad9914bb6f4eec097dbf57cf9ebec72c396d9c88a6206122e6b91b87d15c",
+    "seconds": 2.31,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "long-1",
+    "file": "tricky-es/espeak-ng/long-1.mp3",
+    "bytes": 89009,
+    "sha256": "23a86b6ef47814d3e172ae5ce337698871cb197a4f91f5df2b5899001a26d78c",
+    "seconds": 7.11,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "long-2",
+    "file": "tricky-es/espeak-ng/long-2.mp3",
+    "bytes": 66413,
+    "sha256": "3e9724153d727b0c210b843872af31668704d7c5133f5e67592c0f413bc1df01",
+    "seconds": 5.5,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "long-3",
+    "file": "tricky-es/espeak-ng/long-3.mp3",
+    "bytes": 89988,
+    "sha256": "bd165b0b50985874b063882513ffbbe92f3b9c7b1816179a9e69ba59997294c6",
+    "seconds": 6.96,
+    "selfcheck": true
+  },
+  {
+    "model": "espeak-ng",
+    "voice": "es",
+    "line": "long-4",
+    "file": "tricky-es/espeak-ng/long-4.mp3",
+    "bytes": 72595,
+    "sha256": "379372425cf86bfd6613294a47045e4e581ba1e89a33d29b7858ab830cbed991",
+    "seconds": 5.67,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "num-1",
+    "file": "tricky-es/piper/num-1.mp3",
+    "bytes": 49085,
+    "sha256": "859f17a2523b466ee5db7f2258875008eec1bbd0c5b88052fdbe140013bd89fb",
+    "seconds": 5.31,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "num-2",
+    "file": "tricky-es/piper/num-2.mp3",
+    "bytes": 38397,
+    "sha256": "b772d060fccf57c76f53315e423a7e67a019bee7f73e01b84fbfcb81489c9475",
+    "seconds": 3.92,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "num-3",
+    "file": "tricky-es/piper/num-3.mp3",
+    "bytes": 40164,
+    "sha256": "16bfc53f470bf88152286754f1cc94d3c1df7f5bc18707f9094a40395b85f9e5",
+    "seconds": 4.23,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "num-4",
+    "file": "tricky-es/piper/num-4.mp3",
+    "bytes": 36855,
+    "sha256": "662b2a135e52dc9a3efcfb478db77ed21d9cfd49ab9280ad9f83b495bc287bc0",
+    "seconds": 3.83,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "num-1",
+    "file": "tricky-es/kitten-tts-2-nano/num-1.mp3",
+    "bytes": 62160,
+    "sha256": "1e43bd7f7916daa6adcf3fa54e773ea0fa3f41385a8efef55096a06fb35f685a",
+    "seconds": 5.93,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "date-1",
+    "file": "tricky-es/piper/date-1.mp3",
+    "bytes": 39959,
+    "sha256": "2e2559706dda83ec0582b5f34e923e74d3f51c7252b78ebb82029cb4f7d5253b",
+    "seconds": 4.25,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "date-2",
+    "file": "tricky-es/piper/date-2.mp3",
+    "bytes": 36406,
+    "sha256": "dad70d4cda96e58d5a7be5d16956c88cf9f12bb8516f54ed089ca06ea7adf562",
+    "seconds": 3.98,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "num-2",
+    "file": "tricky-es/kitten-tts-2-nano/num-2.mp3",
+    "bytes": 51768,
+    "sha256": "c5b199545122be167645fc9577ec5a247b7a251418cc90293c2773a0ecf84948",
+    "seconds": 5.05,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "date-3",
+    "file": "tricky-es/piper/date-3.mp3",
+    "bytes": 26611,
+    "sha256": "7197b4da8b494785f6386bdd27efb2e7287b9a9f61b9ed5d19a208e428264b19",
+    "seconds": 2.87,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "num-1",
+    "file": "tricky-es/kokoro-82m/num-1.mp3",
+    "bytes": 52944,
+    "sha256": "5eae21adca094ac3f828cb78d97c4c24ba46a301fd130730c5f0cdfe5c37cc2f",
+    "seconds": 5.75,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "date-4",
+    "file": "tricky-es/piper/date-4.mp3",
+    "bytes": 31509,
+    "sha256": "9407793ee8dc370e79d01a68f6a3969ff4788e0e90a139389d730d60414d97c8",
+    "seconds": 3.44,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "num-3",
+    "file": "tricky-es/kitten-tts-2-nano/num-3.mp3",
+    "bytes": 51288,
+    "sha256": "dea31f9aef611d43a4b9bb560f8bc8da2f241719ed40cf3ca6fd3695b2e7cb1c",
+    "seconds": 4.95,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "name-1",
+    "file": "tricky-es/piper/name-1.mp3",
+    "bytes": 33674,
+    "sha256": "dac30e53c2345987f99a4d3cca256e616fc4b60482816225a669d341876af914",
+    "seconds": 3.61,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "name-2",
+    "file": "tricky-es/piper/name-2.mp3",
+    "bytes": 38469,
+    "sha256": "81d914a1f15ecf7334eefba7f2de0c8ef9c670979a4aebf2e7dc43297553b7d1",
+    "seconds": 4.11,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "num-4",
+    "file": "tricky-es/kitten-tts-2-nano/num-4.mp3",
+    "bytes": 46320,
+    "sha256": "6e287d0074f9d2f40cacb4b31513fdd8b90e246a61bf3e36f91808088c0a7773",
+    "seconds": 4.7,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "name-3",
+    "file": "tricky-es/piper/name-3.mp3",
+    "bytes": 19454,
+    "sha256": "0d9f147f2fce520d922d4d68077bebf6421dd3201bb1000172631f84191f6854",
+    "seconds": 2.05,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "name-4",
+    "file": "tricky-es/piper/name-4.mp3",
+    "bytes": 30751,
+    "sha256": "d882cd6ef904d2e975b34a2298c6c460d7a955a98b350320953e5660b315912b",
+    "seconds": 3.25,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "abbr-1",
+    "file": "tricky-es/piper/abbr-1.mp3",
+    "bytes": 33223,
+    "sha256": "b8a507363e71a2eecd572499c500a454761dc062d8cc2761143ae9c8f934c464",
+    "seconds": 3.7,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "date-1",
+    "file": "tricky-es/kitten-tts-2-nano/date-1.mp3",
+    "bytes": 52848,
+    "sha256": "1904a40887661d14a44b33feb4dab39289cc64d1bb5d15fe11b9c0ba62dfd6ab",
+    "seconds": 5.35,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "abbr-2",
+    "file": "tricky-es/piper/abbr-2.mp3",
+    "bytes": 28672,
+    "sha256": "f86810076462c2283923df1597b5de9e202e619888723ff935feda27f5799e52",
+    "seconds": 3.03,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "abbr-3",
+    "file": "tricky-es/piper/abbr-3.mp3",
+    "bytes": 37459,
+    "sha256": "cce8405bf2d553a207442aa9c10e34ca20616fbd4c8f96e12df13154811552ee",
+    "seconds": 4.46,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "num-2",
+    "file": "tricky-es/kokoro-82m/num-2.mp3",
+    "bytes": 43776,
+    "sha256": "ea61c1379d282ccbb03257ebc6b174c7783d2847de7d36b3e2c614a16278e526",
+    "seconds": 4.68,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "date-2",
+    "file": "tricky-es/kitten-tts-2-nano/date-2.mp3",
+    "bytes": 46224,
+    "sha256": "4e84f82c5573425a4f02cc56abd72ec481d458917ebddc02a8c6bc3e21bd5d45",
+    "seconds": 4.7,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "abbr-4",
+    "file": "tricky-es/piper/abbr-4.mp3",
+    "bytes": 25644,
+    "sha256": "409e95371db7b19b088b546cef3acde1df799b003493a15004c91d8abe7e10ff",
+    "seconds": 2.9,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "num-1",
+    "file": "tricky-es/kitten-tts-2-mini/num-1.mp3",
+    "bytes": 53400,
+    "sha256": "25532bc79a9d8693c414b502cfa368c4172767584dd424c1ed5f2305168e6520",
+    "seconds": 5.95,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "date-3",
+    "file": "tricky-es/kitten-tts-2-nano/date-3.mp3",
+    "bytes": 36504,
+    "sha256": "588e0346f3e6b909509968c2affd0fcec9b5b9521552c0b60d66af402db5a8b8",
+    "seconds": 3.88,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "long-1",
+    "file": "tricky-es/piper/long-1.mp3",
+    "bytes": 60963,
+    "sha256": "392d7e20d4f2af3de3c0a897c898b8d3ffc9635b3146bbe752f07da46f66795d",
+    "seconds": 6.62,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "long-2",
+    "file": "tricky-es/piper/long-2.mp3",
+    "bytes": 46530,
+    "sha256": "9066362c0961094e2f06d762a40cfe2fc7e7d1238a0797d83a9f6154cb57bd1e",
+    "seconds": 5.07,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "date-4",
+    "file": "tricky-es/kitten-tts-2-nano/date-4.mp3",
+    "bytes": 41952,
+    "sha256": "65b628b92fb79431269b0b91854713968cdd4b6c4aaf17765005143391162238",
+    "seconds": 4.33,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "long-3",
+    "file": "tricky-es/piper/long-3.mp3",
+    "bytes": 64445,
+    "sha256": "bfe539c725ec5abe766efdbb9933a8cb7f5010f22472654832ee0e5ff16e12d2",
+    "seconds": 6.98,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "name-1",
+    "file": "tricky-es/kitten-tts-2-nano/name-1.mp3",
+    "bytes": 45408,
+    "sha256": "cd1d3b1a290aa6becbebf0a7c74ec1096756a3caea1701af3cd04b0ae941c997",
+    "seconds": 4.45,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "num-3",
+    "file": "tricky-es/kokoro-82m/num-3.mp3",
+    "bytes": 42864,
+    "sha256": "2b49839524e39c88d814489049e1db9f18cb87b6f4de983bb3f40bada0c3d6c9",
+    "seconds": 4.45,
+    "selfcheck": true
+  },
+  {
+    "model": "piper",
+    "voice": "es_ES-davefx-medium",
+    "line": "long-4",
+    "file": "tricky-es/piper/long-4.mp3",
+    "bytes": 52787,
+    "sha256": "5a2b2666e620f606b2c1c06b2cd0052b539a1b6c1965ac872c1f5e57745b7504",
+    "seconds": 5.74,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "name-2",
+    "file": "tricky-es/kitten-tts-2-nano/name-2.mp3",
+    "bytes": 43920,
+    "sha256": "680f430564d9b461456bb592ed9a23561eafde0c61bc0966ffd57e48d7d546b7",
+    "seconds": 4.53,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "name-3",
+    "file": "tricky-es/kitten-tts-2-nano/name-3.mp3",
+    "bytes": 28128,
+    "sha256": "a09399b981ed79810a1d80833cf8c9ae291e923f28207a9245872d98ccfd3b97",
+    "seconds": 3.03,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "name-4",
+    "file": "tricky-es/kitten-tts-2-nano/name-4.mp3",
+    "bytes": 32760,
+    "sha256": "e67a0a4c369385c742240028a9f6f8b888e0b90aaaf83e6516ae27ccdff203f2",
+    "seconds": 3.53,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "abbr-1",
+    "file": "tricky-es/kitten-tts-2-nano/abbr-1.mp3",
+    "bytes": 35616,
+    "sha256": "57725f5f1a059f8f412733598c99a0ae8029b90578d8014b0e61865c0defdd48",
+    "seconds": 3.88,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "num-4",
+    "file": "tricky-es/kokoro-82m/num-4.mp3",
+    "bytes": 38904,
+    "sha256": "02d26436bd81651c3e837b580eb86186826a28e9dfd1ee9343a789b9bf594e71",
+    "seconds": 4.28,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "abbr-2",
+    "file": "tricky-es/kitten-tts-2-nano/abbr-2.mp3",
+    "bytes": 37416,
+    "sha256": "dad33bafec3ba8fefde5e233f2464323c5a876a6aa367a380df4d8d368ac9319",
+    "seconds": 3.98,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "abbr-3",
+    "file": "tricky-es/kitten-tts-2-nano/abbr-3.mp3",
+    "bytes": 36528,
+    "sha256": "beec641d33243cfa313dad4945e2639bb1ef180b9e8f401dbf0a7e41f1f8c295",
+    "seconds": 3.95,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "num-2",
+    "file": "tricky-es/kitten-tts-2-mini/num-2.mp3",
+    "bytes": 47832,
+    "sha256": "205833b008d2b799ee94bcaf29fbc02e8dc764553c5889f39a584f4a94ca27d4",
+    "seconds": 5.33,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "abbr-4",
+    "file": "tricky-es/kitten-tts-2-nano/abbr-4.mp3",
+    "bytes": 28152,
+    "sha256": "9bd0beaecdd0df50a98331756706fa66dbb6f20cf8742e2ec5377518142af794",
+    "seconds": 3.15,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "long-1",
+    "file": "tricky-es/kitten-tts-2-nano/long-1.mp3",
+    "bytes": 83856,
+    "sha256": "446fccc41fe873c08c7579089f57cb3cef531abf35e26b76c9b48c4c11fed366",
+    "seconds": 8.32,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "date-1",
+    "file": "tricky-es/kokoro-82m/date-1.mp3",
+    "bytes": 44856,
+    "sha256": "7cf97ced37434abd6bc2b67f99219b0bab07353d076b019e0f38fff75fc926cb",
+    "seconds": 4.9,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "long-2",
+    "file": "tricky-es/kitten-tts-2-nano/long-2.mp3",
+    "bytes": 63768,
+    "sha256": "b4b009ff8167d360407a6dc855b11416b8ffaaf5392924b21342285e5cc72838",
+    "seconds": 6.55,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "long-3",
+    "file": "tricky-es/kitten-tts-2-nano/long-3.mp3",
+    "bytes": 77496,
+    "sha256": "af7bcb4457a73ea198481afc430a52ec60abf869d95dd28e0943d295bb3af024",
+    "seconds": 7.85,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "date-2",
+    "file": "tricky-es/kokoro-82m/date-2.mp3",
+    "bytes": 34272,
+    "sha256": "80f5f8ea1b8e4330b171f44f5f37386d43cad63ff5f9bacebfcbe6141c3ff7b1",
+    "seconds": 3.75,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-nano",
+    "voice": "es-sofia",
+    "line": "long-4",
+    "file": "tricky-es/kitten-tts-2-nano/long-4.mp3",
+    "bytes": 71904,
+    "sha256": "fb212e5fb233ec87b30105c2cef37c81e0765db331cec5967f933f442a6787fa",
+    "seconds": 7.25,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "num-3",
+    "file": "tricky-es/kitten-tts-2-mini/num-3.mp3",
+    "bytes": 43968,
+    "sha256": "fdb524da8cf74e3052989aca2067efb2c9ab5df537d6bc490e5adf7eb78af639",
+    "seconds": 5,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "date-3",
+    "file": "tricky-es/kokoro-82m/date-3.mp3",
+    "bytes": 31440,
+    "sha256": "d0240f13025e14d767f93aaaeeff0ddc238dfc7c9f7a2b260da07bec9bee8acf",
+    "seconds": 3.43,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "date-4",
+    "file": "tricky-es/kokoro-82m/date-4.mp3",
+    "bytes": 34704,
+    "sha256": "7d3788dbe5bb1f60c1d3994d2df4ce5ebaed8bd59b51bd5bc284e2953aef5b1d",
+    "seconds": 3.93,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "num-4",
+    "file": "tricky-es/kitten-tts-2-mini/num-4.mp3",
+    "bytes": 39000,
+    "sha256": "e6bd35c118f18cc753dde2dad85163c2fb61bf4608153b32790d507d0a95e42f",
+    "seconds": 4.2,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "name-1",
+    "file": "tricky-es/kokoro-82m/name-1.mp3",
+    "bytes": 37728,
+    "sha256": "3c98ac8af6d0d1f602405d52484dd2f18125f2713541fece97be85ada1893cf8",
+    "seconds": 4.18,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "name-2",
+    "file": "tricky-es/kokoro-82m/name-2.mp3",
+    "bytes": 36624,
+    "sha256": "dd1b92c45bbf42e9cf0f739db3966935a345f80c8649e1b47c8f3aed19b8a16e",
+    "seconds": 4,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "date-1",
+    "file": "tricky-es/kitten-tts-2-mini/date-1.mp3",
+    "bytes": 45264,
+    "sha256": "5969b7f192c584df8a7c8980d387abc5752a1da2bc37fcd13b11a0db761e76d3",
+    "seconds": 5.1,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "name-3",
+    "file": "tricky-es/kokoro-82m/name-3.mp3",
+    "bytes": 23688,
+    "sha256": "0947dc5dd61b66f53dec0ec1e5082527ae9477330f60f8f33bdfb18d603d1b2c",
+    "seconds": 2.7,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "name-4",
+    "file": "tricky-es/kokoro-82m/name-4.mp3",
+    "bytes": 29064,
+    "sha256": "79a1fc8b03032271e736a36d84b00924746c64e234eb35b200cd560d779702fb",
+    "seconds": 3.28,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "abbr-1",
+    "file": "tricky-es/kokoro-82m/abbr-1.mp3",
+    "bytes": 29640,
+    "sha256": "aaf844dcd56bcdfcb2dcbb554e96065eda551ef7d87491eb8b14d74576b61777",
+    "seconds": 3.38,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "date-2",
+    "file": "tricky-es/kitten-tts-2-mini/date-2.mp3",
+    "bytes": 39912,
+    "sha256": "7fce618399a7944028087ed33152bc46183aa1eceb48e184ed5b7b8cfa740ba3",
+    "seconds": 4.72,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "abbr-2",
+    "file": "tricky-es/kokoro-82m/abbr-2.mp3",
+    "bytes": 29640,
+    "sha256": "f270d784172a913611300fedb0c0ea9ea743e92c4db12517062d1e77e48e30c5",
+    "seconds": 3.3,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "date-3",
+    "file": "tricky-es/kitten-tts-2-mini/date-3.mp3",
+    "bytes": 29712,
+    "sha256": "66e2729af31e638ef741f8a3870360c9d14bcb2712aa7ccf58da36c22fd068d7",
+    "seconds": 3.35,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "abbr-3",
+    "file": "tricky-es/kokoro-82m/abbr-3.mp3",
+    "bytes": 30840,
+    "sha256": "e53e721d560d192ef8e4bac27b16e55c66f4ba5962aa158238aacd3dc038e85b",
+    "seconds": 3.45,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "abbr-4",
+    "file": "tricky-es/kokoro-82m/abbr-4.mp3",
+    "bytes": 22152,
+    "sha256": "f41f9d24b4174ca2d8ee19a26c6163a7b8dcec4641226c70766476dfc4ff247a",
+    "seconds": 2.53,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "date-4",
+    "file": "tricky-es/kitten-tts-2-mini/date-4.mp3",
+    "bytes": 37992,
+    "sha256": "c642b187b0679450e3413d5e997f7eadfba17ded12813a1d8bd0724d6a2d3494",
+    "seconds": 4.4,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "long-1",
+    "file": "tricky-es/kokoro-82m/long-1.mp3",
+    "bytes": 75312,
+    "sha256": "bb2aabb434b45a14f58cf1069b1c3dd20b6c6a66b4ce85dd590544c7a81b691d",
+    "seconds": 8.2,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "name-1",
+    "file": "tricky-es/kitten-tts-2-mini/name-1.mp3",
+    "bytes": 42120,
+    "sha256": "a6d0a520dab5a1cdcae1399c1073de5b1d520985a577c8d4556aab5ffdf42637",
+    "seconds": 4.85,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "long-2",
+    "file": "tricky-es/kokoro-82m/long-2.mp3",
+    "bytes": 54528,
+    "sha256": "cd911012bcb52176df8908e8bee7325ffeea547ef2c160562f5f780015c7d448",
+    "seconds": 6.05,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "long-3",
+    "file": "tricky-es/kokoro-82m/long-3.mp3",
+    "bytes": 69864,
+    "sha256": "a267477179e57b8cfefbd8bcee2b6d5b6fd986bf94833e90e9762989a49c9b83",
+    "seconds": 7.7,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "name-2",
+    "file": "tricky-es/kitten-tts-2-mini/name-2.mp3",
+    "bytes": 40488,
+    "sha256": "e99bb55d7ab1913677e73b718c0b5b7e3db926dc02c013e5d6590be0e8d4cc7f",
+    "seconds": 4.75,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "name-3",
+    "file": "tricky-es/kitten-tts-2-mini/name-3.mp3",
+    "bytes": 24408,
+    "sha256": "6d7f65b15b632fec8120e83bf984b6baf791db752a406dfa4580c1f31fe2a69f",
+    "seconds": 2.83,
+    "selfcheck": true
+  },
+  {
+    "model": "kokoro-82m",
+    "voice": "ef_dora",
+    "line": "long-4",
+    "file": "tricky-es/kokoro-82m/long-4.mp3",
+    "bytes": 58656,
+    "sha256": "e468432760be055ea1d1890791b35346ca1994e3d36bc631669b2163bf62319c",
+    "seconds": 6.58,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "name-4",
+    "file": "tricky-es/kitten-tts-2-mini/name-4.mp3",
+    "bytes": 31656,
+    "sha256": "2a2dc8cdcff85cfd1b3a8e9f17066b10e24be5d846507ae9f17f838e0186d6e2",
+    "seconds": 3.83,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "abbr-1",
+    "file": "tricky-es/kitten-tts-2-mini/abbr-1.mp3",
+    "bytes": 28944,
+    "sha256": "4c798d0bb324547c461a90d1f8f765097977a0ef60015998bf507dc9e3e3da67",
+    "seconds": 3.25,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "abbr-2",
+    "file": "tricky-es/kitten-tts-2-mini/abbr-2.mp3",
+    "bytes": 34872,
+    "sha256": "9e1e0e920a837ad20a65e563cce15595189d699aa1ffb6198c9510ca4d7cd2cf",
+    "seconds": 4.08,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "abbr-3",
+    "file": "tricky-es/kitten-tts-2-mini/abbr-3.mp3",
+    "bytes": 30096,
+    "sha256": "db4806f77d1f9581222a8f036936c47c8a5a986712cda97d82a35aaa5fb316ca",
+    "seconds": 3.33,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "abbr-4",
+    "file": "tricky-es/kitten-tts-2-mini/abbr-4.mp3",
+    "bytes": 25344,
+    "sha256": "567b4fe7ec550568a389e951fe7314ffb7888047ccf5c2264ca012bc4ebc01a0",
+    "seconds": 2.88,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "long-1",
+    "file": "tricky-es/kitten-tts-2-mini/long-1.mp3",
+    "bytes": 72720,
+    "sha256": "7fe141d8422cc9c6bedddb223450d4d37a48e9a6e1d22c9e05ab2f96800281d3",
+    "seconds": 7.9,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "long-2",
+    "file": "tricky-es/kitten-tts-2-mini/long-2.mp3",
+    "bytes": 56016,
+    "sha256": "ca835b4012bbebfd89855cdd31635e118e45bf21700ee13a578885629692e1be",
+    "seconds": 6.15,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "long-3",
+    "file": "tricky-es/kitten-tts-2-mini/long-3.mp3",
+    "bytes": 67608,
+    "sha256": "b9464993308368449b74a220679343c26b5b3805bdec9c44e1823f7b3d19d83e",
+    "seconds": 7.38,
+    "selfcheck": true
+  },
+  {
+    "model": "kitten-tts-2-mini",
+    "voice": "es-lucia",
+    "line": "long-4",
+    "file": "tricky-es/kitten-tts-2-mini/long-4.mp3",
+    "bytes": 62448,
+    "sha256": "b7fbaaab0178543e327a2edbd17e7321aa40a9514bcb4ba0a79a304265c3b780",
+    "seconds": 6.83,
+    "selfcheck": true
+  }
+]

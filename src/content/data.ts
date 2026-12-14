@@ -2,8 +2,17 @@
 import speed from "../../data/speed/results.json";
 import accuracy from "../../data/accuracy/results.json";
 import accuracyDe from "../../data/accuracy/results.de.json";
+import accuracyEs from "../../data/accuracy/results.es.json";
+import accuracyPt from "../../data/accuracy/results.pt.json";
+import accuracyFr from "../../data/accuracy/results.fr.json";
 import trickyLinesDe from "../../data/tricky/lines.de.json";
+import trickyLinesEs from "../../data/tricky/lines.es.json";
+import trickyLinesPt from "../../data/tricky/lines.pt.json";
+import trickyLinesFr from "../../data/tricky/lines.fr.json";
 import trickyDe from "../../data/tricky/clips.de.json";
+import trickyEs from "../../data/tricky/clips.es.json";
+import trickyPt from "../../data/tricky/clips.pt.json";
+import trickyFr from "../../data/tricky/clips.fr.json";
 import tricky from "../../data/tricky/clips.json";
 import trickyLines from "../../data/tricky/lines.json";
 import licenses from "../../data/licenses/table.json";
@@ -20,14 +29,19 @@ import {
   type Voice,
 } from "../core/registry";
 
+/** Per-language accuracy lab (docs: data/accuracy/method.<lang>.md). */
+export const langLab = {
+  de: { accuracy: accuracyDe, lines: trickyLinesDe, clips: trickyDe },
+  es: { accuracy: accuracyEs, lines: trickyLinesEs, clips: trickyEs },
+  pt: { accuracy: accuracyPt, lines: trickyLinesPt, clips: trickyPt },
+  fr: { accuracy: accuracyFr, lines: trickyLinesFr, clips: trickyFr },
+};
+
 export {
   speed,
   accuracy,
-  accuracyDe,
   tricky,
-  trickyDe,
   trickyLines,
-  trickyLinesDe,
   licenses,
   samplesManifest,
   sentences,

@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "language": "fr",
+  "note": "Tricky French lines for the French accuracy lab and the page for that language. Written for this site (CC0). `text` is what the model receives; `expected` is the plain spoken form we accept (our choice of one reading; other valid readings count as errors, which the method notes say).",
+  "lines": [
+    {
+      "id": "num-1",
+      "category": "numbers",
+      "text": "La facture est de 1250,75 €, à payer sous 30 jours.",
+      "expected": "la facture est de mille deux cent cinquante euros et soixante-quinze centimes à payer sous trente jours"
+    },
+    {
+      "id": "num-2",
+      "category": "numbers",
+      "text": "La chambre 404 est au quatrième étage et compte 12 lits.",
+      "expected": "la chambre quatre cent quatre est au quatrième étage et compte douze lits"
+    },
+    {
+      "id": "num-3",
+      "category": "numbers",
+      "text": "Environ 3,5 millions de personnes vivent à moins de 20 kilomètres.",
+      "expected": "environ trois virgule cinq millions de personnes vivent à moins de vingt kilomètres"
+    },
+    {
+      "id": "num-4",
+      "category": "numbers",
+      "text": "Le match s'est terminé 98 à 87 après 2 prolongations.",
+      "expected": "le match s'est terminé quatre-vingt-dix-huit à quatre-vingt-sept après deux prolongations"
+    },
+    {
+      "id": "date-1",
+      "category": "dates",
+      "text": "La réunion a lieu le cinq mars 2027 à neuf heures.",
+      "expected": "la réunion a lieu le cinq mars deux mille vingt-sept à neuf heures"
+    },
+    {
+      "id": "date-2",
+      "category": "dates",
+      "text": "Le bureau est ouvert du lundi au vendredi, de 9 à 17 heures.",
+      "expected": "le bureau est ouvert du lundi au vendredi de neuf à dix-sept heures"
+    },
+    {
+      "id": "date-3",
+      "category": "dates",
+      "text": "Elle est née en 1995 à Lyon.",
+      "expected": "elle est née en mille neuf cent quatre-vingt-quinze à lyon"
+    },
+    {
+      "id": "date-4",
+      "category": "dates",
+      "text": "En 2030, il restera 3 mois avant le Nouvel An.",
+      "expected": "en deux mille trente il restera trois mois avant le nouvel an"
+    },
+    {
+      "id": "name-1",
+      "category": "names",
+      "text": "Madame Lefèvre rencontre Monsieur Bouchard à Strasbourg.",
+      "expected": "madame lefèvre rencontre monsieur bouchard à strasbourg"
+    },
+    {
+      "id": "name-2",
+      "category": "names",
+      "text": "Les marchés de Noël de Colmar et de Lille sont célèbres.",
+      "expected": "les marchés de noël de colmar et de lille sont célèbres"
+    },
+    {
+      "id": "name-3",
+      "category": "names",
+      "text": "Molière et Victor Hugo ont vécu à Paris.",
+      "expected": "molière et victor hugo ont vécu à paris"
+    },
+    {
+      "id": "name-4",
+      "category": "names",
+      "text": "Le président a visité le musée du Louvre à Paris.",
+      "expected": "le président a visité le musée du louvre à paris"
+    },
+    {
+      "id": "abbr-1",
+      "category": "abbreviations",
+      "text": "Cela coûte env. 20 €, livraison incl.",
+      "expected": "cela coûte environ vingt euros livraison incluse"
+    },
+    {
+      "id": "abbr-2",
+      "category": "abbreviations",
+      "text": "On se voit p. ex. mardi, c.-à-d. demain.",
+      "expected": "on se voit par exemple mardi c'est-à-dire demain"
+    },
+    {
+      "id": "abbr-3",
+      "category": "abbreviations",
+      "text": "Le Dr Martin et Mme Durand parlent de l'UE.",
+      "expected": "le docteur martin et madame durand parlent de l u e"
+    },
+    {
+      "id": "abbr-4",
+      "category": "abbreviations",
+      "text": "L'av. Foch est près du métro.",
+      "expected": "l avenue foch est près du métro"
+    },
+    {
+      "id": "long-1",
+      "category": "long sentences",
+      "text": "Bien qu'il pleuve depuis le petit matin, les enfants ont décidé d'aller quand même au parc pour jouer au football avec leurs amis.",
+      "expected": "bien qu'il pleuve depuis le petit matin les enfants ont décidé d'aller quand même au parc pour jouer au football avec leurs amis"
+    },
+    {
+      "id": "long-2",
+      "category": "long sentences",
+      "text": "Si tu as du temps demain, nous pourrions aller ensemble au cinéma, puis manger quelque chose, au cas où tu aurais faim.",
+      "expected": "si tu as du temps demain nous pourrions aller ensemble au cinéma puis manger quelque chose au cas où tu aurais faim"
+    },
+    {
+      "id": "long-3",
+      "category": "long sentences",
+      "text": "La scientifique a expliqué que les nouveaux résultats confirment son hypothèse initiale, mais que d'autres études sont encore nécessaires.",
+      "expected": "la scientifique a expliqué que les nouveaux résultats confirment son hypothèse initiale mais que d'autres études sont encore nécessaires"
+    },
+    {
+      "id": "long-4",
+      "category": "long sentences",
+      "text": "Le train pour Marseille part exceptionnellement aujourd'hui de la voie neuf, parce que des travaux ont lieu sur la voie sept.",
+      "expected": "le train pour marseille part exceptionnellement aujourd'hui de la voie neuf parce que des travaux ont lieu sur la voie sept"
+    }
+  ]
+}

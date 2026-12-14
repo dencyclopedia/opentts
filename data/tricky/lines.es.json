@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "language": "es",
+  "note": "Tricky Spanish lines for the Spanish accuracy lab and the page for that language. Written for this site (CC0). `text` is what the model receives; `expected` is the plain spoken form we accept (our choice of one reading; other valid readings count as errors, which the method notes say).",
+  "lines": [
+    {
+      "id": "num-1",
+      "category": "numbers",
+      "text": "La factura es de 1.250,75 €, con vencimiento en 30 días.",
+      "expected": "la factura es de mil doscientos cincuenta euros con setenta y cinco céntimos con vencimiento en treinta días"
+    },
+    {
+      "id": "num-2",
+      "category": "numbers",
+      "text": "La habitación 404 está en la cuarta planta y tiene 12 camas.",
+      "expected": "la habitación cuatrocientos cuatro está en la cuarta planta y tiene doce camas"
+    },
+    {
+      "id": "num-3",
+      "category": "numbers",
+      "text": "Unos 3,5 millones de personas viven a menos de 20 kilómetros.",
+      "expected": "unos tres coma cinco millones de personas viven a menos de veinte kilómetros"
+    },
+    {
+      "id": "num-4",
+      "category": "numbers",
+      "text": "El partido terminó 98 a 87 tras 2 prórrogas.",
+      "expected": "el partido terminó noventa y ocho a ochenta y siete tras dos prórrogas"
+    },
+    {
+      "id": "date-1",
+      "category": "dates",
+      "text": "La reunión es el cinco de marzo de 2027 a las nueve de la mañana.",
+      "expected": "la reunión es el cinco de marzo de dos mil veintisiete a las nueve de la mañana"
+    },
+    {
+      "id": "date-2",
+      "category": "dates",
+      "text": "La oficina abre de lunes a viernes, de 9 a 17 horas.",
+      "expected": "la oficina abre de lunes a viernes de nueve a diecisiete horas"
+    },
+    {
+      "id": "date-3",
+      "category": "dates",
+      "text": "Ella nació en 1995 en Sevilla.",
+      "expected": "ella nació en mil novecientos noventa y cinco en sevilla"
+    },
+    {
+      "id": "date-4",
+      "category": "dates",
+      "text": "En el año 2030 faltarán 3 meses para Año Nuevo.",
+      "expected": "en el año dos mil treinta faltarán tres meses para año nuevo"
+    },
+    {
+      "id": "name-1",
+      "category": "names",
+      "text": "La señora Fernández se reúne con el señor Gutiérrez en Zaragoza.",
+      "expected": "la señora fernández se reúne con el señor gutiérrez en zaragoza"
+    },
+    {
+      "id": "name-2",
+      "category": "names",
+      "text": "Las fiestas de Pamplona y de Valencia son famosas en todo el mundo.",
+      "expected": "las fiestas de pamplona y de valencia son famosas en todo el mundo"
+    },
+    {
+      "id": "name-3",
+      "category": "names",
+      "text": "Cervantes y Lorca nacieron en España.",
+      "expected": "cervantes y lorca nacieron en españa"
+    },
+    {
+      "id": "name-4",
+      "category": "names",
+      "text": "El presidente visitó el Museo del Prado en Madrid.",
+      "expected": "el presidente visitó el museo del prado en madrid"
+    },
+    {
+      "id": "abbr-1",
+      "category": "abbreviations",
+      "text": "Cuesta aprox. 20 € incl. envío.",
+      "expected": "cuesta aproximadamente veinte euros incluido envío"
+    },
+    {
+      "id": "abbr-2",
+      "category": "abbreviations",
+      "text": "Nos vemos, p. ej., el martes, es decir, mañana.",
+      "expected": "nos vemos por ejemplo el martes es decir mañana"
+    },
+    {
+      "id": "abbr-3",
+      "category": "abbreviations",
+      "text": "El Dr. Pérez y la Sra. López hablan de la UE.",
+      "expected": "el doctor pérez y la señora lópez hablan de la u e"
+    },
+    {
+      "id": "abbr-4",
+      "category": "abbreviations",
+      "text": "La Av. Libertad está cerca del metro.",
+      "expected": "la avenida libertad está cerca del metro"
+    },
+    {
+      "id": "long-1",
+      "category": "long sentences",
+      "text": "Aunque llovía desde primera hora de la mañana, los niños decidieron ir de todas formas al parque para jugar al fútbol con sus amigos.",
+      "expected": "aunque llovía desde primera hora de la mañana los niños decidieron ir de todas formas al parque para jugar al fútbol con sus amigos"
+    },
+    {
+      "id": "long-2",
+      "category": "long sentences",
+      "text": "Si mañana tienes tiempo, podríamos ir juntos al cine y luego cenar algo, por si tienes hambre.",
+      "expected": "si mañana tienes tiempo podríamos ir juntos al cine y luego cenar algo por si tienes hambre"
+    },
+    {
+      "id": "long-3",
+      "category": "long sentences",
+      "text": "La científica explicó que los nuevos resultados confirman su hipótesis inicial, aunque todavía hacen falta más estudios.",
+      "expected": "la científica explicó que los nuevos resultados confirman su hipótesis inicial aunque todavía hacen falta más estudios"
+    },
+    {
+      "id": "long-4",
+      "category": "long sentences",
+      "text": "El tren a Barcelona sale hoy excepcionalmente de la vía nueve, porque están haciendo obras en la vía siete.",
+      "expected": "el tren a barcelona sale hoy excepcionalmente de la vía nueve porque están haciendo obras en la vía siete"
+    }
+  ]
+}

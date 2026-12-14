@@ -269,20 +269,42 @@ for (const theme of ["dark", "light"] as const) {
   });
 }
 
-test("/de/ shows the German comparison: voices by model, error rates and what was heard", async ({
-  page,
-}) => {
-  await page.goto("/de/");
-  const lab = page.locator("#de-lab-h").locator("xpath=..");
-  await expect(lab.getByRole("heading", { level: 2 })).toContainText(
+for (const [path, h2, tableWord, noNative] of [
+  [
+    "/de/",
     "Text to Speech Deutsch",
-  );
-  await expect(lab.getByRole("table")).toHaveCount(5);
-  await expect(lab.getByRole("table").nth(1)).toContainText("Fehlerrate");
-  await expect(lab).toContainText("Noch hat kein Muttersprachler");
-  // Other languages do not get the German block.
-  await page.goto("/fr/");
-  await expect(page.locator("#de-lab-h")).toHaveCount(0);
+    "Fehlerrate",
+    "Noch hat kein Muttersprachler",
+  ],
+  ["/es/", "Texto a voz en español", "Tasa de error", "ningún hablante nativo"],
+  [
+    "/pt/",
+    "Texto para voz em português",
+    "Taxa de erro",
+    "nenhum falante nativo",
+  ],
+  [
+    "/fr/",
+    "Synthèse vocale en français",
+    "Taux d'erreur",
+    "Aucun locuteur natif",
+  ],
+] as const) {
+  test(`${path} shows its comparison: voices by model, error rates and what was heard`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const lab = page.locator("[data-lang-lab]");
+    await expect(lab).toHaveCount(1);
+    await expect(lab.getByRole("heading", { level: 2 })).toContainText(h2);
+    await expect(lab.getByRole("table")).toHaveCount(5);
+    await expect(lab.getByRole("table").nth(1)).toContainText(tableWord);
+    await expect(lab).toContainText(noNative);
+  });
+}
+test("English home has no language comparison block", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("[data-lang-lab]")).toHaveCount(0);
 });
 
 test.describe("interface language", () => {

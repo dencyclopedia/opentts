@@ -2,7 +2,7 @@
 import type { APIRoute } from "astro";
 import {
   accuracy,
-  accuracyDe,
+  langLab,
   languageLabel,
   licenses,
   samplesManifest,
@@ -10,9 +10,7 @@ import {
   speed,
   testedLanguagesOf,
   tricky,
-  trickyDe,
   trickyLines,
-  trickyLinesDe,
   allVoices,
 } from "../../content/data";
 import changelog from "../../../data/changelog.json";
@@ -30,7 +28,32 @@ const csv = (rows: (string | number | boolean | null)[][]) =>
     )
     .join("\n") + "\n";
 
+const LANG_FILES = Object.fromEntries(
+  (["de", "es", "pt", "fr"] as const).flatMap((l) => [
+    [
+      `accuracy-${l}.json`,
+      {
+        type: "application/json",
+        body: () => JSON.stringify(langLab[l].accuracy, null, 2),
+      },
+    ],
+    [
+      `tricky-${l}.json`,
+      {
+        type: "application/json",
+        body: () =>
+          JSON.stringify(
+            { lines: langLab[l].lines.lines, clips: langLab[l].clips },
+            null,
+            2,
+          ),
+      },
+    ],
+  ]),
+);
+
 const FILES: Record<string, { type: string; body: () => string }> = {
+  ...LANG_FILES,
   "speed.json": {
     type: "application/json",
     body: () => JSON.stringify(speed, null, 2),
@@ -38,15 +61,6 @@ const FILES: Record<string, { type: string; body: () => string }> = {
   "accuracy.json": {
     type: "application/json",
     body: () => JSON.stringify(accuracy, null, 2),
-  },
-  "accuracy-de.json": {
-    type: "application/json",
-    body: () => JSON.stringify(accuracyDe, null, 2),
-  },
-  "tricky-de.json": {
-    type: "application/json",
-    body: () =>
-      JSON.stringify({ lines: trickyLinesDe.lines, clips: trickyDe }, null, 2),
   },
   "tricky.json": {
     type: "application/json",

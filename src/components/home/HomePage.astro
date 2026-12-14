@@ -5,6 +5,7 @@ import ToolLayout from "../../layouts/Tool.astro";
 import Tool from "../../islands/tool/Tool";
 import HousePanel from "../ads/HousePanel.astro";
 import HomeBody from "./HomeBody.astro";
+import { fill } from "./fill";
 import { catalogFromRegistry } from "../../tool/catalog";
 import { STRINGS } from "../../i18n";
 import { ui } from "../../i18n/ui";
@@ -28,12 +29,17 @@ const description = locale === "en" ? PAGES.home.description : t.description;
   title={title}
   description={description}
   lang={locale}
-  faq={t.faq.map((f) => ({ q: f.q, a: f.a }))}
+  faq={t.faq.map((f) => ({ q: fill(f.q, locale), a: fill(f.a, locale) }))}
 >
   <Fragment slot="tool">
     <header class="page-head">
       <h1>{t.h1}</h1>
       <p class="page-head__sub">{t.sub}</p>
+      <ul class="trust-points">
+        {t.points.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
     </header>
     <Tool
       client:only="react"

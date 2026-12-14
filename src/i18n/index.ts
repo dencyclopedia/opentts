@@ -10,15 +10,15 @@ export interface Strings {
   sub: string;
   privacyLine: string;
   toolLabel: string;
-  proofTitle: string;
-  proofVoices: string;
-  proofLanguages: string;
-  proofModels: string;
-  proofNote: string;
+  points: [string, string, string, string];
+  whyTitle: string;
+  why: { title: string; text: string }[];
   voicesTitle: string;
   voicesAll: string;
   howTitle: string;
   how: [string, string, string];
+  howText: [string, string, string];
+  howNote: string;
   arenaTitle: string;
   arenaText: string;
   arenaCta: string;
@@ -72,15 +72,42 @@ export const STRINGS: Record<Locale, Strings> = {
     h1: "Free text to speech, right in your browser",
     sub: "Natural voices that run on your device. No sign-up, no upload by us, no daily limit.",
     privacyLine: "Runs on your device. Your text is never uploaded by us.",
+    points: [
+      "No sign-up",
+      "No daily limit",
+      "MP3 and WAV download",
+      "Text never uploaded by us",
+    ],
     toolLabel: "Text to speech tool",
-    proofTitle: "What is here",
-    proofVoices: "voices",
-    proofLanguages: "languages",
-    proofModels: "open models",
-    proofNote: "Counted from the voice registry at build time.",
+    whyTitle: "Free, private and unlimited",
+    why: [
+      {
+        title: "Private by design",
+        text: "The voice runs inside your browser. What you type and the audio you make are never uploaded by us.",
+      },
+      {
+        title: "No limits, no account",
+        text: "No sign-up, no credits, no daily cap. Long texts are made piece by piece on your device.",
+      },
+      {
+        title: "{voices} voices in {languages} languages",
+        text: "From {models} open models, each with its licence shown, so you know what you may do with the audio.",
+      },
+      {
+        title: "Download as MP3 or WAV",
+        text: "Save the result for videos, slides, e-learning or audiobooks, subject to the voice's licence.",
+      },
+    ],
     voicesTitle: "Meet the voices",
     voicesAll: "See all voices",
     howTitle: "How it works",
+    howText: [
+      "Choose from {voices} voices, filtered by language, or keep the default.",
+      "The first time, the voice's files download once to your browser (the size depends on the voice) and are kept for next time.",
+      "Your own device turns the text into speech; nothing is sent to a speech server.",
+    ],
+    howNote:
+      "Speed depends on your device: a recent laptop or phone is fine, an old one may be slow on the biggest voices. Smaller voices start faster.",
     how: [
       "Pick a voice",
       "It gets ready once and your browser remembers it",
@@ -90,7 +117,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaText:
       "Vote in blind battles between voices and see how the models compare on speed and accuracy.",
     arenaCta: "Open the arena",
-    toolsTitle: "More tools",
+    toolsTitle: "Need something specific?",
     tools: TOOLS_EN,
     languagesTitle: "Languages",
     languagesText: "Languages with voices in the registry:",
@@ -111,6 +138,26 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "Can I download MP3?",
         a: "Yes, as MP3 or WAV.",
       },
+      {
+        q: "Which languages and voices are there?",
+        a: "{voices} voices in {languages} languages from {models} open models. Pick the language in the voice list, or browse all voices.",
+      },
+      {
+        q: "Can I use the audio commercially?",
+        a: "It depends on the voice. Every voice shows its licence and a badge; voices marked Commercial use OK allow it. The licenses page has the details.",
+      },
+      {
+        q: "Why is the first use slower?",
+        a: "The first time, the voice's files are saved in your browser, and the size depends on the voice. After that it starts from your own device without downloading again.",
+      },
+      {
+        q: "Why is it free?",
+        a: "The speech is made on your device, so we run no speech servers and have no per-use cost to pass on.",
+      },
+      {
+        q: "Does it work offline?",
+        a: "Model files stay in your browser after the first download. The page itself still needs a connection.",
+      },
     ],
     switchTitle: "Other languages",
     railTitle: "Your device",
@@ -126,15 +173,42 @@ export const STRINGS: Record<Locale, Strings> = {
     sub: "Natürliche Stimmen, die auf Ihrem Gerät laufen. Keine Anmeldung, kein Upload durch uns, kein Tageslimit.",
     privacyLine:
       "Läuft auf Ihrem Gerät. Ihr Text wird von uns nie hochgeladen.",
+    points: [
+      "Keine Anmeldung",
+      "Kein Tageslimit",
+      "Download als MP3 und WAV",
+      "Text von uns nie hochgeladen",
+    ],
     toolLabel: "Werkzeug zum Vorlesen",
-    proofTitle: "Was es hier gibt",
-    proofVoices: "Stimmen",
-    proofLanguages: "Sprachen",
-    proofModels: "offene Modelle",
-    proofNote: "Beim Erstellen der Seite aus dem Stimmenregister gezählt.",
+    whyTitle: "Kostenlos, privat und unbegrenzt",
+    why: [
+      {
+        title: "Privat von Grund auf",
+        text: "Die Stimme läuft in Ihrem Browser. Was Sie tippen und das erzeugte Audio werden von uns nie hochgeladen.",
+      },
+      {
+        title: "Ohne Grenzen, ohne Konto",
+        text: "Keine Anmeldung, keine Credits, kein Tageslimit. Lange Texte werden Stück für Stück auf Ihrem Gerät erzeugt.",
+      },
+      {
+        title: "{voices} Stimmen in {languages} Sprachen",
+        text: "Aus {models} offenen Modellen, jeweils mit angezeigter Lizenz, damit Sie wissen, wie Sie das Audio verwenden dürfen.",
+      },
+      {
+        title: "Download als MP3 oder WAV",
+        text: "Speichern Sie das Ergebnis für Videos, Folien, E-Learning oder Hörbücher, vorbehaltlich der Lizenz der Stimme.",
+      },
+    ],
     voicesTitle: "Die Stimmen",
     voicesAll: "Alle Stimmen ansehen",
     howTitle: "So funktioniert es",
+    howText: [
+      "Wählen Sie aus {voices} Stimmen, nach Sprache gefiltert, oder behalten Sie die Voreinstellung.",
+      "Beim ersten Mal werden die Dateien der Stimme einmal in Ihren Browser geladen (die Größe hängt von der Stimme ab) und für das nächste Mal gespeichert.",
+      "Ihr eigenes Gerät wandelt den Text in Sprache um; nichts wird an einen Sprachserver gesendet.",
+    ],
+    howNote:
+      "Das Tempo hängt von Ihrem Gerät ab: Auf einem aktuellen Laptop oder Smartphone läuft es gut, auf einem alten können die größten Stimmen langsam sein. Kleinere Stimmen starten schneller.",
     how: [
       "Stimme wählen",
       "Die Stimme wird einmal vorbereitet, und Ihr Browser merkt sie sich",
@@ -144,7 +218,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaText:
       "Stimmen Sie in Blindvergleichen ab und sehen Sie, wie die Modelle bei Tempo und Genauigkeit abschneiden.",
     arenaCta: "Zur Arena",
-    toolsTitle: "Weitere Werkzeuge",
+    toolsTitle: "Etwas Bestimmtes vor?",
     tools: [
       {
         href: "/robot-voice-generator/",
@@ -196,6 +270,22 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "Funktioniert es offline?",
         a: "Die Modelldateien bleiben nach dem ersten Laden im Browser gespeichert. Die Seite selbst braucht derzeit noch eine Verbindung.",
       },
+      {
+        q: "Welche Sprachen und Stimmen gibt es?",
+        a: "{voices} Stimmen in {languages} Sprachen aus {models} offenen Modellen. Wählen Sie die Sprache in der Stimmenliste oder sehen Sie alle Stimmen an.",
+      },
+      {
+        q: "Darf ich das Audio kommerziell nutzen?",
+        a: "Das hängt von der Stimme ab. Jede Stimme zeigt ihre Lizenz und ein Kennzeichen; Stimmen mit dem Kennzeichen für kommerzielle Nutzung erlauben es. Einzelheiten stehen auf der Lizenzseite.",
+      },
+      {
+        q: "Warum ist die erste Nutzung langsamer?",
+        a: "Beim ersten Mal werden die Dateien der Stimme in Ihrem Browser gespeichert; die Größe hängt von der Stimme ab. Danach startet sie von Ihrem Gerät, ohne erneuten Download.",
+      },
+      {
+        q: "Warum ist es kostenlos?",
+        a: "Die Sprachausgabe entsteht auf Ihrem Gerät, wir betreiben keine Sprachserver und haben keine Kosten pro Nutzung weiterzugeben.",
+      },
     ],
     switchTitle: "Andere Sprachen",
     railTitle: "Ihr Gerät",
@@ -211,15 +301,42 @@ export const STRINGS: Record<Locale, Strings> = {
     h1: "Texto a voz gratis, en tu navegador",
     sub: "Voces naturales que se ejecutan en tu dispositivo. Sin registro, sin subidas por nuestra parte, sin límite diario.",
     privacyLine: "Se ejecuta en tu dispositivo. Nunca subimos tu texto.",
+    points: [
+      "Sin registro",
+      "Sin límite diario",
+      "Descarga en MP3 y WAV",
+      "Texto nunca subido por nosotros",
+    ],
     toolLabel: "Herramienta de texto a voz",
-    proofTitle: "Qué hay aquí",
-    proofVoices: "voces",
-    proofLanguages: "idiomas",
-    proofModels: "modelos abiertos",
-    proofNote: "Cifras tomadas del registro de voces al compilar la página.",
+    whyTitle: "Gratis, privado e ilimitado",
+    why: [
+      {
+        title: "Privado por diseño",
+        text: "La voz funciona dentro de su navegador. Lo que escribe y el audio que genera nunca los subimos nosotros.",
+      },
+      {
+        title: "Sin límites, sin cuenta",
+        text: "Sin registro, sin créditos, sin límite diario. Los textos largos se generan por partes en su dispositivo.",
+      },
+      {
+        title: "{voices} voces en {languages} idiomas",
+        text: "De {models} modelos abiertos, cada una con su licencia visible, para que sepa qué puede hacer con el audio.",
+      },
+      {
+        title: "Descarga en MP3 o WAV",
+        text: "Guarde el resultado para vídeos, presentaciones, e-learning o audiolibros, según la licencia de la voz.",
+      },
+    ],
     voicesTitle: "Las voces",
     voicesAll: "Ver todas las voces",
     howTitle: "Cómo funciona",
+    howText: [
+      "Elija entre {voices} voces, filtradas por idioma, o deje la predeterminada.",
+      "La primera vez, los archivos de la voz se descargan una vez en su navegador (el tamaño depende de la voz) y se guardan para la próxima.",
+      "Su propio dispositivo convierte el texto en voz; no se envía nada a un servidor de voz.",
+    ],
+    howNote:
+      "La velocidad depende de su dispositivo: un portátil o móvil reciente va bien; en uno antiguo las voces más grandes pueden ser lentas. Las voces más pequeñas arrancan antes.",
     how: [
       "Elige una voz",
       "Se prepara una sola vez y tu navegador la recuerda",
@@ -229,7 +346,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaText:
       "Vota en duelos a ciegas entre voces y mira cómo se comparan los modelos en velocidad y precisión.",
     arenaCta: "Abrir la arena",
-    toolsTitle: "Más herramientas",
+    toolsTitle: "¿Necesita algo concreto?",
     tools: [
       {
         href: "/robot-voice-generator/",
@@ -280,6 +397,22 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "¿Funciona sin conexión?",
         a: "Los archivos del modelo se guardan en el navegador tras la primera descarga. La propia página aún necesita conexión.",
       },
+      {
+        q: "¿Qué idiomas y voces hay?",
+        a: "{voices} voces en {languages} idiomas de {models} modelos abiertos. Elija el idioma en la lista de voces o vea todas las voces.",
+      },
+      {
+        q: "¿Puedo usar el audio con fines comerciales?",
+        a: "Depende de la voz. Cada voz muestra su licencia y una etiqueta; las voces con la etiqueta de uso comercial lo permiten. Los detalles están en la página de licencias.",
+      },
+      {
+        q: "¿Por qué la primera vez tarda más?",
+        a: "La primera vez, los archivos de la voz se guardan en su navegador; el tamaño depende de la voz. Después arranca desde su dispositivo, sin volver a descargar.",
+      },
+      {
+        q: "¿Por qué es gratis?",
+        a: "La voz se genera en su dispositivo, así que no mantenemos servidores de voz ni tenemos un coste por uso que trasladar.",
+      },
     ],
     switchTitle: "Otros idiomas",
     railTitle: "Tu dispositivo",
@@ -294,16 +427,42 @@ export const STRINGS: Record<Locale, Strings> = {
     h1: "Texto para voz grátis, no seu navegador",
     sub: "Vozes naturais que rodam no seu dispositivo. Sem cadastro, sem upload feito por nós, sem limite diário.",
     privacyLine: "Roda no seu dispositivo. Seu texto nunca é enviado por nós.",
+    points: [
+      "Sem cadastro",
+      "Sem limite diário",
+      "Download em MP3 e WAV",
+      "Texto nunca enviado por nós",
+    ],
     toolLabel: "Ferramenta de texto para voz",
-    proofTitle: "O que você encontra aqui",
-    proofVoices: "vozes",
-    proofLanguages: "idiomas",
-    proofModels: "modelos abertos",
-    proofNote:
-      "Contado a partir do registro de vozes no momento em que o site é compilado.",
+    whyTitle: "Grátis, privado e ilimitado",
+    why: [
+      {
+        title: "Privado por princípio",
+        text: "A voz roda dentro do seu navegador. O que você digita e o áudio gerado nunca são enviados por nós.",
+      },
+      {
+        title: "Sem limites, sem conta",
+        text: "Sem cadastro, sem créditos, sem limite diário. Textos longos são gerados em partes no seu dispositivo.",
+      },
+      {
+        title: "{voices} vozes em {languages} idiomas",
+        text: "De {models} modelos abertos, cada uma com a licença à vista, para você saber o que pode fazer com o áudio.",
+      },
+      {
+        title: "Download em MP3 ou WAV",
+        text: "Salve o resultado para vídeos, apresentações, e-learning ou audiolivros, conforme a licença da voz.",
+      },
+    ],
     voicesTitle: "Conheça as vozes",
     voicesAll: "Ver todas as vozes",
     howTitle: "Como funciona",
+    howText: [
+      "Escolha entre {voices} vozes, filtradas por idioma, ou mantenha a padrão.",
+      "Na primeira vez, os arquivos da voz são baixados uma vez no seu navegador (o tamanho depende da voz) e ficam guardados para a próxima.",
+      "Seu próprio dispositivo transforma o texto em fala; nada é enviado a um servidor de voz.",
+    ],
+    howNote:
+      "A velocidade depende do seu dispositivo: um notebook ou celular recente vai bem; num aparelho antigo as vozes maiores podem ser lentas. As vozes menores começam mais rápido.",
     how: [
       "Escolha uma voz",
       "Ela fica pronta uma só vez e o navegador a guarda",
@@ -313,7 +472,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaText:
       "Vote em batalhas às cegas entre vozes e veja como os modelos se comparam em velocidade e precisão.",
     arenaCta: "Abrir a arena",
-    toolsTitle: "Mais ferramentas",
+    toolsTitle: "Precisa de algo específico?",
     tools: [
       {
         href: "/robot-voice-generator/",
@@ -364,6 +523,22 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "Funciona offline?",
         a: "Os arquivos do modelo ficam guardados no navegador após o primeiro download. A própria página ainda precisa de conexão.",
       },
+      {
+        q: "Quais idiomas e vozes existem?",
+        a: "{voices} vozes em {languages} idiomas, de {models} modelos abertos. Escolha o idioma na lista de vozes ou veja todas as vozes.",
+      },
+      {
+        q: "Posso usar o áudio comercialmente?",
+        a: "Depende da voz. Cada voz mostra sua licença e um selo; as vozes com o selo de uso comercial permitem. Os detalhes estão na página de licenças.",
+      },
+      {
+        q: "Por que o primeiro uso demora mais?",
+        a: "Na primeira vez, os arquivos da voz são guardados no seu navegador; o tamanho depende da voz. Depois ela inicia a partir do seu dispositivo, sem baixar de novo.",
+      },
+      {
+        q: "Por que é grátis?",
+        a: "A fala é gerada no seu dispositivo, então não mantemos servidores de voz nem temos custo por uso para repassar.",
+      },
     ],
     switchTitle: "Outros idiomas",
     railTitle: "Seu dispositivo",
@@ -379,16 +554,42 @@ export const STRINGS: Record<Locale, Strings> = {
     sub: "Des voix naturelles qui fonctionnent sur votre appareil. Sans inscription, sans envoi de texte de notre part, sans limite quotidienne.",
     privacyLine:
       "Fonctionne sur votre appareil. Nous n'envoyons jamais votre texte.",
+    points: [
+      "Sans inscription",
+      "Sans limite quotidienne",
+      "Téléchargement MP3 et WAV",
+      "Texte jamais envoyé par nous",
+    ],
     toolLabel: "Outil de synthèse vocale",
-    proofTitle: "En un coup d'œil",
-    proofVoices: "voix",
-    proofLanguages: "langues",
-    proofModels: "modèles ouverts",
-    proofNote:
-      "Chiffres tirés du registre des voix lors de la compilation du site.",
+    whyTitle: "Gratuit, privé et illimité",
+    why: [
+      {
+        title: "Privé par conception",
+        text: "La voix fonctionne dans votre navigateur. Ce que vous saisissez et l'audio produit ne sont jamais envoyés par nous.",
+      },
+      {
+        title: "Sans limite, sans compte",
+        text: "Pas d'inscription, pas de crédits, pas de limite quotidienne. Les longs textes sont générés morceau par morceau sur votre appareil.",
+      },
+      {
+        title: "{voices} voix en {languages} langues",
+        text: "Issues de {models} modèles ouverts, chacune avec sa licence affichée, pour savoir ce que vous pouvez faire de l'audio.",
+      },
+      {
+        title: "Téléchargement en MP3 ou WAV",
+        text: "Enregistrez le résultat pour vos vidéos, présentations, e-learning ou livres audio, selon la licence de la voix.",
+      },
+    ],
     voicesTitle: "Les voix",
     voicesAll: "Voir toutes les voix",
     howTitle: "Comment ça marche",
+    howText: [
+      "Choisissez parmi {voices} voix, filtrées par langue, ou gardez celle par défaut.",
+      "La première fois, les fichiers de la voix sont téléchargés une fois dans votre navigateur (la taille dépend de la voix) et conservés pour la suite.",
+      "Votre propre appareil transforme le texte en parole ; rien n'est envoyé à un serveur vocal.",
+    ],
+    howNote:
+      "La vitesse dépend de votre appareil : un ordinateur ou un téléphone récent convient ; sur un ancien, les plus grosses voix peuvent être lentes. Les voix plus petites démarrent plus vite.",
     how: [
       "Choisissez une voix",
       "Elle se prépare une seule fois et votre navigateur s'en souvient",
@@ -398,7 +599,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaText:
       "Votez lors de duels à l'aveugle entre voix et voyez comment les modèles se comparent en vitesse et en précision.",
     arenaCta: "Ouvrir l'arène",
-    toolsTitle: "Autres outils",
+    toolsTitle: "Besoin de quelque chose de précis ?",
     tools: [
       {
         href: "/robot-voice-generator/",
@@ -449,6 +650,22 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "Cela fonctionne-t-il hors ligne ?",
         a: "Les fichiers du modèle restent dans le navigateur après le premier téléchargement. La page elle-même a encore besoin d'une connexion.",
       },
+      {
+        q: "Quelles langues et quelles voix ?",
+        a: "{voices} voix en {languages} langues issues de {models} modèles ouverts. Choisissez la langue dans la liste des voix ou voyez toutes les voix.",
+      },
+      {
+        q: "Puis-je utiliser l'audio à des fins commerciales ?",
+        a: "Cela dépend de la voix. Chaque voix affiche sa licence et un badge ; les voix portant le badge d'usage commercial l'autorisent. Les détails sont sur la page des licences.",
+      },
+      {
+        q: "Pourquoi la première utilisation est-elle plus lente ?",
+        a: "La première fois, les fichiers de la voix sont enregistrés dans votre navigateur ; la taille dépend de la voix. Ensuite elle démarre depuis votre appareil, sans nouveau téléchargement.",
+      },
+      {
+        q: "Pourquoi est-ce gratuit ?",
+        a: "La voix est générée sur votre appareil : nous n'exploitons aucun serveur vocal et n'avons pas de coût par usage à répercuter.",
+      },
     ],
     switchTitle: "Autres langues",
     railTitle: "Votre appareil",
@@ -457,23 +674,3 @@ export const STRINGS: Record<Locale, Strings> = {
     draftNote: "Brouillon : traduction pas encore relue par un locuteur natif.",
   },
 };
-
-/** The English FAQ (home page), also used for the language pages' neighbours. */
-STRINGS.en.faq = [
-  {
-    q: "Is it really free and unlimited?",
-    a: "Yes: no sign-up and no account. Each run accepts {limit} characters; longer text can be read in parts.",
-  },
-  {
-    q: "Is my text uploaded?",
-    a: "Not by us. The voice runs in your browser; typed text and generated audio never leave your device through our code.",
-  },
-  {
-    q: "Can I download MP3?",
-    a: "Yes, as MP3 or WAV.",
-  },
-  {
-    q: "Does it work offline?",
-    a: "Model files stay in your browser after the first download. The page itself still needs a connection.",
-  },
-];

@@ -6,7 +6,6 @@ import DataTable from "../DataTable.astro";
 import { STRINGS } from "../../i18n";
 import { ui } from "../../i18n/ui";
 import {
-  counts,
   featuredVoices,
   languagesWithVoicesIn,
   samplesManifest,
@@ -15,6 +14,7 @@ import {
 } from "../../content/data";
 import type { Locale } from "../../site.config";
 import { LANGUAGE_PAGES } from "../../content/nav";
+import { fill } from "./fill";
 
 interface Props {
   locale: Locale;
@@ -31,7 +31,6 @@ const localized: Record<string, string> = {
   pt: "/pt/",
   fr: "/fr/",
 };
-const fmt = new Intl.NumberFormat(locale);
 void samplesManifest;
 const fastest = [...speed.results]
   .sort((a, b) => a.medianTimeToFirstAudioMs - b.medianTimeToFirstAudioMs)
@@ -42,29 +41,28 @@ const fastest = [...speed.results]
   }));
 ---
 
-<section class="sec" aria-labelledby="proof-h">
-  <h2 id="proof-h">{t.proofTitle}</h2>
-  <div class="stat-row">
-    <div class="stat">
-      <div class="stat__n" data-count={counts.n_voices}>
-        {fmt.format(counts.n_voices)}
+<section class="sec" aria-labelledby="why-h">
+  <h2 id="why-h">{t.whyTitle}</h2>
+  <div class="card-grid card-grid--why">
+    {t.why.map((x) => (
+      <div class="card">
+        <span class="card__title">{fill(x.title, locale)}</span>
+        <p class="card__text">{fill(x.text, locale)}</p>
       </div>
-      <div class="stat__l">{t.proofVoices}</div>
-    </div>
-    <div class="stat">
-      <div class="stat__n" data-count={counts.n_languages}>
-        {fmt.format(counts.n_languages)}
-      </div>
-      <div class="stat__l">{t.proofLanguages}</div>
-    </div>
-    <div class="stat">
-      <div class="stat__n" data-count={counts.n_models}>
-        {fmt.format(counts.n_models)}
-      </div>
-      <div class="stat__l">{t.proofModels}</div>
-    </div>
+    ))}
   </div>
-  <p class="note">{t.proofNote}</p>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <h2 id="tools-h">{t.toolsTitle}</h2>
+  <div class="card-grid">
+    {t.tools.map((x) => (
+      <a class="card" href={x.href}>
+        <span class="card__title">{x.name}</span>
+        <p class="card__text">{x.text}</p>
+      </a>
+    ))}
+  </div>
 </section>
 
 <section class="sec" aria-labelledby="voices-h">
@@ -82,96 +80,6 @@ const fastest = [...speed.results]
     <a href="/voices/">{t.voicesAll} →</a>
   </p>
 </section>
-
-<AdSlot
-  zone="inline"
-  id={`${locale}-inline-1`}
-  class="space-above-lg"
-  lang={locale}
-/>
-
-<section class="sec" aria-labelledby="how-h">
-  <h2 id="how-h">{t.howTitle}</h2>
-  <ol class="steps">
-    {t.how.map((s) => (
-      <li>{s}</li>
-    ))}
-  </ol>
-  {locale === "en" && (
-    <p class="inline-link-row">
-      <a href="/methodology/">Methodology →</a>
-    </p>
-  )}
-</section>
-
-<section class="sec" aria-labelledby="arena-h">
-  <h2 id="arena-h">{t.arenaTitle}</h2>
-  <p>{t.arenaText}</p>
-  <p class="inline-link-row">
-    <a class="btn btn-secondary" href="/arena/">
-      {t.arenaCta}
-    </a>
-  </p>
-  <h3 style="font-weight:600">{u.fastest.title}</h3>
-  <p class="note">{u.fastest.note}</p>
-  <DataTable
-    caption={u.fastest.caption}
-    columns={[
-      { key: "name", label: u.fastest.model },
-      { key: "ttfa", label: u.fastest.firstAudio, numeric: true },
-    ]}
-    rows={fastest}
-    noRows={u.noRows}
-  />
-</section>
-
-<script>
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && "IntersectionObserver" in window) {
-    const els = document.querySelectorAll<HTMLElement>(".stat__n[data-count]");
-    const run = (el: HTMLElement) => {
-      const target = Number(el.dataset.count);
-      const start = performance.now();
-      const step = (now: number) => {
-        const k = Math.min(1, (now - start) / 900);
-        el.textContent = Math.round(
-          target * (1 - Math.pow(1 - k, 3)),
-        ).toLocaleString(document.documentElement.lang || undefined);
-        if (k < 1) requestAnimationFrame(step);
-      };
-      el.textContent = "0";
-      requestAnimationFrame(step);
-    };
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          run(e.target as HTMLElement);
-          io.unobserve(e.target);
-        }
-      }
-    });
-    els.forEach((el) => io.observe(el));
-  }
-</script>
-
-<section class="sec" aria-labelledby="tools-h">
-  <h2 id="tools-h">{t.toolsTitle}</h2>
-  <div class="card-grid">
-    {t.tools.map((x) => (
-      <a class="card" href={x.href}>
-        <span class="card__title">{x.name}</span>
-        <p class="card__text">{x.text}</p>
-      </a>
-    ))}
-  </div>
-</section>
-
-<AdSlot
-  zone="inline"
-  id={`${locale}-inline-2`}
-  class="space-above-lg"
-  lang={locale}
-/>
 
 <section class="sec" aria-labelledby="lang-h">
   <h2 id="lang-h">{t.languagesTitle}</h2>
@@ -206,12 +114,65 @@ const fastest = [...speed.results]
   </div>
 </section>
 
+<AdSlot
+  zone="inline"
+  id={`${locale}-inline-1`}
+  class="space-above-lg"
+  lang={locale}
+/>
+
+<section class="sec" aria-labelledby="how-h">
+  <h2 id="how-h">{t.howTitle}</h2>
+  <ol class="steps">
+    {t.how.map((s, i) => (
+      <li>
+        <strong>{s}</strong>
+        <span>{fill(t.howText[i] ?? "", locale)}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="note">{t.howNote}</p>
+  {locale === "en" && (
+    <p class="inline-link-row">
+      <a href="/methodology/">Methodology →</a>
+    </p>
+  )}
+</section>
+
+<section class="sec" aria-labelledby="arena-h">
+  <h2 id="arena-h">{t.arenaTitle}</h2>
+  <p>{t.arenaText}</p>
+  <p class="inline-link-row">
+    <a class="btn btn-secondary" href="/arena/">
+      {t.arenaCta}
+    </a>
+  </p>
+  <h3 style="font-weight:600">{u.fastest.title}</h3>
+  <p class="note">{u.fastest.note}</p>
+  <DataTable
+    caption={u.fastest.caption}
+    columns={[
+      { key: "name", label: u.fastest.model },
+      { key: "ttfa", label: u.fastest.firstAudio, numeric: true },
+    ]}
+    rows={fastest}
+    noRows={u.noRows}
+  />
+</section>
+
+<AdSlot
+  zone="inline"
+  id={`${locale}-inline-2`}
+  class="space-above-lg"
+  lang={locale}
+/>
+
 <section class="sec faq" aria-labelledby="faq-h">
   <h2 id="faq-h">{t.faqTitle}</h2>
   {t.faq.map((f) => (
     <details>
-      <summary>{f.q}</summary>
-      <p>{f.a}</p>
+      <summary>{fill(f.q, locale)}</summary>
+      <p>{fill(f.a, locale)}</p>
     </details>
   ))}
 </section>

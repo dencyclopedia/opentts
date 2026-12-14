@@ -341,6 +341,10 @@ main:focus {
 .adslot {
   --h: 280px;
 }
+/* With ads off the zones stay in the HTML but take no room: an empty box is clutter. */
+.adslot[data-ads="off"] {
+  display: none !important;
+}
 .adslot__label {
   display: block;
   font: 400 11px/20px var(--font-sans);

@@ -87,6 +87,7 @@ const NAMES: Record<string, string> = {
   sv: "Swedish",
   da: "Danish",
   fi: "Finnish",
+  sw: "Swahili",
   cs: "Czech",
   el: "Greek",
   hu: "Hungarian",

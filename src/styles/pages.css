@@ -404,3 +404,34 @@ main select,
   margin-top: 6px;
   font-size: 1rem;
 }
+
+/* Home: trust points under the heading, benefit cards, steps with text. */
+.trust-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.trust-points li::before {
+  content: "✓";
+  color: var(--accent);
+  margin-right: 6px;
+  font-weight: 700;
+}
+.card-grid--why {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.steps li strong {
+  display: block;
+  font-weight: 600;
+}
+.steps li span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}

@@ -38,6 +38,10 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
+/* An island's wrapper is display: contents, so its first child takes the section's spacing. */
+.sec > astro-island > :first-child {
+  margin-top: 20px;
+}
 .sec > h2 + * {
   margin-top: 10px;
 }
@@ -131,6 +135,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 12px;
+}
+.card-grid--six {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+@media (min-width: 900px) {
+  .card-grid--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .card {
   display: block;
@@ -269,8 +281,7 @@ a.card:hover {
   color: var(--text-muted);
 }
 .kv dd {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   overflow-wrap: anywhere;
 }
 .prose-page {
@@ -297,6 +308,15 @@ a.card:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+/* A filter bar inside a card or a battle is just a row of controls: no strip, no stickiness. */
+.tool-surface .filterbar,
+.filterbar[style*="position: static"] {
+  position: static;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 0;
+  padding-block: 0;
 }
 .filterbar {
   position: sticky;

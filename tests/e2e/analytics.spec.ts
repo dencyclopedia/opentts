@@ -87,7 +87,16 @@ test("loading, generating and downloading send counts only, never the text", asy
   const origin = new URL(page.url()).origin;
   for (const body of events.map((e) => JSON.stringify(e)))
     expect(body).not.toMatch(/zebra|quartz|privacy check/i);
-  for (const r of others) {
+  for (const r of others)
+    expect(decodeURIComponent(`${r.url} ${r.body ?? ""}`), r.url).not.toMatch(
+      /zebra|quartz/i,
+    );
+  for (const r of others.filter(
+    (x) =>
+      !/^https:\/\/(www\.googletagmanager\.com|(www|region1)\.google-analytics\.com|analytics\.google\.com)\//.test(
+        x.url,
+      ),
+  )) {
     const all = decodeURIComponent(`${r.url} ${r.body ?? ""} ${r.headers}`);
     expect(all, r.url).not.toMatch(/zebra|quartz/i);
     expect(

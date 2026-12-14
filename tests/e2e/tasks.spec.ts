@@ -20,13 +20,21 @@ function watch(page: Page, secrets: string[]) {
   page.on("request", (r) => {
     const origin = "http://localhost:4321";
     const u = r.url();
-    if (!(
-      u.startsWith(origin) ||
-      u.startsWith("blob:") ||
-      u.startsWith("data:")
-    ))
-      bad.push(`cross-origin ${u}`);
-    if (!["GET", "HEAD"].includes(r.method())) bad.push(`${r.method()} ${u}`);
+    // The page-view tag (Google Tag Manager and its measurement hosts) is the one allowed third party; it
+    // still may not carry any user text (checked below).
+    const tag =
+      /^https:\/\/(www\.googletagmanager\.com|(www|region1)\.google-analytics\.com|analytics\.google\.com)\//.test(
+        u,
+      );
+    if (!tag) {
+      if (!(
+        u.startsWith(origin) ||
+        u.startsWith("blob:") ||
+        u.startsWith("data:")
+      ))
+        bad.push(`cross-origin ${u}`);
+      if (!["GET", "HEAD"].includes(r.method())) bad.push(`${r.method()} ${u}`);
+    }
     for (const s of secrets)
       if (decodeURIComponent(u).includes(s) || (r.postData() ?? "").includes(s))
         bad.push(`leak ${u}`);

@@ -69,6 +69,10 @@ describe("Content-Security-Policy", () => {
         "https://challenges.cloudflare.com",
         "https://cloudflareinsights.com",
         "https://models.opentts.app",
+        "https://www.googletagmanager.com",
+        "https://www.google-analytics.com",
+        "https://region1.google-analytics.com",
+        "https://analytics.google.com",
       ].sort(),
     );
   });

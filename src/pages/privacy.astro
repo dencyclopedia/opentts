@@ -111,14 +111,18 @@ const reports = [
     <ul>
       <li>
         Hosting: {SITE_NAME} is served by Cloudflare, which processes requests
-        (including IP addresses) to deliver the site. We have not enabled
-        analytics on top of it.
+        (including IP addresses) to deliver the site.
       </li>
       <li>
         Vote check: on the arena page, a Cloudflare Turnstile check runs to keep
         automated votes out. It loads only there.
       </li>
-      <li>Analytics: none at the moment.</li>
+      <li>
+        Analytics: Google Tag Manager is loaded on every page to measure visits.
+        Google receives the page address and standard browser details. It never
+        receives the text you type, files you open or audio you generate; those
+        are not uploaded by us.
+      </li>
       <li>
         Ads: none at the moment. If ads are added, this page and a consent
         notice are updated before they appear.

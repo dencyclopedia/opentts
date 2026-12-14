@@ -426,7 +426,11 @@ test("the island's JavaScript is under 200 KB gzipped before any engine loads", 
   let total = 0;
   const seen: string[] = [];
   page.on("response", async (r) => {
-    if (r.request().resourceType() === "script") {
+    // Our own JavaScript only: the analytics tag comes from a third party and loads after the page.
+    if (
+      r.request().resourceType() === "script" &&
+      !/googletagmanager|google-analytics/.test(r.url())
+    ) {
       const body = await r.body().catch(() => null);
       if (!body) return;
       const size = gzipSync(body).length;

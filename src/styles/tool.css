@@ -498,3 +498,34 @@ kbd {
     gap: 12px;
   }
 }
+
+/* Phones: speed takes the row, "More" sits beside the slider at its own size. */
+@media (max-width: 600px) {
+  .tool__top {
+    flex-wrap: nowrap;
+    flex-direction: row;
+  }
+  .tool__top .voice-chip {
+    flex: 1 1 100%;
+  }
+  .tool__top .voice-chip,
+  .tool__top .badge {
+    flex-shrink: 1;
+  }
+  .tool__top:has(.voice-chip) {
+    flex-wrap: wrap;
+  }
+  .tool__top .tool__main-setting {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .tool__top > .btn-ghost {
+    flex: 0 0 auto;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .tool__top .slider input[type="range"] {
+    margin-top: -12px;
+  }
+}

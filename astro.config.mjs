@@ -5,6 +5,7 @@ import { readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { THEME_SCRIPT } from "./src/theme/theme-script.ts";
+import { ANALYTICS_SCRIPT } from "./src/theme/analytics-script.ts";
 import { SITE_URL, R2_BASE } from "./src/site.config.ts";
 
 // Astro does not route folders that start with "_", so the dev pages live in
@@ -62,9 +63,9 @@ export default defineConfig({
       algorithm: "SHA-256",
       directives: [
         "default-src 'self'",
-        `connect-src 'self' data: ${R2_BASE} https://cloudflareinsights.com https://challenges.cloudflare.com`,
+        `connect-src 'self' data: ${R2_BASE} https://cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com`,
         `media-src 'self' blob: data: ${R2_BASE}`,
-        "img-src 'self' data: blob:",
+        "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
         "font-src 'self'",
         "worker-src 'self' blob:",
         "frame-src https://challenges.cloudflare.com",
@@ -79,11 +80,13 @@ export default defineConfig({
       scriptDirective: {
         hashes: [
           `sha256-${createHash("sha256").update(THEME_SCRIPT).digest("base64")}`,
+          `sha256-${createHash("sha256").update(ANALYTICS_SCRIPT).digest("base64")}`,
         ],
         resources: [
           "'self'",
           "'wasm-unsafe-eval'",
           "https://static.cloudflareinsights.com",
+          "https://www.googletagmanager.com",
           "https://challenges.cloudflare.com",
           R2_BASE,
         ],

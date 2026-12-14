@@ -42,7 +42,12 @@ test("device benchmark runs locally and uploads nothing", async ({ page }) => {
   });
   const origin = new URL(page.url()).origin;
   const modelOrigin = `http://127.0.0.1:${server.port}`;
-  for (const q of seen) {
+  for (const q of seen.filter(
+    (x) =>
+      !/^https:\/\/(www\.googletagmanager\.com|(www|region1)\.google-analytics\.com|analytics\.google\.com)\//.test(
+        x.url,
+      ),
+  )) {
     if (q.url.startsWith("blob:") || q.url.startsWith("data:")) continue;
     expect(q.method === "GET" || q.method === "HEAD").toBe(true);
     expect(q.body).toBeNull();

@@ -69,7 +69,12 @@ for (const [voice, text] of CASES) {
     );
     expect(r["audioSec"] as number).toBeGreaterThan(1.5);
     const origin = new URL(page.url()).origin;
-    for (const q of seen) {
+    for (const q of seen.filter(
+      (x) =>
+        !/^https:\/\/(www\.googletagmanager\.com|(www|region1)\.google-analytics\.com|analytics\.google\.com)\//.test(
+          x.url,
+        ),
+    )) {
       expect(
         q.url.startsWith(origin) ||
           q.url.startsWith("blob:") ||

@@ -475,3 +475,9 @@ main select,
 .datatable tbody th a {
   text-underline-offset: 3px;
 }
+
+/* Short intro paragraph under a section heading. */
+.lead {
+  max-width: 68ch;
+  margin-bottom: 16px;
+}

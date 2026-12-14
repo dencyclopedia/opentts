@@ -1,0 +1,524 @@
+---
+// A map of the voices by two things we measured on every clip: pitch (how deep or high) and speaking
+// rate (how slow or fast). Click a voice to hear it, see its numbers and find the voices closest to it.
+// Pitch and rate come from data/voices/measurements.json via the registry; nothing is typed by hand.
+import {
+  allVoices,
+  languageLabel,
+  sampleOf,
+  testedLanguagesOf,
+} from "../content/data";
+
+const COLORS = [
+  "#4f46e5",
+  "#0891b2",
+  "#16a34a",
+  "#d97706",
+  "#dc2626",
+  "#9333ea",
+  "#64748b",
+];
+const items = allVoices().flatMap(({ model, voice }) => {
+  const pitch = voice.measured?.medianPitchHz;
+  const wpm = voice.measured?.wordsPerMinute;
+  const langs = testedLanguagesOf(model.id, voice.id);
+  const sample = sampleOf(model.id, voice.id);
+  // Japanese and Chinese are written without spaces, so "words per minute" means nothing there.
+  if (!pitch || !wpm || !langs.length || ["ja", "zh"].includes(langs[0]!))
+    return [];
+  return [
+    {
+      id: `${model.id}/${voice.id}`,
+      key: `v-${model.id}-${voice.id}`,
+      name: voice.name,
+      model: model.id,
+      modelName: model.name,
+      lang: langs[0]!,
+      pitch,
+      wpm,
+      gender: voice.gender,
+      src: sample?.src ?? null,
+    },
+  ];
+});
+const models = [...new Map(items.map((i) => [i.model, i.modelName])).entries()];
+const colorOf = Object.fromEntries(
+  models.map(([id], i) => [id, COLORS[i % COLORS.length]!]),
+);
+const count = new Map<string, number>();
+for (const i of items) count.set(i.lang, (count.get(i.lang) ?? 0) + 1);
+const langs = [...count.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8)
+  .map(([c]) => c);
+// Axis ranges: round out to tidy numbers so the labels read easily.
+const lo = (xs: number[], step: number) =>
+  Math.floor(Math.min(...xs) / step) * step;
+const hi = (xs: number[], step: number) =>
+  Math.ceil(Math.max(...xs) / step) * step;
+const xMin = lo(
+  items.map((i) => i.wpm),
+  20,
+);
+const xMax = hi(
+  items.map((i) => i.wpm),
+  20,
+);
+const yMin = lo(
+  items.map((i) => i.pitch),
+  50,
+);
+const yMax = hi(
+  items.map((i) => i.pitch),
+  50,
+);
+const W = 800;
+const H = 460;
+const M = { l: 64, r: 16, t: 16, b: 56 };
+const px = (w: number) => M.l + ((w - xMin) / (xMax - xMin)) * (W - M.l - M.r);
+const py = (p: number) =>
+  H - M.b - ((p - yMin) / (yMax - yMin)) * (H - M.t - M.b);
+const xTicks: number[] = [];
+for (let v = xMin; v <= xMax; v += 40) xTicks.push(v);
+const yTicks: number[] = [];
+for (let v = yMin; v <= yMax; v += 50) yTicks.push(v);
+const data = items.map((i) => ({
+  id: i.id,
+  key: i.key,
+  n: i.name,
+  m: i.model,
+  mn: i.modelName,
+  l: i.lang,
+  p: i.pitch,
+  w: i.wpm,
+  s: i.src,
+}));
+const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
+---
+
+<div class="vmap" data-voice-map>
+  <div class="vmap__bar">
+    <div class="vmap__row" role="group" aria-label="Language">
+      {langs.map((c, i) => (
+        <button
+          type="button"
+          class="chip"
+          data-lang={c}
+          aria-pressed={i === 0 ? "true" : "false"}
+        >
+          {languageLabel(c)} <span class="vmap__n">{count.get(c)}</span>
+        </button>
+      ))}
+    </div>
+    <div class="vmap__row" role="group" aria-label="Models">
+      {models.map(([id, name]) => (
+        <button
+          type="button"
+          class="chip vmap__model"
+          data-model={id}
+          aria-pressed="true"
+          style={`--dot:${colorOf[id]}`}
+        >
+          <span class="vmap__swatch" aria-hidden="true"></span>
+          {name}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="group"
+    aria-label="Voices plotted by speaking rate and pitch"
+    class="vmap__svg"
+  >
+    {xTicks.map((v) => (
+      <g>
+        <line x1={px(v)} x2={px(v)} y1={M.t} y2={H - M.b} class="vmap__grid" />
+        <text
+          x={px(v)}
+          y={H - M.b + 18}
+          text-anchor="middle"
+          class="vmap__tick"
+        >
+          {v}
+        </text>
+      </g>
+    ))}
+    {yTicks.map((v) => (
+      <g>
+        <line x1={M.l} x2={W - M.r} y1={py(v)} y2={py(v)} class="vmap__grid" />
+        <text x={M.l - 8} y={py(v) + 4} text-anchor="end" class="vmap__tick">
+          {v}
+        </text>
+      </g>
+    ))}
+    <text
+      x={(M.l + W - M.r) / 2}
+      y={H - 8}
+      text-anchor="middle"
+      class="vmap__axis"
+    >
+      Speaking rate (words per minute): slower → faster
+    </text>
+    <text
+      transform={`translate(16 ${(M.t + H - M.b) / 2}) rotate(-90)`}
+      text-anchor="middle"
+      class="vmap__axis"
+    >
+      Pitch (Hz): deeper → higher
+    </text>
+    <g data-dots>
+      {items.map((i) => (
+        <circle
+          cx={px(i.wpm)}
+          cy={py(i.pitch)}
+          r="6"
+          fill={colorOf[i.model]}
+          class="vmap__dot"
+          data-id={i.id}
+          data-lang={i.lang}
+          data-model={i.model}
+          data-off={i.lang !== langs[0] ? "" : undefined}
+          tabindex="0"
+          role="button"
+          aria-label={`${i.name}, ${i.modelName}, ${i.pitch} hertz, ${i.wpm} words per minute`}
+        >
+          <title>
+            {i.name} ({i.modelName}): {i.pitch} Hz, {i.wpm} wpm
+          </title>
+        </circle>
+      ))}
+    </g>
+  </svg>
+
+  <p class="vmap__hint" data-hint>
+    Click a dot to hear the voice and see the ones closest to it.
+  </p>
+  <div class="vmap__card" data-card hidden></div>
+  <p class="note">
+    Measured on three clips per voice (<a href="/methodology/#voices">method</a>
+    ): pitch is a simple tracker and can be off by an octave on very deep or
+    very high voices. Sentences differ between languages, so compare speaking
+    rates within one language. Showing {langNames[langs[0]!]} first.
+  </p>
+  <script
+    type="application/json"
+    data-voice-data
+    set:html={JSON.stringify({
+      voices: data,
+      langs: langNames,
+      colors: colorOf,
+    })}
+  />
+</div>
+
+<style>
+  .vmap__bar {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .vmap__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vmap__n {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .vmap__swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--dot);
+    margin-right: 6px;
+  }
+  .vmap__model[aria-pressed="false"] {
+    opacity: 0.45;
+  }
+  .vmap__svg {
+    width: 100%;
+    height: auto;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    display: block;
+  }
+  .vmap__grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .vmap__tick {
+    fill: var(--text-muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+  .vmap__axis {
+    fill: var(--text-muted);
+    font-size: 13px;
+  }
+  .vmap__dot {
+    stroke: var(--bg-raised);
+    stroke-width: 1.5;
+    cursor: pointer;
+    opacity: 0.9;
+  }
+  .vmap__dot:hover,
+  .vmap__dot:focus-visible,
+  .vmap__dot[data-selected] {
+    stroke: var(--text);
+    stroke-width: 2.5;
+    opacity: 1;
+    outline: none;
+  }
+  .vmap__dot[data-near] {
+    stroke: var(--text);
+    stroke-width: 2;
+    opacity: 1;
+  }
+  .vmap__dot[data-off] {
+    display: none;
+  }
+  .vmap__hint {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .vmap__card {
+    margin-top: 10px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+  }
+  .vmap__card[hidden] {
+    display: none;
+  }
+  :global(.vmap__head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  :global(.vmap__head) strong {
+    font-size: 1.0625rem;
+  }
+  :global(.vmap__sub) {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  :global(.vmap__list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  :global(.vmap__list li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  :global(.vmap__play) {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (max-width: 639px) {
+    .vmap__axis {
+      font-size: 18px;
+    }
+    .vmap__tick {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  interface V {
+    id: string;
+    key: string;
+    n: string;
+    m: string;
+    mn: string;
+    l: string;
+    p: number;
+    w: number;
+    s: string | null;
+  }
+  const root = document.querySelector<HTMLElement>("[data-voice-map]");
+  if (root) {
+    const raw = JSON.parse(
+      root.querySelector("[data-voice-data]")!.textContent ?? "{}",
+    ) as { voices: V[]; langs: Record<string, string> };
+    const byId = new Map(raw.voices.map((v) => [v.id, v]));
+    const dots = [...root.querySelectorAll<SVGCircleElement>(".vmap__dot")];
+    const card = root.querySelector<HTMLElement>("[data-card]")!;
+    const hint = root.querySelector<HTMLElement>("[data-hint]")!;
+    const langBtns = [
+      ...root.querySelectorAll<HTMLButtonElement>("button[data-lang]"),
+    ];
+    const modelBtns = [
+      ...root.querySelectorAll<HTMLButtonElement>("button[data-model]"),
+    ];
+    let lang = langBtns[0]?.dataset.lang ?? "en";
+    const off = new Set<string>();
+    let selected: string | null = null;
+    let audio: HTMLAudioElement | null = null;
+    let playBtn: HTMLButtonElement | null = null;
+
+    const visible = (v: V) => v.l === lang && !off.has(v.m);
+    const stop = () => {
+      audio?.pause();
+      if (playBtn) {
+        playBtn.textContent = "▶";
+        playBtn.setAttribute("aria-pressed", "false");
+      }
+    };
+    const play = (src: string, b: HTMLButtonElement) => {
+      if (playBtn === b && audio && !audio.paused) return stop();
+      stop();
+      audio = new Audio(src);
+      playBtn = b;
+      b.textContent = "❚❚";
+      b.setAttribute("aria-pressed", "true");
+      audio.addEventListener("ended", stop);
+      void audio.play();
+    };
+    const el = (tag: string, cls?: string, text?: string) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+    const playButton = (v: V) => {
+      const b = el(
+        "button",
+        "btn btn-secondary vmap__play",
+        "▶",
+      ) as HTMLButtonElement;
+      b.type = "button";
+      b.setAttribute("aria-label", `Play ${v.n} (${v.mn})`);
+      if (v.s) b.addEventListener("click", () => play(v.s!, b));
+      else b.disabled = true;
+      return b;
+    };
+    const paint = () => {
+      dots.forEach((d) => {
+        const v = byId.get(d.dataset.id!)!;
+        if (visible(v)) d.removeAttribute("data-off");
+        else d.setAttribute("data-off", "");
+      });
+    };
+    const select = (id: string) => {
+      stop();
+      const v = byId.get(id)!;
+      selected = id;
+      dots.forEach((d) => {
+        d.toggleAttribute("data-selected", d.dataset.id === id);
+        d.removeAttribute("data-near");
+      });
+      // Closest voices in the same language: pitch and rate scaled by their spread so both count.
+      const pool = raw.voices.filter((o) => o.l === v.l && o.id !== id);
+      const sp =
+        Math.max(...pool.map((o) => o.p), v.p) -
+          Math.min(...pool.map((o) => o.p), v.p) || 1;
+      const sw =
+        Math.max(...pool.map((o) => o.w), v.w) -
+          Math.min(...pool.map((o) => o.w), v.w) || 1;
+      const dist = (o: V) => Math.hypot((o.p - v.p) / sp, (o.w - v.w) / sw);
+      const near = pool.sort((a, b) => dist(a) - dist(b)).slice(0, 4);
+      near.forEach((o) =>
+        dots.find((d) => d.dataset.id === o.id)?.setAttribute("data-near", ""),
+      );
+      card.replaceChildren();
+      const head = el("div", "vmap__head");
+      head.append(playButton(v));
+      const t = el("div");
+      t.append(el("strong", "", `${v.n} (${v.mn})`));
+      t.append(
+        el(
+          "div",
+          "vmap__sub",
+          `${raw.langs[v.l] ?? v.l} · ${v.p} Hz · ${v.w} words per minute`,
+        ),
+      );
+      head.append(t);
+      const use = el("a", "btn btn-primary", "Use this voice");
+      (use as HTMLAnchorElement).href = `/?voice=${v.id.replace("/", ":")}`;
+      head.append(use);
+      card.append(head);
+      if (near.length) {
+        card.append(el("div", "vmap__sub", "Closest voices (same language):"));
+        const ul = el("ul", "vmap__list");
+        near.forEach((o) => {
+          const li = el("li");
+          li.append(playButton(o));
+          li.append(
+            el("span", "", `${o.n} (${o.mn}) · ${o.p} Hz · ${o.w} wpm`),
+          );
+          const a = el("a", "", "Select");
+          (a as HTMLAnchorElement).href = "#";
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            select(o.id);
+          });
+          li.append(a);
+          const jump = el("a", "", "In the list");
+          (jump as HTMLAnchorElement).href = `#${o.key}`;
+          li.append(jump);
+          ul.append(li);
+        });
+        card.append(ul);
+      }
+      card.hidden = false;
+      hint.hidden = true;
+    };
+    dots.forEach((d) => {
+      d.addEventListener("click", () => select(d.dataset.id!));
+      d.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          select(d.dataset.id!);
+        }
+      });
+    });
+    langBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        lang = b.dataset.lang!;
+        langBtns.forEach((x) =>
+          x.setAttribute("aria-pressed", String(x === b)),
+        );
+        card.hidden = true;
+        hint.hidden = false;
+        selected = null;
+        dots.forEach((d) => {
+          d.removeAttribute("data-selected");
+          d.removeAttribute("data-near");
+        });
+        paint();
+      }),
+    );
+    modelBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        const m = b.dataset.model!;
+        if (off.has(m)) off.delete(m);
+        else off.add(m);
+        b.setAttribute("aria-pressed", String(!off.has(m)));
+        paint();
+      }),
+    );
+    void selected;
+    paint();
+  }
+</script>

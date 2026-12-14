@@ -2,6 +2,7 @@
 import Page from "../layouts/Page.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import VoiceBrowser from "../components/VoiceBrowser.astro";
+import VoiceMap from "../components/VoiceMap.astro";
 import { PAGES } from "../content/seo";
 import {
   allVoices,
@@ -145,6 +146,17 @@ const faq = [
       with a commercial voice are shown with their model, and are not that
       voice.
     </p>
+  </section>
+
+  <section class="sec" id="map" aria-labelledby="map-h">
+    <h2 id="map-h">Voice map: find a voice by pitch and pace</h2>
+    <p class="lead">
+      Every voice as a dot: deeper at the bottom, higher at the top, slower on
+      the left, faster on the right. Pick a language, click a dot to hear it,
+      and see the voices closest to it. We measured every one of these from its
+      own clip.
+    </p>
+    <VoiceMap />
   </section>
 
   <section class="sec" aria-labelledby="pick-h">

@@ -33,6 +33,7 @@ import {
   type Model,
 } from "../../content/data";
 import { REPO_URL } from "../../site.config";
+import { FINDINGS, KIND_LABEL, NOT_TESTED } from "../../content/model-findings";
 
 const NAMES: Record<string, string> = {
   kokoro: "Kokoro",
@@ -111,6 +112,7 @@ const PARAMS: Record<string, string> = {
 };
 const params = PARAMS[slug!];
 const name = NAMES[slug!] ?? main.name;
+const found = FINDINGS[slug!];
 const khz = main.sampleRate
   ? `${(main.sampleRate / 1000).toFixed(main.sampleRate % 1000 ? 2 : 0)} kHz audio, MP3 or WAV`
   : "MP3 or WAV";
@@ -407,6 +409,42 @@ const faq = [
     </p>
   </section>
 
+  {found && (
+    <section class="sec" aria-labelledby="found-h">
+      <h2 id="found-h">What we found testing {name}</h2>
+      <p class="lead">
+        Notes from our own tests, not the author's marketing. Each one says what
+        happened and what it means if you use the model.
+      </p>
+      <div class="found">
+        {found.findings.map((f) => (
+          <article class="found__item">
+            <Badge
+              tone={
+                f.kind === "good"
+                  ? "good"
+                  : f.kind === "watch"
+                    ? "warn"
+                    : "neutral"
+              }
+            >
+              {KIND_LABEL[f.kind]}
+            </Badge>
+            <h3>{f.title}</h3>
+            <p>{f.what}</p>
+            <p class="found__means">
+              <strong>For you:</strong> {f.means}
+            </p>
+          </article>
+        ))}
+      </div>
+      <p class="note">
+        Not tested yet: {NOT_TESTED.join("; ")}. Full notes:{" "}
+        <a href={`${REPO_URL}/blob/main/${found.note}`}>{found.note}</a>.
+      </p>
+    </section>
+  )}
+
   <section class="sec" id="voices" aria-labelledby="voices-h">
     <h2 id="voices-h">
       All {voices.length} {name} voices, with samples
@@ -661,6 +699,31 @@ const faq = [
   }
   .spec {
     max-width: 760px;
+  }
+  .found {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+  }
+  .found__item {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .found__item h3 {
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .found__item p {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+  .found__means {
+    color: var(--text) !important;
   }
   .fit {
     display: grid;

@@ -581,14 +581,18 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     });
     apply();
     // A link to one voice (#v-model-voice) must show it even when it is past the first page.
-    const target = location.hash
-      ? document.getElementById(location.hash.slice(1))
-      : null;
-    if (target && target.hasAttribute("data-over")) {
-      shownN = matches.indexOf(target) + 1;
-      render();
-      target.scrollIntoView();
-    }
+    const reveal = () => {
+      const target = location.hash
+        ? document.getElementById(location.hash.slice(1))
+        : null;
+      if (target && root.contains(target) && target.hasAttribute("data-over")) {
+        shownN = matches.indexOf(target) + 1;
+        render();
+        target.scrollIntoView();
+      }
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
 
     let audio: HTMLAudioElement | null = null;
     let btn: HTMLButtonElement | null = null;

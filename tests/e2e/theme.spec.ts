@@ -67,11 +67,11 @@ test("self-hosted fonts load", async ({ page }) => {
   await page.goto("/");
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready;
-    return ["Geist", "Geist Mono", "Instrument Serif"].map((f) =>
+    return ["Geist", "Geist Mono"].map((f) =>
       document.fonts.check(`16px "${f}"`),
     );
   });
-  expect(loaded).toEqual([true, true, true]);
+  expect(loaded).toEqual([true, true]);
   const faces = await page.evaluate(() =>
     [...document.fonts]
       .filter((f) => f.status === "loaded")

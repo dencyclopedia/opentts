@@ -35,7 +35,7 @@ Everything else is calm, precise and data-rich, like a well-made audio studio: d
 | 3D | Three.js (plain module, **not** react-three-fiber) | MIT | Smaller bundle and full control; one shared scene class |
 | 2D charts | Hand-written SVG components + `d3-scale`/`d3-shape` only | ISC | Small, server-renderable charts (SEO and no layout shift) |
 | Icons | Lucide (`lucide-react`, tree-shaken) | ISC | Consistent line icons |
-| Fonts (self-hosted, variable) | **Geist** (UI), **Geist Mono** (numbers, code), **Instrument Serif** (large display headings) | SIL OFL 1.1 | Distinctive, readable; verify each license file when adding |
+| Fonts (self-hosted, variable) | **Geist** (UI), **Geist Mono** (numbers, code), ~~Instrument Serif~~ (no longer used: it looked cramped at heading sizes; headings are Geist 650–700 with tight tracking; the face is still bundled but not preloaded) | SIL OFL 1.1 | Distinctive, readable; verify each license file when adding |
 | Audio analysis | Web Audio API `AnalyserNode` | Browser | Drives all audio-reactive visuals |
 
 Rules: no jQuery, no GSAP (its license changed hands; avoid the question), no Lottie files, no autoplaying video. Check every new dependency's license against GPL-3.0 before adding (`PLAN.md` §3).
@@ -94,7 +94,7 @@ Function: `voiceColor(modelId, voiceId, theme) → { core, glow }` in `src/desig
 
 | Role | Font | Size (desktop / mobile) | Notes |
 |---|---|---|---|
-| Display (H1 on home and hubs) | Instrument Serif, italic for one emphasised word | 72 / 44 px, line-height 1.0 | e.g. "Text to speech you can *see*" |
+| Display (H1 on home and hubs) | Geist 700, tracking -0.03em | 72 / 44 px, line-height 1.0 | e.g. "Text to speech you can *see*" |
 | H1 (other pages) | Geist 600 | 48 / 34 px | |
 | H2 | Geist 600 | 30 / 24 px | |
 | H3 | Geist 600 | 20 / 18 px | |

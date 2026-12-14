@@ -38,8 +38,7 @@
   --font-mono:
     "Geist Mono", "Geist Mono Fallback", ui-monospace, "Noto Sans Mono",
     monospace;
-  --font-display:
-    "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;
+  --font-display: var(--font-sans);
 
   --radius-control: 10px;
   --radius-card: 16px;

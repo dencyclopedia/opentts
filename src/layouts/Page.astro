@@ -1,8 +1,9 @@
 ---
 // Data layout (docs/DESIGN.md §3.6): reading column of max 760 px for prose,
-// full width (up to 1280 px) for tables and charts, with the 300 px rail from 1280 px.
+// full width (up to 1280 px) for tables and charts, with the 300 px rail from 1280 px. While ads are off the rail column is not reserved (as in the tool layout).
 import Base from "./Base.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
+import { ADS_ENABLED } from "../site.config";
 
 interface Props {
   title: string;
@@ -17,7 +18,7 @@ const { rail = true, lang, ...head } = Astro.props;
 ---
 
 <Base {...head} {...(lang ? { lang } : {})}>
-  <div class="shell" data-layout="data" data-rail={rail}>
+  <div class="shell" data-layout="data" data-rail={rail && ADS_ENABLED}>
     <div class="shell__main">
       <slot />
     </div>

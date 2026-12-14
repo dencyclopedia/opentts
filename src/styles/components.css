@@ -743,3 +743,11 @@ main:focus {
     white-space: normal;
   }
 }
+
+/* Header and footer share the page gutter (24 px from 768 px up), declared last so it wins. */
+@media (min-width: 768px) {
+  .site-header__inner,
+  .site-footer__inner {
+    padding-inline: 24px;
+  }
+}

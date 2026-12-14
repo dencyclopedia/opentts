@@ -9,17 +9,10 @@ import { THEME_SCRIPT } from "../theme/theme-script";
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- Sets data-theme before first paint (localStorage, else prefers-color-scheme, else dark). -->
 <script is:inline set:html={THEME_SCRIPT} />
-<!-- Only the two critical fonts are preloaded. -->
+<!-- Only the critical font is preloaded. -->
 <link
   rel="preload"
   href="/fonts/geist-latin.woff2"
-  as="font"
-  type="font/woff2"
-  crossorigin
-/>
-<link
-  rel="preload"
-  href="/fonts/instrument-serif-latin.woff2"
   as="font"
   type="font/woff2"
   crossorigin

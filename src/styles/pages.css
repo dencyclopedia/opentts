@@ -4,10 +4,12 @@
 }
 .page-head h1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  max-width: 22ch;
+  font-size: clamp(1.875rem, 4.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+  text-wrap: balance;
 }
 .page-head__sub {
   margin-top: 12px;
@@ -22,13 +24,35 @@
   margin-top: 16px;
 }
 .sec {
-  margin-top: 56px;
+  margin-top: 72px;
+}
+/* One rhythm for every section: heading, short lead, then the content 20 px below each block. */
+.sec > * + * {
+  margin-top: 20px;
 }
 .sec > h2 {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sec > h2 + * {
+  margin-top: 10px;
+}
+.sec > h2 + p,
+.sec > h2 + .lead {
+  font-size: 1.0625rem;
+}
+.sec > h2 + p + *,
+.sec > h2 + .lead + * {
+  margin-top: 24px;
+}
+.sec h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  margin-bottom: 16px;
 }
 .sec > p,
 .sec .lead {
@@ -46,7 +70,8 @@
 .note {
   font-size: 0.875rem;
   color: var(--text-muted);
-  margin-top: 8px;
+  margin-top: 12px;
+  max-width: 68ch;
 }
 .stat-row {
   display: grid;
@@ -112,7 +137,7 @@
   background: var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 20px;
   transition:
     border-color 0.15s,
     transform 0.15s;
@@ -125,7 +150,8 @@ a.card:hover {
   font-weight: 600;
 }
 .card__text {
-  margin-top: 4px;
+  margin-top: 6px;
+  line-height: 1.55;
   color: var(--text-muted);
   font-size: 0.9375rem;
 }
@@ -140,15 +166,30 @@ a.card:hover {
   background: var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 20px;
+}
+.steps li > strong {
+  display: block;
+  font-weight: 600;
+}
+.steps li > span {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 .steps li::before {
   content: counter(step);
-  display: block;
-  font-family: var(--font-mono);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
   color: var(--accent);
-  font-size: 1.5rem;
-  margin-bottom: 6px;
+  font: 600 0.9375rem/1 var(--font-sans);
 }
 .chips {
   display: flex;
@@ -156,19 +197,45 @@ a.card:hover {
   gap: 8px;
 }
 .chips a,
-.chips span {
+.chips span,
+.chips label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 4px 14px;
   background: var(--bg-raised);
+  color: var(--text-muted);
   font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.sec > .note {
+  margin-top: 16px;
+}
+.sec .chips a:not(.btn):not(.card),
+.chips a {
+  color: var(--text);
+  text-decoration: none;
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--line));
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 .chips a:hover {
   border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 10%, var(--bg-raised));
 }
 .faq details {
   border-top: 1px solid var(--line);
   padding-block: 14px;
+}
+.sec.faq > details {
+  margin-top: 0;
+}
+.sec.faq > h2 + details {
+  margin-top: 20px;
 }
 .faq details:last-child {
   border-bottom: 1px solid var(--line);
@@ -176,6 +243,7 @@ a.card:hover {
 .faq summary {
   cursor: pointer;
   font-weight: 600;
+  padding-block: 2px;
 }
 .faq p {
   margin-top: 8px;
@@ -274,8 +342,16 @@ a.card:hover {
 .inline-link-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 16px;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+.sec .inline-link-row a:not(.btn):not(.card) {
+  font-weight: 600;
+  text-decoration: none;
+}
+.sec .inline-link-row a:not(.btn):not(.card):hover {
+  text-decoration: underline;
 }
 .empty {
   border: 1px dashed var(--line);

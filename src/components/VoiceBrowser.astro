@@ -245,7 +245,7 @@ const genders = new Set(rows.map((r) => r.voice.gender));
             {r.wpm ? <span>{r.wpm} wpm</span> : null}
           </div>
           <a
-            class="btn btn-primary vrow__use"
+            class="btn btn-secondary vrow__use"
             href={`/?voice=${r.model.id}:${r.voice.id}`}
             aria-label={`Use ${r.voice.name} (${r.model.name}) in the tool`}
           >

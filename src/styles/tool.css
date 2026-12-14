@@ -90,6 +90,10 @@
   color: var(--text-muted);
   font-size: 14px;
 }
+.tool__status:empty,
+.tool__time:empty {
+  display: none;
+}
 .tool__status,
 .tool__time {
   margin: 0;

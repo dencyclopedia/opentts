@@ -118,8 +118,11 @@ main:focus {
 .tool-surface {
   background: var(--bg-raised);
   border: 1px solid var(--line);
-  border-radius: var(--radius-tool);
+  border-radius: 20px;
   padding: 24px;
+  max-width: 920px;
+  margin-inline: auto;
+  width: 100%;
 }
 @media (min-width: 768px) {
   .shell {
@@ -504,6 +507,20 @@ main:focus {
 .datatable tbody th {
   font-weight: 600;
 }
+.datatable thead th.is-num {
+  font-family: var(--font-sans);
+}
+.datatable tbody th a {
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.datatable tbody th a:hover {
+  text-decoration: underline;
+}
+.chart svg {
+  max-width: 640px;
+}
 .datatable__empty {
   color: var(--text-muted);
   padding: 12px 0;
@@ -554,6 +571,9 @@ main:focus {
     text-align: left;
   }
   .datatable td::before {
+    flex: 0 0 40%;
+    overflow-wrap: normal;
+    word-break: normal;
     content: attr(data-label);
     color: var(--text-muted);
     font: 500 13px/1.5 var(--font-sans);

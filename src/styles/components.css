@@ -513,6 +513,17 @@ main:focus {
     border: 0;
     max-height: none;
   }
+  .datatable table,
+  .datatable tbody {
+    display: block;
+  }
+  .datatable td,
+  .datatable th {
+    overflow-wrap: anywhere;
+  }
+  .datatable tbody th {
+    min-width: 0;
+  }
   .datatable thead {
     position: absolute;
     width: 1px;

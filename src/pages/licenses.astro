@@ -2,130 +2,348 @@
 import Page from "../layouts/Page.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
-import DataTable from "../components/DataTable.astro";
+import Badge from "../components/Badge.astro";
 import { PAGES } from "../content/seo";
-import { allVoices, licenses, shown } from "../content/data";
+import { allVoices, counts, licenses, shown } from "../content/data";
 import { REPO_URL } from "../site.config";
 
 const meta = PAGES.licenses;
-const rows = allVoices().map(({ model, voice }) => ({
-  voice: `${voice.name} (${model.name})`,
-  model: model.name,
-  license: voice.license.id,
-  commercial: voice.license.commercialUse ? "Yes" : "No",
-  attribution: voice.license.attribution ?? "none stated",
-}));
-const ids = [...new Set(allVoices().map(({ voice }) => voice.license.id))];
-const modelRows = shown.map((m) => ({
-  model: m.name,
-  license: m.license.id,
-  commercial:
-    m.license.commercialUse === true
-      ? "Yes"
-      : m.license.commercialUse === false
-        ? "No"
-        : "Per voice",
-  source: m.source.repo,
-}));
-const checkedBy = licenses.models.some((m) => m.humanChecked)
+const all = allVoices();
+const total = all.length;
+const humanChecked = licenses.models.every((m) => m.humanChecked);
+const checkedBy = humanChecked
   ? "checked by a person"
-  : "read from each source by our audit script; not yet reviewed by a person";
-const faq = [
-  {
-    q: "Can I use these voices commercially?",
-    a: "Every voice listed here has a licence that allows commercial use, as read from its source. Some add conditions (credit, or passing on use restrictions); the table shows each voice's licence and attribution text.",
-  },
-  {
-    q: "Can I use them on YouTube?",
-    a: "Monetised videos are commercial use, so the same answer applies: check the voice's row and follow its conditions. Voices under OpenRAIL-M also forbid certain uses, such as impersonating a person without consent.",
-  },
-  {
-    q: "Do I need to credit the model?",
-    a: "Where the attribution column holds text, the licence asks for it (CC-BY-4.0 requires credit). Copy that text. Where it says none stated, we found no wording to copy; the licence text itself still applies.",
-  },
-];
-const sections = [
-  {
-    id: "Apache-2.0",
+  : "read from each source by our audit script";
+
+// What each licence asks of you. Short, factual, with the primary text one click away.
+const RULES: Record<
+  string,
+  { name: string; url: string; credit: string; conditions: string; id: string }
+> = {
+  "Apache-2.0": {
     name: "Apache-2.0",
     url: "https://www.apache.org/licenses/LICENSE-2.0",
-    text: "A permissive licence: commercial use is allowed. You keep the licence notice with the files you redistribute. It does not ask for credit in the audio you make.",
+    credit: "Not in the audio",
+    conditions:
+      "If you redistribute the model files, keep the license notice. Nothing is asked of audio you make.",
+    id: "apache-2-0",
   },
-  {
-    id: "CC-BY-4.0",
+  "CC-BY-4.0": {
     name: "CC BY 4.0",
     url: "https://creativecommons.org/licenses/by/4.0/",
-    text: "Commercial use is allowed if you give credit, say whether you changed the work, and link the licence. Use the attribution text in the table.",
+    credit: "Required",
+    conditions:
+      "Give credit, say if you changed the work, and link the license. Copy the attribution text below.",
+    id: "cc-by-4-0",
   },
-  {
-    id: "CC0-1.0",
+  "CC0-1.0": {
     name: "CC0 1.0",
     url: "https://creativecommons.org/publicdomain/zero/1.0/",
-    text: "The author waives their rights as far as the law allows. No credit is required.",
+    credit: "Not required",
+    conditions:
+      "The author waives their rights as far as the law allows. Credit is polite, not required.",
+    id: "cc0-1-0",
   },
-  {
-    id: "OpenRAIL-M",
+  "OpenRAIL-M": {
     name: "OpenRAIL-M",
     url: "https://huggingface.co/spaces/CompVis/stable-diffusion-license",
-    text: "Commercial use is allowed, with use-based restrictions that you must pass on to anyone you give the model to, and a copy of the licence. The restrictions forbid, among other things, unlawful use and impersonation without consent. Read Attachment A of the model's own licence file.",
+    credit: "Keep the license copy",
+    conditions:
+      "Use-based restrictions apply (for example no unlawful use and no impersonation without consent), and you pass them on to anyone you give the model to. Read Attachment A of the model's own license file.",
+    id: "openrail-m",
   },
-  {
-    id: "GPL-3.0-or-later",
+  "GPL-3.0-or-later": {
     name: "GPL-3.0",
     url: "https://www.gnu.org/licenses/gpl-3.0.html",
-    text: `The licence of the eSpeak NG software, and of this site's own code (${REPO_URL}). It covers the program; whether it also covers audio the program produces is a legal question we do not answer here.`,
+    credit: "See note",
+    conditions: `The license of the eSpeak NG software and of this site's own code (${REPO_URL}). It covers the program; whether it also covers the audio the program produces is a legal question we do not answer here.`,
+    id: "gpl-3-0-or-later",
   },
-  {
-    id: "public domain",
+  "public domain": {
     name: "Public domain",
     url: "",
-    text: "Placed in the public domain by its author, according to the source we read.",
+    credit: "Not required",
+    conditions:
+      "Placed in the public domain by its author, according to the source we read.",
+    id: "public-domain",
   },
-].filter((s) => ids.includes(s.id));
+};
+
+const tally = new Map<string, number>();
+for (const { voice } of all)
+  tally.set(voice.license.id, (tally.get(voice.license.id) ?? 0) + 1);
+const ids = [...tally.keys()].sort((a, b) => tally.get(b)! - tally.get(a)!);
+const commercial = all.filter((v) => v.voice.license.commercialUse).length;
+const needCredit = tally.get("CC-BY-4.0") ?? 0;
+const restricted = tally.get("OpenRAIL-M") ?? 0;
+
+// One group per model + licence + credit line: 233 voices become a short list.
+interface Group {
+  key: string;
+  model: string;
+  modelSlug: string | null | undefined;
+  license: string;
+  attribution: string;
+  source: string;
+  voices: string[];
+}
+const groups = new Map<string, Group>();
+for (const { model, voice } of all) {
+  const attribution = voice.license.attribution ?? "";
+  const key = `${model.id}|${voice.license.id}|${attribution}`;
+  const g: Group = groups.get(key) ?? {
+    key,
+    model: model.name,
+    modelSlug: model.pageSlug,
+    license: voice.license.id,
+    attribution,
+    source: model.source.repo,
+    voices: [],
+  };
+  g.voices.push(voice.name);
+  groups.set(key, g);
+}
+const groupList = [...groups.values()];
+
+const scenarios = [
+  {
+    title: "Monetised YouTube or TikTok video",
+    text: "Monetised videos are commercial use, and every license here allows it. Put the credit line of any CC BY voice in the description. Do not use an OpenRAIL-M voice to imitate a real person without their consent.",
+  },
+  {
+    title: "App, game or product",
+    text: "Allowed. If you ship generated audio, follow the credit rule of the voice. If you ship the model files themselves, include that model's license notice, and pass on the use restrictions of OpenRAIL-M models.",
+  },
+  {
+    title: "Voice-over for a client",
+    text: "Client work is commercial use and is allowed. Tell the client which voice and license you used, and give credit where the license asks for it.",
+  },
+  {
+    title: "Audiobook or podcast you sell",
+    text: "Selling audio is commercial use and these licenses allow it. A store or platform can add its own rules about AI narration; we have not checked any platform's rules.",
+  },
+  {
+    title: "Hosting a speech service of your own",
+    text: "This is redistribution of the model, not just use of its audio. Read each license: Apache-2.0 asks you to keep notices, OpenRAIL-M asks you to pass on its restrictions, and eSpeak NG is GPL-3.0.",
+  },
+  {
+    title: "A voice with a famous name",
+    text: 'A voice called "Adam" or "Sarah" here is not the commercial voice with that name. Our names come from each model\'s author. Imitating a real person is outside what these licenses allow.',
+  },
+];
+
+const lead = `Short answer: yes. ${commercial === total ? `All ${total}` : `${commercial} of the ${total}`} free voices here are under licenses that allow commercial use, including monetised YouTube videos, apps, games and client work. ${needCredit} voices need credit and ${restricted} carry use restrictions. Licenses ${checkedBy} on ${licenses.generated}.`;
+const left = [
+  [
+    "Kitten TTS 2 full (1.7B)",
+    "Stellon Labs Community License: free only below USD 1M annual revenue or total funding, with credit required.",
+  ],
+  ["Phonon 40m", "CC BY-NC: non-commercial."],
+  ["Pocket TTS expresso and ears voice sets", "CC BY-NC: non-commercial."],
+];
+
+const faq = [
+  {
+    q: "Can I use these text to speech voices commercially?",
+    a: `Yes. All ${total} voices listed here have a license that allows commercial use, as read from the source of each model. Some add conditions (credit, or passing on use restrictions); the groups below show each one's license and the credit line to copy.`,
+  },
+  {
+    q: "Can I use them on YouTube and monetise the video?",
+    a: "Monetised videos are commercial use, so the same answer applies: follow the conditions of the voice you used. CC BY voices need credit; OpenRAIL-M voices also forbid certain uses, such as imitating a person without consent.",
+  },
+  {
+    q: "Do I need to credit the voice or the model?",
+    a: "Only where the license asks for it. CC BY 4.0 requires credit: copy the credit line shown for that voice. Apache-2.0 and CC0 do not ask for credit in the audio. Credit is always welcome and never wrong.",
+  },
+  {
+    q: "Do you leave any voices out because of their license?",
+    a: "Yes. Weights or voices under non-commercial terms are not offered here, because the site may show ads. We left out Phonon 40m, the expresso and ears voice sets of Pocket TTS, and the 1.7B Kitten TTS model.",
+  },
+  {
+    q: "Is this legal advice?",
+    a: "No. It is a summary of what each license says, read from its source and dated below. For a product or a contract, read the linked license text and ask a lawyer.",
+  },
+];
 ---
 
 <Page title={meta.title} description={meta.description} faq={faq}>
+  <Fragment slot="rail">
+    <HousePanel title="Not legal advice">
+      <p>
+        Check the license text before you rely on it. Every group below links
+        its source.
+      </p>
+    </HousePanel>
+  </Fragment>
   <header class="page-head">
     <h1>{meta.h1}</h1>
-    <p class="page-head__sub">
-      One row per voice, {checkedBy} on {licenses.generated}. This is
-      information, not legal advice.
-    </p>
+    <p class="page-head__sub">{lead}</p>
+    <ul class="trust-points">
+      <li>{total} voices checked</li>
+      <li>{counts.n_models} models</li>
+      <li>Credit lines to copy</li>
+      <li>Not legal advice</li>
+    </ul>
   </header>
 
-  <section class="sec" aria-labelledby="models-h">
-    <h2 id="models-h">Models</h2>
-    <DataTable
-      caption="Model licences"
-      columns={[
-        { key: "model", label: "Model", sortable: true },
-        { key: "license", label: "Licence", sortable: true },
-        { key: "commercial", label: "Commercial use", sortable: true },
-        { key: "source", label: "Source" },
-      ]}
-      rows={modelRows}
-    />
+  <section class="sec" aria-labelledby="rules-h">
+    <h2 id="rules-h">What each license asks of you</h2>
+    <div class="datatable">
+      <div
+        class="datatable__scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Licenses compared (scrolls sideways)"
+      >
+        <table>
+          <caption class="sr-only">
+            Commercial use, credit and conditions for each license
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">License</th>
+              <th scope="col">Commercial use</th>
+              <th scope="col">Credit</th>
+              <th scope="col">What to do</th>
+              <th scope="col" class="is-num">
+                Voices
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {ids.map((id) => {
+              const r = RULES[id];
+              return (
+                <tr>
+                  <th scope="row">
+                    {r?.url ? <a href={r.url}>{r.name}</a> : (r?.name ?? id)}
+                  </th>
+                  <td data-label="Commercial use">
+                    <Badge tone="good">Yes</Badge>
+                  </td>
+                  <td data-label="Credit">{r?.credit ?? "See license"}</td>
+                  <td data-label="What to do">{r?.conditions ?? ""}</td>
+                  <td class="is-num" data-label="Voices">
+                    {tally.get(id)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
-  <section class="sec" aria-labelledby="voices-h">
-    <h2 id="voices-h">Every voice</h2>
-    <DataTable
-      caption="Voice licences"
-      columns={[
-        { key: "voice", label: "Voice", sortable: true },
-        { key: "model", label: "Model", sortable: true },
-        { key: "license", label: "Licence", sortable: true },
-        { key: "commercial", label: "Commercial use", sortable: true },
-        { key: "attribution", label: "Attribution text to copy" },
-      ]}
-      rows={rows}
-      filterable
-      filterLabel="Filter voices by name, model or licence"
-      adId="licenses-table-1"
-    />
+  <section class="sec" aria-labelledby="use-h">
+    <h2 id="use-h">Can I use it for…?</h2>
+    <div class="card-grid card-grid--why">
+      {scenarios.map((s) => (
+        <div class="card">
+          <span class="card__title">{s.title}</span>
+          <p class="card__text">{s.text}</p>
+        </div>
+      ))}
+    </div>
   </section>
 
   <AdSlot zone="inline" id="licenses-inline-1" class="space-above-lg" />
+
+  <section class="sec" aria-labelledby="models-h" id="credit">
+    <h2 id="models-h">License and credit line for every voice</h2>
+    <p>
+      Voices are grouped by model and license. Copy the credit line where one is
+      needed; open a group to see its voices.
+    </p>
+    <div class="lic" data-lic>
+      <label class="lic__find">
+        Find a voice
+        <input
+          type="search"
+          data-lic-q
+          autocomplete="off"
+          placeholder="Name, model or license"
+        />
+      </label>
+      <p class="note" data-lic-count aria-live="polite"></p>
+      {groupList.map((g) => (
+        <div
+          class="lic__group"
+          data-group
+          data-search={`${g.model} ${g.license} ${g.voices.join(" ")}`.toLowerCase()}
+          data-names={g.voices.map((v) => v.toLowerCase()).join("|")}
+        >
+          <h3 class="lic__h">
+            <button
+              type="button"
+              class="lic__head"
+              data-toggle
+              aria-expanded="true"
+            >
+              <span class="lic__model">{g.model}</span>
+              <Badge tone="good">Commercial OK</Badge>
+              <span class="lic__id">{g.license}</span>
+              <span class="lic__n">
+                {g.voices.length} {g.voices.length === 1 ? "voice" : "voices"}
+              </span>
+              <span class="lic__chev" aria-hidden="true">
+                ▾
+              </span>
+            </button>
+          </h3>
+          <div class="lic__body">
+            {g.attribution ? (
+              <p class="lic__credit">
+                <span>Credit line</span>
+                <code>{g.attribution}</code>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-copy={g.attribution}
+                >
+                  Copy
+                </button>
+              </p>
+            ) : (
+              <p class="note">No credit line stated by the source.</p>
+            )}
+            <p class="note">
+              Source: <a href={g.source}>{g.source.replace("https://", "")}</a>
+              {g.modelSlug && (
+                <>
+                  {" · "}
+                  <a href={`/models/${g.modelSlug}/`}>{g.model} voices</a>
+                </>
+              )}
+            </p>
+            <ul class="lic__voices">
+              {g.voices.map((v) => (
+                <li data-voice={v.toLowerCase()}>{v}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+      <p class="empty" data-lic-empty hidden>
+        No voice matches.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="left-h">
+    <h2 id="left-h">What we leave out</h2>
+    <p>
+      Anything under non-commercial terms is not offered, because this site may
+      show ads. These are the ones we looked at and left out:
+    </p>
+    <ul class="points">
+      {left.map(([n, why]) => (
+        <li>
+          <strong>{n}</strong>: {why}
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="sec faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions</h2>
@@ -137,26 +355,193 @@ const sections = [
     ))}
   </section>
 
-  <section class="sec" aria-labelledby="explain-h">
-    <h2 id="explain-h">The licences, in plain words</h2>
-    <p class="note">
-      Short summaries for orientation. The linked text is what counts.
+  <section class="sec" aria-labelledby="src-h">
+    <h2 id="src-h">Sources and data</h2>
+    <p>
+      Each model's page on Hugging Face or GitHub is linked in its group above.
+      The method is on the <a href="/methodology/#licenses">methodology page</a>
+      , and the audit as data: <a href="/data/licenses.json">licenses.json</a>
+      (CC BY 4.0). {shown.length} models, {total} voices, dated{" "}
+      {licenses.generated}. Browse the voices themselves on the{" "}
+      <a href="/voices/?commercial=1#browse">voices page</a>.
     </p>
-    <div style="display:grid;gap:20px;margin-top:16px">
-      {sections.map((s) => (
-        <div id={s.id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
-          <h3 style="font-weight:600">
-            {s.url ? <a href={s.url}>{s.name}</a> : s.name}
-          </h3>
-          <p style="color:var(--text-muted);max-width:68ch">{s.text}</p>
-        </div>
-      ))}
-    </div>
   </section>
-
-  <Fragment slot="rail">
-    <HousePanel title="Not legal advice">
-      <p>Check the primary text before you rely on a licence.</p>
-    </HousePanel>
-  </Fragment>
 </Page>
+
+<style>
+  .points {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+    color: var(--text-muted);
+  }
+  .lic__find {
+    display: grid;
+    gap: 6px;
+    max-width: 360px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .lic__find input {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-raised);
+    color: var(--text);
+    font: inherit;
+  }
+  .lic {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .lic__group {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--bg-raised);
+  }
+  .lic__group[hidden] {
+    display: none;
+  }
+  .lic__h {
+    margin: 0;
+    font-size: inherit;
+  }
+  .lic__head {
+    width: 100%;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .lic__chev {
+    transition: transform 0.15s;
+  }
+  .lic__head[aria-expanded="false"] .lic__chev {
+    transform: rotate(-90deg);
+  }
+  .lic__body[hidden] {
+    display: none;
+  }
+  .lic__id,
+  .lic__n {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 14px;
+  }
+  .lic__n {
+    margin-left: auto;
+  }
+  .lic__body {
+    padding: 0 16px 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .lic__credit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0;
+  }
+  .lic__credit span {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .lic__credit code {
+    font: 500 13px/1.5 var(--font-mono);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    overflow-wrap: anywhere;
+  }
+  .lic__voices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lic__voices li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 14px;
+  }
+  .lic__voices li[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-lic]");
+  if (root) {
+    const q = root.querySelector<HTMLInputElement>("[data-lic-q]")!;
+    const groups = [...root.querySelectorAll<HTMLElement>("[data-group]")];
+    // Without script every group stays open and indexable; with it, groups start closed.
+    const setOpen = (g: HTMLElement, open: boolean) => {
+      g.querySelector("[data-toggle]")!.setAttribute(
+        "aria-expanded",
+        String(open),
+      );
+      g.querySelector<HTMLElement>(".lic__body")!.hidden = !open;
+    };
+    groups.forEach((g) => setOpen(g, false));
+    root.addEventListener("click", (e) => {
+      const t = (e.target as HTMLElement).closest("[data-toggle]");
+      if (!t) return;
+      const g = t.closest<HTMLElement>("[data-group]")!;
+      setOpen(g, t.getAttribute("aria-expanded") !== "true");
+    });
+    const empty = root.querySelector<HTMLElement>("[data-lic-empty]")!;
+    const count = root.querySelector<HTMLElement>("[data-lic-count]")!;
+    q.addEventListener("input", () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const g of groups) {
+        const hit = !t || g.dataset.search!.includes(t);
+        g.hidden = !hit;
+        if (hit) n++;
+        const items = g.querySelectorAll<HTMLElement>("[data-voice]");
+        let any = false;
+        items.forEach((li) => {
+          const show =
+            !t ||
+            li.dataset.voice!.includes(t) ||
+            !g.dataset.names!.includes(t);
+          li.hidden = !show;
+          if (show) any = true;
+        });
+        // Open a group when the search matches a voice name inside it.
+        setOpen(g, !!t && g.dataset.names!.includes(t) && any);
+      }
+      empty.hidden = n > 0;
+      count.textContent = t ? `${n} group${n === 1 ? "" : "s"} match` : "";
+    });
+    root.addEventListener("click", async (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-copy]",
+      );
+      if (!b) return;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select and copy";
+      }
+      setTimeout(() => (b.textContent = "Copy"), 1800);
+    });
+  }
+</script>

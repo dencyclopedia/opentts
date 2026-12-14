@@ -110,20 +110,19 @@ export const PAGES = {
     h1: "Free text to speech online, right in your browser",
   },
   voices: {
-    title: `TTS Voices – Hear All ${n.n_voices} Free AI Voices · ${B}`,
-    description: `Listen to ${n.n_voices} free text-to-speech voices from ${n.n_models} open models. Filter by language, gender, accent, speed and commercial license.`,
-    h1: "Every voice, one place",
+    title: `TTS Voices – Listen to ${n.n_voices} Free AI Voices · ${B}`,
+    description: `Browse ${n.n_voices} free text to speech voices in ${n.n_languages} languages. Play every voice, filter by gender, accent and model, then use it in your browser and download MP3.`,
+    h1: `TTS voices: play all ${n.n_voices} free AI voices`,
   },
   arena: {
-    title: `TTS Arena & Leaderboard – Blind Voice Battles · ${B}`,
-    description: `Vote in blind battles between open-source TTS voices, then see the leaderboard: listener ratings, accuracy and speed for ${n.n_models} models.`,
-    h1: "TTS Arena: which voice really sounds best?",
+    title: `Best Open-Source TTS Models – Arena & Leaderboard · ${B}`,
+    description: `Compare ${n.n_models} open-source text to speech models on speed, accuracy, size and license, and vote in blind voice battles. Raw data free to download.`,
+    h1: "Open-source TTS arena: compare the best text to speech models",
   },
   licenses: {
     title: `Text to Speech Commercial Use – License Checker · ${B}`,
-    description:
-      "Can you use these AI voices commercially, on YouTube or in a game? Every model and voice's license, checked from the source.",
-    h1: "Can I use it commercially?",
+    description: `Can you use these free AI voices commercially, on YouTube or in a game? License, credit line and conditions for all ${n.n_voices} voices, checked from each source.`,
+    h1: "Text to speech commercial use: can you use these voices?",
   },
   robot: {
     title: `Robot Voice Generator – Free Text to Robot Speech · ${B}`,
@@ -156,9 +155,9 @@ export const PAGES = {
     h1: "Voice-over generator",
   },
   methodology: {
-    title: `How We Test TTS Models – Methods & Data · ${B}`,
-    description: `How ${B} measures speed, accuracy and listener preference for open TTS models. Methods, raw data downloads (CC BY 4.0) and changelog.`,
-    h1: "How we test",
+    title: `How We Test TTS Models: Method, Data & Code · ${B}`,
+    description: `How ${B} measures speed, accuracy and licenses of open-source text to speech models: protocols, stated limits, raw data (CC BY 4.0) and the scripts to reproduce it.`,
+    h1: "How we test text to speech models",
   },
   about: {
     title: `About ${B}`,

@@ -17,6 +17,7 @@ import { PAGES } from "../content/seo";
 import {
   accuracy,
   allVoices,
+  counts,
   devices,
   languageLabel,
   mb,
@@ -111,6 +112,8 @@ const rows = shown.map((m) => {
   const wer = werOf(m.id);
   return {
     model: m.name,
+    ...(m.pageSlug ? { model__href: `/models/${m.pageSlug}/` } : {}),
+    voices: allVoices().filter((v) => v.model.id === m.id).length,
     langs: new Set(
       allVoices()
         .filter((v) => v.model.id === m.id)
@@ -124,10 +127,112 @@ const rows = shown.map((m) => {
     ttfa: sp ? (sp.medianTimeToFirstAudioMs / 1000).toFixed(1) : "–",
     rtf: sp ? sp.medianRealTimeFactor.toFixed(2) : "–",
     wer: wer === null ? "–" : `${(wer * 100).toFixed(1)}%`,
-    pref: "not enough votes yet",
+    pref: "none yet",
     license: m.license.id,
   };
 });
+// "Best for" picks: the leader of each measured column, with its number.
+const stat = shown
+  .filter((m) => m.family !== "espeak")
+  .map((m) => {
+    const sp = speedOf(m.id);
+    const b = modelBytes(m);
+    return {
+      m,
+      wer: werOf(m.id),
+      ttfa: sp ? sp.medianTimeToFirstAudioMs / 1000 : null,
+      rtf: sp ? sp.medianRealTimeFactor : null,
+      minBytes: b.min || null,
+      voices: allVoices().filter((v) => v.model.id === m.id).length,
+      langs: new Set(
+        allVoices()
+          .filter((v) => v.model.id === m.id)
+          .flatMap((v) => testedLanguagesOf(m.id, v.voice.id)),
+      ).size,
+    };
+  });
+const best = <T extends keyof (typeof stat)[number]>(
+  k: T,
+  dir: "min" | "max",
+) => {
+  const xs = stat.filter(
+    (x) => typeof x[k] === "number" && (k !== "minBytes" || x.minBytes! >= 1e6),
+  );
+  return xs.sort((a, b) =>
+    dir === "min"
+      ? (a[k] as number) - (b[k] as number)
+      : (b[k] as number) - (a[k] as number),
+  )[0]!;
+};
+const link = (m: (typeof shown)[number]) =>
+  m.pageSlug ? `/models/${m.pageSlug}/` : "#rank-h";
+const bWer = best("wer", "min");
+const bTtfa = best("ttfa", "min");
+const bRtf = best("rtf", "min");
+const bSize = best("minBytes", "min");
+const bLangs = best("langs", "max");
+const bVoices = best("voices", "max");
+const sizeText = (b: number) => (b < 1e6 ? Math.round(b / 1e3) + " KB" : mb(b));
+const picks = [
+  {
+    title: "Lowest word error",
+    model: bWer.m.name,
+    href: link(bWer.m),
+    stat: `${(bWer.wer! * 100).toFixed(1)}% on English tricky text`,
+  },
+  {
+    title: "Fastest to first audio",
+    model: bTtfa.m.name,
+    href: link(bTtfa.m),
+    stat: `${bTtfa.ttfa!.toFixed(1)} s on our test CPU`,
+  },
+  {
+    title: "Fastest overall",
+    model: bRtf.m.name,
+    href: link(bRtf.m),
+    stat: `real-time factor ${bRtf.rtf!.toFixed(2)}`,
+  },
+  {
+    title: "Smallest download",
+    model: bSize.m.name,
+    href: link(bSize.m),
+    stat: `from ${sizeText(bSize.minBytes!)}`,
+  },
+  {
+    title: "Most languages",
+    model: bLangs.m.name,
+    href: link(bLangs.m),
+    stat: `${bLangs.langs} languages tested`,
+  },
+  {
+    title: "Most voices",
+    model: bVoices.m.name,
+    href: link(bVoices.m),
+    stat: `${bVoices.voices} voices`,
+  },
+];
+const faq = [
+  {
+    q: "What is a TTS arena?",
+    a: "A place where people listen to two anonymous voices read the same text and vote for the better one. The votes become ratings. Here the clips are pre-recorded, or generated on your own device, so nothing is generated on a server.",
+  },
+  {
+    q: "Which open-source text to speech model is best?",
+    a: `It depends on what you need. On our measurements ${bWer.m.name} has the lowest English word error (${(bWer.wer! * 100).toFixed(1)}%), ${bTtfa.m.name} is quickest to the first audio, ${bSize.m.name} has the smallest download, and ${bLangs.m.name} covers the most languages. Differences of a few points in word error are noise, so listen to the voices before you decide.`,
+  },
+  {
+    q: "Why are there no listener ratings yet?",
+    a: `A pair of models is published for a language only after ${MIN_VOTES} votes. Until then the page shows only measured numbers. Every battle you vote in counts toward that.`,
+  },
+  {
+    q: "How are word error and speed measured?",
+    a: "Word error: each model reads 20 fixed English lines, an open speech recogniser transcribes the audio, and we score it against the expected words. Speed: three runs per model in headless Chromium on one shared cloud CPU, single-threaded. Both are relative signals between models, not absolute scores; see the methodology page.",
+  },
+  {
+    q: "Will it be faster on my computer?",
+    a: "Possibly, especially with a GPU: WebGPU, Safari, Firefox and phones are not measured yet. Do not read our numbers as your numbers; they compare models on the same CPU.",
+  },
+];
 const race = shown
   .map((m) => {
     const sp = speedOf(m.id);
@@ -158,10 +263,11 @@ const deviceCell = (model: string, browser: string) => {
     ? `${Math.round((c.ok / c.n) * 100)}% pass`
     : "Not enough data yet";
 };
+const hasDevice = deviceCells.some((c) => c.n >= 20);
 const speedDevice = `${speed.environment.device}, WASM`;
 ---
 
-<Page title={meta.title} description={meta.description}>
+<Page title={meta.title} description={meta.description} faq={faq}>
   <Fragment slot="rail">
     <HousePanel title="How ratings work">
       <p>
@@ -173,10 +279,45 @@ const speedDevice = `${speed.environment.device}, WASM`;
   <header class="page-head">
     <h1>{meta.h1}</h1>
     <p class="page-head__sub">
-      Two voices read the same text. You do not know which model is which until
-      you vote.
+      Compare {shown.length} open-source text to speech models on speed,
+      accuracy, size and license, or judge them yourself: two anonymous voices
+      read the same text and you vote for the better one. Every model runs in
+      your browser, so you can try each on your own text.
     </p>
+    <ul class="trust-points">
+      <li>{shown.length} models compared</li>
+      <li>{counts.n_voices} voices</li>
+      <li>Measured, not claimed</li>
+      <li>Raw data free to download</li>
+    </ul>
   </header>
+
+  <section class="sec" aria-labelledby="best-h">
+    <h2 id="best-h">Which model is best for…?</h2>
+    <p>
+      The leader in each measured column. There is no single best model: pick
+      the one that wins on what you need, then listen. eSpeak NG is a rule-based
+      synthesiser, not a neural model, so it is left out of the picks (it is in
+      the table below).
+    </p>
+    <div class="card-grid">
+      {picks.map((p) => (
+        <a class="card" href={p.href}>
+          <span class="card__title">{p.title}</span>
+          <p class="card__text">
+            <strong>{p.model}</strong>
+            <br />
+            {p.stat}
+          </p>
+        </a>
+      ))}
+    </div>
+    <p class="note">
+      Speed is one shared cloud CPU, single-threaded; word error is from 20
+      English lines scored by a speech recogniser, so gaps of a few points are
+      noise. <a href="/methodology/">How we test</a>.
+    </p>
+  </section>
 
   <section class="sec" aria-labelledby="battle-h">
     <h2 id="battle-h">Battle</h2>
@@ -239,6 +380,7 @@ const speedDevice = `${speed.environment.device}, WASM`;
       caption="Models compared"
       columns={[
         { key: "model", label: "Model", sortable: true },
+        { key: "voices", label: "Voices", numeric: true, sortable: true },
         {
           key: "langs",
           label: "Languages tested",
@@ -306,46 +448,67 @@ const speedDevice = `${speed.environment.device}, WASM`;
 
   <AdSlot zone="inline" id="arena-inline-2" class="space-above-lg" />
 
-  <section class="sec" aria-labelledby="device-h">
-    <h2 id="device-h">Device guide</h2>
-    <p>
-      Pass rates from opt-in reports, by browser. A cell needs 20 reports before
-      it shows a rate.
-    </p>
-    <div class="datatable" style="margin-top:12px">
-      <div
-        class="datatable__scroll"
-        tabindex="0"
-        role="region"
-        aria-label="Device guide (scrolls sideways)"
-      >
-        <table>
-          <caption class="sr-only">Pass rate by model and browser</caption>
-          <thead>
-            <tr>
-              <th scope="col">Model</th>
-              {browsers.map((b) => (
-                <th scope="col">{b}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((m) => (
+  {hasDevice ? (
+    <section class="sec" aria-labelledby="device-h">
+      <h2 id="device-h">Device guide</h2>
+      <p>
+        Pass rates from opt-in reports, by browser. A cell needs 20 reports
+        before it shows a rate.
+      </p>
+      <div class="datatable" style="margin-top:12px">
+        <div
+          class="datatable__scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Device guide (scrolls sideways)"
+        >
+          <table>
+            <caption class="sr-only">Pass rate by model and browser</caption>
+            <thead>
               <tr>
-                <th scope="row">{m.name}</th>
+                <th scope="col">Model</th>
                 {browsers.map((b) => (
-                  <td>{deviceCell(m.id, b)}</td>
+                  <th scope="col">{b}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {shown.map((m) => (
+                <tr>
+                  <th scope="row">{m.name}</th>
+                  {browsers.map((b) => (
+                    <td>{deviceCell(m.id, b)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
-    <p class="note">
-      No reports yet. Browsers and phones beyond Chromium on one cloud CPU have
-      not been measured by us.
-    </p>
+      <p class="note">
+        No reports yet. Browsers and phones beyond Chromium on one cloud CPU
+        have not been measured by us.
+      </p>
+    </section>
+  ) : (
+    <section class="sec" aria-labelledby="device-h">
+      <h2 id="device-h">Device guide</h2>
+      <p>
+        Which model works on which browser and phone: pass rates from opt-in
+        reports appear here once a browser has 20 reports for a model. There are
+        none yet, and our own speed numbers cover one cloud CPU only.
+      </p>
+    </section>
+  )}
+
+  <section class="sec faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    {faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
   </section>
 
   <section class="sec" aria-labelledby="data-h">

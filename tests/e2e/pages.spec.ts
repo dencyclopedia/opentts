@@ -74,7 +74,7 @@ const specs: Spec[] = [
   },
   {
     path: "/voices/",
-    text: "Every voice, one place",
+    text: "play all",
     zones: ["rail", "table"],
   },
   {
@@ -129,13 +129,13 @@ const specs: Spec[] = [
   },
   {
     path: "/arena/",
-    text: "TTS Arena",
+    text: "Open-source TTS arena",
     zones: ["rail", "inline", "inline"],
   },
   {
     path: "/licenses/",
-    text: "Can I use it commercially?",
-    zones: ["rail", "inline", "table"],
+    text: "Text to speech commercial use",
+    zones: ["rail", "inline"],
   },
   {
     path: "/robot-voice-generator/",
@@ -174,7 +174,11 @@ const specs: Spec[] = [
     text: "Voice-over generator",
     zones: TOOLISH,
   },
-  { path: "/methodology/", text: "Speed lab", zones: ["rail", "inline"] },
+  {
+    path: "/methodology/",
+    text: "The tests at a glance",
+    zones: ["rail", "inline"],
+  },
   { path: "/about/", text: "Independence", zones: [] },
   { path: "/privacy/", text: "What our backend stores", zones: [] },
   { path: "/terms/", text: "Responsible use", zones: [] },
@@ -219,18 +223,45 @@ test("the model page lists every voice with an anchor", async ({ page }) => {
   );
 });
 
-test("voices table filters and sorts", async ({ page }) => {
+test("voices browser filters, sorts, pages and keeps filters in the URL", async ({
+  page,
+}) => {
   await page.goto("/voices/");
-  const rows = page.locator("[data-row]:not([hidden])");
-  const total = await rows.count();
-  await page.getByLabel("Model").selectOption("piper");
-  expect(await rows.count()).toBeLessThan(total);
-  await page.getByLabel("Model").selectOption("");
-  await page.getByLabel("Search").fill("zzzz-no-such-voice");
+  const visible = page.locator("[data-row]:not([hidden])");
+  const total = Number(
+    (await page.locator("[data-count]").textContent())!.match(/\d+/)![0],
+  );
+  // Only the first page of rows is shown, all of them are in the HTML.
+  expect(await page.locator("[data-row]").count()).toBe(total);
+  await expect(
+    page.locator("[data-row]:not([hidden]):not([data-over])"),
+  ).toHaveCount(30);
+  await page.getByRole("button", { name: /Show 30 more/ }).click();
+  await expect(
+    page.locator("[data-row]:not([hidden]):not([data-over])"),
+  ).toHaveCount(60);
+  await page.locator('[data-f="model"]').selectOption("piper");
+  expect(await visible.count()).toBeLessThan(total);
+  await expect(page).toHaveURL(/model=piper/);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await page.locator('[data-f="q"]').fill("zzzz-no-such-voice");
   await expect(page.getByText("No voice matches these filters.")).toBeVisible();
-  await page.getByLabel("Search").fill("");
-  await page.getByRole("button", { name: /Pitch/ }).click();
-  await expect(page.locator("th[aria-sort='ascending']")).toHaveCount(1);
+  await page.locator('[data-f="q"]').fill("");
+  await page.locator('[data-f="sort"]').selectOption("pitch-asc");
+  const first = await page
+    .locator("[data-row]:not([hidden])")
+    .first()
+    .getAttribute("data-pitch");
+  const second = await page
+    .locator("[data-row]:not([hidden])")
+    .nth(1)
+    .getAttribute("data-pitch");
+  expect(Number(first)).toBeLessThanOrEqual(Number(second));
+  // A shared link restores the view; the Use link opens the tool on that voice.
+  await page.goto("/voices/?lang=de&gender=female");
+  await expect(page.locator('[data-f="lang"]')).toHaveValue("de");
+  const use = page.locator("[data-row]:not([hidden]) a.vrow__use").first();
+  await expect(use).toHaveAttribute("href", /^\/\?voice=[a-z0-9-]+:[^&]+$/);
 });
 
 test("arena battle needs both voices played, then reveals the models", async ({
@@ -373,4 +404,24 @@ test.describe("interface language", () => {
       await expect(box).toBeHidden();
     });
   }
+});
+
+test("licenses page: groups open on search and the credit line can be copied", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/licenses/");
+  await expect(page.locator("[data-group]").first()).toBeVisible();
+  // With script the groups start closed.
+  await expect(page.locator(".lic__body").first()).toBeHidden();
+  await page.getByLabel("Find a voice").fill("heart");
+  await expect(page.locator("[data-group]:not([hidden])")).toHaveCount(1);
+  const body = page.locator("[data-group]:not([hidden]) .lic__body");
+  await expect(body).toBeVisible();
+  await body.getByRole("button", { name: "Copy" }).click();
+  await expect(body.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /Kokoro-82M by hexgrad/,
+  );
 });

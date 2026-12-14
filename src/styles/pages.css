@@ -460,3 +460,18 @@ main select,
     scroll-snap-align: start;
   }
 }
+
+/* Cards that follow a paragraph, and table cells that should not break mid-word. */
+.sec > p + .card-grid {
+  margin-top: 16px;
+}
+.datatable tbody th {
+  min-width: 8.5rem;
+}
+.datatable td[data-key="license"],
+.datatable td[data-key="size"] {
+  white-space: nowrap;
+}
+.datatable tbody th a {
+  text-underline-offset: 3px;
+}

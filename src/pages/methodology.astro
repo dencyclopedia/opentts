@@ -4,7 +4,14 @@ import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import { marked } from "marked";
 import { PAGES } from "../content/seo";
-import { REPO_URL } from "../site.config";
+import { REPO_URL, SITE_NAME, SITE_URL } from "../site.config";
+import {
+  accuracy,
+  counts,
+  licenses,
+  samplesManifest,
+  speed,
+} from "../content/data";
 import changelog from "../../data/changelog.json";
 import speedMd from "../../data/speed/method.md?raw";
 import accuracyMd from "../../data/accuracy/method.md?raw";
@@ -24,7 +31,7 @@ const labs = [
   },
   { id: "samples", title: "Sample clips", body: md(samplesMd) },
   { id: "voices", title: "Voice measurements", body: md(voicesMd) },
-  { id: "licenses", title: "Licence audit", body: md(licensesMd) },
+  { id: "licenses", title: "License audit", body: md(licensesMd) },
   {
     id: "votes",
     title: "Listener votes (arena)",
@@ -33,42 +40,259 @@ const labs = [
     ),
   },
 ];
-const downloads = [
-  ["speed.csv", "Speed by model (CSV)"],
-  ["speed.json", "Speed lab (JSON)"],
-  ["accuracy.csv", "Word error by category (CSV)"],
-  ["accuracy.json", "Accuracy lab with every line (JSON)"],
-  ["tricky.json", "Tricky-text lines and clips (JSON)"],
-  ["accuracy-de.json", "German accuracy lab with every line (JSON)"],
-  ["tricky-de.json", "German tricky-text lines and clips (JSON)"],
-  ["accuracy-es.json", "Spanish accuracy lab with every line (JSON)"],
-  ["tricky-es.json", "Spanish tricky-text lines and clips (JSON)"],
-  ["accuracy-pt.json", "Portuguese accuracy lab with every line (JSON)"],
-  ["tricky-pt.json", "Portuguese tricky-text lines and clips (JSON)"],
-  ["accuracy-fr.json", "French accuracy lab with every line (JSON)"],
-  ["tricky-fr.json", "French tricky-text lines and clips (JSON)"],
-  ["voices.csv", "Every voice with measurements (CSV)"],
-  ["samples.json", "Sample clip manifest (JSON)"],
-  ["licenses.json", "Licence audit (JSON)"],
-  ["changelog.json", "Changelog (JSON)"],
+const groups = [
+  {
+    title: "Speed",
+    files: [
+      [
+        "speed.csv",
+        "Speed by model (CSV)",
+        "model, backend, runs, median load ms, median time to first audio ms, median real-time factor, median audio seconds",
+      ],
+      [
+        "speed.json",
+        "Speed lab (JSON)",
+        "Every run, with the device description",
+      ],
+    ],
+  },
+  {
+    title: "Accuracy, English",
+    files: [
+      [
+        "accuracy.csv",
+        "Word error by category (CSV)",
+        "model, category, lines, mean word error rate, reliable",
+      ],
+      [
+        "accuracy.json",
+        "Accuracy lab with every line (JSON)",
+        "Each line, the expected reading, what the recogniser heard, the score",
+      ],
+      [
+        "tricky.json",
+        "Tricky-text lines and clips (JSON)",
+        "The test lines and the clip file of each model",
+      ],
+    ],
+  },
+  {
+    title: "Accuracy, other languages",
+    files: [
+      ["accuracy-de.json", "German accuracy lab (JSON)", "20 lines per voice"],
+      [
+        "tricky-de.json",
+        "German tricky-text lines and clips (JSON)",
+        "Lines, readings and clips",
+      ],
+      ["accuracy-es.json", "Spanish accuracy lab (JSON)", "20 lines per voice"],
+      [
+        "tricky-es.json",
+        "Spanish tricky-text lines and clips (JSON)",
+        "Lines, readings and clips",
+      ],
+      [
+        "accuracy-pt.json",
+        "Portuguese accuracy lab (JSON)",
+        "20 lines per voice",
+      ],
+      [
+        "tricky-pt.json",
+        "Portuguese tricky-text lines and clips (JSON)",
+        "Lines, readings and clips",
+      ],
+      ["accuracy-fr.json", "French accuracy lab (JSON)", "20 lines per voice"],
+      [
+        "tricky-fr.json",
+        "French tricky-text lines and clips (JSON)",
+        "Lines, readings and clips",
+      ],
+    ],
+  },
+  {
+    title: "Voices and licenses",
+    files: [
+      [
+        "voices.csv",
+        "Every voice with measurements (CSV)",
+        "model, voice, languages tested, gender as published, accent, license, commercial use, median pitch Hz, words per minute",
+      ],
+      [
+        "samples.json",
+        "Sample clip manifest (JSON)",
+        "Every sample clip and its audio self-check",
+      ],
+      [
+        "licenses.json",
+        "License audit (JSON)",
+        "Per model: source, revision, license, commercial use, credit lines",
+      ],
+    ],
+  },
+  {
+    title: "History",
+    files: [
+      [
+        "changelog.json",
+        "Changelog (JSON)",
+        "Every data refresh and model addition",
+      ],
+    ],
+  },
 ];
+
+const glance = [
+  {
+    lab: "Speed",
+    measures: "Time to first audio and real-time factor",
+    sample: "3 runs per model, median",
+    where: `${speed.environment.device}, ${speed.environment.cores} cores, WASM`,
+    date: speed.environment.measured,
+    anchor: "#speed",
+  },
+  {
+    lab: "Accuracy",
+    measures: "Word error of a speech recogniser on the audio",
+    sample: "20 lines per language, 4 per category",
+    where: `${accuracy.asr}; one voice per model`,
+    date: speed.environment.measured,
+    anchor: "#accuracy",
+  },
+  {
+    lab: "Voice measurements",
+    measures: "Median pitch and words per minute",
+    sample: "Our sample clip of each voice",
+    where: "Computed from the clips",
+    date: "with the samples",
+    anchor: "#voices",
+  },
+  {
+    lab: "License audit",
+    measures: "License, commercial use and credit line",
+    sample: `${counts.n_models} models, ${counts.n_voices} voices`,
+    where: "Read from each model's source",
+    date: licenses.generated,
+    anchor: "#licenses",
+  },
+  {
+    lab: "Listener votes",
+    measures: "Which of two blind voices people prefer",
+    sample: "Published after 200 votes per model pair",
+    where: "Visitors' browsers",
+    date: "no ratings yet",
+    anchor: "#votes",
+  },
+];
+
+const glanceNote = `${samplesManifest.length} sample clips, ${counts.n_voices} voices, ${counts.n_models} models.`;
+const limits = [
+  "Speed is one shared cloud CPU, single-threaded. WebGPU, Safari, Firefox and phones are not measured, so do not read our numbers as yours.",
+  "Word error comes from a small speech recogniser (Whisper small), which makes its own mistakes. It is a relative signal between models, not an absolute quality score.",
+  "Each accuracy cell rests on four lines, so gaps of a few points are noise. The abbreviations category is not reliable and is not scored.",
+  "Test lines and expected readings were written by us. Other languages have no native-speaker review yet.",
+  "We measure one voice per model for speed and accuracy. Voices of one model run at about the same speed but can differ in clarity.",
+  "Listener ratings do not exist until a pair of models has 200 votes in a language.",
+];
+
+const cite = `${SITE_NAME}. Open-source text to speech measurements: speed, accuracy, voices and licenses. ${SITE_URL}/methodology/ (data CC BY 4.0, ${speed.environment.measured}).`;
+const reproduce = [
+  ["Render the sample clips", "node scripts/render-samples.ts"],
+  ["Run the speed lab", "node scripts/speed-lab.ts"],
+  ["Render the tricky-text lines", "node scripts/tricky-lab.ts"],
+  ["Score them with the recogniser", "python3 scripts/asr-wer.py"],
+  ["Measure pitch and speaking rate", "node scripts/measure-voices.ts"],
+  ["Rebuild the license table", "node scripts/license-audit.ts"],
+];
+const kinds: Record<string, string> = {
+  data: "Data",
+  models: "Models",
+  method: "Method",
+};
 ---
 
 <Page title={meta.title} description={meta.description}>
   <Fragment slot="rail">
-    <HousePanel title="Data licence">
-      <p>The data files are CC BY 4.0. Credit this site and link the page.</p>
+    <HousePanel title="Use our data">
+      <p>The data files are CC BY 4.0. Credit this site and link this page.</p>
     </HousePanel>
   </Fragment>
   <header class="page-head">
     <h1>{meta.h1}</h1>
     <p class="page-head__sub">
-      Every number on this site comes from one of the labs below. Each one says
-      what it measured, on what, and what it did not measure.
+      Every number on this site comes from a test we ran, and each test is
+      described here: what it measured, on what, and what it did not measure.
+      The raw data is free to download (CC BY 4.0) and the scripts are open
+      source.
     </p>
+    <ul class="trust-points">
+      <li>Every number has a method</li>
+      <li>Limits stated</li>
+      <li>Raw data CC BY 4.0</li>
+      <li>Scripts open source</li>
+    </ul>
   </header>
 
-  <section class="sec" aria-labelledby="protocols-h">
+  <nav class="toc" aria-label="On this page">
+    <a href="#glance">At a glance</a>
+    <a href="#limits">Limits</a>
+    <a href="#protocols">Protocols</a>
+    <a href="#data">Data</a>
+    <a href="#reproduce">Reproduce</a>
+    <a href="#cite">Cite</a>
+    <a href="#log-h">Changelog</a>
+  </nav>
+
+  <section class="sec" id="glance" aria-labelledby="glance-h">
+    <h2 id="glance-h">The tests at a glance</h2>
+    <div class="datatable">
+      <div
+        class="datatable__scroll"
+        tabindex="0"
+        role="region"
+        aria-label="The tests at a glance (scrolls sideways)"
+      >
+        <table>
+          <caption class="sr-only">
+            What each test measures, its sample, where it ran and when
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Measures</th>
+              <th scope="col">Sample</th>
+              <th scope="col">Where</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {glance.map((g) => (
+              <tr>
+                <th scope="row">
+                  <a href={g.anchor}>{g.lab}</a>
+                </th>
+                <td data-label="Measures">{g.measures}</td>
+                <td data-label="Sample">{g.sample}</td>
+                <td data-label="Where">{g.where}</td>
+                <td data-label="Date">{g.date}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">{glanceNote}</p>
+  </section>
+
+  <section class="sec" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">What these tests do not tell you</h2>
+    <ul class="points">
+      {limits.map((l) => (
+        <li>{l}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec" id="protocols" aria-labelledby="protocols-h">
     <h2 id="protocols-h">Protocols</h2>
     <div class="faq">
       {labs.map((l) => (
@@ -86,26 +310,154 @@ const downloads = [
 
   <AdSlot zone="inline" id="methodology-inline-1" class="space-above-lg" />
 
-  <section class="sec" aria-labelledby="data">
-    <h2 id="data">Data downloads (CC BY 4.0)</h2>
-    <div class="card-grid">
-      {downloads.map(([f, label]) => (
-        <a class="card" href={`/data/${f}`} download>
-          <span class="card__title">{label}</span>
-          <p class="card__text">{f}</p>
-        </a>
+  <section class="sec" id="data" aria-labelledby="data-h">
+    <h2 id="data-h">Data downloads (CC BY 4.0)</h2>
+    <p>
+      Free to use, including commercially, with credit to this site and a link
+      to this page.
+    </p>
+    {groups.map((g) => (
+      <div style="margin-top:20px">
+        <h3 style="font-weight:600;margin-bottom:8px">{g.title}</h3>
+        <div class="card-grid">
+          {g.files.map(([f, label, cols]) => (
+            <a class="card" href={`/data/${f}`} download>
+              <span class="card__title">{label}</span>
+              <p class="card__text">{cols}</p>
+              <p class="card__text">
+                <code>{f}</code>
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="sec" id="reproduce" aria-labelledby="repro-h">
+    <h2 id="repro-h">Reproduce it</h2>
+    <p>
+      The scripts live in the{" "}
+      <a href={`${REPO_URL}/tree/main/scripts`}>repository</a>. Most need the
+      site running locally (<code>pnpm preview --port 4321</code>) and the model
+      files in <code>.models/</code>.
+    </p>
+    <ol class="steps">
+      {reproduce.map(([what, cmd]) => (
+        <li>
+          <strong>{what}</strong>
+          <span>
+            <code>{cmd}</code>
+          </span>
+        </li>
       ))}
-    </div>
+    </ol>
+  </section>
+
+  <section class="sec" id="cite" aria-labelledby="cite-h">
+    <h2 id="cite-h">How to cite</h2>
+    <p class="cite" data-cite>
+      {cite}
+    </p>
+    <button type="button" class="btn btn-secondary" data-copy-cite>
+      Copy citation
+    </button>
   </section>
 
   <section class="sec" aria-labelledby="log-h">
     <h2 id="log-h">Changelog</h2>
-    <ul class="prose-page">
-      {changelog.map((c) => (
-        <li>
-          <b>{c.date}</b> · {c.kind}: {c.text}
-        </li>
-      ))}
+    <ul class="log">
+      {[...changelog]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((c) => (
+          <li>
+            <time datetime={c.date}>{c.date}</time>
+            <span class="log__kind">{kinds[c.kind] ?? c.kind}</span>
+            <span>{c.text}</span>
+          </li>
+        ))}
     </ul>
   </section>
 </Page>
+
+<style>
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+  }
+  .toc a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    background: var(--bg-raised);
+  }
+  .toc a:hover {
+    border-color: var(--accent);
+  }
+  .points {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+    color: var(--text-muted);
+  }
+  .cite {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    max-width: 68ch;
+  }
+  .log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .log li {
+    display: grid;
+    grid-template-columns: 110px 80px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .log time {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .log__kind {
+    font-size: 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 10px;
+    justify-self: start;
+  }
+  @media (max-width: 639px) {
+    .log li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+
+<script>
+  document
+    .querySelector("[data-copy-cite]")
+    ?.addEventListener("click", async (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      const t = document.querySelector("[data-cite]")?.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(t);
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select and copy";
+      }
+      setTimeout(() => (b.textContent = "Copy citation"), 1800);
+    });
+</script>

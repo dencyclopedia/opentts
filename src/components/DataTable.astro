@@ -84,7 +84,11 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                     data-key={c.key}
                     data-value={String(r[c.key] ?? "")}
                   >
-                    {r[c.key]}
+                    {r[`${c.key}__href`] ? (
+                      <a href={String(r[`${c.key}__href`])}>{r[c.key]}</a>
+                    ) : (
+                      r[c.key]
+                    )}
                   </th>
                 ) : (
                   <td
@@ -93,7 +97,11 @@ const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                     data-value={String(r[c.key] ?? "")}
                     class:list={[{ "is-num": c.numeric }]}
                   >
-                    {r[c.key]}
+                    {r[`${c.key}__href`] ? (
+                      <a href={String(r[`${c.key}__href`])}>{r[c.key]}</a>
+                    ) : (
+                      r[c.key]
+                    )}
                   </td>
                 ),
               )}

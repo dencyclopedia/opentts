@@ -145,7 +145,7 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/models/kittentts/` | kitten tts 390 | kittentts |
 | `/models/supertonic/` | supertonic tts 140 | supertonic 3 |
 | `/models/phonon/` | phonon tts (not measured; new model) | |
-| `/voices/` | tts voices 2,900 | ai voices, voice names, male voice tts 110 |
+| `/voices/` | tts voices 2,400 · text to speech voices 2,900 · free ai voices 1,600 (US, 2026-12-14) | ai voices, voice names, male voice tts 110 |
 | `/spanish-text-to-speech/` | spanish text to speech 1,300 · text to speech in spanish 880 (US) | spanish pronunciation 480 (links to `/pronunciation/`) |
 | `/japanese-text-to-speech/` | japanese text to speech / japanese tts 1,000 (US) | japanese text to voice. Built 2026-12-12 from Supertonic clips (two voices) |
 | `/chinese-text-to-speech/` | chinese tts 720 (US) | chinese to speech 590 |
@@ -157,8 +157,8 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/german-text-to-speech/` | german text to speech 210 · text to speech german 70 (US, 2026-12-12) | Same: below threshold; the localized `/de/` page serves German-language searches |
 | `/portuguese-text-to-speech/` | portuguese text to speech 40 (US, 2026-12-12) | Same; the localized `/pt/` page serves "texto para voz" |
 | `/russian-text-to-speech/` | russian text to speech 390 (US, 2026-12-12) | |
-| `/arena/` | tts arena 320 · tts leaderboard 210 (+86%) · open source tts 320 · open source text to speech 320 | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
-| `/licenses/` | text to speech commercial use | royalty free text to speech, "can I use … on YouTube" |
+| `/arena/` | tts arena 320 · tts leaderboard 210 (+86%) · open source tts 320 · open source text to speech 320 · best tts model 320 (US, 2026-12-14) | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
+| `/licenses/` | text to speech commercial use 10 (US, 2026-12-14; demand is tiny, the page earns trust and links, not traffic) | royalty free text to speech, "can I use … on YouTube" |
 | `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | text to speech robot voice 720 · robotic voice text to speech 1,300 · text to robot speech online 1,300 |
 | `/read-pdf-aloud/` | read aloud pdf 3,600 | pdf to audio 1,000 · read pdf text to speech 1,000 · text to speech pdf reader 720 |
 | `/de/pdf-vorlesen-lassen/` | pdf vorlesen lassen 2,400 (DE, 2026-12-14) | pdf vorlesen 720 |

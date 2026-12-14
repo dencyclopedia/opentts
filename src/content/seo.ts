@@ -95,16 +95,20 @@ export function modelMeta(slug: string): Meta {
 export function languageMeta(lang: string): Meta {
   const L = languageLabel(lang);
   const k = voicesN(lang);
-  if (lang === "hi")
-    return {
-      title: `Text to Speech Hindi – Free Hindi Voice Generator · ${B}`,
-      description: `Free Hindi text to speech in your browser: ${k} Hindi voices, Devanagari input, MP3 download, no sign-up.`,
-      h1: "Hindi text to speech",
-    };
+  const m = shown.filter((md) =>
+    visibleVoices(md).some((v) =>
+      testedLanguagesOf(md.id, v.id).includes(lang),
+    ),
+  ).length;
+  const models = `${m} ${m === 1 ? "model" : "models"}`;
   return {
-    title: `${L} Text to Speech – Free, Natural Voices · ${B}`,
-    description: `Free ${L} text to speech in your browser. ${k} ${L} voices compared on our measurements, with MP3 download and no sign-up.`,
-    h1: `${L} text to speech`,
+    title: `${L} Text to Speech: Free AI Voices Online · ${B}`,
+    description:
+      lang === "hi"
+        ? `Free Hindi text to speech online: ${k} Hindi voices from ${models}, Devanagari input, MP3 download, no sign-up. Runs in your browser.`
+        : `Free ${L} text to speech online: hear and compare ${k} ${L} voices from ${models}, download MP3, no sign-up. Runs in your browser.`,
+    h1: `${L} text to speech: free AI voices online`,
+    sub: `Type or paste text, pick a ${L} voice and listen. ${k} voices, MP3 download, and your text is never uploaded by us.`,
   };
 }
 function voicesN(lang: string): number {

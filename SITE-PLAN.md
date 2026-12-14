@@ -146,17 +146,17 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/models/supertonic/` | supertonic tts 140 | supertonic 3 170 |
 | `/models/phonon/` | phonon tts (not measured; new model) | |
 | `/voices/` | tts voices 2,400 · text to speech voices 2,900 · free ai voices 1,600 (US, 2026-12-14) | ai voices, voice names, male voice tts 110 |
-| `/spanish-text-to-speech/` | spanish text to speech 1,300 · text to speech in spanish 880 (US) | spanish pronunciation 480 (links to `/pronunciation/`) |
-| `/japanese-text-to-speech/` | japanese text to speech / japanese tts 1,000 (US) | japanese text to voice. Built 2026-12-12 from Supertonic clips (two voices) |
+| `/spanish-text-to-speech/` | spanish text to speech / spanish tts 1,300 · text to speech in spanish 880 · spanish voice generator 40 (US, 2026-12-14) | spanish pronunciation 480 (links to `/pronunciation/`) |
+| `/japanese-text-to-speech/` | japanese text to speech / japanese tts 1,000 · text to speech japanese 170 · japanese voice generator 70 (US, 2026-12-14) | japanese text to voice. Built 2026-12-12 from Supertonic clips (two voices) |
 | `/chinese-text-to-speech/` | chinese tts 720 (US) | chinese to speech 590 |
-| `/french-text-to-speech/` | french text to speech 480 (US) | |
+| `/french-text-to-speech/` | french text to speech 480 · text to speech french 210 (US, 2026-12-14) | |
 | `/hindi-text-to-speech/` | text to speech hindi 9,900 · hindi text to speech 5,400 · hindi voice generator 1,600 (IN) | ai voice generator hindi 1,000 |
-| `/korean-text-to-speech/` | korean text to speech 210 (US, 2026-12-12) | Supertonic only (two voices, Korean clips self-checked); below threshold, built on the owner's request |
-| `/arabic-text-to-speech/` | arabic text to speech 210 (US, 2026-12-12) | Same |
-| `/italian-text-to-speech/` | italian text to speech 90 · text to speech italian 40 (US, 2026-12-12) | Built on the owner's request; below the ~500 threshold, kept because four models have tested Italian clips |
-| `/german-text-to-speech/` | german text to speech 210 · text to speech german 70 (US, 2026-12-12) | Same: below threshold; the localized `/de/` page serves German-language searches |
-| `/portuguese-text-to-speech/` | portuguese text to speech 40 (US, 2026-12-12) | Same; the localized `/pt/` page serves "texto para voz" |
-| `/russian-text-to-speech/` | russian text to speech 390 (US, 2026-12-12) | |
+| `/korean-text-to-speech/` | korean text to speech 210 · text to speech korean 140 (US, 2026-12-14) | Supertonic only (two voices, Korean clips self-checked); below threshold, built on the owner's request |
+| `/arabic-text-to-speech/` | arabic text to speech 210 · text to speech arabic 260 (US, 2026-12-14) | Same |
+| `/italian-text-to-speech/` | italian text to speech 90 · text to speech italian 40 (US, 2026-12-14) | Built on the owner's request; below the ~500 threshold, kept because four models have tested Italian clips |
+| `/german-text-to-speech/` | german text to speech 210 · text to speech german 70 (US, 2026-12-14) | Same: below threshold; the localized `/de/` page serves German-language searches |
+| `/portuguese-text-to-speech/` | portuguese text to speech 40 · text to speech portuguese 30 (US, 2026-12-14) | Same; the localized `/pt/` page serves "texto para voz" |
+| `/russian-text-to-speech/` | russian text to speech 390 · text to speech russian 90 (US, 2026-12-14) | |
 | `/arena/` | tts arena 320 · tts leaderboard 210 (+86%) · open source tts 320 · open source text to speech 320 · best tts model 320 (US, 2026-12-14) | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
 | `/licenses/` | text to speech commercial use 10 (US, 2026-12-14; demand is tiny, the page earns trust and links, not traffic) | royalty free text to speech, "can I use … on YouTube" |
 | `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | robot voice text to speech 1,300 · robot text to speech 1,300 · robot voice changer 590 (different intent: live mic) · text to robot voice 90 (US, 2026-12-14) |

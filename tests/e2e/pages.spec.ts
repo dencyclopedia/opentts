@@ -431,3 +431,19 @@ test("licenses page: groups open on search and the credit line can be copied", a
     /Kokoro-82M by hexgrad/,
   );
 });
+
+test("a language page lists its voices with clips in that language and answers questions", async ({
+  page,
+}) => {
+  await page.goto("/spanish-text-to-speech/");
+  expect(await page.locator("li.vrow").count()).toBeGreaterThanOrEqual(10);
+  await expect(page.locator("[data-f='lang']")).toBeHidden();
+  const first = page.locator("li.vrow .vrow__play[data-src]").first();
+  expect(await first.getAttribute("data-src")).toMatch(
+    /\.(mp3|wav|ogg|opus|webm)$/,
+  );
+  await expect(page.locator(".faq details").first()).toBeAttached();
+  await expect(
+    page.getByRole("link", { name: "Hear them all ↓" }),
+  ).toBeAttached();
+});

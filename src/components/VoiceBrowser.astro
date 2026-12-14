@@ -7,7 +7,9 @@ import AdSlot from "./ads/AdSlot.astro";
 import {
   allVoices,
   languageLabel,
+  mediaUrl,
   sampleOf,
+  samplesManifest,
   testedLanguagesOf,
 } from "../content/data";
 
@@ -15,13 +17,32 @@ interface Props {
   adId?: string;
   /** Show only these model ids (a model page); the model column and its filter are then dropped. */
   models?: string[];
+  /** Show only voices tested in this language, with their clip in that language (language pages). */
+  language?: string;
 }
-const { adId, models } = Astro.props;
+const { adId, models, language } = Astro.props;
 const scoped = !!models;
 const rows = allVoices()
   .filter(({ model }) => !models || models.includes(model.id))
+  .filter(
+    ({ model, voice }) =>
+      !language || testedLanguagesOf(model.id, voice.id).includes(language),
+  )
   .map(({ model, voice }) => {
-    const sample = sampleOf(model.id, voice.id);
+    const clip = language
+      ? samplesManifest.find(
+          (r) =>
+            r.model === model.id &&
+            r.voice === voice.id &&
+            r.language === language &&
+            r.n === 1,
+        )
+      : null;
+    const sample = clip
+      ? { src: mediaUrl(clip.file) }
+      : language
+        ? null
+        : sampleOf(model.id, voice.id);
     const langs = testedLanguagesOf(model.id, voice.id);
     return {
       id: `v-${model.id}-${voice.id}`,
@@ -51,7 +72,7 @@ const topLanguages = [...langCount.entries()]
   .slice(0, 9)
   .map(([c]) => c);
 const modelCount = tally(rows.map((r) => r.model.id));
-const showLang = languages.length > 1;
+const showLang = !language && languages.length > 1;
 const modelOptions = [
   ...new Map(rows.map((r) => [r.model.id, r.model.name])).entries(),
 ];
@@ -202,7 +223,10 @@ const genders = new Set(rows.map((r) => r.voice.gender));
                 r.voice.grade ? `Grade ${r.voice.grade} (author's)` : null,
                 r.langs.length > 2
                   ? `${r.langs.length} languages`
-                  : r.langs.map((c) => languageLabel(c)).join(", "),
+                  : r.langs
+                      .map((c) => languageLabel(c))
+                      .filter((l) => l !== r.voice.accent)
+                      .join(", "),
               ]
                 .filter(Boolean)
                 .join(" · ")}

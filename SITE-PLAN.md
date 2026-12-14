@@ -139,11 +139,11 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/es/` | texto a voz 5,400 · texto a audio 1,300 · leer texto en voz alta 1,300 (ES) | generador de voz ia 1,000 · texto a voz gratis 880 · pasar texto a voz 720 · voz ia gratis 720 |
 | `/pt/` | texto para voz 5,400 · texto em voz 5,400 · gerador de voz ia 3,600 (BR) | texto para audio 1,900 · converter texto em audio 1,600 · narrador de texto 1,600 |
 | `/fr/` | synthèse vocale 1,300 · générateur de voix ia 880 (FR) | texte en audio 590 · texte en voix 390 · lire un texte à voix haute 210 |
-| `/models/kokoro/` | kokoro tts 2,900 (US) + 2,400 (IN) · kokoro voices 1,300 (+805%) | kokoro 82m, kokoro tts online |
-| `/models/piper/` | piper tts 1,900 | piper voices, piper text to speech 210 |
-| `/models/pocket-tts/` | pocket tts 720 | kyutai tts |
-| `/models/kittentts/` | kitten tts 390 | kittentts |
-| `/models/supertonic/` | supertonic tts 140 | supertonic 3 |
+| `/models/kokoro/` | kokoro tts 2,900 (US) + 2,400 (IN) · kokoro voices 1,300 (+805%) | kokoro 82m 880, kokoro tts demo 50, kokoro tts online |
+| `/models/piper/` | piper tts 1,900 | piper voices 590, piper tts voices 260, piper text to speech 210 |
+| `/models/pocket-tts/` | pocket tts 880 | kyutai pocket tts 90, pocket tts voices 40 |
+| `/models/kittentts/` | kitten tts 390 | kittentts 260 |
+| `/models/supertonic/` | supertonic tts 140 | supertonic 3 170 |
 | `/models/phonon/` | phonon tts (not measured; new model) | |
 | `/voices/` | tts voices 2,400 · text to speech voices 2,900 · free ai voices 1,600 (US, 2026-12-14) | ai voices, voice names, male voice tts 110 |
 | `/spanish-text-to-speech/` | spanish text to speech 1,300 · text to speech in spanish 880 (US) | spanish pronunciation 480 (links to `/pronunciation/`) |

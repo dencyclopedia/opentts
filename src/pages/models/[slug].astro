@@ -8,7 +8,7 @@ import HousePanel from "../../components/ads/HousePanel.astro";
 import Badge from "../../components/Badge.astro";
 import DataTable from "../../components/DataTable.astro";
 import BarChart from "../../components/charts/BarChart.astro";
-import VoiceTile from "../../components/VoiceTile.astro";
+import VoiceBrowser from "../../components/VoiceBrowser.astro";
 import AudioPlayer from "../../components/AudioPlayer.astro";
 import { CopyButton } from "../../components/react/CopyButton";
 import { catalogFromRegistry } from "../../tool/catalog";
@@ -16,7 +16,6 @@ import { modelMeta } from "../../content/seo";
 import {
   accuracy,
   CATEGORY_ORDER,
-  counts,
   languageLabel,
   mb,
   mediaUrl,
@@ -31,8 +30,26 @@ import {
   visibleVoices,
   baseLanguage,
   testedLanguagesOf,
+  type Model,
 } from "../../content/data";
 import { REPO_URL } from "../../site.config";
+
+const NAMES: Record<string, string> = {
+  kokoro: "Kokoro",
+  piper: "Piper",
+  kittentts: "KittenTTS",
+  supertonic: "Supertonic 3",
+  phonon: "Phonon",
+  "pocket-tts": "Pocket TTS",
+};
+// All variants of a page together; files under 1 MB are phonemizer data, not the model.
+const slugSize = (ms: Model[]) => {
+  const all = ms.map(modelBytes).flatMap((b) => [b.min, b.max]);
+  const big = all.filter((b) => b >= 1e6);
+  return big.length
+    ? { min: Math.min(...big), max: Math.max(...big) }
+    : { min: 0, max: 0 };
+};
 
 export function getStaticPaths() {
   return [
@@ -54,7 +71,7 @@ const langs = [
 const claimed = new Set(
   voices.flatMap(({ voice }) => voice.languages.map(baseLanguage)),
 ).size;
-const size = modelBytes(main);
+const size = slugSize(models);
 const sp = speedOf(main.id);
 const acc = accuracy.cells.filter((c) => c.model === main.id);
 const accOrder = CATEGORY_ORDER.filter((c) =>
@@ -68,13 +85,6 @@ const attributions = [
     voices.map(({ voice }) => voice.license.attribution).filter(Boolean),
   ),
 ] as string[];
-const related = [
-  ...new Set(
-    shown
-      .filter((m) => m.pageSlug && m.pageSlug !== slug)
-      .map((m) => m.pageSlug!),
-  ),
-];
 const fmtFactor = (n: number) => n.toFixed(2);
 const reliable = acc.filter((a) => a.reliable);
 const best = [...reliable].sort((a, b) => a.meanWer - b.meanWer)[0];
@@ -84,30 +94,199 @@ const rtfItems = speed.results.map((r) => ({
   label: rawName(r.model),
   value: Number(fmtFactor(r.medianRealTimeFactor)),
 }));
-const ps = (n: number) => `${n.toFixed(2)}`;
-void ps;
+const pct = (n: number) => `${(n * 100).toFixed(0)}%`;
 const gitDir = `${REPO_URL}/tree/main/src/engines/${main.engine}`;
 const hf = main.source.weightsRepo ?? {
   repo: main.source.repo,
   revision: main.source.revision ?? "",
 };
 const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revision ${hf.revision}`;
+
+// Size of the model as its author publishes it (from the registry names and notes; no other source).
+const PARAMS: Record<string, string> = {
+  kokoro: "82 million parameters",
+  kittentts: "17 million (Nano) to 82 million (Mini) parameters",
+  phonon: "31 million parameters",
+  "pocket-tts": "about 100 million parameters",
+};
+const params = PARAMS[slug!];
+const name = NAMES[slug!] ?? main.name;
+const khz = main.sampleRate
+  ? `${(main.sampleRate / 1000).toFixed(main.sampleRate % 1000 ? 2 : 0)} kHz audio, MP3 or WAV`
+  : "MP3 or WAV";
+const dlText = size.max
+  ? size.min === size.max
+    ? mb(size.max)
+    : `${mb(size.min)} to ${mb(size.max)}`
+  : "see the files table";
+
+// Every model page side by side: the numbers behind "best for" and the comparison table.
+const peers = [
+  ...new Set(shown.flatMap((m) => (m.pageSlug ? [m.pageSlug] : []))),
+].map((s2) => {
+  const ms = modelsOfSlug(s2);
+  const m0 = ms[0]!;
+  const vs = ms.flatMap((m) => visibleVoices(m).map((v) => ({ m, v })));
+  const ls = new Set(vs.flatMap(({ m, v }) => testedLanguagesOf(m.id, v.id)));
+  const cells = accuracy.cells.filter((c) => c.model === m0.id && c.reliable);
+  const lines = cells.reduce((a, c) => a + c.lines, 0);
+  const wer = lines
+    ? cells.reduce((a, c) => a + c.meanWer * c.lines, 0) / lines
+    : null;
+  const sz = slugSize(ms);
+  return {
+    slug: s2,
+    name: m0.name,
+    voices: vs.length,
+    languages: ls.size,
+    bytes: sz.min,
+    sizeText: sz.max
+      ? sz.min === sz.max
+        ? mb(sz.max)
+        : `${mb(sz.min)}–${mb(sz.max)}`
+      : "–",
+    rtf: speedOf(m0.id)?.medianRealTimeFactor ?? null,
+    wer,
+    license: m0.license.id,
+    commercial: m0.license.commercialUse === true,
+  };
+});
+const me = peers.find((p) => p.slug === slug)!;
+const rank = (
+  key: "voices" | "languages" | "bytes" | "rtf" | "wer",
+  low: boolean,
+) => {
+  const have = peers.filter(
+    (p) => p[key] != null && (key !== "bytes" || p.bytes > 0),
+  );
+  if (me[key] == null || !have.some((p) => p.slug === slug)) return null;
+  const sorted = [...have].sort((a, b) =>
+    low ? Number(a[key]) - Number(b[key]) : Number(b[key]) - Number(a[key]),
+  );
+  return {
+    pos: sorted.findIndex((p) => p.slug === slug) + 1,
+    of: sorted.length,
+  };
+};
+const strengths: string[] = [];
+const limits: string[] = [];
+const judge = (
+  r: { pos: number; of: number } | null,
+  good: string,
+  bad: string,
+) => {
+  if (!r || r.of < 3) return;
+  if (r.pos <= 2) strengths.push(good.replace("{r}", `${r.pos} of ${r.of}`));
+  else if (r.pos > r.of - 2)
+    limits.push(bad.replace("{r}", `${r.pos} of ${r.of}`));
+};
+const rRtf = rank("rtf", true);
+const rWer = rank("wer", true);
+const rBytes = rank("bytes", true);
+const rVoices = rank("voices", false);
+const rLangs = rank("languages", false);
+judge(
+  rRtf,
+  `Fast: ${me.rtf?.toFixed(2)}× real time on our CPU test, ${"{r}"} models by speed.`,
+  `Slower: ${me.rtf?.toFixed(2)}× real time on our CPU test, ${"{r}"} models by speed.`,
+);
+judge(
+  rWer,
+  `Accurate on our tricky-text lines: ${me.wer == null ? "" : pct(me.wer)} word error, ${"{r}"} models.`,
+  `More misreadings on our tricky-text lines: ${me.wer == null ? "" : pct(me.wer)} word error, ${"{r}"} models.`,
+);
+judge(
+  rBytes,
+  `Small download (${me.sizeText}), ${"{r}"} models by size.`,
+  `Large download (${me.sizeText}), ${"{r}"} models by size.`,
+);
+judge(
+  rVoices,
+  `Many voices (${me.voices}), ${"{r}"} models.`,
+  `Few voices (${me.voices}), ${"{r}"} models.`,
+);
+judge(
+  rLangs,
+  `Wide language coverage (${me.languages} tested), ${"{r}"} models.`,
+  `Few languages tested (${me.languages}), ${"{r}"} models.`,
+);
+if (me.commercial)
+  strengths.push(
+    `${main.license.id}: commercial use is allowed${main.license.restrictions ? ", with use restrictions" : ""}.`,
+  );
+else
+  limits.push(
+    "License varies by voice: check each voice before commercial use.",
+  );
+if (main.device.webgpu === "unsupported" || main.device.webgpu === "unknown")
+  limits.push("CPU (WASM) only on this site; no GPU speed-up.");
+const peerRows = peers.map((p) => ({
+  model: p.slug === slug ? `${p.name} (this page)` : p.name,
+  model__href: `/models/${p.slug}/`,
+  voices: p.voices,
+  langs: p.languages,
+  size: p.sizeText,
+  rtf: p.rtf == null ? "–" : fmtFactor(p.rtf),
+  wer: p.wer == null ? "–" : pct(p.wer),
+  license: p.license,
+}));
+
+const licenseIds = [...new Set(voices.map(({ voice }) => voice.license.id))];
+const rtfText = sp
+  ? `${fmtFactor(sp.medianRealTimeFactor)} times real time on one core of a shared cloud CPU (WASM), with first audio after ${(sp.medianTimeToFirstAudioMs / 1000).toFixed(1)} s. A factor under 1 is faster than speaking. Phones and laptops will differ; we have no field data yet.`
+  : "We have not measured its speed yet.";
+const werText =
+  best && worst
+    ? `On our tricky-text lines the word error ranges from ${pct(best.meanWer)} (${best.category}) to ${pct(worst.meanWer)} (${worst.category}), measured by transcribing each clip with ${accuracy.asr}. Lower is better, and it is a proxy, not a listening test.`
+    : "We have not measured its accuracy yet.";
+const gpuText =
+  main.device.webgpu === "supported" || main.device.webgpu === "preferred"
+    ? "WebGPU is listed by the author; we have not tested it, so this site runs it on the CPU (WASM)."
+    : "It runs on the CPU through WebAssembly; WebGPU is not used.";
+const faq = [
+  {
+    q: `Is ${name} free for commercial use?`,
+    a: me.commercial
+      ? `Yes. The model is under ${main.license.id}, which allows commercial use, and the voices offered here are ${licenseIds.join(", ")}. Some licenses ask for credit; the license section below has the line to copy. This is a summary, not legal advice.`
+      : `It depends on the voice. We only offer voices whose license allows commercial use (${licenseIds.join(", ")}); the license section below lists each one. This is a summary, not legal advice.`,
+  },
+  {
+    q: `How many voices and languages does ${name} have here?`,
+    a: `${voices.length} voices. We rendered and checked a clip in ${langs.length} ${langs.length === 1 ? "language" : "languages"}${claimed > langs.length ? `; the author lists ${claimed}, and we have not run the others` : ""}.`,
+  },
+  {
+    q: `Can I run ${name} in my browser, and how big is the download?`,
+    a: `Yes, on this page. The first use downloads ${dlText} and keeps it in your browser. ${gpuText} Your text and the audio stay on your device and are never uploaded by us.`,
+  },
+  {
+    q: `How fast is ${name}?`,
+    a: rtfText,
+  },
+  {
+    q: `How accurate is ${name}?`,
+    a: werText,
+  },
+  {
+    q: `Where can I get the ${name} files?`,
+    a: `From the author's repository, pinned to the revision this page uses: ${hf.repo.replace("https://huggingface.co/", "")} at ${hf.revision || "the latest revision"}. The command is in the run-it-yourself section below.`,
+  },
+];
 ---
 
-<ToolLayout title={meta.title} description={meta.description}>
+<ToolLayout title={meta.title} description={meta.description} faq={faq}>
   <Fragment slot="tool">
     <header class="page-head">
       <h1>{meta.h1}</h1>
       <p class="page-head__sub">
-        {main.name} in your browser, with every voice playable below and the
-        numbers we measured ourselves.
+        {meta.sub ??
+          `${name} in your browser, with every voice playable below.`}
       </p>
       <div class="page-head__badges">
         <Badge tone="warn">Experimental: not yet checked by a listener</Badge>
         <Badge tone={main.license.commercialUse ? "good" : "neutral"}>
           {main.license.commercialUse
             ? "Commercial use OK"
-            : "Licence varies by voice"}{" "}
+            : "License varies by voice"}{" "}
           · {main.license.id}
         </Badge>
         <Badge>{voices.length} voices</Badge>
@@ -137,64 +316,113 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
     </noscript>
   </Fragment>
   <Fragment slot="rail">
-    <HousePanel title={`${main.name} at a glance`}>
+    <HousePanel title={`${name} at a glance`}>
       <p>
-        {voices.length} voices · {counts.n_models} open models on this site.
+        {voices.length} voices · {dlText} · {main.license.id}
+      </p>
+      <p>
+        <a href="#voices">Hear every voice ↓</a>
       </p>
     </HousePanel>
   </Fragment>
 
+  <section class="sec" aria-labelledby="glance-h">
+    <h2 id="glance-h">{name} at a glance</h2>
+    <p class="lead">
+      {name} is an open text-to-speech model{params ? ` with ${params}` : ""}.
+      Here it runs in your browser: {voices.length} voices, {dlText} to download
+      once, {main.license.id}. Your text is never uploaded by us.
+    </p>
+    <dl class="kv spec">
+      <dt>Model</dt>
+      <dd>
+        {main.name} {main.version}
+      </dd>
+      {params && (
+        <>
+          <dt>Size</dt>
+          <dd>{params} (as published)</dd>
+        </>
+      )}
+      <dt>Voices</dt>
+      <dd>{voices.length}</dd>
+      <dt>Languages</dt>
+      <dd>
+        {langs.length} tested
+        {claimed > langs.length ? `, ${claimed} listed by the author` : ""}
+      </dd>
+      <dt>Download</dt>
+      <dd>{dlText}, kept in your browser after first use</dd>
+      <dt>Output</dt>
+      <dd>{khz}</dd>
+      <dt>License</dt>
+      <dd>
+        <a href={main.license.url}>{main.license.id}</a>
+        {main.license.commercialUse === true
+          ? " · commercial use OK"
+          : " · varies by voice"}
+      </dd>
+      <dt>Runs on</dt>
+      <dd>CPU (WebAssembly); WebGPU: {main.device.webgpu}</dd>
+      <dt>Source</dt>
+      <dd>
+        <a href={main.source.homepage}>Upstream project</a> ·{" "}
+        {main.upstreamStatus}
+      </dd>
+    </dl>
+  </section>
+
   <section class="sec" aria-labelledby="verdict-h">
-    <h2 id="verdict-h">Verdict, from our measurements</h2>
-    <ul class="prose-page" style="list-style:disc;padding-left:1.25rem">
-      {sp ? (
-        <li>
-          Speed: {fmtFactor(sp.medianRealTimeFactor)}× real time on one core of
-          a shared cloud CPU (WASM), first audio after{" "}
-          {(sp.medianTimeToFirstAudioMs / 1000).toFixed(1)} s. A factor under 1
-          is faster than speaking.
-        </li>
-      ) : (
-        <li>Speed: not measured yet.</li>
-      )}
-      {best && worst ? (
-        <li>
-          Text handling: lowest word error on {best.category} (
-          {(best.meanWer * 100).toFixed(0)}%), highest on {worst.category} (
-          {(worst.meanWer * 100).toFixed(0)}%).
-        </li>
-      ) : (
-        <li>Text handling: not measured yet.</li>
-      )}
-      <li>
-        Download:{" "}
-        {size.max
-          ? size.min === size.max
-            ? mb(size.max)
-            : `${mb(size.min)} to ${mb(size.max)} depending on the variant`
-          : "see the weights table below"}
-        , kept in your browser after the first use.
-      </li>
-    </ul>
+    <h2 id="verdict-h">Where {name} fits</h2>
+    <div class="fit">
+      <div>
+        <h3>Strong on</h3>
+        {strengths.length ? (
+          <ul class="points">
+            {strengths.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        ) : (
+          <p class="note">No clear lead on our measurements.</p>
+        )}
+      </div>
+      <div>
+        <h3>Weaker on</h3>
+        {limits.length ? (
+          <ul class="points">
+            {limits.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        ) : (
+          <p class="note">No clear weakness on our measurements.</p>
+        )}
+      </div>
+    </div>
     <p class="note">
-      No listening score yet: no person has rated this model, so we do not rank
-      it.
+      Ranks compare the {peers.length} models on this site, from our own tests (
+      <a href="/methodology/">method</a>). No person has rated {name} by ear
+      yet, so we do not rank it for listening quality.
     </p>
   </section>
 
-  <section class="sec" aria-labelledby="voices-h">
-    <h2 id="voices-h">All {voices.length} voices</h2>
-    <div class="tile-grid">
-      {voices.map(({ model, voice }) => (
-        <VoiceTile model={model} voice={voice} anchor />
-      ))}
-    </div>
+  <section class="sec" id="voices" aria-labelledby="voices-h">
+    <h2 id="voices-h">
+      All {voices.length} {name} voices, with samples
+    </h2>
+    <p class="lead">
+      Press play to hear a voice, or use it in the tool above with one click.
+      See them next to every other model on{" "}
+      <a href="/voices/">the voices page</a>.
+    </p>
+    <VoiceBrowser models={models.map((m) => m.id)} />
   </section>
 
   <AdSlot zone="inline" id={`model-${slug}-inline-1`} class="space-above-lg" />
 
   <section class="sec" aria-labelledby="speed-h">
-    <h2 id="speed-h">Speed</h2>
+    <h2 id="speed-h">{name} speed</h2>
     {sp ? (
       <>
         <DataTable
@@ -234,7 +462,7 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
   </section>
 
   <section class="sec" aria-labelledby="acc-h">
-    <h2 id="acc-h">Accuracy and tricky text</h2>
+    <h2 id="acc-h">{name} accuracy and tricky text</h2>
     {accOrder.length ? (
       <DataTable
         caption={`${main.name} word error by category`}
@@ -285,7 +513,7 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
   </section>
 
   <section class="sec" aria-labelledby="lang-h">
-    <h2 id="lang-h">Languages and device support</h2>
+    <h2 id="lang-h">{name} languages and device support</h2>
     <p>
       Tested here (a clip rendered and passed our audio check): {langs.length}.{" "}
       {claimed > langs.length
@@ -294,7 +522,7 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
     </p>
     <div class="chips" style="margin-top:12px">
       {langs.map((l) => (
-        <span>{languageLabel(l)}</span>
+        <a href={`/voices/?lang=${l}#browse`}>{languageLabel(l)}</a>
       ))}
     </div>
     <DataTable
@@ -332,13 +560,35 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
 
   <AdSlot zone="inline" id={`model-${slug}-inline-2`} class="space-above-lg" />
 
+  <section class="sec" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">{name} compared with the other models</h2>
+    <DataTable
+      caption="All models on this site, side by side"
+      columns={[
+        { key: "model", label: "Model" },
+        { key: "voices", label: "Voices", numeric: true },
+        { key: "langs", label: "Languages", numeric: true },
+        { key: "size", label: "Download", numeric: true },
+        { key: "rtf", label: "Speed (× real time)", numeric: true },
+        { key: "wer", label: "Word error", numeric: true },
+        { key: "license", label: "License" },
+      ]}
+      rows={peerRows}
+    />
+    <p class="note">
+      Speed is lower-is-faster on one shared cloud CPU; word error is lower-is-
+      better on our tricky-text lines. Dashes mean not measured. The full table
+      and a ranked "best for" list are on <a href="/arena/">the arena</a>.
+    </p>
+  </section>
+
   <section class="sec" aria-labelledby="lic-h">
-    <h2 id="lic-h">Licence</h2>
+    <h2 id="lic-h">{name} license and commercial use</h2>
     <p>
       Model: <a href={main.license.url}>{main.license.id}</a>.
       {main.license.commercialUse === true
-        ? "Commercial use is allowed."
-        : "Commercial use depends on the voice; see the licence table."}
+        ? " Commercial use is allowed."
+        : " Commercial use depends on the voice; see the license table."}
       {main.license.restrictions ? ` ${main.license.restrictions}` : ""}
     </p>
     {lic && !lic.humanChecked && (
@@ -366,29 +616,16 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
       </>
     )}
     <p class="inline-link-row">
-      <a href="/licenses/">All licences →</a>
+      <a href="/licenses/">All licenses →</a>
     </p>
   </section>
 
-  <section class="sec" aria-labelledby="status-h">
-    <h2 id="status-h">Status</h2>
-    <dl class="kv">
-      <dt>Upstream</dt>
-      <dd>{main.upstreamStatus}</dd>
-      <dt>Version</dt>
-      <dd>{main.version}</dd>
-      <dt>Pinned revision</dt>
-      <dd>{main.source.revision ?? hf.revision}</dd>
-      <dt>Checked</dt>
-      <dd>{speed.environment.measured}</dd>
-    </dl>
-  </section>
-
   <section class="sec" aria-labelledby="run-h">
-    <h2 id="run-h">Run it yourself</h2>
+    <h2 id="run-h">Run {name} yourself</h2>
     <p>
-      The files are the author's, pinned to the revision above. Download exactly
-      what this page uses:
+      The files are the author's, pinned to revision{" "}
+      <code>{main.source.revision ?? hf.revision}</code>. Download exactly what
+      this page uses:
     </p>
     <pre
       class="codeblock"
@@ -406,18 +643,45 @@ const dl = `hf download ${hf.repo.replace("https://huggingface.co/", "")} --revi
     </p>
   </section>
 
-  <section class="sec" aria-labelledby="rel-h">
-    <h2 id="rel-h">Related models</h2>
-    <div class="card-grid">
-      {related.map((s) => {
-        const m = shown.find((x) => x.pageSlug === s)!;
-        return (
-          <a class="card" href={`/models/${s}/`}>
-            <span class="card__title">{m.name}</span>
-            <p class="card__text">{counts.perSlug[s]} voices</p>
-          </a>
-        );
-      })}
-    </div>
+  <section class="sec faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">{name} questions</h2>
+    {faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
   </section>
 </ToolLayout>
+
+<style>
+  .lead {
+    max-width: 68ch;
+    margin-bottom: 16px;
+  }
+  .spec {
+    max-width: 760px;
+  }
+  .fit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .fit h3 {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .points {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    list-style: disc;
+    display: grid;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+  @media (max-width: 639px) {
+    .fit {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -12,23 +12,31 @@ import {
 } from "../content/data";
 
 interface Props {
-  adId: string;
+  adId?: string;
+  /** Show only these model ids (a model page); the model column and its filter are then dropped. */
+  models?: string[];
 }
-const { adId } = Astro.props;
-const rows = allVoices().map(({ model, voice }) => {
-  const sample = sampleOf(model.id, voice.id);
-  const langs = testedLanguagesOf(model.id, voice.id);
-  return {
-    id: `v-${model.id}-${voice.id}`,
-    model,
-    voice,
-    langs,
-    sample: sample?.src ?? null,
-    pitch: voice.measured?.medianPitchHz ?? null,
-    wpm: voice.measured?.wordsPerMinute ?? null,
-    page: model.pageSlug ? `/models/${model.pageSlug}/#${voice.id}` : null,
-  };
-});
+const { adId, models } = Astro.props;
+const scoped = !!models;
+const rows = allVoices()
+  .filter(({ model }) => !models || models.includes(model.id))
+  .map(({ model, voice }) => {
+    const sample = sampleOf(model.id, voice.id);
+    const langs = testedLanguagesOf(model.id, voice.id);
+    return {
+      id: `v-${model.id}-${voice.id}`,
+      model,
+      voice,
+      langs,
+      sample: sample?.src ?? null,
+      pitch: voice.measured?.medianPitchHz ?? null,
+      wpm: voice.measured?.wordsPerMinute ?? null,
+      page:
+        !scoped && model.pageSlug
+          ? `/models/${model.pageSlug}/#v-${model.id}-${voice.id}`
+          : null,
+    };
+  });
 const tally = (xs: string[]) => {
   const m = new Map<string, number>();
   for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1);
@@ -43,6 +51,7 @@ const topLanguages = [...langCount.entries()]
   .slice(0, 9)
   .map(([c]) => c);
 const modelCount = tally(rows.map((r) => r.model.id));
+const showLang = languages.length > 1;
 const modelOptions = [
   ...new Map(rows.map((r) => [r.model.id, r.model.name])).entries(),
 ];
@@ -51,10 +60,16 @@ const accents = [
 ].sort();
 const genderLabel = (g: string) =>
   g === "female" ? "Female" : g === "male" ? "Male" : "Neutral";
+const genders = new Set(rows.map((r) => r.voice.gender));
 ---
 
 <div class="vb" data-voice-table>
-  <div class="vb__chips" role="group" aria-label="Quick language filter">
+  <div
+    class="vb__chips"
+    role="group"
+    aria-label="Quick language filter"
+    hidden={!showLang}
+  >
     <button type="button" class="chip" data-chip="" aria-pressed="true">
       All <span class="vb__n">{rows.length}</span>
     </button>
@@ -75,7 +90,7 @@ const genderLabel = (g: string) =>
         placeholder="Name, accent or model"
       />
     </label>
-    <label>
+    <label hidden={!showLang}>
       Language
       <select data-f="lang">
         <option value="">All languages</option>
@@ -86,7 +101,7 @@ const genderLabel = (g: string) =>
         ))}
       </select>
     </label>
-    <label>
+    <label hidden={modelOptions.length < 2}>
       Model
       <select data-f="model">
         <option value="">All models</option>
@@ -97,7 +112,7 @@ const genderLabel = (g: string) =>
         ))}
       </select>
     </label>
-    <label>
+    <label hidden={genders.size < 2}>
       Gender (as published)
       <select data-f="gender">
         <option value="">Any</option>
@@ -106,7 +121,7 @@ const genderLabel = (g: string) =>
         <option value="neutral">Neutral</option>
       </select>
     </label>
-    <label>
+    <label hidden={accents.length < 2}>
       Accent
       <select data-f="accent">
         <option value="">Any</option>
@@ -176,12 +191,15 @@ const genderLabel = (g: string) =>
           <div class="vrow__main">
             <span class="vrow__name">
               {r.page ? <a href={r.page}>{r.voice.name}</a> : r.voice.name}
-              <span class="vrow__model">{r.model.name}</span>
+              {modelOptions.length > 1 && (
+                <span class="vrow__model">{r.model.name}</span>
+              )}
             </span>
             <span class="vrow__sub">
               {[
                 genderLabel(r.voice.gender),
                 r.voice.accent,
+                r.voice.grade ? `Grade ${r.voice.grade} (author's)` : null,
                 r.langs.length > 2
                   ? `${r.langs.length} languages`
                   : r.langs.map((c) => languageLabel(c)).join(", "),
@@ -210,7 +228,7 @@ const genderLabel = (g: string) =>
             Use
           </a>
         </li>
-        {i === 29 && (
+        {i === 29 && adId && (
           <li class="vb__ad" data-keep>
             <AdSlot zone="table" id={adId} />
           </li>
@@ -229,6 +247,10 @@ const genderLabel = (g: string) =>
 </div>
 
 <style>
+  .vb__chips[hidden],
+  .vb label[hidden] {
+    display: none;
+  }
   .vb__chips {
     display: flex;
     flex-wrap: wrap;

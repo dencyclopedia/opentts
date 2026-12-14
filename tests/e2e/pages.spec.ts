@@ -44,7 +44,7 @@ const specs: Spec[] = [
   },
   {
     path: "/models/kokoro/",
-    text: "Kokoro TTS: every voice, measured",
+    text: "Kokoro TTS online",
     zones: ["rail", "inline", "inline"],
   },
   {
@@ -215,12 +215,18 @@ test("pages that must not exist yet are not built (no voice passed the language 
     expect((await request.get(p)).status()).toBe(404);
 });
 
-test("the model page lists every voice with an anchor", async ({ page }) => {
-  await page.goto("/models/kokoro/#af_heart");
-  await expect(page.locator("#af_heart")).toBeVisible();
-  expect(await page.locator("article.tile[id]").count()).toBeGreaterThanOrEqual(
-    20,
-  );
+test("the model page lists every voice, plays from a link and filters", async ({
+  page,
+}) => {
+  await page.goto("/models/kokoro/#v-kokoro-82m-af_heart");
+  await expect(page.locator("#v-kokoro-82m-af_heart")).toBeVisible();
+  expect(await page.locator("li.vrow").count()).toBeGreaterThanOrEqual(20);
+  await expect(
+    page.getByRole("heading", { name: /at a glance/ }),
+  ).toBeVisible();
+  await expect(page.locator(".faq details").first()).toBeAttached();
+  await page.locator('[data-f="gender"]').selectOption("male");
+  await expect(page.locator("[data-count]")).toContainText(" of ");
 });
 
 test("voices browser filters, sorts, pages and keeps filters in the URL", async ({

@@ -12,6 +12,8 @@ export interface Meta {
   title: string;
   description: string;
   h1: string;
+  /** One answer-first line under the H1 (model pages). */
+  sub?: string;
 }
 
 const n = counts;
@@ -41,39 +43,45 @@ export function modelMeta(slug: string): Meta {
   switch (slug) {
     case "kokoro":
       return {
-        title: `Kokoro TTS Online – All ${s.voices} Voices, Tested · ${B}`,
-        description: `Try Kokoro TTS (82M) in your browser. Hear all ${s.voices} voices, compare speed on real devices, accuracy scores and the license for commercial use.`,
-        h1: "Kokoro TTS: every voice, measured",
+        title: `Kokoro TTS Online: Try All ${s.voices} Voices Free (82M) · ${B}`,
+        description: `Kokoro TTS demo in your browser: hear all ${s.voices} Kokoro voices, see measured speed, accuracy and the Apache-2.0 license for commercial use. No sign-up.`,
+        h1: `Kokoro TTS online: try all ${s.voices} voices free`,
+        sub: `Type text, pick a Kokoro voice and listen. Runs on your device; nothing is uploaded by us.`,
       };
     case "piper":
       return {
-        title: `Piper TTS Online – ${s.voices} Voices · ${B}`,
-        description: `Run Piper TTS voices in your browser. Listen to ${s.voices} voices, see speed and accuracy data and each voice's license.`,
-        h1: "Piper TTS: voices, speed and licenses",
+        title: `Piper TTS Voices: Listen to ${s.voices} Voices Online · ${B}`,
+        description: `Piper TTS in your browser: play ${s.voices} Piper voices, with measured speed and accuracy and each voice's license for commercial use. No install.`,
+        h1: `Piper TTS voices: listen to all ${s.voices} online`,
+        sub: `Try Piper without installing anything. Each voice is a download once, then it runs on your device.`,
       };
     case "kittentts":
       return {
-        title: `KittenTTS Online – Tiny TTS Model, ${s.voices} Voices · ${B}`,
-        description: `Try KittenTTS in your browser: a tiny model with ${s.voices} voices. Measured speed on real devices, accuracy, languages and license.`,
-        h1: "KittenTTS: tiny model, measured",
+        title: `KittenTTS Online: Tiny TTS Model, ${s.voices} Voices · ${B}`,
+        description: `Try KittenTTS in your browser: a tiny open model with ${s.voices} voices in ${s.languages} languages. Measured speed, accuracy and the Apache-2.0 license.`,
+        h1: `KittenTTS online: try the tiny model, ${s.voices} voices`,
+        sub: `One of the smallest open TTS models: type text and hear it in seconds on your own device.`,
       };
     case "supertonic":
       return {
-        title: `Supertonic TTS Online – ${s.voices} Voices, Tested · ${B}`,
-        description: `Try Supertonic 3 text to speech in your browser: ${s.voices} voices, measured speed and accuracy, and license details.`,
-        h1: "Supertonic TTS, tested",
+        title: `Supertonic 3 TTS Online: Try ${s.voices} Voices Free · ${B}`,
+        description: `Try Supertonic 3 text to speech in your browser: ${s.voices} voice styles, measured speed and accuracy, and the OpenRAIL-M license terms for commercial use.`,
+        h1: `Supertonic 3 TTS online: try ${s.voices} voices`,
+        sub: `Supertonic 3 in your browser, with the license terms and measured numbers next to each voice.`,
       };
     case "phonon":
       return {
-        title: `Phonon TTS Online – ${s.voices} English Voices · ${B}`,
-        description: `Try the Phonon 31M text-to-speech model in your browser. ${s.voices} English voices with speed, accuracy and license data.`,
-        h1: "Phonon TTS: voices and measurements",
+        title: `Phonon TTS Online: Try the 31M Model, ${s.voices} Voices · ${B}`,
+        description: `Try the Phonon 31M text-to-speech model in your browser: ${s.voices} English voices with measured speed, accuracy and the Apache-2.0 license.`,
+        h1: `Phonon TTS online: try the 31M model, ${s.voices} voices`,
+        sub: `A small English model with named character voices. Runs on your device; nothing is uploaded by us.`,
       };
     case "pocket-tts":
       return {
-        title: `Pocket TTS Online – ${s.voices} English Voices · ${B}`,
-        description: `Try Kyutai's Pocket TTS (100M) in your browser. ${s.voices} English voices with speed, accuracy and license data.`,
-        h1: "Pocket TTS: voices and measurements",
+        title: `Pocket TTS Demo: Try Kyutai's ${s.voices} Voices Online · ${B}`,
+        description: `Pocket TTS demo in your browser: ${s.voices} English voices from Kyutai, with measured speed, accuracy and CC BY or CC0 license terms. No sign-up.`,
+        h1: `Pocket TTS demo: try Kyutai's ${s.voices} voices online`,
+        sub: `Kyutai's Pocket TTS on your CPU, with every voice playable and its license shown.`,
       };
     default:
       return {

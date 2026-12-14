@@ -50,7 +50,7 @@
 
 .tool__text textarea {
   width: 100%;
-  min-height: 180px;
+  min-height: 9rem;
   padding: 16px;
   resize: vertical;
   border: 1px solid var(--line);
@@ -65,8 +65,8 @@
   font-size: 14px;
 }
 .tool__main-setting {
-  flex: 0 1 220px;
-  min-width: 150px;
+  flex: 0 1 160px;
+  min-width: 140px;
 }
 .tool__actions {
   display: flex;

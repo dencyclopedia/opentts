@@ -101,7 +101,16 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     ))}
   </div>
 
-  <div class="filterbar vb__bar" role="search">
+  <button
+    type="button"
+    class="btn btn-secondary vb__toggle"
+    data-filters-toggle
+    aria-expanded="false"
+    aria-controls="vb-filters"
+  >
+    Filters <span class="vb__n" data-filters-n hidden></span>
+  </button>
+  <div class="filterbar vb__bar" role="search" id="vb-filters">
     <label>
       Search
       <input
@@ -538,6 +547,12 @@ const genders = new Set(rows.map((r) => r.voice.gender));
         c.setAttribute("aria-pressed", String((c.dataset.chip ?? "") === lang)),
       );
       render();
+      const nActive =
+        ["lang", "model", "gender", "accent", "sort"].filter((k) => f(k).value)
+          .length + ((f("commercial") as HTMLInputElement).checked ? 1 : 0);
+      const fn = root.querySelector<HTMLElement>("[data-filters-n]")!;
+      fn.hidden = nActive === 0;
+      fn.textContent = String(nActive);
       const p = new URLSearchParams();
       for (const k of ["q", "lang", "model", "gender", "accent", "sort"])
         if (f(k).value) p.set(k, f(k).value);
@@ -576,6 +591,11 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     root.querySelector("[data-more]")!.addEventListener("click", () => {
       shownN += PAGE;
       render();
+    });
+    const tog = root.querySelector<HTMLButtonElement>("[data-filters-toggle]")!;
+    tog.addEventListener("click", () => {
+      const open = root.toggleAttribute("data-filters-open");
+      tog.setAttribute("aria-expanded", String(open));
     });
     apply();
     // A link to one voice (#v-model-voice) must show it even when it is past the first page.

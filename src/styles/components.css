@@ -581,6 +581,57 @@ main:focus {
   }
 }
 
+/* Number-heavy tables keep their columns on phones: scroll sideways, first column pinned. */
+@media (max-width: 639px) {
+  .datatable--grid .datatable__scroll {
+    border: 1px solid var(--line);
+    max-height: 70vh;
+  }
+  .datatable--grid table {
+    display: table;
+    min-width: 560px;
+  }
+  .datatable--grid tbody {
+    display: table-row-group;
+  }
+  .datatable--grid caption {
+    display: table-caption;
+  }
+  .datatable--grid thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+  .datatable--grid tr {
+    display: table-row;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .datatable--grid th,
+  .datatable--grid td {
+    display: table-cell;
+    text-align: left;
+    overflow-wrap: normal;
+  }
+  .datatable--grid .is-num {
+    text-align: right;
+  }
+  .datatable--grid td::before {
+    display: none;
+  }
+  .datatable--grid tbody th {
+    font-size: inherit;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg);
+  }
+}
+
 /* ---------- Audio player ---------- */
 .audio-player {
   display: inline-flex;

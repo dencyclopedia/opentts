@@ -330,6 +330,7 @@ const speedDevice = `${speed.environment.device}, WASM`;
           <h3 style="font-weight:600">{s.label}</h3>
           {s.rows.length ? (
             <DataTable
+              grid
               caption={`${s.label} ratings (95% interval)`}
               columns={[
                 { key: "model", label: "Model" },
@@ -364,6 +365,7 @@ const speedDevice = `${speed.environment.device}, WASM`;
   <section class="sec" aria-labelledby="rank-h">
     <h2 id="rank-h">Ranking by measurement</h2>
     <DataTable
+      grid
       caption="Models compared"
       columns={[
         { key: "model", label: "Model", sortable: true },
@@ -455,7 +457,7 @@ const speedDevice = `${speed.environment.device}, WASM`;
         Pass rates from opt-in reports, by browser. A cell needs 20 reports
         before it shows a rate.
       </p>
-      <div class="datatable" style="margin-top:12px">
+      <div class="datatable datatable--grid" style="margin-top:12px">
         <div
           class="datatable__scroll"
           tabindex="0"

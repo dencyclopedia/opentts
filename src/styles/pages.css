@@ -344,13 +344,13 @@ a.card:hover {
   border-radius: var(--radius-control);
   padding: 8px 10px;
   color: var(--text);
-  min-height: 40px;
+  min-height: 44px;
 }
 .filterbar .check {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
 }
 .tag-draft {
   display: inline-block;
@@ -690,5 +690,20 @@ main select,
   .tool__examples .chip {
     flex: 0 0 auto;
     white-space: nowrap;
+  }
+}
+
+/* Voices on phones: search stays, the other filters sit behind one button. */
+.vb__toggle {
+  display: none;
+}
+@media (max-width: 639px) {
+  .vb__toggle {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .vb:not([data-filters-open]) .vb__bar > label:not(:first-child) {
+    display: none;
   }
 }

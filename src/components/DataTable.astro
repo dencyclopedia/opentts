@@ -20,6 +20,8 @@ interface Props {
   adId?: string;
   /** Text shown when a filter hides every row. */
   noRows?: string;
+  /** Number-heavy table: stays a real table on phones (sideways scroll, first column pinned). */
+  grid?: boolean;
 }
 const {
   caption,
@@ -29,11 +31,12 @@ const {
   filterLabel = "Filter rows",
   adId,
   noRows = "No rows match.",
+  grid = false,
 } = Astro.props;
 const uid = `dt-${caption.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
-<div class="datatable" data-datatable>
+<div class:list={["datatable", { "datatable--grid": grid }]} data-datatable>
   {filterable && (
     <label class="datatable__filter">
       <span>{filterLabel}</span>

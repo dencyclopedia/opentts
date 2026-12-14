@@ -10,6 +10,11 @@ interface Props {
 }
 const { lang = "en" } = Astro.props;
 const u = ui(lang);
+const siteLangName = (() => {
+  const n =
+    new Intl.DisplayNames([lang], { type: "language" }).of(lang) ?? lang;
+  return n.charAt(0).toLocaleUpperCase(lang) + n.slice(1);
+})();
 const loc = (l: { href: string; label: string }) => ({
   ...l,
   href: pageHref(l.href, lang),
@@ -142,7 +147,7 @@ const groups = [
             aria-controls="menu-locale"
             data-dropdown-button
           >
-            <span aria-hidden="true">🌐 {lang.toUpperCase()}</span>
+            <span aria-hidden="true">🌐 {siteLangName}</span>
             <span class="sr-only">{u.nav.language}</span>
             <span aria-hidden="true">▾</span>
           </button>

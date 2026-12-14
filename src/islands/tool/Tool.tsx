@@ -222,6 +222,64 @@ function ToolInner({
 
   return (
     <div className="tool" data-phase={s.phase} data-testid="tool">
+      <div className="tool__text">
+        <label htmlFor="tool-text" className="sr-only">
+          {u.textLabel}
+        </label>
+        <textarea
+          id="tool-text"
+          ref={area}
+          value={s.text}
+          rows={7}
+          placeholder={u.placeholder}
+          onChange={(e) => {
+            controller.setText(e.target.value);
+          }}
+          onClick={(e) => {
+            // Click a sentence while there is audio for this text: replay from there.
+            const ta = e.currentTarget;
+            const playable =
+              s.phase === "playing" ||
+              s.phase === "paused" ||
+              s.phase === "done";
+            if (
+              playable &&
+              s.generatedText === s.text &&
+              ta.selectionStart === ta.selectionEnd
+            )
+              void controller.replayFrom(ta.selectionStart);
+          }}
+        />
+        {s.text.length <= HIGHLIGHT_MAX_CHARS && (
+          <HighlightOverlay controller={controller} state={s} area={area} />
+        )}
+        <span
+          className="tool__count tool__count--below tabular"
+          data-testid="char-count"
+        >
+          {s.text.length.toLocaleString(u.locale)}
+        </span>
+      </div>
+
+      {!s.text && (
+        <div className="tool__examples" data-testid="examples">
+          <span className="tool__examples-label">{u.examples.label}</span>
+          {u.examples.items.map((ex) => (
+            <button
+              key={ex.label}
+              type="button"
+              className="chip"
+              onClick={() => {
+                controller.setText(ex.text);
+                area.current?.focus();
+              }}
+            >
+              {ex.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="tool__top">
         <button
           type="button"
@@ -288,64 +346,6 @@ function ToolInner({
         <p className="tool__note" data-testid="first-use-note">
           {u.firstUse}
         </p>
-      )}
-
-      <div className="tool__text">
-        <label htmlFor="tool-text" className="sr-only">
-          {u.textLabel}
-        </label>
-        <textarea
-          id="tool-text"
-          ref={area}
-          value={s.text}
-          rows={7}
-          placeholder={u.placeholder}
-          onChange={(e) => {
-            controller.setText(e.target.value);
-          }}
-          onClick={(e) => {
-            // Click a sentence while there is audio for this text: replay from there.
-            const ta = e.currentTarget;
-            const playable =
-              s.phase === "playing" ||
-              s.phase === "paused" ||
-              s.phase === "done";
-            if (
-              playable &&
-              s.generatedText === s.text &&
-              ta.selectionStart === ta.selectionEnd
-            )
-              void controller.replayFrom(ta.selectionStart);
-          }}
-        />
-        {s.text.length <= HIGHLIGHT_MAX_CHARS && (
-          <HighlightOverlay controller={controller} state={s} area={area} />
-        )}
-        <span
-          className="tool__count tool__count--below tabular"
-          data-testid="char-count"
-        >
-          {s.text.length.toLocaleString(u.locale)}
-        </span>
-      </div>
-
-      {!s.text && (
-        <div className="tool__examples" data-testid="examples">
-          <span className="tool__examples-label">{u.examples.label}</span>
-          {u.examples.items.map((ex) => (
-            <button
-              key={ex.label}
-              type="button"
-              className="chip"
-              onClick={() => {
-                controller.setText(ex.text);
-                area.current?.focus();
-              }}
-            >
-              {ex.label}
-            </button>
-          ))}
-        </div>
       )}
 
       <div className="tool__actions">

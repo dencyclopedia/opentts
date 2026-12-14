@@ -17,7 +17,7 @@ const auditRows = licenses.models
     model: m.name,
     licence: m.modelLicence,
     revision: m.revision.slice(0, 7),
-    shown: all.filter((v) => v.model.id === m.model).length,
+    shown: allVoices().filter((v) => v.model.id === m.model).length,
     left: m.voicesHidden,
     checked: `${licenses.generated}${m.humanChecked ? ", by a person" : ""}`,
   }));

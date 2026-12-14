@@ -126,6 +126,12 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
     </div>
   </div>
 
+  <label class="vmap__pick">
+    Pick a voice from the list
+    <select data-pick>
+      <option value="">Choose a voice…</option>
+    </select>
+  </label>
   <svg
     viewBox={`0 0 ${W} ${H}`}
     role="group"
@@ -168,7 +174,7 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
     >
       Pitch (Hz): deeper → higher
     </text>
-    <g data-dots>
+    <g data-dots aria-hidden="true">
       {items.map((i) => (
         <circle
           cx={px(i.wpm)}
@@ -180,9 +186,6 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
           data-lang={i.lang}
           data-model={i.model}
           data-off={i.lang !== langs[0] ? "" : undefined}
-          tabindex="0"
-          role="button"
-          aria-label={`${i.name}, ${i.modelName}, ${i.pitch} hertz, ${i.wpm} words per minute`}
         >
           <title>
             {i.name} ({i.modelName}): {i.pitch} Hz, {i.wpm} wpm
@@ -193,7 +196,8 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
   </svg>
 
   <p class="vmap__hint" data-hint>
-    Click a dot to hear the voice and see the ones closest to it.
+    Click a dot, or pick a voice from the list above, to hear it and see the
+    ones closest to it.
   </p>
   <div class="vmap__card" data-card hidden></div>
   <p class="note">
@@ -218,6 +222,24 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
     display: grid;
     gap: 10px;
     margin-bottom: 12px;
+  }
+  .vmap__pick {
+    display: grid;
+    gap: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 12px 0;
+    max-width: 22rem;
+  }
+  .vmap__pick select {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--bg-raised);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
   }
   .vmap__row {
     display: flex;
@@ -413,7 +435,18 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
       else b.disabled = true;
       return b;
     };
+    const pick = root.querySelector<HTMLSelectElement>("[data-pick]")!;
+    pick.addEventListener("change", () => {
+      if (pick.value) select(pick.value);
+    });
     const paint = () => {
+      pick.replaceChildren(
+        new Option("Choose a voice…", ""),
+        ...raw.voices
+          .filter(visible)
+          .sort((a, b) => a.n.localeCompare(b.n))
+          .map((v) => new Option(`${v.n} (${v.mn})`, v.id)),
+      );
       dots.forEach((d) => {
         const v = byId.get(d.dataset.id!)!;
         if (visible(v)) d.removeAttribute("data-off");
@@ -424,6 +457,7 @@ const langNames = Object.fromEntries(langs.map((c) => [c, languageLabel(c)]));
       stop();
       const v = byId.get(id)!;
       selected = id;
+      pick.value = id;
       dots.forEach((d) => {
         d.toggleAttribute("data-selected", d.dataset.id === id);
         d.removeAttribute("data-near");

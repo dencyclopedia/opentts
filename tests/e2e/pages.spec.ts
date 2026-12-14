@@ -168,10 +168,10 @@ const specs: Spec[] = [
     zones: TOOLISH,
   },
   { path: "/pronunciation/", text: "Pronunciation generator", zones: TOOLISH },
-  { path: "/audiobook-maker/", text: "Audiobook maker", zones: TOOLISH },
+  { path: "/audiobook-maker/", text: "Free audiobook maker", zones: TOOLISH },
   {
     path: "/voice-over-generator/",
-    text: "Voice-over generator",
+    text: "voice over generator",
     zones: TOOLISH,
   },
   {

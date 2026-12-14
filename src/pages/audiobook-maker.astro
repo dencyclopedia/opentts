@@ -2,55 +2,16 @@
 import TaskPage from "../components/TaskPage.astro";
 import Audiobook from "../islands/tasks/Audiobook";
 import { PAGES } from "../content/seo";
+import { TASK_COPY } from "../content/task-pages";
 import { taskVoices } from "../content/voices";
 ---
 
 <TaskPage
+  copy={TASK_COPY.audiobook}
   meta={PAGES.audiobook}
-  lead="Turn an EPUB or long text into one MP3 per chapter. Finished chapters are kept on your device, so a long job can be continued later."
-  steps={[
-    "Choose an EPUB or text file, or paste text.",
-    "Pick the chapters and a voice.",
-    "Make the audiobook and download each MP3.",
-  ]}
   path="/audiobook-maker/"
   adId="book"
   anchor={false}
-  faq={[
-    {
-      q: "Is my book uploaded?",
-      a: "Not by us. The EPUB or text is read and spoken in your browser, and the MP3 files are made on your device.",
-    },
-    {
-      q: "What if I close the page halfway?",
-      a: "Finished chapters are kept on this device. Open the page again, load the same book and press Continue to make only the chapters that are missing.",
-    },
-    {
-      q: "Which EPUB files work?",
-      a: "EPUB files that contain readable text. Files protected by DRM cannot be opened, because the page cannot decrypt them; the page then reports that no readable text was found.",
-    },
-    {
-      q: "How long does it take?",
-      a: "It depends on the voice and on your device. Each model's measured speed is in the speed ranking on the arena page.",
-    },
-  ]}
 >
   <Audiobook slot="tool" client:load voices={taskVoices()} />
-
-  <section class="sec" aria-labelledby="chapters-h">
-    <h2 id="chapters-h">How chapters are found</h2>
-    <p>
-      For an EPUB, each section of the book becomes a chapter and keeps its
-      title. For pasted text or a text file, a new chapter starts at a line that
-      begins with “Chapter”, “Part”, “Book”, “Prologue” or “Epilogue”; text
-      without such lines is one chapter. You can untick chapters you do not want
-      before you start.
-    </p>
-    <p>
-      Every chapter is saved as its own MP3, so you can listen as you go and the
-      files stay small. Your voice choice applies to the whole book; pick a
-      voice marked for commercial use if you plan to publish the result, and
-      read its licence on the <a href="/licenses/">licence page</a>.
-    </p>
-  </section>
 </TaskPage>

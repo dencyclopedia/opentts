@@ -2,6 +2,7 @@
 import TaskPage from "../components/TaskPage.astro";
 import Robot from "../islands/tasks/Robot";
 import { PAGES } from "../content/seo";
+import { TASK_COPY } from "../content/task-pages";
 import { espeakVoices } from "../content/voices";
 
 const voices = espeakVoices().map((v) => ({
@@ -11,13 +12,8 @@ const voices = espeakVoices().map((v) => ({
 ---
 
 <TaskPage
+  copy={TASK_COPY.robot}
   meta={PAGES.robot}
-  lead="A tiny formant voice with pitch, speed and effects you can hear change as you move the sliders."
-  steps={[
-    "Type a line and press Speak.",
-    "Move the sliders: ring modulation, bit depth, echo.",
-    "Play it, then download WAV or MP3.",
-  ]}
   path="/robot-voice-generator/"
   adId="robot"
 >

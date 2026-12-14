@@ -517,6 +517,9 @@ main:focus {
   .datatable tbody {
     display: block;
   }
+  .datatable caption {
+    display: block;
+  }
   .datatable td,
   .datatable th {
     overflow-wrap: anywhere;

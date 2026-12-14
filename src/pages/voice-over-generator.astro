@@ -2,17 +2,13 @@
 import TaskPage from "../components/TaskPage.astro";
 import VoiceOver from "../islands/tasks/VoiceOver";
 import { PAGES } from "../content/seo";
+import { TASK_COPY } from "../content/task-pages";
 import { taskVoices } from "../content/voices";
 ---
 
 <TaskPage
+  copy={TASK_COPY.voiceover}
   meta={PAGES.voiceover}
-  lead="Write lines, give each one a voice and a pause, watch them on a timeline, and export audio with timing for your video editor."
-  steps={[
-    "Write your lines and choose a voice for each.",
-    "Generate, then play the whole timeline.",
-    "Download MP3 or WAV, and the SRT timing file.",
-  ]}
   path="/voice-over-generator/"
   adId="vo"
   anchor={false}

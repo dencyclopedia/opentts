@@ -133,34 +133,34 @@ export const PAGES = {
     h1: "Text to speech commercial use: can you use these voices?",
   },
   robot: {
-    title: `Robot Voice Generator – Free Text to Robot Speech · ${B}`,
+    title: `Robot Voice Generator: Text to Robot Voice, Free · ${B}`,
     description:
-      "Make a robot voice from text, free and online. Tune pitch, speed and effects, hear it live and download MP3. No sign-up.",
-    h1: "Robot voice generator",
+      "Robot voice generator: turn text into a robot voice online. Dalek-style, old computer and cave presets, live pitch and echo effects, MP3 and WAV download. No sign-up.",
+    h1: "Robot voice generator: turn text into a robot voice",
   },
   pdf: {
-    title: `Read PDF Aloud – Free PDF to Audio, Private · ${B}`,
+    title: `Read PDF Aloud: Free PDF to Audio Reader (MP3) · ${B}`,
     description:
-      "Open a PDF and have it read aloud with natural voices. Follow the highlighted text, skip around, export to MP3. The file stays on your device.",
-    h1: "Read a PDF aloud",
+      "Read a PDF aloud with natural AI voices: the sentence is highlighted, headers and footers are skipped, and you can save an MP3. The file stays on your device.",
+    h1: "Read PDF aloud: free PDF to audio, on your device",
   },
   pronunciation: {
-    title: `Pronunciation Generator – Hear Any Word Spoken · ${B}`,
+    title: `Pronunciation Generator: Hear Any Word + IPA · ${B}`,
     description:
-      "Hear how to pronounce any word, slowed down, with IPA and several voices to compare. Free, no sign-up.",
-    h1: "Pronunciation generator",
+      "Pronunciation generator: type a word, see the IPA and hear it at normal and slow speed in American and British English, German, Spanish, French and more. Free.",
+    h1: "Pronunciation generator: hear any word, with IPA",
   },
   audiobook: {
-    title: `Free Audiobook Maker – EPUB & Text to MP3 · ${B}`,
+    title: `Audiobook Maker: Turn an EPUB or Text into MP3 · ${B}`,
     description:
-      "Turn an EPUB or long text into an audiobook in your browser: chapters, natural voices, MP3 per chapter. Nothing is uploaded by us.",
-    h1: "Audiobook maker",
+      "Free audiobook maker: turn an EPUB or long text into one MP3 per chapter with AI voices, on your device. Resume a long job later. Nothing is uploaded by us.",
+    h1: "Free audiobook maker: turn an EPUB or text into MP3",
   },
   voiceover: {
-    title: `Free Voice Over Generator – AI Narrator · ${B}`,
+    title: `AI Voice Over Generator: Free Text to Voice Over · ${B}`,
     description:
-      "Free AI voice-over for videos: write lines, pick voices, set pauses on a timeline and export MP3 or WAV. Commercial-use voices marked.",
-    h1: "Voice-over generator",
+      "Free AI voice over generator: write lines, choose a voice for each, set pauses on a timeline and export MP3, WAV and an SRT file. Commercial-use voices marked.",
+    h1: "Free AI voice over generator for videos",
   },
   methodology: {
     title: `How We Test TTS Models: Method, Data & Code · ${B}`,

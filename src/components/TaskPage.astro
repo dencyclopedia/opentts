@@ -1,37 +1,73 @@
 ---
-// Shared frame of the five task pages (docs/DESIGN.md §8.8): header, the tool in the `tool` slot,
-// a short how-to (3 steps at most), an optional real FAQ, related tools. Ad zones per docs/ADS.md §2.
+// Shared frame of the five task pages (docs/DESIGN.md §8.8): header with trust points, the tool in the
+// `tool` slot, what it does, how it works, what it is good for, an optional speed table, a fact-only FAQ
+// and related tools. Copy lives in src/content/task-pages.ts. Ad zones per docs/ADS.md §2.
 import ToolLayout from "../layouts/Tool.astro";
 import AdSlot from "./ads/AdSlot.astro";
 import HousePanel from "./ads/HousePanel.astro";
+import DataTable from "./DataTable.astro";
 import { TOOLS } from "../content/nav";
+import { shown, speed } from "../content/data";
 import type { Meta } from "../content/seo";
+import type { TaskCopy } from "../content/task-pages";
 
 interface Props {
   meta: Meta;
-  lead: string;
-  steps: string[];
-  faq?: { q: string; a: string }[];
+  copy: TaskCopy;
   /** Path of this page, to leave it out of the related list. */
   path: string;
   adId: string;
   /** False on the pages where the user works with a file (no anchor ad while working). */
   anchor?: boolean;
 }
-const { meta, lead, steps, faq = [], path, adId, anchor = true } = Astro.props;
+const { meta, copy, path, adId, anchor = true } = Astro.props;
 const related = TOOLS.filter((t) => t.href !== path);
+const WHAT: Record<string, string> = {
+  "/robot-voice-generator/": "Text to a robot voice, with effects",
+  "/read-pdf-aloud/": "Listen to a PDF, or save it as MP3",
+  "/pronunciation/": "Hear a word and see its IPA",
+  "/audiobook-maker/": "EPUB or text to one MP3 per chapter",
+  "/voice-over-generator/": "Lines, voices and a timeline for video",
+};
+const speedRows = copy.speed
+  ? speed.results
+      .map((r) => {
+        const m = shown.find((x) => x.id === r.model);
+        return m && m.family !== "espeak"
+          ? {
+              model: m.name,
+              model__href: m.pageSlug ? `/models/${m.pageSlug}/` : undefined,
+              rtf: r.medianRealTimeFactor,
+              first: r.medianTimeToFirstAudioMs / 1000,
+            }
+          : null;
+      })
+      .filter((r) => r !== null)
+      .sort((a, b) => a.rtf - b.rtf)
+      .map((r) => ({
+        model: r.model,
+        ...(r.model__href ? { model__href: r.model__href } : {}),
+        rtf: r.rtf.toFixed(2),
+        first: r.first.toFixed(1),
+      }))
+  : [];
 ---
 
 <ToolLayout
   title={meta.title}
   description={meta.description}
-  faq={faq}
+  faq={copy.faq}
   anchor={anchor}
 >
   <Fragment slot="tool">
     <header class="page-head">
       <h1>{meta.h1}</h1>
-      <p class="page-head__sub">{lead}</p>
+      <p class="page-head__sub">{copy.lead}</p>
+      <ul class="trust-points">
+        {copy.trust.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
     </header>
     <slot name="tool" />
     <noscript>
@@ -52,34 +88,90 @@ const related = TOOLS.filter((t) => t.href !== path);
   <section class="sec" aria-labelledby="how-h">
     <h2 id="how-h">How it works</h2>
     <ol class="steps">
-      {steps.map((s) => (
-        <li>{s}</li>
+      {copy.steps.map((s) => (
+        <li>
+          <strong>{s.title}</strong>
+          <span>{s.text}</span>
+        </li>
       ))}
     </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="what-h">
+    <h2 id="what-h">What you can do with it</h2>
+    <div class="card-grid card-grid--why">
+      {copy.features.map((f) => (
+        <div class="card">
+          <span class="card__title">{f.title}</span>
+          <p class="card__text">{f.text}</p>
+        </div>
+      ))}
+    </div>
   </section>
 
   <AdSlot zone="inline" id={`${adId}-inline-1`} />
 
   <slot />
 
-  {faq.length > 0 && (
-    <section class="sec faq" aria-labelledby="faq-h">
-      <h2 id="faq-h">Questions</h2>
-      {faq.map((f) => (
-        <details>
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
+  {speedRows.length > 0 && (
+    <section class="sec" aria-labelledby="speed-h">
+      <h2 id="speed-h">Which voice model keeps up with long text?</h2>
+      <p>
+        Long texts take time. This is how fast each model made speech on our
+        test machine; a factor under 1 means faster than speaking, so a long
+        text finishes sooner than it takes to hear it. The speed row of the
+        model you pick is the one that counts.
+      </p>
+      <DataTable
+        caption="Speed of each model"
+        columns={[
+          { key: "model", label: "Model" },
+          { key: "rtf", label: "Real-time factor", numeric: true },
+          { key: "first", label: "First audio (s)", numeric: true },
+        ]}
+        rows={speedRows}
+      />
+      <p class="note">
+        One shared cloud CPU, not a phone or laptop; see the{" "}
+        <a href="/arena/">arena</a> and <a href="/methodology/">method</a>.
+      </p>
     </section>
   )}
 
+  <section class="sec" aria-labelledby="use-h">
+    <h2 id="use-h">Who it is for</h2>
+    <div class="card-grid card-grid--why">
+      {copy.uses.map((u) => (
+        <div class="card">
+          <span class="card__title">{u.title}</span>
+          <p class="card__text">{u.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    {copy.faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
   <section class="sec" aria-labelledby="rel-h">
-    <h2 id="rel-h">More tools</h2>
-    <div class="chips">
-      <a href="/">Text to speech</a>
+    <h2 id="rel-h">More free tools</h2>
+    <div class="card-grid">
+      <a class="card" href="/">
+        <span class="card__title">Text to speech</span>
+        <p class="card__text">Any text, any of the voices</p>
+      </a>
       {related.map((t) => (
-        <a href={t.href}>{t.label}</a>
+        <a class="card" href={t.href}>
+          <span class="card__title">{t.label}</span>
+          <p class="card__text">{WHAT[t.href] ?? ""}</p>
+        </a>
       ))}
     </div>
   </section>

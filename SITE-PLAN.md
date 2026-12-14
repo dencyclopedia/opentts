@@ -159,15 +159,15 @@ Source code: linked to the repository from the footer, no page needed. Not count
 | `/russian-text-to-speech/` | russian text to speech 390 (US, 2026-12-12) | |
 | `/arena/` | tts arena 320 · tts leaderboard 210 (+86%) · open source tts 320 · open source text to speech 320 · best tts model 320 (US, 2026-12-14) | best open source tts 90 (+180%) · local tts 170 (+191%) · best tts model · offline tts 40 |
 | `/licenses/` | text to speech commercial use 10 (US, 2026-12-14; demand is tiny, the page earns trust and links, not traffic) | royalty free text to speech, "can I use … on YouTube" |
-| `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | text to speech robot voice 720 · robotic voice text to speech 1,300 · text to robot speech online 1,300 |
-| `/read-pdf-aloud/` | read aloud pdf 3,600 | pdf to audio 1,000 · read pdf text to speech 1,000 · text to speech pdf reader 720 |
+| `/robot-voice-generator/` | robot voice generator 6,600 (difficulty 1) | robot voice text to speech 1,300 · robot text to speech 1,300 · robot voice changer 590 (different intent: live mic) · text to robot voice 90 (US, 2026-12-14) |
+| `/read-pdf-aloud/` | read aloud pdf 3,600 | read pdf out loud 3,600 · pdf reader text to speech 1,000 · pdf to audio 1,000 · pdf to speech 720 · text to speech pdf 720 · pdf to mp3 480 (US, 2026-12-14) |
 | `/de/pdf-vorlesen-lassen/` | pdf vorlesen lassen 2,400 (DE, 2026-12-14) | pdf vorlesen 720 |
 | `/es/leer-pdf-en-voz-alta/` | leer pdf en voz alta 720 (ES, 2026-12-14) | pdf a audio 260 |
 | `/pt/ler-pdf-em-voz-alta/` | ler pdf em voz alta 1,000 (BR, 2026-12-14) | ler pdf 1,300 (intent unclear) |
 | `/fr/pdf-en-audio/` | pdf en audio 140 (FR, 2026-12-14) | lire un pdf à voix haute (no data); built on request although demand is small |
-| `/pronunciation/` | pronunciation generator 2,900 | spanish/french pronunciation generator 480/320 |
-| `/audiobook-maker/` | audiobook maker 480 | ebook to audiobook 110 · epub to mp3 90 |
-| `/voice-over-generator/` | free voice over 1,000 · voice over generator 880 | ai narrator |
+| `/pronunciation/` | pronunciation generator 2,900 | spanish/french pronunciation generator 480/320 · pronunciation checker 720 (needs a microphone; we do not offer it) · ipa pronunciation generator 170 · text to ipa 140; "word pronunciation" 33,100 and "how to pronounce" 450,000 are dictionary-style searches, not targeted |
+| `/audiobook-maker/` | audiobook maker 480 | epub to audiobook 320 · text to audiobook 260 · ai audiobook generator 210 · free audiobook maker 110 · epub to mp3 70 (US, 2026-12-14) |
+| `/voice-over-generator/` | ai voice over 8,100 · free voice over 1,000 · voice over generator 880 | free voice over generator 880 · ai narrator 880 · ai voice over generator free 590 (US, 2026-12-14) |
 
 **Deliberately not targeted:** brand searches for other products (speechify, natural reader, ttsmaker, elevenlabs: no "alternative" pages at launch), character voices (Microsoft Sam, Stephen Hawking, GoAnimate), platform features (Discord, Twitch, TikTok, CapCut TTS), speech-to-text searches, Tamil/Telugu/Bengali/Marathi (no model that passes a listen test; robotic eSpeak only, see §8), Chatterbox/XTTS/Orpheus/Coqui (not offered on the site, so a page would be thin).
 

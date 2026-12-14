@@ -288,6 +288,16 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     gap: 8px;
     margin-bottom: 12px;
   }
+  @media (max-width: 639px) {
+    .vb__chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .vb__chips > * {
+      flex: none;
+    }
+  }
   .vb__n {
     color: var(--text-muted);
     font-size: 12px;

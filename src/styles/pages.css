@@ -687,7 +687,8 @@ main select,
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .tool__examples .chip {
+  .tool__examples .chip,
+  .tool__examples-label {
     flex: 0 0 auto;
     white-space: nowrap;
   }

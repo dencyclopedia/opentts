@@ -477,3 +477,20 @@ kbd {
     display: none;
   }
 }
+
+/* Phones: speed and More share one row, the text box sits higher, no empty status band. */
+@media (max-width: 600px) {
+  .tool__top {
+    align-items: flex-end;
+  }
+  .tool__text textarea {
+    height: 9.5rem;
+  }
+  .tool__status:empty,
+  .tool__time:empty {
+    display: none;
+  }
+  .tool {
+    gap: 12px;
+  }
+}

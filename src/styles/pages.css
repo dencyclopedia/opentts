@@ -435,3 +435,31 @@ main select,
   color: var(--text-muted);
   font-size: 0.9375rem;
 }
+
+/* Home on phones: a shorter first screen and a swipeable voice row. */
+@media (max-width: 600px) {
+  .tool-surface .page-head__sub {
+    display: none;
+  }
+  .trust-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+  }
+  .tile-grid--swipe {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(82%, 300px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+  .tile-grid--swipe > * {
+    scroll-snap-align: start;
+  }
+}

@@ -68,7 +68,7 @@ const fastest = [...speed.results]
 <section class="sec" aria-labelledby="voices-h">
   <h2 id="voices-h">{t.voicesTitle}</h2>
   {featured.length ? (
-    <div class="tile-grid">
+    <div class="tile-grid tile-grid--swipe">
       {featured.map(({ model, voice }) => (
         <VoiceTile model={model} voice={voice} showModel lang={locale} />
       ))}

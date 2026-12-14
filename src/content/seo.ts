@@ -105,9 +105,9 @@ function voicesN(lang: string): number {
 
 export const PAGES = {
   home: {
-    title: `Free Text to Speech Online – ${n.n_voices} Voices, MP3 · ${B}`,
-    description: `Free text to speech that runs in your browser: ${n.n_voices} voices in ${n.n_languages} languages, MP3/WAV download, no sign-up and no limit. Your text is never uploaded by us.`,
-    h1: "Free text to speech, right in your browser",
+    title: `Free Text to Speech Online – ${n.n_voices} AI Voices, MP3 · ${B}`,
+    description: `Free text to speech online: ${n.n_voices} natural AI voices in ${n.n_languages} languages. MP3/WAV download, no sign-up, no limit. Runs in your browser; your text is never uploaded by us.`,
+    h1: "Free text to speech online, right in your browser",
   },
   voices: {
     title: `TTS Voices – Hear All ${n.n_voices} Free AI Voices · ${B}`,

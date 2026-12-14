@@ -82,7 +82,7 @@ const fastest = [...speed.results]
 </section>
 
 <section class="sec" aria-labelledby="lang-h">
-  <h2 id="lang-h">{t.languagesTitle}</h2>
+  <h2 id="lang-h">{fill(t.languagesTitle, locale)}</h2>
   <p>{t.languagesText}</p>
   <div class="chips" style="margin-top:12px">
     {langList.map((l) => {

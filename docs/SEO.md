@@ -41,7 +41,7 @@ Rules:
 
 | Route | Title | Meta description | H1 |
 |---|---|---|---|
-| `/` | Free Text to Speech Online – {n_voices} Voices, MP3 · {Brand} | Free text to speech that runs in your browser: {n_voices} natural voices in {n_languages} languages, MP3/WAV download, no sign-up and no limit. Your text is never uploaded by us. | Free text to speech, right in your browser |
+| `/` | Free Text to Speech Online – {n_voices} AI Voices, MP3 · {Brand} | Free text to speech online: {n_voices} natural AI voices in {n_languages} languages. MP3/WAV download, no sign-up, no limit. Runs in your browser; your text is never uploaded by us. | Free text to speech online, right in your browser |
 | `/de/` | Text vorlesen lassen – kostenlos, ohne Anmeldung · {Brand} | Text vorlesen lassen mit KI-Stimmen direkt im Browser: kostenlos, ohne Anmeldung, ohne Limit, als MP3 speichern. Ihr Text wird von uns nicht hochgeladen. | Text vorlesen lassen – kostenlos im Browser |
 | `/es/` | Texto a voz gratis online – voces IA en MP3 · {Brand} | Convierte texto a voz gratis en tu navegador: voces de IA naturales en español y más idiomas, descarga MP3, sin registro y sin límite. | Texto a voz gratis, en tu navegador |
 | `/pt/` | Texto para voz grátis – gerador de voz IA · {Brand} | Converta texto em voz grátis no navegador: vozes de IA naturais em português e outros idiomas, baixe em MP3, sem cadastro e sem limite. | Texto para voz grátis, no seu navegador |

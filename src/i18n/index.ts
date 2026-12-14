@@ -69,8 +69,8 @@ export const STRINGS: Record<Locale, Strings> = {
   en: {
     title: "",
     description: "",
-    h1: "Free text to speech, right in your browser",
-    sub: "Natural voices that run on your device. No sign-up, no upload by us, no daily limit.",
+    h1: "Free text to speech online, right in your browser",
+    sub: "Natural AI voices that run on your own device. Type or paste text, press Speak, then download MP3 or WAV.",
     privacyLine: "Runs on your device. Your text is never uploaded by us.",
     points: [
       "No sign-up",
@@ -87,18 +87,18 @@ export const STRINGS: Record<Locale, Strings> = {
       },
       {
         title: "No limits, no account",
-        text: "No sign-up, no credits, no daily cap. Long texts are made piece by piece on your device.",
+        text: "A free TTS with no sign-up, no credits and no daily cap. Long texts are made piece by piece on your device.",
       },
       {
         title: "{voices} voices in {languages} languages",
         text: "From {models} open models, each with its licence shown, so you know what you may do with the audio.",
       },
       {
-        title: "Download as MP3 or WAV",
+        title: "Download text to speech as MP3 or WAV",
         text: "Save the result for videos, slides, e-learning or audiobooks, subject to the voice's licence.",
       },
     ],
-    voicesTitle: "Meet the voices",
+    voicesTitle: "Text to speech voices: play before you choose",
     voicesAll: "See all voices",
     howTitle: "How it works",
     howText: [
@@ -119,7 +119,7 @@ export const STRINGS: Record<Locale, Strings> = {
     arenaCta: "Open the arena",
     toolsTitle: "Need something specific?",
     tools: TOOLS_EN,
-    languagesTitle: "Languages",
+    languagesTitle: "Text to speech in {languages} languages",
     languagesText: "Languages with voices in the registry:",
     coverageTitle: "",
     coverageText: "",
@@ -157,6 +157,14 @@ export const STRINGS: Record<Locale, Strings> = {
       {
         q: "Does it work offline?",
         a: "Model files stay in your browser after the first download. The page itself still needs a connection.",
+      },
+      {
+        q: "Are these AI voices?",
+        a: "Yes. They are open-source neural (AI) text-to-speech models that run in your browser, not recordings.",
+      },
+      {
+        q: "Is there a male, female or British English voice?",
+        a: "Yes. The voice list filters by language, accent and gender as published by each model's author.",
       },
     ],
     switchTitle: "Other languages",
@@ -286,6 +294,14 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "Warum ist es kostenlos?",
         a: "Die Sprachausgabe entsteht auf Ihrem Gerät, wir betreiben keine Sprachserver und haben keine Kosten pro Nutzung weiterzugeben.",
       },
+      {
+        q: "Sind das KI-Stimmen?",
+        a: "Ja. Es sind offene neuronale (KI-)Sprachmodelle, die in Ihrem Browser laufen, keine Aufnahmen.",
+      },
+      {
+        q: "Gibt es männliche, weibliche oder britische Stimmen?",
+        a: "Ja. Die Stimmenliste filtert nach Sprache, Akzent und Geschlecht, wie es der Autor des Modells angibt.",
+      },
     ],
     switchTitle: "Andere Sprachen",
     railTitle: "Ihr Gerät",
@@ -413,6 +429,14 @@ export const STRINGS: Record<Locale, Strings> = {
         q: "¿Por qué es gratis?",
         a: "La voz se genera en su dispositivo, así que no mantenemos servidores de voz ni tenemos un coste por uso que trasladar.",
       },
+      {
+        q: "¿Son voces de IA?",
+        a: "Sí. Son modelos neuronales (IA) de código abierto que funcionan en su navegador, no grabaciones.",
+      },
+      {
+        q: "¿Hay voces masculinas, femeninas o británicas?",
+        a: "Sí. La lista de voces filtra por idioma, acento y género según lo publica el autor de cada modelo.",
+      },
     ],
     switchTitle: "Otros idiomas",
     railTitle: "Tu dispositivo",
@@ -538,6 +562,14 @@ export const STRINGS: Record<Locale, Strings> = {
       {
         q: "Por que é grátis?",
         a: "A fala é gerada no seu dispositivo, então não mantemos servidores de voz nem temos custo por uso para repassar.",
+      },
+      {
+        q: "São vozes de IA?",
+        a: "Sim. São modelos neurais (IA) de código aberto que rodam no seu navegador, não gravações.",
+      },
+      {
+        q: "Há vozes masculinas, femininas ou britânicas?",
+        a: "Sim. A lista de vozes filtra por idioma, sotaque e gênero, conforme publicado pelo autor de cada modelo.",
       },
     ],
     switchTitle: "Outros idiomas",
@@ -665,6 +697,14 @@ export const STRINGS: Record<Locale, Strings> = {
       {
         q: "Pourquoi est-ce gratuit ?",
         a: "La voix est générée sur votre appareil : nous n'exploitons aucun serveur vocal et n'avons pas de coût par usage à répercuter.",
+      },
+      {
+        q: "Ce sont des voix d'IA\u202f?",
+        a: "Oui. Ce sont des modèles neuronaux (IA) ouverts qui fonctionnent dans votre navigateur, pas des enregistrements.",
+      },
+      {
+        q: "Y a-t-il des voix masculines, féminines ou britanniques\u202f?",
+        a: "Oui. La liste des voix filtre par langue, accent et genre, tels que publiés par l'auteur de chaque modèle.",
       },
     ],
     switchTitle: "Autres langues",

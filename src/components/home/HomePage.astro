@@ -31,7 +31,7 @@ const description = locale === "en" ? PAGES.home.description : t.description;
   lang={locale}
   faq={t.faq.map((f) => ({ q: fill(f.q, locale), a: fill(f.a, locale) }))}
 >
-  <Fragment slot="tool">
+  <Fragment slot="head">
     <header class="page-head">
       <h1>{t.h1}</h1>
       <p class="page-head__sub">{t.sub}</p>
@@ -41,6 +41,8 @@ const description = locale === "en" ? PAGES.home.description : t.description;
         ))}
       </ul>
     </header>
+  </Fragment>
+  <Fragment slot="tool">
     <Tool
       client:only="react"
       models={models}

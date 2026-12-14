@@ -18,9 +18,11 @@ import { TASK_COPY } from "../content/task-pages";
 >
   <Fragment slot="tool">
     <PdfLoader client:load />
-    <Tool client:only="react" models={catalogFromRegistry()} language="en">
-      <ToolFallback slot="fallback" label="Text to speech tool" />
-    </Tool>
+    <div class="pdf-tool">
+      <Tool client:only="react" models={catalogFromRegistry()} language="en">
+        <ToolFallback slot="fallback" label="Text to speech tool" />
+      </Tool>
+    </div>
   </Fragment>
   <LengthCalculator kind="document" words={10000} id="calc" />
 </TaskPage>

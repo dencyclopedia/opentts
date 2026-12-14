@@ -90,8 +90,17 @@ export default function PdfLoader({ text = PDF_TEXT_EN }: { text?: PdfText }) {
   };
 
   return (
-    <div className="task" style={{ marginBottom: 16 }}>
-      <label className="btn btn-secondary" style={{ cursor: "pointer" }}>
+    <div
+      className="task"
+      style={{ marginBottom: 16 }}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const f = e.dataTransfer.files[0];
+        if (f) void open(f);
+      }}
+    >
+      <label className="dropzone">
         {text.choose}
         <input
           type="file"

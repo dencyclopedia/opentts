@@ -30,20 +30,24 @@ const related = TOOLS.filter((t) => t.href !== PDF_EN_PATH);
   faq={p.faq}
   anchor={false}
 >
-  <Fragment slot="tool">
+  <Fragment slot="head">
     <header class="page-head">
       <h1>{p.meta.h1}</h1>
       <p class="page-head__sub">{p.lead}</p>
     </header>
+  </Fragment>
+  <Fragment slot="tool">
     <PdfLoader client:load text={p.loader} />
-    <Tool
-      client:only="react"
-      models={catalogFromRegistry()}
-      language={locale}
-      text={toolUi(locale)}
-    >
-      <ToolFallback slot="fallback" label={p.frame.toolLabel} />
-    </Tool>
+    <div class="pdf-tool">
+      <Tool
+        client:only="react"
+        models={catalogFromRegistry()}
+        language={locale}
+        text={toolUi(locale)}
+      >
+        <ToolFallback slot="fallback" label={p.frame.toolLabel} />
+      </Tool>
+    </div>
     <noscript>
       <p class="noscript-note">
         {u.noscript.replace("{label}", p.frame.toolLabel)}

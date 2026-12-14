@@ -143,37 +143,43 @@ const picks = [
     title: "Lowest word error",
     model: bWer.m.name,
     href: link(bWer.m),
-    stat: `${(bWer.wer! * 100).toFixed(1)}% on English tricky text`,
+    fig: `${(bWer.wer! * 100).toFixed(1)}%`,
+    stat: "word error on English tricky text",
   },
   {
     title: "Fastest to first audio",
     model: bTtfa.m.name,
     href: link(bTtfa.m),
-    stat: `${bTtfa.ttfa!.toFixed(1)} s on our test CPU`,
+    fig: `${bTtfa.ttfa!.toFixed(1)} s`,
+    stat: "to first audio on our test CPU",
   },
   {
     title: "Fastest overall",
     model: bRtf.m.name,
     href: link(bRtf.m),
-    stat: `real-time factor ${bRtf.rtf!.toFixed(2)}`,
+    fig: bRtf.rtf!.toFixed(2),
+    stat: "real-time factor (lower is faster)",
   },
   {
     title: "Smallest download",
     model: bSize.m.name,
     href: link(bSize.m),
-    stat: `from ${sizeText(bSize.minBytes!)}`,
+    fig: sizeText(bSize.minBytes!),
+    stat: "smallest download",
   },
   {
     title: "Most languages",
     model: bLangs.m.name,
     href: link(bLangs.m),
-    stat: `${bLangs.langs} languages tested`,
+    fig: String(bLangs.langs),
+    stat: "languages tested",
   },
   {
     title: "Most voices",
     model: bVoices.m.name,
     href: link(bVoices.m),
-    stat: `${bVoices.voices} voices`,
+    fig: String(bVoices.voices),
+    stat: "voices",
   },
 ];
 const faq = [
@@ -285,13 +291,11 @@ const speedDevice = `${speed.environment.device}, WASM`;
     </p>
     <div class="card-grid card-grid--six">
       {picks.map((p) => (
-        <a class="card" href={p.href}>
+        <a class="card pick" href={p.href}>
           <span class="card__title">{p.title}</span>
-          <p class="card__text">
-            <strong>{p.model}</strong>
-            <br />
-            {p.stat}
-          </p>
+          <span class="pick__fig">{p.fig}</span>
+          <strong class="pick__model">{p.model}</strong>
+          <span class="pick__stat">{p.stat}</span>
         </a>
       ))}
     </div>

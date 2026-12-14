@@ -208,6 +208,9 @@ function ToolInner({
   const primary = () => {
     if (s.phase === "playing") return void controller.pause();
     if (s.phase === "paused") return void controller.resume();
+    // An empty box is not a dead end: Speak reads the first example so a visitor hears a voice at once.
+    if (!s.text.trim() && u.examples.items[0])
+      controller.setText(u.examples.items[0].text);
     void controller.speak();
   };
   const primaryLabel =
@@ -349,7 +352,7 @@ function ToolInner({
         <button
           type="button"
           className={`btn btn-primary tool__speak${s.phase === "starting" ? " is-pulsing" : ""}`}
-          disabled={loading || !s.text.trim()}
+          disabled={loading}
           onClick={primary}
           data-testid="speak"
         >

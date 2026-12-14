@@ -228,10 +228,12 @@ test.describe("tool controls", () => {
     );
   });
 
-  test("speak is disabled without text", async ({ page }) => {
+  test("speak without text reads the first example", async ({ page }) => {
     await open(page);
     await page.getByLabel("Text to speak").fill("   ");
-    await expect(speak(page)).toBeDisabled();
+    await expect(speak(page)).toBeEnabled();
+    await speak(page).click();
+    await expect(page.getByLabel("Text to speak")).not.toHaveValue("   ");
   });
 
   test("More panel: model settings, reset, general options, downloaded voices manager", async ({

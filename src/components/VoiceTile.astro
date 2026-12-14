@@ -2,7 +2,6 @@
 // One voice: name, language and accent, pre-rendered clip, licence and measured stats.
 // `id` makes the tile a link target (/models/kokoro/#af_heart).
 import AudioPlayer from "./AudioPlayer.astro";
-import Badge from "./Badge.astro";
 import { ui, genderLabel } from "../i18n/ui";
 import {
   languageLabel,
@@ -71,23 +70,9 @@ const meta = [
   ) : (
     <p class="note">{u.voice.noClip}</p>
   )}
-  <div class="tile__stats">
-    {voice.measured?.medianPitchHz != null && (
-      <span>{voice.measured.medianPitchHz} Hz</span>
-    )}
-    {voice.measured?.wordsPerMinute != null && (
-      <span>
-        {voice.measured.wordsPerMinute} {u.voice.wpm}
-      </span>
-    )}
-    {voice.grade && (
-      <span>{u.voice.grade.replace("{grade}", voice.grade)}</span>
-    )}
-  </div>
-  <div class="page-head__badges">
-    <Badge tone={voice.license.commercialUse ? "good" : "warn"}>
-      {voice.license.commercialUse ? u.voice.commercial : u.voice.nonCommercial}
-    </Badge>
-    <Badge>{voice.license.id}</Badge>
-  </div>
+  <p class="tile__license">
+    {voice.license.commercialUse
+      ? voice.license.id
+      : `${u.voice.nonCommercial} · ${voice.license.id}`}
+  </p>
 </article>

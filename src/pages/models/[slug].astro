@@ -276,33 +276,35 @@ const faq = [
 ---
 
 <ToolLayout title={meta.title} description={meta.description} faq={faq}>
-  <Fragment slot="tool">
+  <Fragment slot="head">
     <header class="page-head">
       <h1>{meta.h1}</h1>
       <p class="page-head__sub">
         {meta.sub ??
           `${name} in your browser, with every voice playable below.`}
       </p>
-      <div class="page-head__badges">
-        <Badge tone="warn">Experimental: not yet checked by a listener</Badge>
-        <Badge tone={main.license.commercialUse ? "good" : "neutral"}>
-          {main.license.commercialUse
-            ? "Commercial use OK"
-            : "License varies by voice"}{" "}
-          · {main.license.id}
-        </Badge>
-        <Badge>{voices.length} voices</Badge>
-        <Badge>{`${langs.length} ${langs.length === 1 ? "language" : "languages"} tested`}</Badge>
+      <ul class="trust-points">
+        <li>{voices.length} voices</li>
+        <li>{`${langs.length} ${langs.length === 1 ? "language" : "languages"} tested`}</li>
         {size.max > 0 && (
-          <Badge>
+          <li>
             {size.min === size.max
               ? mb(size.max)
               : `${mb(size.min)}–${mb(size.max)}`}{" "}
             download
-          </Badge>
+          </li>
         )}
-      </div>
+        <li>
+          {main.license.commercialUse
+            ? "Commercial use OK"
+            : "License varies by voice"}{" "}
+          · {main.license.id}
+        </li>
+      </ul>
+      <p class="note">Experimental: not yet checked by a listener.</p>
     </header>
+  </Fragment>
+  <Fragment slot="tool">
     <Tool
       client:only="react"
       models={catalogFromRegistry()}

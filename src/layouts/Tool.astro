@@ -27,6 +27,7 @@ const { lang, anchor = true, ...head } = Astro.props;
     data-rail={ADS_ENABLED ? "true" : "false"}
   >
     <div class="shell__main">
+      <slot name="head" />
       <section aria-label="Text to speech tool" class="tool-surface">
         <slot name="tool" />
       </section>

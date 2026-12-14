@@ -43,7 +43,7 @@ const cell = (model: string, line: string) =>
             {models.map((m) => {
               const c = cell(m.id, l.id);
               return (
-                <td>
+                <td style="position:relative">
                   {c ? (
                     <>
                       <button
@@ -58,10 +58,11 @@ const cell = (model: string, line: string) =>
                       {c.flag && (
                         <span
                           title={`Heard: ${c.heard}`}
-                          class="note"
+                          class="note heard"
                           style="color:var(--warn)"
                         >
-                          <span aria-hidden="true">⚠</span> heard: “{c.heard}”
+                          <span aria-hidden="true">⚠</span>
+                          <span class="sr-only">Heard: “{c.heard}”</span>
                         </span>
                       )}
                     </>

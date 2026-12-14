@@ -59,7 +59,7 @@ const speedRows = copy.speed
   faq={copy.faq}
   anchor={anchor}
 >
-  <Fragment slot="tool">
+  <Fragment slot="head">
     <header class="page-head">
       <h1>{meta.h1}</h1>
       <p class="page-head__sub">{copy.lead}</p>
@@ -69,6 +69,8 @@ const speedRows = copy.speed
         ))}
       </ul>
     </header>
+  </Fragment>
+  <Fragment slot="tool">
     <slot name="tool" />
     <noscript>
       <p class="noscript-note">

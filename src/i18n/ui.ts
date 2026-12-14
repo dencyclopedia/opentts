@@ -65,7 +65,7 @@ const EN: Ui = {
     models: "Models",
     arena: "Arena",
     tools: "Tools",
-    languages: "By language",
+    languages: "Languages",
     language: "Language",
   },
   links: {},

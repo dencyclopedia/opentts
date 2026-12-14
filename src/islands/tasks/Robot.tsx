@@ -268,6 +268,7 @@ export default function Robot({ voices }: { voices: RobotVoice[] }) {
           background: "var(--bg-sunken)",
           borderRadius: 10,
           marginBlock: 12,
+          display: out ? "block" : "none",
         }}
       />
       <div className="inline-link-row" style={{ marginTop: 0 }}>

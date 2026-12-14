@@ -233,11 +233,9 @@ const genders = new Set(rows.map((r) => r.voice.gender));
             </span>
           </div>
           <div class="vrow__lic">
-            <Badge tone={r.voice.license.commercialUse ? "good" : "warn"}>
-              {r.voice.license.commercialUse
-                ? "Commercial OK"
-                : "Non-commercial"}
-            </Badge>
+            {!r.voice.license.commercialUse && (
+              <Badge tone="warn">Non-commercial</Badge>
+            )}
             <span class="vrow__id">{r.voice.license.id}</span>
           </div>
           <div class="vrow__stats">

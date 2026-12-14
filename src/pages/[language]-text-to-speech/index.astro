@@ -194,7 +194,7 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
 ---
 
 <ToolLayout title={meta.title} description={meta.description} faq={faq}>
-  <Fragment slot="tool">
+  <Fragment slot="head">
     <header class="page-head">
       <h1>{meta.h1}</h1>
       <p class="page-head__sub">{meta.sub}</p>
@@ -209,6 +209,8 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
         <li>Free, no sign-up</li>
       </ul>
     </header>
+  </Fragment>
+  <Fragment slot="tool">
     <Tool client:only="react" models={catalogFromRegistry()} language={code}>
       <ToolFallback slot="fallback" label="Text to speech tool" />
     </Tool>

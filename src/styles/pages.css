@@ -609,3 +609,86 @@ main select,
 .faq details[open] > summary::after {
   transform: rotate(45deg);
 }
+
+.tile__license {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+/* PDF drop zone: the page's one obvious first action. */
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 24px;
+  border: 2px dashed color-mix(in oklab, var(--accent) 45%, var(--line));
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--accent) 6%, var(--bg-raised));
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+.dropzone:hover,
+.dropzone:focus-within {
+  border-color: var(--accent);
+}
+.pdf-tool .tool__examples {
+  display: none;
+}
+
+.pick {
+  display: grid;
+  gap: 2px;
+}
+.pick__fig {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.pick__model {
+  color: var(--text);
+  font-weight: 600;
+}
+.pick__stat {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+/* One row of chips that scrolls sideways on phones instead of four wrapped rows. */
+@media (max-width: 639px) {
+  .vb__chips,
+  [aria-label="Quick language filter"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .vb__chips > *,
+  [aria-label="Quick language filter"] > * {
+    flex: none;
+  }
+}
+
+/* Phones: a tighter tool card, two trust points, one scrolling row of examples. */
+@media (max-width: 600px) {
+  .tool-surface {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .trust-points li:nth-child(n + 3) {
+    display: none;
+  }
+  .tool__examples {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tool__examples .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

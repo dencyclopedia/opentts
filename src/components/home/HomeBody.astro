@@ -40,31 +40,12 @@ const fastest = [...speed.results]
     name: shown.find((m) => m.id === r.model)?.name ?? r.model,
     ttfa: (r.medianTimeToFirstAudioMs / 1000).toFixed(1),
   }));
+const nativeName = (code: string) => {
+  const n =
+    new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code;
+  return n.charAt(0).toLocaleUpperCase(code) + n.slice(1);
+};
 ---
-
-<section class="sec" aria-labelledby="why-h">
-  <h2 id="why-h">{t.whyTitle}</h2>
-  <div class="card-grid card-grid--why">
-    {t.why.map((x) => (
-      <div class="card">
-        <span class="card__title">{fill(x.title, locale)}</span>
-        <p class="card__text">{fill(x.text, locale)}</p>
-      </div>
-    ))}
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="tools-h">
-  <h2 id="tools-h">{t.toolsTitle}</h2>
-  <div class="card-grid">
-    {t.tools.map((x) => (
-      <a class="card" href={x.href}>
-        <span class="card__title">{x.name}</span>
-        <p class="card__text">{x.text}</p>
-      </a>
-    ))}
-  </div>
-</section>
 
 <section class="sec" aria-labelledby="voices-h">
   <h2 id="voices-h">{t.voicesTitle}</h2>
@@ -82,48 +63,6 @@ const fastest = [...speed.results]
   </p>
 </section>
 
-<section class="sec" aria-labelledby="lang-h">
-  <h2 id="lang-h">{fill(t.languagesTitle, locale)}</h2>
-  <p>{t.languagesText}</p>
-  <div class="chips" style="margin-top:12px">
-    {langList.map((l) => {
-      const href = pages.get(l.code);
-      return href ? (
-        <a href={href}>
-          {l.label} · {l.voices}
-        </a>
-      ) : (
-        <span>
-          {l.label} · {l.voices}
-        </span>
-      );
-    })}
-  </div>
-  <p class="note">
-    {t.switchTitle}
-    {locale === "fr" ? "\u202f" : ""}:
-  </p>
-  <div class="chips" style="margin-top:8px">
-    <a href="/" hreflang="en" lang="en">
-      English
-    </a>
-    {Object.entries(localized).map(([code, href]) => (
-      <a href={href} hreflang={code} lang={code}>
-        {code.toUpperCase()}
-      </a>
-    ))}
-  </div>
-</section>
-
-{locale !== "en" && <LanguageLab locale={locale} />}
-
-<AdSlot
-  zone="inline"
-  id={`${locale}-inline-1`}
-  class="space-above-lg"
-  lang={locale}
-/>
-
 <section class="sec" aria-labelledby="how-h">
   <h2 id="how-h">{t.howTitle}</h2>
   <ol class="steps">
@@ -140,6 +79,68 @@ const fastest = [...speed.results]
       <a href="/methodology/">Methodology →</a>
     </p>
   )}
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <h2 id="tools-h">{t.toolsTitle}</h2>
+  <div class="card-grid">
+    {t.tools.map((x) => (
+      <a class="card" href={x.href}>
+        <span class="card__title">{x.name}</span>
+        <p class="card__text">{x.text}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="lang-h">
+  <h2 id="lang-h">{fill(t.languagesTitle, locale)}</h2>
+  <p>{t.languagesText}</p>
+  <div class="chips" style="margin-top:12px">
+    {langList.map((l) => {
+      const href = pages.get(l.code) ?? `/voices/?lang=${l.code}#browse`;
+      return (
+        <a href={href}>
+          {l.label} · {l.voices}
+        </a>
+      );
+    })}
+  </div>
+  <p class="note">
+    {t.switchTitle}
+    {locale === "fr" ? "\u202f" : ""}:
+  </p>
+  <div class="chips" style="margin-top:8px">
+    <a href="/" hreflang="en" lang="en">
+      English
+    </a>
+    {Object.entries(localized).map(([code, href]) => (
+      <a href={href} hreflang={code} lang={code}>
+        {nativeName(code)}
+      </a>
+    ))}
+  </div>
+</section>
+
+{locale !== "en" && <LanguageLab locale={locale} />}
+
+<AdSlot
+  zone="inline"
+  id={`${locale}-inline-1`}
+  class="space-above-lg"
+  lang={locale}
+/>
+
+<section class="sec" aria-labelledby="why-h">
+  <h2 id="why-h">{t.whyTitle}</h2>
+  <div class="card-grid card-grid--why">
+    {t.why.map((x) => (
+      <div class="card">
+        <span class="card__title">{fill(x.title, locale)}</span>
+        <p class="card__text">{fill(x.text, locale)}</p>
+      </div>
+    ))}
+  </div>
 </section>
 
 <section class="sec" aria-labelledby="arena-h">

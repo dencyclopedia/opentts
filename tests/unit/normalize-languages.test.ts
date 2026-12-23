@@ -61,6 +61,8 @@ const CASES: Record<string, [string, string][]> = {
     ],
   ],
   fr: [
+    // "cetera" without accents is read "ce tra" by every voice.
+    ["des photos, etc. de suspects", "des photos, et cétéra de suspects"],
     [
       "Il y a 10 000 ans, 6 000 personnes",
       "Il y a dix mille ans, six mille personnes",

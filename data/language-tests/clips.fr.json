@@ -211,8 +211,8 @@
   "voice": "F1",
   "line": "e8",
   "file": "language-tests/fr/supertonic-3/e8.mp3",
-  "seconds": 11.62,
-  "rtf": 3.14,
+  "seconds": 11.7,
+  "rtf": 3.88,
   "selfcheck": true
  },
  {
@@ -427,8 +427,8 @@
   "voice": "ff_siwis",
   "line": "e8",
   "file": "language-tests/fr/kokoro-82m/e8.mp3",
-  "seconds": 11.18,
-  "rtf": 3.52,
+  "seconds": 11.25,
+  "rtf": 5.38,
   "selfcheck": true
  },
  {
@@ -643,8 +643,8 @@
   "voice": "fr-juliette",
   "line": "e8",
   "file": "language-tests/fr/kitten-tts-2-nano/e8.mp3",
-  "seconds": 11.18,
-  "rtf": 1.07,
+  "seconds": 11.23,
+  "rtf": 1.39,
   "selfcheck": true
  },
  {
@@ -859,8 +859,8 @@
   "voice": "fr-camille",
   "line": "e8",
   "file": "language-tests/fr/kitten-tts-2-mini/e8.mp3",
-  "seconds": 10.4,
-  "rtf": 4.42,
+  "seconds": 10.5,
+  "rtf": 5.17,
   "selfcheck": true
  },
  {
@@ -868,8 +868,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "liaison",
   "file": "language-tests/fr/piper/liaison.mp3",
-  "seconds": 2.61,
-  "rtf": 0.19,
+  "seconds": 2.6,
+  "rtf": 0.26,
   "selfcheck": true
  },
  {
@@ -877,8 +877,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "h",
   "file": "language-tests/fr/piper/h.mp3",
-  "seconds": 2.64,
-  "rtf": 0.23,
+  "seconds": 2.54,
+  "rtf": 0.3,
   "selfcheck": true
  },
  {
@@ -886,8 +886,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "homograph",
   "file": "language-tests/fr/piper/homograph.mp3",
-  "seconds": 2.19,
-  "rtf": 0.43,
+  "seconds": 2.21,
+  "rtf": 0.67,
   "selfcheck": true
  },
  {
@@ -895,8 +895,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "homograph-fix",
   "file": "language-tests/fr/piper/homograph-fix.mp3",
-  "seconds": 2.24,
-  "rtf": 0.25,
+  "seconds": 2.22,
+  "rtf": 0.34,
   "selfcheck": true
  },
  {
@@ -905,7 +905,7 @@
   "line": "nasal",
   "file": "language-tests/fr/piper/nasal.mp3",
   "seconds": 3.39,
-  "rtf": 0.23,
+  "rtf": 0.61,
   "selfcheck": true
  },
  {
@@ -913,8 +913,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "roman",
   "file": "language-tests/fr/piper/roman.mp3",
-  "seconds": 2.79,
-  "rtf": 0.36,
+  "seconds": 2.57,
+  "rtf": 0.51,
   "selfcheck": true
  },
  {
@@ -922,8 +922,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "ninety",
   "file": "language-tests/fr/piper/ninety.mp3",
-  "seconds": 4.44,
-  "rtf": 0.23,
+  "seconds": 4.64,
+  "rtf": 0.44,
   "selfcheck": true
  },
  {
@@ -931,8 +931,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "time",
   "file": "language-tests/fr/piper/time.mp3",
-  "seconds": 4.34,
-  "rtf": 0.17,
+  "seconds": 3.84,
+  "rtf": 0.71,
   "selfcheck": true
  },
  {
@@ -940,8 +940,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "money",
   "file": "language-tests/fr/piper/money.mp3",
-  "seconds": 2.97,
-  "rtf": 0.35,
+  "seconds": 3.59,
+  "rtf": 0.33,
   "selfcheck": true
  },
  {
@@ -949,8 +949,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "first",
   "file": "language-tests/fr/piper/first.mp3",
-  "seconds": 3.12,
-  "rtf": 0.39,
+  "seconds": 2.96,
+  "rtf": 0.42,
   "selfcheck": true
  },
  {
@@ -958,8 +958,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "phone",
   "file": "language-tests/fr/piper/phone.mp3",
-  "seconds": 4.02,
-  "rtf": 0.23,
+  "seconds": 4.93,
+  "rtf": 0.48,
   "selfcheck": true
  },
  {
@@ -967,7 +967,7 @@
   "voice": "fr_FR-siwis-medium",
   "line": "letters",
   "file": "language-tests/fr/piper/letters.mp3",
-  "seconds": 3.01,
+  "seconds": 3.09,
   "rtf": 0.51,
   "selfcheck": true
  },
@@ -976,8 +976,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "english",
   "file": "language-tests/fr/piper/english.mp3",
-  "seconds": 5.12,
-  "rtf": 0.41,
+  "seconds": 5.02,
+  "rtf": 0.58,
   "selfcheck": true
  },
  {
@@ -985,8 +985,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "english-fix",
   "file": "language-tests/fr/piper/english-fix.mp3",
-  "seconds": 4.02,
-  "rtf": 0.38,
+  "seconds": 4.04,
+  "rtf": 0.52,
   "selfcheck": true
  },
  {
@@ -994,8 +994,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e1",
   "file": "language-tests/fr/piper/e1.mp3",
-  "seconds": 5.76,
-  "rtf": 0.23,
+  "seconds": 5.78,
+  "rtf": 0.6,
   "selfcheck": true
  },
  {
@@ -1003,8 +1003,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e2",
   "file": "language-tests/fr/piper/e2.mp3",
-  "seconds": 8.14,
-  "rtf": 0.4,
+  "seconds": 8.21,
+  "rtf": 0.61,
   "selfcheck": true
  },
  {
@@ -1012,8 +1012,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e3",
   "file": "language-tests/fr/piper/e3.mp3",
-  "seconds": 7.35,
-  "rtf": 0.21,
+  "seconds": 7.41,
+  "rtf": 0.42,
   "selfcheck": true
  },
  {
@@ -1022,7 +1022,7 @@
   "line": "e4",
   "file": "language-tests/fr/piper/e4.mp3",
   "seconds": 7.84,
-  "rtf": 0.36,
+  "rtf": 0.41,
   "selfcheck": true
  },
  {
@@ -1030,8 +1030,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e5",
   "file": "language-tests/fr/piper/e5.mp3",
-  "seconds": 6.19,
-  "rtf": 0.38,
+  "seconds": 6.14,
+  "rtf": 0.46,
   "selfcheck": true
  },
  {
@@ -1039,8 +1039,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e6",
   "file": "language-tests/fr/piper/e6.mp3",
-  "seconds": 7.81,
-  "rtf": 0.19,
+  "seconds": 7.78,
+  "rtf": 0.59,
   "selfcheck": true
  },
  {
@@ -1048,17 +1048,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e7",
   "file": "language-tests/fr/piper/e7.mp3",
-  "seconds": 7.87,
-  "rtf": 0.33,
-  "selfcheck": true
- },
- {
-  "model": "piper",
-  "voice": "fr_FR-siwis-medium",
-  "line": "e8",
-  "file": "language-tests/fr/piper/e8.mp3",
-  "seconds": 9.97,
-  "rtf": 0.39,
+  "seconds": 7.58,
+  "rtf": 0.74,
   "selfcheck": true
  },
  {
@@ -1066,8 +1057,8 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e9",
   "file": "language-tests/fr/piper/e9.mp3",
-  "seconds": 7.05,
-  "rtf": 0.33,
+  "seconds": 7.07,
+  "rtf": 0.55,
   "selfcheck": true
  },
  {
@@ -1075,8 +1066,17 @@
   "voice": "fr_FR-siwis-medium",
   "line": "e10",
   "file": "language-tests/fr/piper/e10.mp3",
-  "seconds": 7.51,
-  "rtf": 0.32,
+  "seconds": 7.55,
+  "rtf": 0.88,
+  "selfcheck": true
+ },
+ {
+  "model": "piper",
+  "voice": "fr_FR-siwis-medium",
+  "line": "e8",
+  "file": "language-tests/fr/piper/e8.mp3",
+  "seconds": 9.96,
+  "rtf": 1,
   "selfcheck": true
  },
  {
@@ -1291,7 +1291,7 @@
   "voice": "fr",
   "line": "e8",
   "file": "language-tests/fr/espeak-ng/e8.mp3",
-  "seconds": 8.56,
+  "seconds": 8.63,
   "rtf": 0,
   "selfcheck": true
  }

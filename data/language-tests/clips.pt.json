@@ -774,12 +774,66 @@
   "selfcheck": true
  },
  {
+  "model": "kitten-tts-2-mini",
+  "voice": "pt-beatriz",
+  "line": "money",
+  "file": "language-tests/pt/kitten-tts-2-mini/money.mp3",
+  "seconds": 5.03,
+  "rtf": 3.93,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "pt-beatriz",
+  "line": "ordinal",
+  "file": "language-tests/pt/kitten-tts-2-mini/ordinal.mp3",
+  "seconds": 3.5,
+  "rtf": 4.53,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "pt-beatriz",
+  "line": "roman",
+  "file": "language-tests/pt/kitten-tts-2-mini/roman.mp3",
+  "seconds": 3.35,
+  "rtf": 2.76,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "pt-beatriz",
+  "line": "time",
+  "file": "language-tests/pt/kitten-tts-2-mini/time.mp3",
+  "seconds": 4.72,
+  "rtf": 3.51,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "pt-beatriz",
+  "line": "phone",
+  "file": "language-tests/pt/kitten-tts-2-mini/phone.mp3",
+  "seconds": 4.38,
+  "rtf": 2.03,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "pt-beatriz",
+  "line": "units",
+  "file": "language-tests/pt/kitten-tts-2-mini/units.mp3",
+  "seconds": 4.5,
+  "rtf": 2.86,
+  "selfcheck": true
+ },
+ {
   "model": "piper",
   "voice": "pt_BR-faber-medium",
   "line": "nasal",
   "file": "language-tests/pt/piper/nasal.mp3",
-  "seconds": 2.94,
-  "rtf": 0.62,
+  "seconds": 2.9,
+  "rtf": 1.25,
   "selfcheck": true
  },
  {
@@ -787,8 +841,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "avo",
   "file": "language-tests/pt/piper/avo.mp3",
-  "seconds": 1.94,
-  "rtf": 0.31,
+  "seconds": 1.99,
+  "rtf": 0.72,
   "selfcheck": true
  },
  {
@@ -797,7 +851,7 @@
   "line": "x",
   "file": "language-tests/pt/piper/x.mp3",
   "seconds": 3.16,
-  "rtf": 0.42,
+  "rtf": 0.75,
   "selfcheck": true
  },
  {
@@ -805,8 +859,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "lh",
   "file": "language-tests/pt/piper/lh.mp3",
-  "seconds": 2.77,
-  "rtf": 0.51,
+  "seconds": 2.8,
+  "rtf": 0.71,
   "selfcheck": true
  },
  {
@@ -814,8 +868,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "money",
   "file": "language-tests/pt/piper/money.mp3",
-  "seconds": 3.87,
-  "rtf": 0.71,
+  "seconds": 4.19,
+  "rtf": 0.73,
   "selfcheck": true
  },
  {
@@ -823,8 +877,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "ordinal",
   "file": "language-tests/pt/piper/ordinal.mp3",
-  "seconds": 2.89,
-  "rtf": 0.58,
+  "seconds": 2.87,
+  "rtf": 0.63,
   "selfcheck": true
  },
  {
@@ -832,8 +886,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "roman",
   "file": "language-tests/pt/piper/roman.mp3",
-  "seconds": 2.5,
-  "rtf": 0.61,
+  "seconds": 2.66,
+  "rtf": 0.78,
   "selfcheck": true
  },
  {
@@ -841,8 +895,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "time",
   "file": "language-tests/pt/piper/time.mp3",
-  "seconds": 3.74,
-  "rtf": 0.45,
+  "seconds": 4.44,
+  "rtf": 0.81,
   "selfcheck": true
  },
  {
@@ -850,8 +904,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "european",
   "file": "language-tests/pt/piper/european.mp3",
-  "seconds": 2.98,
-  "rtf": 0.51,
+  "seconds": 3.01,
+  "rtf": 0.46,
   "selfcheck": true
  },
  {
@@ -859,8 +913,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "phone",
   "file": "language-tests/pt/piper/phone.mp3",
-  "seconds": 5.45,
-  "rtf": 0.49,
+  "seconds": 3.68,
+  "rtf": 0.68,
   "selfcheck": true
  },
  {
@@ -868,8 +922,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "units",
   "file": "language-tests/pt/piper/units.mp3",
-  "seconds": 3.63,
-  "rtf": 0.44,
+  "seconds": 3.89,
+  "rtf": 0.68,
   "selfcheck": true
  },
  {
@@ -877,8 +931,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "english",
   "file": "language-tests/pt/piper/english.mp3",
-  "seconds": 3.56,
-  "rtf": 0.53,
+  "seconds": 3.4,
+  "rtf": 0.54,
   "selfcheck": true
  },
  {
@@ -886,8 +940,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "english-fix",
   "file": "language-tests/pt/piper/english-fix.mp3",
-  "seconds": 3.82,
-  "rtf": 0.5,
+  "seconds": 3.8,
+  "rtf": 0.81,
   "selfcheck": true
  },
  {
@@ -895,8 +949,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e1",
   "file": "language-tests/pt/piper/e1.mp3",
-  "seconds": 5.24,
-  "rtf": 0.41,
+  "seconds": 5.22,
+  "rtf": 0.73,
   "selfcheck": true
  },
  {
@@ -904,8 +958,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e2",
   "file": "language-tests/pt/piper/e2.mp3",
-  "seconds": 6.43,
-  "rtf": 0.52,
+  "seconds": 6.36,
+  "rtf": 0.54,
   "selfcheck": true
  },
  {
@@ -913,8 +967,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e3",
   "file": "language-tests/pt/piper/e3.mp3",
-  "seconds": 6.57,
-  "rtf": 0.67,
+  "seconds": 6.51,
+  "rtf": 0.45,
   "selfcheck": true
  },
  {
@@ -922,8 +976,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e4",
   "file": "language-tests/pt/piper/e4.mp3",
-  "seconds": 7.57,
-  "rtf": 0.51,
+  "seconds": 7.5,
+  "rtf": 0.69,
   "selfcheck": true
  },
  {
@@ -931,8 +985,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e5",
   "file": "language-tests/pt/piper/e5.mp3",
-  "seconds": 7.62,
-  "rtf": 0.42,
+  "seconds": 7.52,
+  "rtf": 0.62,
   "selfcheck": true
  },
  {
@@ -940,8 +994,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e6",
   "file": "language-tests/pt/piper/e6.mp3",
-  "seconds": 6.99,
-  "rtf": 0.47,
+  "seconds": 6.98,
+  "rtf": 0.62,
   "selfcheck": true
  },
  {
@@ -949,8 +1003,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e7",
   "file": "language-tests/pt/piper/e7.mp3",
-  "seconds": 4.06,
-  "rtf": 0.46,
+  "seconds": 4.03,
+  "rtf": 0.47,
   "selfcheck": true
  },
  {
@@ -958,8 +1012,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e8",
   "file": "language-tests/pt/piper/e8.mp3",
-  "seconds": 8.84,
-  "rtf": 0.36,
+  "seconds": 8.72,
+  "rtf": 0.74,
   "selfcheck": true
  },
  {
@@ -967,8 +1021,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e9",
   "file": "language-tests/pt/piper/e9.mp3",
-  "seconds": 6.37,
-  "rtf": 0.61,
+  "seconds": 6.41,
+  "rtf": 0.76,
   "selfcheck": true
  },
  {
@@ -976,8 +1030,8 @@
   "voice": "pt_BR-faber-medium",
   "line": "e10",
   "file": "language-tests/pt/piper/e10.mp3",
-  "seconds": 5.91,
-  "rtf": 1.03,
+  "seconds": 5.9,
+  "rtf": 0.65,
   "selfcheck": true
  },
  {
@@ -985,8 +1039,8 @@
   "voice": "default-pt",
   "line": "nasal",
   "file": "language-tests/pt/pocket-tts/nasal.mp3",
-  "seconds": 2.24,
-  "rtf": 4.52,
+  "seconds": 2.72,
+  "rtf": 3.7,
   "selfcheck": true
  },
  {
@@ -994,8 +1048,8 @@
   "voice": "default-pt",
   "line": "avo",
   "file": "language-tests/pt/pocket-tts/avo.mp3",
-  "seconds": 1.84,
-  "rtf": 5.21,
+  "seconds": 1.68,
+  "rtf": 2.73,
   "selfcheck": true
  },
  {
@@ -1003,8 +1057,8 @@
   "voice": "default-pt",
   "line": "x",
   "file": "language-tests/pt/pocket-tts/x.mp3",
-  "seconds": 3.2,
-  "rtf": 3.83,
+  "seconds": 3.28,
+  "rtf": 3.6,
   "selfcheck": true
  },
  {
@@ -1012,8 +1066,8 @@
   "voice": "default-pt",
   "line": "lh",
   "file": "language-tests/pt/pocket-tts/lh.mp3",
-  "seconds": 2.56,
-  "rtf": 4.34,
+  "seconds": 2.64,
+  "rtf": 3.26,
   "selfcheck": true
  },
  {
@@ -1021,8 +1075,8 @@
   "voice": "default-pt",
   "line": "money",
   "file": "language-tests/pt/pocket-tts/money.mp3",
-  "seconds": 4.32,
-  "rtf": 3.63,
+  "seconds": 3.76,
+  "rtf": 3.33,
   "selfcheck": true
  },
  {
@@ -1030,8 +1084,8 @@
   "voice": "default-pt",
   "line": "ordinal",
   "file": "language-tests/pt/pocket-tts/ordinal.mp3",
-  "seconds": 2.8,
-  "rtf": 4.3,
+  "seconds": 2.56,
+  "rtf": 3.82,
   "selfcheck": true
  },
  {
@@ -1039,8 +1093,8 @@
   "voice": "default-pt",
   "line": "roman",
   "file": "language-tests/pt/pocket-tts/roman.mp3",
-  "seconds": 7.04,
-  "rtf": 3.15,
+  "seconds": 2.8,
+  "rtf": 3.17,
   "selfcheck": true
  },
  {
@@ -1048,8 +1102,8 @@
   "voice": "default-pt",
   "line": "time",
   "file": "language-tests/pt/pocket-tts/time.mp3",
-  "seconds": 2.96,
-  "rtf": 2.27,
+  "seconds": 4.56,
+  "rtf": 3,
   "selfcheck": true
  },
  {
@@ -1057,8 +1111,8 @@
   "voice": "default-pt",
   "line": "european",
   "file": "language-tests/pt/pocket-tts/european.mp3",
-  "seconds": 2.64,
-  "rtf": 2.48,
+  "seconds": 2.88,
+  "rtf": 3.72,
   "selfcheck": true
  },
  {
@@ -1066,8 +1120,8 @@
   "voice": "default-pt",
   "line": "phone",
   "file": "language-tests/pt/pocket-tts/phone.mp3",
-  "seconds": 3.28,
-  "rtf": 2.2,
+  "seconds": 3.92,
+  "rtf": 2.9,
   "selfcheck": true
  },
  {
@@ -1075,8 +1129,8 @@
   "voice": "default-pt",
   "line": "units",
   "file": "language-tests/pt/pocket-tts/units.mp3",
-  "seconds": 3.36,
-  "rtf": 2.19,
+  "seconds": 4,
+  "rtf": 2.87,
   "selfcheck": true
  },
  {
@@ -1084,8 +1138,8 @@
   "voice": "default-pt",
   "line": "english",
   "file": "language-tests/pt/pocket-tts/english.mp3",
-  "seconds": 3.44,
-  "rtf": 2.14,
+  "seconds": 3.68,
+  "rtf": 3.29,
   "selfcheck": true
  },
  {
@@ -1093,8 +1147,8 @@
   "voice": "default-pt",
   "line": "english-fix",
   "file": "language-tests/pt/pocket-tts/english-fix.mp3",
-  "seconds": 3.36,
-  "rtf": 2.17,
+  "seconds": 3.28,
+  "rtf": 2.98,
   "selfcheck": true
  },
  {
@@ -1102,8 +1156,8 @@
   "voice": "default-pt",
   "line": "e1",
   "file": "language-tests/pt/pocket-tts/e1.mp3",
-  "seconds": 4.4,
-  "rtf": 2.24,
+  "seconds": 4.64,
+  "rtf": 2.83,
   "selfcheck": true
  },
  {
@@ -1111,8 +1165,8 @@
   "voice": "default-pt",
   "line": "e2",
   "file": "language-tests/pt/pocket-tts/e2.mp3",
-  "seconds": 6.56,
-  "rtf": 2.26,
+  "seconds": 6.72,
+  "rtf": 2.97,
   "selfcheck": true
  },
  {
@@ -1120,8 +1174,8 @@
   "voice": "default-pt",
   "line": "e3",
   "file": "language-tests/pt/pocket-tts/e3.mp3",
-  "seconds": 6.24,
-  "rtf": 2.73,
+  "seconds": 6.32,
+  "rtf": 3.07,
   "selfcheck": true
  },
  {
@@ -1129,8 +1183,8 @@
   "voice": "default-pt",
   "line": "e4",
   "file": "language-tests/pt/pocket-tts/e4.mp3",
-  "seconds": 6.56,
-  "rtf": 2.21,
+  "seconds": 6.72,
+  "rtf": 2.72,
   "selfcheck": true
  },
  {
@@ -1138,8 +1192,8 @@
   "voice": "default-pt",
   "line": "e5",
   "file": "language-tests/pt/pocket-tts/e5.mp3",
-  "seconds": 8,
-  "rtf": 2.11,
+  "seconds": 7.68,
+  "rtf": 3.24,
   "selfcheck": true
  },
  {
@@ -1147,8 +1201,8 @@
   "voice": "default-pt",
   "line": "e6",
   "file": "language-tests/pt/pocket-tts/e6.mp3",
-  "seconds": 6.56,
-  "rtf": 2.3,
+  "seconds": 6.72,
+  "rtf": 2.84,
   "selfcheck": true
  },
  {
@@ -1156,8 +1210,8 @@
   "voice": "default-pt",
   "line": "e7",
   "file": "language-tests/pt/pocket-tts/e7.mp3",
-  "seconds": 3.36,
-  "rtf": 2.22,
+  "seconds": 3.52,
+  "rtf": 3.21,
   "selfcheck": true
  },
  {
@@ -1165,8 +1219,8 @@
   "voice": "default-pt",
   "line": "e8",
   "file": "language-tests/pt/pocket-tts/e8.mp3",
-  "seconds": 10.4,
-  "rtf": 2.17,
+  "seconds": 10.08,
+  "rtf": 2.89,
   "selfcheck": true
  },
  {
@@ -1174,8 +1228,8 @@
   "voice": "default-pt",
   "line": "e9",
   "file": "language-tests/pt/pocket-tts/e9.mp3",
-  "seconds": 6.16,
-  "rtf": 2.39,
+  "seconds": 6.4,
+  "rtf": 2.94,
   "selfcheck": true
  },
  {
@@ -1183,8 +1237,8 @@
   "voice": "default-pt",
   "line": "e10",
   "file": "language-tests/pt/pocket-tts/e10.mp3",
-  "seconds": 4.88,
-  "rtf": 2.46,
+  "seconds": 5.28,
+  "rtf": 3.52,
   "selfcheck": true
  },
  {

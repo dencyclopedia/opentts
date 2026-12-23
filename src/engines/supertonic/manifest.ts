@@ -2,7 +2,7 @@
 // hashes are verified on download. Mirrored in registry/models.json; scripts/fetch-models.ts
 // keeps the two in step. Weights are OpenRAIL-M licensed (see NOTICE.md).
 //
-// The four ONNX models are our own 8-bit copies (scripts/quantize-supertonic.py): 102 MB instead of
+// The four ONNX models are our own 8-bit copies (scripts/quantize-supertonic.py): 103 MB instead of
 // 398 MB, with the same speed and recognition score. They ship with the site (public/models/); a
 // file over the 25 MiB limit for static assets is cut into numbered parts.
 export const SUPERTONIC_REVISION = "3cadd1ee6394adea1bd021217a0e650ede09a323";

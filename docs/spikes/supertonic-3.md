@@ -19,7 +19,7 @@ Pinned revision `3cadd1ee6394adea1bd021217a0e650ede09a323` of `Supertone/superto
 ## Technical
 
 - Runtime: ONNX Runtime Web 1.31.1 (MIT), self-hosted `.wasm`/`.mjs` (no CDN), `numThreads = 1`, no cross-origin isolation.
-- Four fp32 ONNX models (duration predictor 3.7 MB, text encoder 36.4 MB, vector estimator 256.5 MB, vocoder 101.4 MB) + `tts.json` + `unicode_indexer.json`: **about 398 MB** upstream. Since 2026-12-23 we ship our own 8-bit weights instead (**about 102 MB**, see below). Each voice style is about 0.29 MB, fetched on first use.
+- Four fp32 ONNX models (duration predictor 3.7 MB, text encoder 36.4 MB, vector estimator 256.5 MB, vocoder 101.4 MB) + `tts.json` + `unicode_indexer.json`: **about 398 MB** upstream. Since 2026-12-23 we ship our own 8-bit weights instead (**about 103 MB**, see below). Each voice style is about 0.29 MB, fetched on first use.
 - No phonemizer: text goes in as characters (31 languages, language tag per call).
 - Max input per call 300 characters (120 for Korean and Japanese): the shared chunker splits to that.
 - Output 44.1 kHz mono, peak 0.38 on the test sentence, no clipping.

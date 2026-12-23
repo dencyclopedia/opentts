@@ -225,7 +225,8 @@ export function pickInitial(
   const remembered = kv?.getItem("voice") ?? null;
   if (!voiceParam) {
     const base = (l: string) => l.split("-")[0]!.toLowerCase();
-    if (preset.modelId) {
+    const lang = preset.language;
+    if (preset.modelId && (!lang || lang === "en")) {
       // A model page opens on its own model: the remembered voice only counts if it belongs to it.
       const m = catalog.find((x) => x.id === preset.modelId);
       if (m && m.voices.length) {
@@ -233,8 +234,7 @@ export function pickInitial(
         const keep = rm === m.id ? m.voices.find((v) => v.id === rv) : null;
         return { modelId: m.id, voiceId: (keep ?? m.voices[0]!).id };
       }
-    } else if (preset.language && preset.language !== "en") {
-      const lang = preset.language;
+    } else if (lang && lang !== "en") {
       const speaks = (v: ToolModel["voices"][number]) =>
         (v.tested ?? []).includes(lang) ||
         (!v.tested?.length && v.languages.some((l) => base(l) === lang));
@@ -243,7 +243,9 @@ export function pickInitial(
         .find((x) => x.id === rm)
         ?.voices.find((v) => v.id === rv);
       if (rem && speaks(rem)) return { modelId: rm!, voiceId: rv! };
-      for (const m of catalog) {
+      // A language page may name the model its tests recommend; otherwise the first that speaks it.
+      const first = catalog.filter((m) => m.id === preset.modelId);
+      for (const m of [...first, ...catalog]) {
         const v = m.voices.find(speaks);
         if (v) return { modelId: m.id, voiceId: v.id };
       }

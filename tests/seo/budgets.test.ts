@@ -104,13 +104,14 @@ describe("images", () => {
       }
     }
   });
-  it("no built file is over 5 MB (host limit is 25 MiB)", () => {
+  it("no built file is over 5 MB, model weights excepted (host limit is 25 MiB)", () => {
     const big: string[] = [];
     const walk = (d: string) => {
       for (const f of readdirSync(d)) {
         const p = join(d, f);
         if (statSync(p).isDirectory()) walk(p);
-        else if (statSync(p).size > 5 * 1024 * 1024) big.push(p);
+        else if (statSync(p).size > (p.includes("/models/") ? 25 : 5) * 2 ** 20)
+          big.push(p);
       }
     };
     walk(DIST);

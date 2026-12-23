@@ -1,0 +1,164 @@
+{
+  "language": "it",
+  "source": "google/fleurs test split, CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "lines": [
+    {
+      "id": "double",
+      "topic": "Double consonants",
+      "text": "Il nonno ha nove note e la palla è sotto la pala.",
+      "gloss": "Grandpa has nine notes and the ball is under the shovel.",
+      "say": ["il nonno ha nove note e la palla è sotto la pala"]
+    },
+    {
+      "id": "stress",
+      "topic": "Same spelling, different stress",
+      "text": "I principi del castello seguono sani principi.",
+      "gloss": "The princes of the castle follow sound principles.",
+      "say": ["i principi del castello seguono sani principi"],
+      "fix": "I prìncipi del castello seguono sani princìpi.",
+      "ear": true
+    },
+    {
+      "id": "glign",
+      "topic": "gli, gn and sc",
+      "text": "Gli gnocchi con la zucca e il pesce piacciono alla famiglia.",
+      "gloss": "The family likes the gnocchi with pumpkin and the fish.",
+      "say": ["gli gnocchi con la zucca e il pesce piacciono alla famiglia"]
+    },
+    {
+      "id": "hardsoft",
+      "topic": "Hard and soft c and g",
+      "text": "Chi cerca ciliegie e ghiaccio a Chioggia chiama Giacomo.",
+      "gloss": "Whoever looks for cherries and ice in Chioggia calls Giacomo.",
+      "say": ["chi cerca ciliegie e ghiaccio a chioggia chiama giacomo"]
+    },
+    {
+      "id": "accent",
+      "topic": "Final accents",
+      "text": "La città è così bella perché è più calma di lunedì.",
+      "gloss": "The city is so beautiful because it is calmer on Mondays.",
+      "say": ["la città è così bella perché è più calma di lunedì"]
+    },
+    {
+      "id": "roman",
+      "topic": "Roman numerals",
+      "text": "Papa Giovanni XXIII visse nel XX secolo.",
+      "gloss": "Pope John XXIII lived in the 20th century.",
+      "say": ["papa giovanni ventitreesimo visse nel ventesimo secolo"],
+      "fix": "Papa Giovanni ventitreesimo visse nel ventesimo secolo."
+    },
+    {
+      "id": "ordinal",
+      "topic": "Ordinals with a raised letter",
+      "text": "Abita al 3º piano, 2ª porta.",
+      "gloss": "They live on the 3rd floor, 2nd door.",
+      "say": ["abita al terzo piano seconda porta"],
+      "fix": "Abita al terzo piano, seconda porta."
+    },
+    {
+      "id": "money",
+      "topic": "Money with a decimal comma",
+      "text": "Il biglietto costa 1.250,50 €.",
+      "gloss": "The ticket costs 1,250.50 euros.",
+      "say": [
+        "il biglietto costa milleduecentocinquanta euro e cinquanta centesimi",
+        "il biglietto costa milleduecentocinquanta euro e cinquanta",
+        "il biglietto costa milleduecentocinquanta virgola cinquanta euro"
+      ],
+      "fix": "Il biglietto costa milleduecentocinquanta euro e cinquanta centesimi."
+    },
+    {
+      "id": "time",
+      "topic": "24-hour time",
+      "text": "Il treno parte alle 14:45.",
+      "gloss": "The train leaves at 14:45.",
+      "say": [
+        "il treno parte alle quattordici e quarantacinque",
+        "il treno parte alle quattordici quarantacinque"
+      ],
+      "fix": "Il treno parte alle quattordici e quarantacinque."
+    },
+    {
+      "id": "phone",
+      "topic": "A phone number",
+      "text": "Chiama lo 06 6982 3114.",
+      "gloss": "Call 06 6982 3114.",
+      "say": ["chiama lo zero sei sei nove otto due tre uno uno quattro"],
+      "fix": "Chiama lo zero sei, sei nove otto due, tre uno uno quattro."
+    },
+    {
+      "id": "units",
+      "topic": "Units",
+      "text": "La valigia pesa 23 kg ed è alta 70 cm.",
+      "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
+      "say": [
+        "la valigia pesa ventitré chilogrammi ed è alta settanta centimetri",
+        "la valigia pesa ventitré chili ed è alta settanta centimetri"
+      ],
+      "fix": "La valigia pesa ventitré chili ed è alta settanta centimetri."
+    },
+    {
+      "id": "english",
+      "topic": "English words in Italian",
+      "text": "Fai il download del file e manda il link al team nel weekend.",
+      "gloss": "Download the file and send the link to the team at the weekend.",
+      "say": [
+        "fai il download del file e manda il link al team nel weekend",
+        "fai il download del file e manda il link al team nel week end"
+      ],
+      "fix": "Scarica il documento e manda il collegamento alla squadra nel fine settimana."
+    }
+  ],
+  "everyday": [
+    {
+      "id": "e1",
+      "text": "Il blog è uno strumento che si prefigge di incoraggiare la collaborazione e sviluppare l'apprendimento degli studenti ben oltre la giornata scolastica normale.",
+      "recording": 0
+    },
+    {
+      "id": "e2",
+      "text": "Se avete visto il film \"Il mistero dei Templari\", potreste pensare che sul retro della Dichiarazione d'Indipendenza sia disegnata una mappa del tesoro.",
+      "recording": 2
+    },
+    {
+      "id": "e3",
+      "text": "L'incidente è avvenuto in alta montagna e si ritiene sia stato causato da fuoco nemico.",
+      "recording": 4
+    },
+    {
+      "id": "e4",
+      "text": "In maniera analoga, agli uomini è richiesto di indossare pantaloni lunghi fin sotto le ginocchia.",
+      "recording": 5
+    },
+    {
+      "id": "e5",
+      "text": "La grotta poggia sulla sommità di una delle montagne a nord della Mecca, completamente distaccata dal resto del mondo.",
+      "recording": 8
+    },
+    {
+      "id": "e6",
+      "text": "Secondo il sovrintendente della polizia Chandra Shekhar Solanki, gli imputati sono apparsi in tribunale con il volto coperto.",
+      "recording": 9
+    },
+    {
+      "id": "e7",
+      "text": "Eppure gli uccelli hanno molte caratteristiche che li accomunano ai dinosauri.",
+      "recording": 10
+    },
+    {
+      "id": "e8",
+      "text": "Si tratta di spiagge adatte alle famiglie a volte un po' affollate, circondate da un'ampia scelta di negozi. Si può fare il bagno in modo sicuro.",
+      "recording": 14
+    },
+    {
+      "id": "e9",
+      "text": "È collegata, anche se solitamente non li comprende, allo sci touring o allo skimo, che vengono praticati su terreni scoscesi e richiedono sci e scarponi molto più rigidi.",
+      "recording": 15
+    },
+    {
+      "id": "e10",
+      "text": "Grazie al clima mite che caratterizza il Medio Oriente, la casa non era di fondamentale importanza.",
+      "recording": 18
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "words",
+  "human": {
+    "everyday": 0.013,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.008,
+      "right": 4,
+      "judged": 11,
+      "fixed": 6,
+      "rtf": 0.98
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "if_sara",
+      "everyday": 0.011,
+      "right": 8,
+      "judged": 11,
+      "fixed": 3,
+      "rtf": 1.35
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "it-francesca",
+      "everyday": 0.004,
+      "right": 6,
+      "judged": 11,
+      "fixed": 3,
+      "rtf": 0.35
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "it-giulia",
+      "everyday": 0.018,
+      "right": 7,
+      "judged": 11,
+      "fixed": 4,
+      "rtf": 2.2
+    },
+    {
+      "model": "piper",
+      "voice": "it_IT-paola-medium",
+      "everyday": 0.058,
+      "right": 5,
+      "judged": 11,
+      "fixed": 2,
+      "rtf": 0.22
+    },
+    {
+      "model": "pocket-tts",
+      "voice": "default-it",
+      "everyday": 0.118,
+      "right": 1,
+      "judged": 11,
+      "fixed": 3,
+      "rtf": 1.64
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "it",
+      "everyday": 0.034,
+      "right": 4,
+      "judged": 11,
+      "fixed": 2,
+      "rtf": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "double",
+      "models": {
+        "supertonic-3": {
+          "heard": "Il nonno ha nove note e la palla è sotto la pala.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Il nonno ha nove note e la palla è sotto la pala.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Il nonno ha nove note e la palla è sotto la pala.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Il nonno ha nove note e la palla è sotto la. Pala!",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Il nonno ha nove note e la palla è sotto la pala.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "NONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONONON",
+          "err": 1.0,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Il nonno ha nove note e la pala è sotto la pala.",
+          "err": 0.083,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "stress",
+      "models": {
+        "supertonic-3": {
+          "heard": "I principi del castello seguono sani principi.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "I principi del castello seguono sani principi.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "I principi del castello seguono sani principi.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "i principi del castello seguono sani principi",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "I principi del castello seguono sani principi.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "I principi del castello seguono sani principi.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "I principi del castello seguono sani principi.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "glign",
+      "models": {
+        "supertonic-3": {
+          "heard": "Gli gnocchi con la zucca e il pesce piacciono alla famiglia.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Gli gnocchi con la zucca e il pesce piacciono alla famiglia.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Gli gnocchi con la zucca e il pesce piacciono alla famiglia.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Gli gnocchi con la zucca e il pesce, piacciono alla famiglia",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "I nocchi con la zucca e il pece piacciono alla famiglia.",
+          "err": 0.273,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Gli occhi con la zucca e il pesce piacciono alla famiglia.",
+          "err": 0.091,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Gli gnocchi con la zucca e il pesce piacciono alla famiglia.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "hardsoft",
+      "models": {
+        "supertonic-3": {
+          "heard": "Chi cerca ciliegie e ghiaccio a chioggia chiama Giacomo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Chi cerca ciliegie e ghiaccio a chioggia chiama Giacomo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Chi cerca ciliegia e ghiaccio a chioggia chiama Giacomo.",
+          "err": 0.111,
+          "ok": false
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Chi cerca ciliegie e ghiaccio a chioggia? Chiama Giacomo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Chi si è kacili e già chiacchia, già chiama Giacomo.",
+          "err": 0.667,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Sì c'è te dire già già già già come",
+          "err": 1.0,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Chi cerca ciliega e ghiaccio a chi onna chiama Giacomo.",
+          "err": 0.333,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "accent",
+      "models": {
+        "supertonic-3": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "La città è così bella perché è più calma di lunedì.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "roman",
+      "models": {
+        "supertonic-3": {
+          "heard": "Papa Giovanni X. Carivi se nella ecpigli secolo.",
+          "err": 0.714,
+          "ok": false,
+          "fixHeard": "Papa Giovanni XXIII visse nel XX secolo.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "Papa Giovanni XXIII visse nel XX secolo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Papa Giovanni XXIII visse nel XX secolo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Papa Giovanni XXIII visse nel XX secolo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Papa Giovanni XXIII visse nel XX secolo.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "A PAPSO VARNI XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "Papa Giovanni XXIII visse nel XX secolo.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "Papa Giovanni XXIII disse nel XX secolo",
+          "err": 0.143,
+          "ok": false,
+          "fixHeard": "Papa Giovanni XXIII disse nel ventesimo secolo",
+          "fixErr": 0.286,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "ordinal",
+      "models": {
+        "supertonic-3": {
+          "heard": "Abita al treo piano, due a porta.",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "Abita al terzo piano, seconda porta.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "Abita al terzo piano seconda porta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Abita al terzo piano, seconda porta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Abita al terzo piano, seconda porta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Abita al terzo piano, seconda porta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Capital III, il suo piano, ventura, riporta.",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "Vita al terza piano, seconda porta.",
+          "fixErr": 0.333,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "Abita al terzo piano, seconda porta.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "money",
+      "models": {
+        "supertonic-3": {
+          "heard": "Il biglietto costa un duizio cinquanta cimtampam.",
+          "err": 0.429,
+          "ok": false,
+          "fixHeard": "Il biglietto costa mille duecentocinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "Il biglietto costa uno, duecentocinquantacinquanta simbolo dell'euro.",
+          "err": 0.571,
+          "ok": false,
+          "fixHeard": "Il biglietto costa mille duecentocinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Il biglietto costa uno duecentocinquanta cinquanta simbolo dell'euro.",
+          "err": 0.571,
+          "ok": false,
+          "fixHeard": "Il biglietto costa mille duecentocinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Il biglietto costa uno duecentocinquanta, cinquanta simbolo dell'euro.",
+          "err": 0.571,
+          "ok": false,
+          "fixHeard": "Il biglietto costa milleduecentocinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "Il biglietto costa mille duecentocinquanta vivola, cinquanta simbolo dell'euro.",
+          "err": 0.714,
+          "ok": false,
+          "fixHeard": "Il biglietto costa mille duecentocinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "pocket-tts": {
+          "heard": "Il diritto costa uno e due e cinquanta, cinquanta e cinquante.",
+          "err": 0.875,
+          "ok": false,
+          "fixHeard": "Il lettera costa mileduecento cinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.375,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "Il biglietto costa mileduecentocinquanta virgola cinquanta simbolo dell'euro.",
+          "err": 0.429,
+          "ok": false,
+          "fixHeard": "Il billetto costa milleduecentocinquanta euro e cinquanta centesimi.",
+          "fixErr": 0.125,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "Il treno parte alle quattuatici quaranticinque.",
+          "err": 0.333,
+          "ok": false,
+          "fixHeard": "Il treno parte alle quattordici e quarantacinque.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "Il treno parte alle quattordici quarantacinque.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Il treno parte alle quattordici quarantacinque.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Il treno parte alle quattordici quarantacinque.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Il treno parte alle quattordici e quarantacinque.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Il treno parte alle quattordici.",
+          "err": 0.167,
+          "ok": false,
+          "fixHeard": "Il treno parte alle quattordici e quarantacinque.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "Il treno parte alle quattordici e quarantacinque.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "phone",
+      "models": {
+        "supertonic-3": {
+          "heard": "Chiamalo l'ognio da sé se sesseno otte due tre città quadrici.",
+          "err": 0.917,
+          "ok": false,
+          "fixHeard": "Chiama allo zero sei, sei nove otto due, tre uno uno quattro.",
+          "fixErr": 0.083,
+          "fixOk": false
+        },
+        "kokoro-82m": {
+          "heard": "Chiamalo zero sei sei mila novecento ottantadue tre mila cento quattordici.",
+          "err": 0.667,
+          "ok": false,
+          "fixHeard": "Chiama lo zero sei sei nove otto due tre uno uno quattro.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Chiamalo di zero seis seis mil novecento ottantadue tre mil cento quattordici.",
+          "err": 0.833,
+          "ok": false,
+          "fixHeard": "Chiamalo di zero sei sei nove otto due tre uno uno quattro.",
+          "fixErr": 0.167,
+          "fixOk": false
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Chiama lo zero sei sei mila novecentoottantadue tre mila cento quattordici.",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "Chiama lo zero sei sei nove otto due tre uno uno quattro",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "Chiama lo zero sei sei mila novecentoottanta due tre mila centoquattordici.",
+          "err": 0.417,
+          "ok": false,
+          "fixHeard": "Chiamalo al zero sei, sei nove otto due, tre uno uno quattro.",
+          "fixErr": 0.167,
+          "fixOk": false
+        },
+        "pocket-tts": {
+          "heard": "Chiamalo, zero, sei, seis, a nove, otto, due, tre, uno.",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "Mano zero sei sei nove otto due tre uno uno quattro",
+          "fixErr": 0.167,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "Chiamalo zero sei sei mila novecentoottantadue tre mila centoquattordici.",
+          "err": 0.667,
+          "ok": false,
+          "fixHeard": "Chiamalo zero sei, sei nove otto due, tre uno uno quattro.",
+          "fixErr": 0.0,
+          "fixOk": true
+        }
+      }
+    },
+    {
+      "id": "units",
+      "models": {
+        "supertonic-3": {
+          "heard": "La valigia pesa ventitré chiro e g ed è alta settantacimmimi.",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "La valigia pesa ventitré chili ed è alta settanta centimetri.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "La valigia pesa ventitre Kg ed è alta settanta cm.",
+          "err": 0.3,
+          "ok": false,
+          "fixHeard": "La valigia pesa ventitré chili ed è alta settanta centimetri.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "La valigia pesa ventitré kg ed è alta settanta cm.",
+          "err": 0.2,
+          "ok": false,
+          "fixHeard": "La valigia pesa ventitré chili ed è alta settanta centimetri.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "La valigia pesa ventitré KG ed è alta settanta cm.",
+          "err": 0.2,
+          "ok": false,
+          "fixHeard": "La valigia pesa ventitré chili ed è alta. Settanta centimetri.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "La valigia pesa ventitri kg ed alta settanta cim.",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "La valigia pesa ventitré chili ed è alta a settanta centimetri.",
+          "fixErr": 0.1,
+          "fixOk": false
+        },
+        "pocket-tts": {
+          "heard": "La vigina pesa ventitré chili ed è alta settantacentro.",
+          "err": 0.3,
+          "ok": false,
+          "fixHeard": "La valigia pesa ventitré chili ed è alta settanta centimetri.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "La valida pesa ventitré KG ed è alta settantacm",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "La valida pesa ventitré chili ed è alta settantà centimetri.",
+          "fixErr": 0.2,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "english",
+      "models": {
+        "supertonic-3": {
+          "heard": "Fa il download del file e manda il link al team nel weekend.",
+          "err": 0.077,
+          "ok": false,
+          "fixHeard": "Scarica il documento e manda il collegamento alla squadra nel fine settimana.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "Fai il download del file e manda il link al T e a M nel weekend.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Fai il download del file e manda il link al T e a membre nel weekend.",
+          "err": 0.308,
+          "ok": false,
+          "fixHeard": "Scarica il documento e manda il collegamento alla squadra nel fine settimana.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Fai il download del file e manda il link al TAM nel weekend.",
+          "err": 0.077,
+          "ok": false,
+          "fixHeard": "Scarica il documento e manda il collegamento alla squadra nel fine settimana.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "Fai il download del fileman e il link al TAM nel weekend.",
+          "err": 0.231,
+          "ok": false,
+          "fixHeard": "Scarica il documento e manda il collegamento alla squadra nel fine settimana.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "pocket-tts": {
+          "heard": "I'm almost done fine, and I'm believing God's team in the weekend.",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "Carica il documento e manda il collegamento alla squadra nel Finat.",
+          "fixErr": 0.25,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "Fai il download del file e manda il link al DMNL Weekend.",
+          "err": 0.154,
+          "ok": false,
+          "fixHeard": "Scarica il documento e manda il collegamento alla squadra nel fine settimana.",
+          "fixErr": 0.0,
+          "fixOk": true
+        }
+      }
+    }
+  ]
+}

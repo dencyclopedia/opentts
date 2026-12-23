@@ -5,6 +5,7 @@
 // Writes public/models/language-tests/<lang>/<model>/*.mp3 (the language's own lines, shipped),
 // .models/language-tests/... (the everyday sentences, only scored) and data/language-tests/clips.<lang>.json.
 // Then score with scripts/language-score.py.
+// --lines=money,money-fix renders only those lines again. With --speed: one engine at a time reads two everyday sentences; writes data/language-tests/speed.json.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { encodeMp3 } from "../src/core/audio/mp3.ts";
@@ -107,6 +108,11 @@ const langs = process.argv
   ?.slice(7)
   .split(",");
 if (!langs) throw new Error("--lang=<code> is required");
+const lineIds = process.argv
+  .find((a) => a.startsWith("--lines="))
+  ?.slice(8)
+  .split(",");
+const speedOnly = process.argv.includes("--speed");
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const registry = JSON.parse(readFileSync("registry/models.json", "utf8")) as {
   models: { id: string; settings: { key: string; default: unknown }[] }[];
@@ -149,7 +155,7 @@ async function render(job: { lang: string; model: string; voice: string }) {
       ...(l.fix ? [{ id: `${l.id}-fix`, text: l.fix, ship: true }] : []),
     ]),
     ...src.everyday.map((l) => ({ ...l, ship: false })),
-  ];
+  ].filter((x) => !lineIds || lineIds.includes(x.id));
   const page = await browser.newPage();
   await routeModels(page, server.port);
   await page.goto("http://localhost:4321/_dev/engine/");
@@ -170,6 +176,23 @@ async function render(job: { lang: string; model: string; voice: string }) {
         ),
       [opened.id, voice, text, settings] as const,
     );
+  if (speedOnly) {
+    await speak(src.everyday[2]!.text); // warm-up
+    let ms = 0;
+    let seconds = 0;
+    for (const it of src.everyday.slice(0, 2)) {
+      const r = await speak(it.text);
+      ms += r.ms;
+      seconds += Buffer.from(r.pcm16, "base64").length / 2 / r.sampleRate;
+    }
+    await page.close();
+    const file = "data/language-tests/speed.json";
+    const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+    (all[lang] ??= {})[model] = Math.round((ms / 1000 / seconds) * 100) / 100;
+    writeFileSync(file, JSON.stringify(all, null, 1) + "\n");
+    console.log(lang, model, all[lang][model]);
+    return;
+  }
   await speak(items.at(-1)!.text); // warm-up, so the first clip is not timed cold
   for (const it of items) {
     const r = await speak(it.text).catch((e: Error) => e);
@@ -209,7 +232,8 @@ function save(lang: string) {
   const old: Clip[] =
     only.length && existsSync(file)
       ? (JSON.parse(readFileSync(file, "utf8")) as Clip[]).filter(
-          (c) => !only.includes(c.model),
+          (c) =>
+            !only.includes(c.model) || (lineIds && !lineIds.includes(c.line)),
         )
       : [];
   const order = ["supertonic-3", ...Object.keys(VOICES[lang]!)];
@@ -222,7 +246,7 @@ function save(lang: string) {
 // Three engines at a time: the machine has four CPUs and each engine uses one.
 const queue = [...jobs];
 await Promise.all(
-  Array.from({ length: 3 }, async () => {
+  Array.from({ length: speedOnly ? 1 : 3 }, async () => {
     for (let j; (j = queue.shift());) await render(j);
   }),
 );

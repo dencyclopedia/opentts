@@ -5,9 +5,10 @@ import { describe, expect, it } from "vitest";
 import { DIST, builtPages } from "../helpers/dist";
 
 // TODO, FIXME, TBD and XXX only count in capitals: "todo" is an ordinary Spanish and Portuguese word.
-const BAD_CAPS = /\b(TODO|FIXME|TBD|XXX)\b/;
+// NaN likewise: a speech recogniser may write "Nan".
+const BAD_CAPS = /\b(TODO|FIXME|TBD|XXX|NaN)\b/;
 const BAD_ANY =
-  /\b(lorem ipsum|coming soon|\[Verify\]|\[Unverified\]|undefined|NaN|\[object Object\])\b|lorem ipsum/i;
+  /\b(lorem ipsum|coming soon|\[Verify\]|\[Unverified\]|undefined|\[object Object\])\b|lorem ipsum/i;
 const BAD = {
   exec: (t: string) => BAD_CAPS.exec(t) ?? BAD_ANY.exec(t),
 };

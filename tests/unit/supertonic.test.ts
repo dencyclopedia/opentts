@@ -148,10 +148,11 @@ describe("signs the model has no character for", () => {
     );
     expect(preprocessText("نعم؛ شكرا", "ar")).toContain(";");
     const ru = (t: string) => preprocessText(t, "ru").slice(4, -6);
-    expect(ru("1 250 ₽")).toBe("1 250 рублей");
+    // Decomposed like the rest of the text: the model has no й, only и and its mark.
+    expect(ru("1 250 ₽")).toBe("1 250 рублей".normalize("NFKD"));
     expect(ru("21₽")).toBe("21 рубль");
     expect(ru("3 ₽")).toBe("3 рубля");
-    expect(ru("12 ₽")).toBe("12 рублей");
+    expect(ru("12 ₽")).toBe("12 рублей".normalize("NFKD"));
   });
   it("are left out when there is no word for them, while a missing letter still stops", () => {
     const ascii = Array.from({ length: 128 }, (_, i) => i);

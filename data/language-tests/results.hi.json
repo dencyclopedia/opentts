@@ -1,0 +1,541 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "words",
+  "human": {
+    "everyday": 0.286,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.208,
+      "right": 5,
+      "judged": 13,
+      "fixed": 5,
+      "rtf": 0.92
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "hf_alpha",
+      "everyday": 0.187,
+      "right": 5,
+      "judged": 13,
+      "fixed": 4,
+      "rtf": 1.31
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "hi-priya",
+      "everyday": 0.215,
+      "right": 8,
+      "judged": 13,
+      "fixed": 5,
+      "rtf": 0.34
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "hi-priya",
+      "everyday": 0.206,
+      "right": 3,
+      "judged": 13,
+      "fixed": 3,
+      "rtf": 2.22
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "hi",
+      "everyday": 0.704,
+      "right": 0,
+      "judged": 13,
+      "fixed": 0,
+      "rtf": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "schwa",
+      "models": {
+        "supertonic-3": {
+          "heard": "कमला ने राम को सड़क पर रोका,",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "कमला ने राम को सरक पर रोका",
+          "err": 0.143,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "कमला ने राम को सडक पर रोका",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "कमला ने राम को सरक पर रोका",
+          "err": 0.143,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "कम्लाने रंको सर्ग, परोका",
+          "err": 1.0,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "aspirated",
+      "models": {
+        "supertonic-3": {
+          "heard": "भाई नी घोडे को घास और थोड़ा पानी दिया",
+          "err": 0.111,
+          "ok": false
+        },
+        "kokoro-82m": {
+          "heard": "भाई ने घोडे को घास और थोड़ा पानी दिया",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "भाई ने घोडे को घास और थोड़ा पानी दिया.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "भाई ने गोरे को घास और थोड़ा पानी दिया.",
+          "err": 0.111,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "पाइ ने गोरे को गा सौ तो रा पानिदिया।",
+          "err": 0.778,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "nasal",
+      "models": {
+        "supertonic-3": {
+          "heard": "मा मैं यहां हूँ और बच्चे वहाँ है",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "मा मैं यहां हूँ और बच्ची वहाँ है",
+          "err": 0.375,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "मा, मैं यहां हूँ और बच्चे वहां है",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "मा मैं यहाँ हूँ और बच्चे वहाँ है",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "मा, मैं यहादू और बादे महाँ",
+          "err": 0.75,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "conjunct",
+      "models": {
+        "supertonic-3": {
+          "heard": "विद्यार्थी ने विज्ञान की परीक्षा में प्रथम स्थान पाया",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "विद्यार्थी ने विज्ञान की परीक्षा में प्रथम स्थान पाया.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "विद्यार्थी ने विज्ञान की परिक्षा में प्रथम स्थान पाया.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "विद्यार्थी ने विज्ञान की परिक्षा में प्रथम धान पाया",
+          "err": 0.222,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "मिदाफी ने मिदान की पडिक्षा में प्रतम संपाया",
+          "err": 0.667,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "nukta",
+      "models": {
+        "supertonic-3": {
+          "heard": "जरा फोन कीजिए और खबर दीजिए",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "जरा फोन कीजिए और कबर दीजिए",
+          "err": 0.167,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "जरा फोन कीजिए और खबर दीजिए",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "जरा फोन कीजिए और हबर दीजिए",
+          "err": 0.167,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "लड़ा फंक इगे और हबर इगे",
+          "err": 0.833,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "digits",
+      "models": {
+        "supertonic-3": {
+          "heard": "मेरे पास तूइस किताबें और सेविंटी श्पेन हैं।",
+          "err": 0.375,
+          "ok": false,
+          "fixHeard": "मेरे पास पच्चीज किताबें और अठहत्तर पेन हैं",
+          "fixErr": 0.125,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "मेरे पास पच्चीज किताबे और अधात्तर पेन है",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "मेरे पास पचीज किताबे और अठहत्तर पेन है",
+          "fixErr": 0.375,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "मेरे पास पचीज किताबे और सथार पेन है",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "मेरे पास पचीज किताबे और अठात्तर पेन है",
+          "fixErr": 0.5,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "मेरे पास पच्चीस किताबे और अथात्तर पेन है",
+          "err": 0.375,
+          "ok": false,
+          "fixHeard": "मेरे पास पच्चीस किताबे और अटहत्तर पेन है।",
+          "fixErr": 0.375,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "मेरे पास पचिस किता मेरा तर पंच",
+          "err": 0.75,
+          "ok": false,
+          "fixHeard": "मेरे पास्पची स्कितामे ओराज़त दोर्पें है।",
+          "fixErr": 0.875,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "devdigits",
+      "models": {
+        "supertonic-3": {
+          "heard": "मेरे पास तुआज किताबे हैं",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "मेरे पास पच्चीज किताबें हैं",
+          "fixErr": 0.2,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "मेरे पास पच्चीज किताबे है",
+          "err": 0.6,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "मेरे पास पच्चीस किताबे हैं",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "मेरे पास पच्चिस किताबे हैं",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "मेरे पास पचिस किता में है",
+          "err": 0.8,
+          "ok": false,
+          "fixHeard": "मेरे पास पची सकताबे है",
+          "fixErr": 0.6,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "lakh",
+      "models": {
+        "supertonic-3": {
+          "heard": "इस कार की कीमत एंड़ादर फॉसी साल है।",
+          "err": 0.444,
+          "ok": false,
+          "fixHeard": "इस कार की कीमत बारे लाग पचास हजार रुपिय है.",
+          "fixErr": 0.3,
+          "fixOk": false
+        },
+        "kokoro-82m": {
+          "heard": "इस कार की कीमत भारती रुप्या बारह पचास शून्य शून्य है",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "इस कार की कीमत बारह लाख पचास हजार रुपी है",
+          "fixErr": 0.1,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "इस कार की कीमत भारतिय रुप्या बारा पचित दायर है",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "इस कार की कीमत बारा लाग पचास हजार रुपए है",
+          "fixErr": 0.3,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "इस कार की कीमत भारती रुप्या बारा पचास शून्य है",
+          "err": 0.444,
+          "ok": false,
+          "fixHeard": "इस कार की कीमत बारा लाग पचास हजार रुप्य है",
+          "fixErr": 0.3,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "इसकार की की मत्मार्दी रुप्या मारख लाख पचास तर्णार्के",
+          "err": 0.778,
+          "ok": false,
+          "fixHeard": "इसकार की कीमद पारह लाग पचासतना रूप्ये है",
+          "fixErr": 0.778,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "date",
+      "models": {
+        "supertonic-3": {
+          "heard": "भारत पोन्दान अगस्तन न्यान सुम्लोरी सोई को आजाद हुआ",
+          "err": 0.556,
+          "ok": false,
+          "fixHeard": "भारत पंद्रे अगस्त उननीस सो सेंतालीस को आजाद हुआ",
+          "fixErr": 0.444,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "भारत पंद्रह अगस्त एक हजार नौसो सेंतालीस को आजाद हुआ",
+          "err": 0.273,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "भारत पंद्रा अगस्त उन्नीस चाइस को आजाद हुआ",
+          "err": 0.333,
+          "ok": false,
+          "fixHeard": "भारत पंद्रा अगस्त उननीस सो सेंतालीस को आजाद हुआ.",
+          "fixErr": 0.444,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "भारत पंद्रह अगस्त एंगेंगेंगेंगेंगेंगे को आजाद हुआ",
+          "err": 0.333,
+          "ok": false,
+          "fixHeard": "भारत पंदरा अगस्त उन्नीसो सेंतालीस को आजाद हुआ",
+          "fixErr": 0.444,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "मारत पंदर फंगस्टेक फग्यार नो सो सैंतालीस को अग्वा",
+          "err": 0.818,
+          "ok": false,
+          "fixHeard": "पागत पंड्रफगस तुम्नीस सो सैंतालीस को अजाद भॉण",
+          "fixErr": 0.778,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "ट्रेन पाइवती बजे आएगी",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "ट्रेन साथे पांच बज़े आएगी",
+          "fixErr": 0.2,
+          "fixOk": false
+        },
+        "kokoro-82m": {
+          "heard": "ट्रेन पांच तीस बजे आएगी",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "ट्रेन पांच तीस बजे आएगी",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "ट्रेन पांच तीस बजे आएगी",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "ट्रिंपच्छ इस्पगे आएगी",
+          "err": 0.8,
+          "ok": false,
+          "fixHeard": "प्रिम्सर्वे पंच्पगे आएगी",
+          "fixErr": 0.8,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "abbr",
+      "models": {
+        "supertonic-3": {
+          "heard": "डौ शर्मा और श्री वर्मा दिल्ली में है",
+          "err": 0.25,
+          "ok": false,
+          "fixHeard": "डॉक्टर शर्मा और श्री वर्मा दिल्ली में हैं",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "डौर्स शर्मा और श्री वर्मा दिल्ली में है",
+          "err": 0.25,
+          "ok": false,
+          "fixHeard": "डॉक्टर शर्मा और श्री वर्मा दिली में है",
+          "fixErr": 0.25,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "डॉक्टर शर्मा और श्री वर्मा दिल्ली में है।",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "दो शर्मा और श्री वर्म दिल्ली में हैं।",
+          "err": 0.25,
+          "ok": false,
+          "fixHeard": "दॉक्टर शर्मा और श्री वर्मा दिल्ली में है",
+          "fixErr": 0.25,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "तो, शर्मा ओर्षी मर्मदिली मेह",
+          "err": 0.875,
+          "ok": false,
+          "fixHeard": "Dr. Sharma or Shreemarmadili मेह",
+          "fixErr": 1.0,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "mixed",
+      "models": {
+        "supertonic-3": {
+          "heard": "कल की मीटिंग का लिंक मुझे वाटसाप पर भेज दो",
+          "err": 0.1,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "कल की काम मुझे पर भेज दो",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "कल की मीटिंग का लिंक मुझे भादसाइप पर भेज दो",
+          "fixErr": 0.1,
+          "fixOk": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "कर की का मुझे पर भेज दो",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "कल की मीटिंग का लिंक मुझे वाटसैप पर भेज दो.",
+          "fixErr": 0.1,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "कल की का मुझे पर भेज, तो",
+          "err": 0.4,
+          "ok": false,
+          "fixHeard": "कल की मीटिंग का लिंक मुझे वाटसैप पर भेज तो",
+          "fixErr": 0.2,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "कल्की का मुए पर बेंगो",
+          "err": 0.8,
+          "ok": false,
+          "fixHeard": "कल्की मीटीग कलीग मुझें हापसलेप, पर वेजग दो",
+          "fixErr": 0.8,
+          "fixOk": false
+        }
+      }
+    },
+    {
+      "id": "roman",
+      "models": {
+        "supertonic-3": {
+          "heard": "आपका इस हैन मैं इन्तेक हून.",
+          "err": 0.833,
+          "ok": false,
+          "fixHeard": "आप कैसे हैं मैं ठीक हूँ",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kokoro-82m": {
+          "heard": "झाल",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "आप कैसे हैं मैं ठीक हूँ",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड़ दोइड",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "आप कैसे हैं मैं ठीक हूँ",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "कर दो",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "आप कैसे हैं मैं ठीक हूँ?",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "कर दो कर दो कर दो कर दो दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो कर दो",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "अपके से हैं मेटीक।",
+          "fixErr": 0.833,
+          "fixOk": false
+        }
+      }
+    }
+  ]
+}

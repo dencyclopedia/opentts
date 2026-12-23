@@ -675,7 +675,7 @@ function ToolInner({
         currentModelId={model.id}
         currentVoiceId={voice.id}
         language={language}
-        presetModelId={presetModelId}
+        presetModelId={language === "en" ? presetModelId : undefined}
         text={u}
         onSelect={(m, v) => void controller.selectVoice(m, v)}
       />

@@ -1,0 +1,177 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "characters",
+  "human": {
+    "everyday": 0.059,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.025,
+      "right": 10,
+      "judged": 13,
+      "fixed": 3,
+      "rtf": 0.9
+    }
+  ],
+  "lines": [
+    {
+      "id": "kanji",
+      "models": {
+        "supertonic-3": {
+          "heard": "きょうは、いちにちじょう、おとなもこどももいえにいました。",
+          "err": 0.038,
+          "ok": true,
+          "heardText": "今日は一日中、大人も子供も家にいました。"
+        }
+      }
+    },
+    {
+      "id": "counter",
+      "models": {
+        "supertonic-3": {
+          "heard": "えんびつをいっほん、にほん、さんもんとかざいました。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "鉛筆を一本、二本、三本と数えました。"
+        }
+      }
+    },
+    {
+      "id": "people",
+      "models": {
+        "supertonic-3": {
+          "heard": "ひとりできましたが、いまはふたりです。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "一人で来ましたが今は二人です。"
+        }
+      }
+    },
+    {
+      "id": "length",
+      "models": {
+        "supertonic-3": {
+          "heard": "おばさんとおばあさんが、びょういんとびょうういんにいきました。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "おばさんとおばあさんが病院と美容院に行きました。"
+        }
+      }
+    },
+    {
+      "id": "tsu",
+      "models": {
+        "supertonic-3": {
+          "heard": "きってをかいにきてください。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "切手を買いに来てください。"
+        }
+      }
+    },
+    {
+      "id": "date",
+      "models": {
+        "supertonic-3": {
+          "heard": "しがつしじじちは、にちようびで、ごがついつかわしくじつです。",
+          "err": 0.179,
+          "ok": false,
+          "heardText": "四月四日は日曜日で、五月五日は祝日です。",
+          "fixHeard": "しがつついたちは、にちおうびで、ごがついつかはしくじつです。",
+          "fixErr": 0.071,
+          "fixOk": true,
+          "fixHeardText": "四月一日は日曜日で、五月五日は祝日です。"
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "でんしゃは、くじよんふんにでます。",
+          "err": 0.067,
+          "ok": true,
+          "heardText": "電車は、九時四分に出ます。"
+        }
+      }
+    },
+    {
+      "id": "yen",
+      "models": {
+        "supertonic-3": {
+          "heard": "このほんは、いちにじょごじょうえんです。",
+          "err": 0.167,
+          "ok": false,
+          "heardText": "この本は一二所五十円です。",
+          "fixHeard": "このほんは、ひらがなだけで、ぶんをかきます。",
+          "fixErr": 0.0,
+          "fixOk": true,
+          "fixHeardText": "この本は、千二百五十円です。"
+        }
+      }
+    },
+    {
+      "id": "particle",
+      "models": {
+        "supertonic-3": {
+          "heard": "ははは、はなをがっこうへもっていきました。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "母は花を学校へ持って行きました。"
+        }
+      }
+    },
+    {
+      "id": "katakana",
+      "models": {
+        "supertonic-3": {
+          "heard": "こっちは、こっちはこっちはで、ぶんをかきます。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "コンピューターでコーヒーショップのメニューを作りました。"
+        }
+      }
+    },
+    {
+      "id": "hitoke",
+      "models": {
+        "supertonic-3": {
+          "heard": "にんきのみせは、にんき のないみちにあります。",
+          "err": 0.15,
+          "ok": false,
+          "heardText": "人気の店は人気のない道にあります。",
+          "fixHeard": "にんきのみせは、ひとけのないみちにあります。",
+          "fixErr": 0.0,
+          "fixOk": true,
+          "fixHeardText": "人気の店は人気のない道にあります。"
+        }
+      }
+    },
+    {
+      "id": "english",
+      "models": {
+        "supertonic-3": {
+          "heard": "ゆうちゆびのどうがを、えやいでつくりました。",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "YouTubeの動画をAIで作りました。"
+        }
+      }
+    },
+    {
+      "id": "romaji",
+      "models": {
+        "supertonic-3": {
+          "heard": "こにしは、げんきですか?",
+          "err": 0.0,
+          "ok": true,
+          "heardText": "こんにちは、元気ですか?"
+        }
+      }
+    }
+  ]
+}

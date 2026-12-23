@@ -95,8 +95,7 @@ export function preprocessText(
   input: string,
   lang: SupertonicLang | null = null,
 ): string {
-  let text = input.normalize("NFKD").replace(EMOJI, "");
-  text = currencyWords(text, lang);
+  let text = currencyWords(input, lang).normalize("NFKD").replace(EMOJI, "");
   for (const [k, v] of [...REPLACEMENTS, ...UNKNOWN])
     text = text.replaceAll(k, v);
   text = text.replace(/[♥☆♡©\\]/g, "");

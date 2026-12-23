@@ -1,0 +1,169 @@
+{
+  "language": "de",
+  "source": "google/fleurs test split, CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "lines": [
+    {
+      "id": "umlaut",
+      "topic": "Umlauts and ß",
+      "text": "Die schöne Größe der Straßen überrascht müde Gäste.",
+      "gloss": "The fine size of the streets surprises tired guests.",
+      "say": ["die schöne größe der straßen überrascht müde gäste"]
+    },
+    {
+      "id": "ch",
+      "topic": "The two ch sounds",
+      "text": "Ich mache nachts auch nichts, aber acht Mädchen lachen.",
+      "gloss": "I do nothing at night either, but eight girls laugh.",
+      "say": ["ich mache nachts auch nichts aber acht mädchen lachen"]
+    },
+    {
+      "id": "compound",
+      "topic": "Long compound words",
+      "text": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+      "gloss": "The speed limit is in the road traffic act.",
+      "say": ["die geschwindigkeitsbegrenzung steht im straßenverkehrsgesetz"]
+    },
+    {
+      "id": "compound-split",
+      "topic": "Compounds that can be split two ways",
+      "text": "Die Blumentopferde liegt neben der Staubecke.",
+      "gloss": "The potting soil lies next to the dusty corner.",
+      "say": ["die blumentopferde liegt neben der staubecke"],
+      "fix": "Die Blumentopf-Erde liegt neben der Staub-Ecke.",
+      "ear": true
+    },
+    {
+      "id": "date",
+      "topic": "Dates written with a full stop",
+      "text": "Am 3. Oktober feiern wir den 35. Jahrestag.",
+      "gloss": "On 3 October we celebrate the 35th anniversary.",
+      "say": ["am dritten oktober feiern wir den fünfunddreißigsten jahrestag"],
+      "fix": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag."
+    },
+    {
+      "id": "roman",
+      "topic": "Roman numerals",
+      "text": "Ludwig II. baute das Schloss im 19. Jahrhundert.",
+      "gloss": "Ludwig II built the castle in the 19th century.",
+      "say": [
+        "ludwig der zweite baute das schloss im neunzehnten jahrhundert",
+        "ludwig ii baute das schloss im neunzehnten jahrhundert"
+      ],
+      "fix": "Ludwig der Zweite baute das Schloss im neunzehnten Jahrhundert."
+    },
+    {
+      "id": "money",
+      "topic": "Money with a decimal comma",
+      "text": "Das Ticket kostet 1.250,50 €.",
+      "gloss": "The ticket costs 1,250.50 euros.",
+      "say": [
+        "das ticket kostet eintausendzweihundertfünfzig euro und fünfzig cent",
+        "das ticket kostet tausendzweihundertfünfzig euro fünfzig",
+        "das ticket kostet eintausendzweihundertfünfzig euro fünfzig",
+        "das ticket kostet eintausendzweihundertfünfzig komma fünf null euro",
+        "das ticket kostet eintausendzweihundertfünfzig komma fünfzig euro"
+      ],
+      "fix": "Das Ticket kostet eintausendzweihundertfünfzig Euro und fünfzig Cent."
+    },
+    {
+      "id": "time",
+      "topic": "24-hour time",
+      "text": "Der Zug fährt um 14:45 Uhr ab.",
+      "gloss": "The train leaves at 14:45.",
+      "say": ["der zug fährt um vierzehn uhr fünfundvierzig ab"],
+      "fix": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab."
+    },
+    {
+      "id": "abbr",
+      "topic": "Abbreviations with spaces",
+      "text": "Bring z. B. Obst, Brot usw. mit, d. h. etwas Leichtes.",
+      "gloss": "Bring e.g. fruit, bread etc., i.e. something light.",
+      "say": [
+        "bring zum beispiel obst brot und so weiter mit das heißt etwas leichtes"
+      ],
+      "fix": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes."
+    },
+    {
+      "id": "phone",
+      "topic": "A phone number",
+      "text": "Meine Nummer ist 030 901820.",
+      "gloss": "My number is 030 901820.",
+      "say": ["meine nummer ist null drei null neun null eins acht zwei null"],
+      "fix": "Meine Nummer ist null drei null, neun null eins acht zwei null."
+    },
+    {
+      "id": "units",
+      "topic": "Units",
+      "text": "Der Koffer wiegt 23 kg und ist 70 cm hoch.",
+      "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
+      "say": [
+        "der koffer wiegt dreiundzwanzig kilogramm und ist siebzig zentimeter hoch",
+        "der koffer wiegt dreiundzwanzig kilo und ist siebzig zentimeter hoch"
+      ],
+      "fix": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch."
+    },
+    {
+      "id": "english",
+      "topic": "English words in German",
+      "text": "Das Meeting mit dem Team ist gecancelt, schick mir den Link aufs Handy.",
+      "gloss": "The meeting with the team is cancelled, send me the link on my phone.",
+      "say": [
+        "das meeting mit dem team ist gecancelt schick mir den link aufs handy",
+        "das meeting mit dem team ist abgesagt schick mir den link aufs handy"
+      ],
+      "fix": "Das Miting mit dem Tiem ist abgesagt, schick mir den Link aufs Händi."
+    }
+  ],
+  "everyday": [
+    {
+      "id": "e1",
+      "text": "Für die besten Aussichten auf Hongkong sollten Sie die Insel verlassen und zum gegenüberliegenden Ufer von Kowloon fahren.",
+      "recording": 0
+    },
+    {
+      "id": "e2",
+      "text": "Er griff auch alles an, was ins Wasser kam; selbst ein großer Dinosaurier wie der T. Rex war ihm nicht gewachsen.",
+      "recording": 1
+    },
+    {
+      "id": "e3",
+      "text": "Die Höhle befindet sich auf der Spitze eines der Berge nördlich von Mekka und ist vom Rest der Welt völlig isoliert.",
+      "recording": 4
+    },
+    {
+      "id": "e4",
+      "text": "Dieses Sediment war nötig, um Sandbänke und Strände zu bilden, die als Lebensräume für Wildtiere dienten.",
+      "recording": 5
+    },
+    {
+      "id": "e5",
+      "text": "Insbesondere wird behauptet, dass man erkennen kann, ob jemand lügt, indem man minimale Veränderungen des Gesichtsausdrucks richtig deutet.x",
+      "recording": 8
+    },
+    {
+      "id": "e6",
+      "text": "Jeder nimmt an der Gesellschaft teil und benutzt Transportsysteme. Fast jeder beklagt sich über die Transportsysteme.x",
+      "recording": 10
+    },
+    {
+      "id": "e7",
+      "text": "Diese Paare können sich für einen Adoptionsplan für ihr Baby entscheiden.",
+      "recording": 15
+    },
+    {
+      "id": "e8",
+      "text": "Es ist also möglich, dass der Vermerk einfach als Kennzeichnung hinzugefügt wurde.",
+      "recording": 17
+    },
+    {
+      "id": "e9",
+      "text": "Es gibt Familienstrände, die manchmal überlaufen sind, mit einer schönen Einkaufspromenade entlang der Küste. Das Schwimmen ist hier sicher.",
+      "recording": 18
+    },
+    {
+      "id": "e10",
+      "text": "Lakkha Singh präsentierte den Chhappan Bhog Bhajan ebenfalls. Der Sänger Raju Khandelwal begleitete ihn.",
+      "recording": 19
+    }
+  ]
+}

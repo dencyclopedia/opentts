@@ -1,0 +1,68 @@
+{
+  "es": {
+    "supertonic-3": 1.04,
+    "kokoro-82m": 1.43,
+    "kitten-tts-2-nano": 0.37,
+    "kitten-tts-2-mini": 2.28,
+    "piper": 0.24,
+    "espeak-ng": 0
+  },
+  "fr": {
+    "supertonic-3": 0.96,
+    "kokoro-82m": 1.33,
+    "kitten-tts-2-nano": 0.4,
+    "kitten-tts-2-mini": 2.19,
+    "piper": 0.24,
+    "espeak-ng": 0
+  },
+  "de": {
+    "supertonic-3": 0.95,
+    "kitten-tts-2-nano": 0.34,
+    "kitten-tts-2-mini": 2.3,
+    "piper": 0.22,
+    "pocket-tts": 1.75,
+    "espeak-ng": 0
+  },
+  "pt": {
+    "supertonic-3": 0.87,
+    "kokoro-82m": 1.34,
+    "kitten-tts-2-nano": 0.31,
+    "kitten-tts-2-mini": 2.15,
+    "piper": 0.22,
+    "pocket-tts": 1.68,
+    "espeak-ng": 0
+  },
+  "it": {
+    "supertonic-3": 0.98,
+    "kokoro-82m": 1.35,
+    "kitten-tts-2-nano": 0.35,
+    "kitten-tts-2-mini": 2.2,
+    "piper": 0.22,
+    "pocket-tts": 1.64,
+    "espeak-ng": 0
+  },
+  "ru": {
+    "supertonic-3": 0.91,
+    "kitten-tts-2-nano": 0.36,
+    "kitten-tts-2-mini": 2.03,
+    "piper": 0.23,
+    "espeak-ng": 0
+  },
+  "hi": {
+    "supertonic-3": 0.92,
+    "kokoro-82m": 1.31,
+    "kitten-tts-2-nano": 0.34,
+    "kitten-tts-2-mini": 2.22,
+    "espeak-ng": 0
+  },
+  "ja": {
+    "supertonic-3": 0.9
+  },
+  "ko": {
+    "supertonic-3": 0.92,
+    "kitten-tts-2-mini": 2.32
+  },
+  "ar": {
+    "supertonic-3": 0.92
+  }
+}

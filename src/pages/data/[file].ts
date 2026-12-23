@@ -13,6 +13,7 @@ import {
   trickyLines,
   allVoices,
 } from "../../content/data";
+import { languageTests, testedLanguages } from "../../content/language-tests";
 import changelog from "../../../data/changelog.json";
 
 const name = (id: string) => shown.find((m) => m.id === id)?.name ?? id;
@@ -52,8 +53,20 @@ const LANG_FILES = Object.fromEntries(
   ]),
 );
 
+/** Language tests: every line, what was heard and the verdict, per model. */
+const LANGUAGE_TESTS = Object.fromEntries(
+  testedLanguages.map((l) => [
+    `language-tests-${l}.json`,
+    {
+      type: "application/json",
+      body: () => JSON.stringify(languageTests(l), null, 2),
+    },
+  ]),
+);
+
 const FILES: Record<string, { type: string; body: () => string }> = {
   ...LANG_FILES,
+  ...LANGUAGE_TESTS,
   "speed.json": {
     type: "application/json",
     body: () => JSON.stringify(speed, null, 2),

@@ -55,6 +55,23 @@ describe("sitemap and robots", () => {
   });
 });
 
+describe("sponsor page", () => {
+  it("is noindex, nofollow, out of the sitemap and linked in every footer", () => {
+    const sponsor = byPath.get("/sponsor/")!;
+    expect(metaContent(sponsor.html, "name", "robots")).toBe(
+      "noindex, nofollow",
+    );
+    expect(sitemapPaths).not.toContain("/sponsor/");
+    for (const p of indexable)
+      expect(hrefs(p.html), p.path).toContain("/sponsor/");
+  });
+  it("is not blocked in robots.txt, so crawlers can read the noindex", () => {
+    expect(readFileSync(distFile("robots.txt"), "utf8")).not.toContain(
+      "/sponsor",
+    );
+  });
+});
+
 describe("per page head", () => {
   it("every indexable page has a unique title (<= 65 characters)", () => {
     const seen = new Map<string, string>();

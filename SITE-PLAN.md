@@ -245,6 +245,7 @@ Each must do a job the homepage cannot.
 - `/about/`: who runs it, why, independence (no payments from model authors), link to the source code.
 - `/privacy/`: on-device processing, every field the backend stores (`PLAN.md` §5.7), the ad network used, analytics events (never text).
 - `/terms/`: use of the site and generated audio; points to each voice's license.
+- `/sponsor/`: what sponsors can buy and the rules (`noindex, nofollow`, footer link only, not in the sitemap).
 
 ---
 

@@ -186,4 +186,10 @@ export const PAGES = {
     description: `Terms for using ${B} and the voices it offers, including model licenses and responsible use.`,
     h1: "Terms of use",
   },
+  // noindex, nofollow: not in `indexableRoutes()`, so not in the sitemap either.
+  sponsor: {
+    title: `Sponsor ${B}`,
+    description: `Sponsor ${B}: a labelled card on a language page, a sponsored article or affiliate links. What we offer, the rules, and how to start.`,
+    h1: `Sponsor ${B}`,
+  },
 } satisfies Record<string, Meta>;

@@ -1,0 +1,124 @@
+---
+// Sponsor page: noindex, nofollow, linked only from the footer and not in the sitemap.
+import Page from "../layouts/Page.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
+import { LANGUAGE_PAGES } from "../content/nav";
+import { PAGES } from "../content/seo";
+import { CONTACT_EMAIL, SITE_NAME } from "../site.config";
+
+const meta = PAGES.sponsor;
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Sponsor ${SITE_NAME}`)}`;
+---
+
+<Page
+  title={meta.title}
+  description={meta.description}
+  rail={false}
+  noindex
+  nofollow
+>
+  <header class="page-head">
+    <h1>{meta.h1}</h1>
+  </header>
+  <div class="prose-page">
+    <p>
+      To sponsor {SITE_NAME}, write to <a href={mail}>{CONTACT_EMAIL}</a>. You
+      can have a labelled card on a language page, a sponsored article, or
+      affiliate links.
+    </p>
+    <h2>What we offer</h2>
+    <ul>
+      <li>
+        <strong>Sponsor card.</strong> A box with the word Sponsored, your name
+        or logo, one or two sentences and one link. It goes on one of our{" "}
+        {LANGUAGE_PAGES.length} language pages, such as{" "}
+        <a href={LANGUAGE_PAGES[0]!.href}>
+          {LANGUAGE_PAGES[0]!.label} text to speech
+        </a>
+        , between two sections of text. A page never has more than one card.
+      </li>
+      <li>
+        <strong>Sponsored article.</strong> A page we write or edit about your
+        product, marked Sponsored at the top. It has its own address, is not in
+        the menus and is kept out of search results.
+      </li>
+      <li>
+        <strong>Affiliate links.</strong> Links to products we would mention
+        anyway, where we may earn a commission. The page says so.
+      </li>
+    </ul>
+    <p>
+      Prices and dates are agreed in writing for each deal. We do not publish
+      visitor numbers or earnings. Tell us who your customers are and we will
+      say, in private, whether our readers fit.
+    </p>
+    <h2>Rules that do not change</h2>
+    <ol>
+      <li>
+        <strong>We approve every sponsor.</strong> We can refuse or remove one
+        at any time, also after a deal has started. We do not take products made
+        to copy a real person's voice without their consent.
+      </li>
+      <li>
+        <strong>Model makers cannot sponsor.</strong> The authors of the voice
+        models we list do not pay us, as our <a href="/about/">About page</a>{" "}
+        says, and that stays true.
+      </li>
+      <li>
+        <strong>Sponsors do not touch the content.</strong> They never see or
+        change our tools, measurements, rankings or text before they are
+        published.
+      </li>
+      <li>
+        <strong>Everything paid is labelled.</strong> The word Sponsored is on
+        every card and every sponsored article. Paid links carry the{" "}
+        <code>sponsored</code> link attribute, so search engines can tell too.
+      </li>
+      <li>
+        <strong>Nothing hidden in a card.</strong> No scripts, frames, tracking
+        pixels or cookies. We can add campaign tags to your link, so you can
+        count the visits in your own analytics.
+      </li>
+      <li>
+        <strong>The tools stay clean.</strong> No sponsor card goes inside or
+        next to a tool, on the home page, in the arena, or on the pages about
+        us, our methods, licences and privacy.
+      </li>
+      <li>
+        <strong>No claims we cannot check.</strong> A fact in a sponsored
+        article needs a source, like a fact anywhere else here.
+      </li>
+    </ol>
+    <h2>Who the site is for</h2>
+    <p>
+      People who want text read aloud: video makers, teachers, students, writers
+      turning a book into audio, developers choosing an open voice model, and
+      anyone who would rather listen than read. Products that fit are audio and
+      video editors, microphones and headphones, language courses, and hosting
+      or tools for podcasts.
+    </p>
+    <h2>Adverts</h2>
+    <p>
+      There are no display adverts on {SITE_NAME} today. If that changes, they
+      will be labelled and sponsor cards will be kept apart from them.
+    </p>
+    <h2>How to start</h2>
+    <p>
+      Send the product, the page you have in mind, the format and the dates to{" "}
+      <a href={mail}>{CONTACT_EMAIL}</a>. We will tell you whether it fits and
+      what we would need from you.
+    </p>
+  </div>
+  <RelatedLinks
+    groups={[
+      {
+        label: "Related pages",
+        links: [
+          { href: "/about/", label: "About this project" },
+          { href: "/methodology/", label: "Methodology and open data" },
+          { href: "/privacy/", label: "Privacy: what stays on your device" },
+        ],
+      },
+    ]}
+  />
+</Page>

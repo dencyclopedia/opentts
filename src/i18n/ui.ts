@@ -140,6 +140,7 @@ const DE: Ui = {
     "/about/": "Über uns",
     "/privacy/": "Datenschutz",
     "/terms/": "Nutzungsbedingungen",
+    "/sponsor/": "Sponsoring",
   },
   footer: {
     product: "Produkt",
@@ -217,6 +218,7 @@ const ES: Ui = {
     "/about/": "Acerca de",
     "/privacy/": "Privacidad",
     "/terms/": "Términos",
+    "/sponsor/": "Patrocinio",
   },
   footer: {
     product: "Producto",
@@ -294,6 +296,7 @@ const PT: Ui = {
     "/about/": "Sobre",
     "/privacy/": "Privacidade",
     "/terms/": "Termos",
+    "/sponsor/": "Patrocínio",
   },
   footer: {
     product: "Produto",
@@ -371,6 +374,7 @@ const FR: Ui = {
     "/about/": "À propos",
     "/privacy/": "Confidentialité",
     "/terms/": "Conditions",
+    "/sponsor/": "Sponsoring",
   },
   footer: {
     product: "Produit",

@@ -15,17 +15,24 @@ interface Props {
   title: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
+  nofollow?: boolean | undefined;
   faq?: { q: string; a: string }[] | undefined;
   lang?: string;
 }
-const { title, description, noindex, faq, lang = "en" } = Astro.props;
+const { title, description, noindex, nofollow, faq, lang = "en" } = Astro.props;
 const u = ui(lang);
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
-    <Head title={title} description={description} noindex={noindex} faq={faq} />
+    <Head
+      title={title}
+      description={description}
+      noindex={noindex}
+      nofollow={nofollow}
+      faq={faq}
+    />
     <ClientRouter />
   </head>
   <body>

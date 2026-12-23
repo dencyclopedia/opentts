@@ -11,9 +11,17 @@ interface Props {
   title: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
+  /** With `noindex`: also ask crawlers not to follow the links (the sponsor page). */
+  nofollow?: boolean | undefined;
   faq?: Faq[] | undefined;
 }
-const { title, description, noindex = false, faq = [] } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  nofollow = false,
+  faq = [],
+} = Astro.props;
 const path = Astro.url.pathname;
 const route = noindex ? undefined : routeFor(path);
 const canonical = `${SITE_URL}${path}`;
@@ -48,7 +56,9 @@ const OG_LOCALE: Record<string, string> = {
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-{noindex && <meta name="robots" content="noindex" />}
+{noindex && (
+  <meta name="robots" content={nofollow ? "noindex, nofollow" : "noindex"} />
+)}
 {route && (
   <>
     <link rel="canonical" href={canonical} />

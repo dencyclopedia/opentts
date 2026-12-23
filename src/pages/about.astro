@@ -3,7 +3,7 @@ import Page from "../layouts/Page.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
 import { modelLinks } from "../content/related";
 import { PAGES } from "../content/seo";
-import { REPO_URL, SITE_NAME } from "../site.config";
+import { CONTACT_EMAIL, REPO_URL, SITE_NAME } from "../site.config";
 import { counts } from "../content/data";
 
 const meta = PAGES.about;
@@ -42,8 +42,9 @@ const meta = PAGES.about;
     <h2>Who runs it</h2>
     <p>
       {SITE_NAME} is an independent project run by the {SITE_NAME} team. To
-      report a problem, ask a question or suggest a voice, open an issue on{" "}
-      <a href={`${REPO_URL}/issues`}>our GitHub page</a>.
+      report a problem, ask a question or suggest a voice, write to{" "}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or open an issue
+      on <a href={`${REPO_URL}/issues`}>our GitHub page</a>.
     </p>
     <p>We are not affiliated with any other text-to-speech website.</p>
   </div>

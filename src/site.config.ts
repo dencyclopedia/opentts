@@ -36,6 +36,9 @@ export const LOCALES = ["en", "de", "es", "pt", "fr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
+/** Public contact address, shown on /about/ and /privacy/ (owner, 2026-12-23). */
+export const CONTACT_EMAIL = `hello@${DOMAIN}`;
+
 export const REPO_URL = "https://github.com/dencyclopedia/opentts";
 
 /**

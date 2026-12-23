@@ -46,7 +46,8 @@ const year = (y: number): string =>
 
 /** "3." in the form its article asks for: am dritten, der dritte, 3. Oktober -> dritter Oktober. */
 function decline(n: number, before: string, noun: string): string {
-  const stem = toOrdinal(n).replace(/e$/, "");
+  // "0." is followed by nothing in real text; the word list has no ordinal for it.
+  const stem = n ? toOrdinal(n).replace(/e$/, "") : "nullt";
   const words = before.trimEnd().split(/\s+/);
   const article = (words.at(-1) ?? "").toLowerCase();
   const earlier = (words.at(-2) ?? "").toLowerCase();

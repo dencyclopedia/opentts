@@ -23,9 +23,7 @@ import {
 } from "../../content/data";
 import { languageNotes, languageFacts } from "../../content/language-notes";
 import { languageTests } from "../../content/language-tests";
-import { espeakVoices } from "../../content/voices";
-import RelatedLinks from "../../components/RelatedLinks.astro";
-import { modelsForLanguage, toolLinks } from "../../content/related";
+import NextSteps from "../../components/NextSteps.astro";
 
 export function getStaticPaths() {
   return LANGUAGE_PAGES.map((l) => ({
@@ -42,13 +40,6 @@ const battle = battleData(code);
 const canBattle = new Set(battle.clips.map((c) => c.m)).size >= 2;
 const voices = voicesForLanguage(code);
 const sample = (sentences.languages as Record<string, string[]>)[code]?.[0];
-const localized: Record<string, { href: string; label: string }> = {
-  es: { href: "/es/", label: "Texto a voz en español" },
-  fr: { href: "/fr/", label: "Synthèse vocale en français" },
-  de: { href: "/de/", label: "Text vorlesen lassen auf Deutsch" },
-  pt: { href: "/pt/", label: "Texto em fala em português" },
-};
-const hasPron = espeakVoices().some((v) => v.lang === code);
 const pct = (x: number) => `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
 
 const columns = [
@@ -68,7 +59,6 @@ const rows = t.models.map((m) => {
   const vs = voices.filter((v) => v.model.id === m.model);
   return {
     model: m.name,
-    ...(m.slug ? { model__href: `/models/${m.slug}/` } : {}),
     right: `${m.right} of ${m.judged}`,
     everyday: pct(m.everyday),
     rtf:
@@ -82,7 +72,6 @@ const rows = t.models.map((m) => {
     license: [...new Set(vs.map((v) => v.voice.license.id))].join(", "),
   };
 });
-const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
 ---
 
 <ToolLayout title={notes.title} description={notes.description} faq={notes.faq}>
@@ -138,8 +127,7 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
       One voice per model, tested {t.measured}. Seconds per second of speech:
       below 1 is faster than talking (plain processor, no graphics card).{" "}
       <a href="/methodology/#language-tests">How we test languages</a> ·{" "}
-      <a href={`/data/language-tests-${code}.json`}>{L} test data (JSON)</a> ·{" "}
-      <a href="/licenses/">What each license allows</a>
+      <a href={`/data/language-tests-${code}.json`}>{L} test data (JSON)</a>
     </p>
   </section>
 
@@ -216,7 +204,7 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
       <p class="lead">
         A recogniser can tell us which words came out wrong, not which voice is
         pleasant. Two voices read one sentence, names hidden; pick the better
-        one. <a href="/arena/">All languages are in the arena</a>.
+        one. The votes count in the <a href="/arena/">TTS arena</a>.
       </p>
       <Battle
         client:visible
@@ -238,34 +226,7 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
     ))}
   </section>
 
-  <section class="sec" aria-labelledby="more-h">
-    <h2 id="more-h">Other languages and tools</h2>
-    <div class="inline-link-row">
-      {localized[code] && (
-        <a href={localized[code].href} hreflang={code} lang={code}>
-          {localized[code].label} →
-        </a>
-      )}
-      {hasPron && <a href="/pronunciation/">Hear a {L} word with its IPA →</a>}
-      <a href={`/voices/?lang=${code}#browse`}>
-        {L} voices next to all others →
-      </a>
-    </div>
-    <div class="chips" style="margin-top:16px">
-      <a href="/">English</a>
-      {others.map((l) => (
-        <a href={l.href}>{l.label}</a>
-      ))}
-    </div>
-  </section>
-
-  <RelatedLinks
-    title={`More for ${L} speech`}
-    groups={[
-      { label: `Models with ${L} voices`, links: modelsForLanguage(code) },
-      { label: "Tools", links: toolLinks() },
-    ]}
-  />
+  <NextSteps />
 </ToolLayout>
 
 <style>

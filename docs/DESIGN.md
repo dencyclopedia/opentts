@@ -413,7 +413,7 @@ Data layout. Searchable, filterable table (voice, model, license, commercial use
 
 ### 8.8 Tools
 
-Each uses the tool layout, its signature interaction (6.6–6.10), a short "how to" (3 steps max), real FAQ, and related tools. Slots: `Z-RAIL` (desktop), `Z-INLINE-1` below the tool's output area, never inside the work surface.
+Each uses the tool layout, its signature interaction (6.6–6.10), a short "how to" (3 steps max), real FAQ, and "Where next?" (`docs/SEO.md` §10). Slots: `Z-RAIL` (desktop), `Z-INLINE-1` below the tool's output area, never inside the work surface.
 
 ### 8.9 Methodology, about, privacy, terms
 
@@ -424,7 +424,7 @@ Reading layout, no 3D. Methodology has collapsible protocol sections, data downl
 ## 9. Global components
 
 - **Header:** logo (mini ring that pulses with audio), nav: Voices · Models ▾ · Arena · Tools ▾ · Languages ▾; language switcher (only links to localized tool pages); theme toggle. Becomes compact on scroll. Mobile: menu sheet.
-- **Footer:** columns (Product, Models, Tools, Languages, Data, About), "Runs on your device" statement, source code link (GPL), licenses link, privacy, terms.
+- **Footer:** columns (Product, Data, About; no single models, tools or languages, `docs/SEO.md` §10), "Runs on your device" statement, source code link (GPL), licenses link, privacy, terms.
 - **AudioPlayer** (for pre-rendered samples): round play button with progress ring, waveform thumbnail (pre-computed peaks JSON), duration in mono.
 - **DataTable:** server-rendered `<table>` with sticky header, client-side sort/filter enhancement, mobile card view.
 - **Chart primitives:** BarChart (SVG, rendered at build with real data). DotPlot, Matrix and Sparkline were removed 2026-12-13, unused.

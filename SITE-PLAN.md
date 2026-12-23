@@ -207,7 +207,7 @@ In order:
 
 ### 3.4 Voices (`/voices/`)
 
-One page with every voice from every model: filters (language, accent, gender as published, model, commercial use, speaking rate, pitch, download size), play buttons, sort by listener preference (§1.4). Each row links to the voice's anchor on its model page and to "Use this voice" in the tool. Voice names that collide with commercial voices (e.g. "Adam") are shown as "<Voice> (<Model>)", never implying they are the commercial voice.
+One page with every voice from every model: filters (language, accent, gender as published, model, commercial use, speaking rate, pitch, download size), play buttons, sort by listener preference (§1.4). Each row has a "Use" button that opens the tool with that voice. Voice names that collide with commercial voices (e.g. "Adam") are shown as "<Voice> (<Model>)", never implying they are the commercial voice.
 
 ### 3.5 Language pages (10, in English)
 
@@ -283,7 +283,7 @@ All 32 pages ship together, with every engine that passed its spike (`PLAN.md` �
 - Structured data: `WebApplication` (tool pages), `Dataset` (leaderboard and the data downloads on `/methodology/`), `AudioObject` (samples). FAQ markup only for questions users actually ask (Search Console queries), never invented.
 - One sitemap is enough for 32 pages; submit it in Search Console and check each URL is indexed.
 - Titles state the concrete promise and the number: "Kokoro TTS: 54 voices, tested in your browser (speed, accuracy, license)".
-- Internal links: every model page → its languages, the voices directory filtered to that model, and its leaderboard row; language pages → the models and voices that speak them; tools → the voices best suited to them (e.g. pronunciation → the slowest clear voices per language); every page → `/licenses/` where voices appear.
+- Internal links: by search volume and intent, not everything to everything (`docs/SEO.md` §10, `src/content/link-plan.ts`).
 - Ads must not push the tool below the fold on mobile, and must not cause layout shift (reserve slot sizes).
 
 ---

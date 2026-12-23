@@ -11,9 +11,11 @@ import {
   samplesManifest,
   shown,
   speed,
+  voicesForLanguage,
 } from "../../content/data";
 import type { Locale } from "../../site.config";
 import { LANGUAGE_PAGES, MODELS } from "../../content/nav";
+import { byDemand, inMenu, tierOf } from "../../content/link-plan";
 import { pageHref } from "../../seo/routes";
 import { fill } from "./fill";
 import LanguageLab from "./LanguageLab.astro";
@@ -24,9 +26,26 @@ interface Props {
 const { locale } = Astro.props;
 const t = STRINGS[locale];
 const u = ui(locale);
-const langList = languagesWithVoicesIn(locale);
-const featured = featuredVoices(12, locale === "en" ? undefined : locale);
 const pages = new Map(LANGUAGE_PAGES.map((p) => [p.code, p.href]));
+const en = locale === "en";
+// The English page is a hub: it lists everything, most wanted first. A localized page links what
+// serves a visitor in that language (docs/SEO.md §10).
+const langList = byDemand(
+  languagesWithVoicesIn(locale).map((l) => ({
+    ...l,
+    href: pages.get(l.code) ?? "",
+  })),
+);
+const tools = byDemand(t.tools).filter((x) => en || tierOf(x.href) === "high");
+const models = MODELS.filter(
+  (m) =>
+    en ||
+    (inMenu(m) &&
+      voicesForLanguage(locale).some(
+        ({ model }) => `/models/${model.pageSlug}/` === m.href,
+      )),
+);
+const featured = featuredVoices(12, locale === "en" ? undefined : locale);
 const localized: Record<string, string> = {
   de: "/de/",
   es: "/es/",
@@ -85,7 +104,7 @@ const nativeName = (code: string) => {
 <section class="sec" aria-labelledby="tools-h">
   <h2 id="tools-h">{t.toolsTitle}</h2>
   <div class="card-grid">
-    {t.tools.map((x) => (
+    {tools.map((x) => (
       <a class="card" href={pageHref(x.href, locale)}>
         <span class="card__title">{x.name}</span>
         <p class="card__text">{x.text}</p>
@@ -99,11 +118,11 @@ const nativeName = (code: string) => {
   <p>{t.languagesText}</p>
   <div class="chips" style="margin-top:12px">
     {langList.map((l) => {
-      const href = pages.get(l.code) ?? `/voices/?lang=${l.code}#browse`;
-      return (
-        <a href={href}>
-          {l.label} · {l.voices}
-        </a>
+      const label = `${l.label} · ${l.voices}`;
+      return en ? (
+        <a href={l.href || `/voices/?lang=${l.code}#browse`}>{label}</a>
+      ) : (
+        <span>{label}</span>
       );
     })}
   </div>
@@ -154,10 +173,10 @@ const nativeName = (code: string) => {
   </p>
   <h3 style="font-weight:600">{u.nav.models}</h3>
   <div class="chips" style="margin-top:10px">
-    {MODELS.map((m) => (
+    {models.map((m) => (
       <a href={m.href}>{m.label}</a>
     ))}
-    <a href="/licenses/">{u.footer.licenses}</a>
+    {en && <a href="/licenses/">{u.footer.licenses}</a>}
   </div>
   <h3 style="font-weight:600">{u.fastest.title}</h3>
   <p class="note">{u.fastest.note}</p>

@@ -1,7 +1,7 @@
 ---
 // Sponsor page: noindex, nofollow, linked only from the footer and not in the sitemap.
 import Page from "../layouts/Page.astro";
-import RelatedLinks from "../components/RelatedLinks.astro";
+import NextSteps from "../components/NextSteps.astro";
 import { LANGUAGE_PAGES } from "../content/nav";
 import { PAGES } from "../content/seo";
 import { CONTACT_EMAIL, SITE_NAME } from "../site.config";
@@ -109,16 +109,5 @@ const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Sponsor ${SI
       what we would need from you.
     </p>
   </div>
-  <RelatedLinks
-    groups={[
-      {
-        label: "Related pages",
-        links: [
-          { href: "/about/", label: "About this project" },
-          { href: "/methodology/", label: "Methodology and open data" },
-          { href: "/privacy/", label: "Privacy: what stays on your device" },
-        ],
-      },
-    ]}
-  />
+  <NextSteps />
 </Page>

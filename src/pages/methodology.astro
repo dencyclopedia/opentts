@@ -1,7 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import RelatedLinks from "../components/RelatedLinks.astro";
-import { modelLinks, languageLinks } from "../content/related";
+import NextSteps from "../components/NextSteps.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import { marked } from "marked";
@@ -408,25 +407,7 @@ const kinds: Record<string, string> = {
         ))}
     </ul>
   </section>
-  <RelatedLinks
-    groups={[
-      {
-        label: "Where these numbers are used",
-        links: [
-          { href: "/arena/", label: "Model arena and leaderboard" },
-          { href: "/voices/", label: "All voices, with a voice map" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-          { href: "/about/", label: "About this project" },
-          {
-            href: "/pronunciation/",
-            label: "Pronunciation: hear a word with its IPA",
-          },
-        ],
-      },
-      { label: "Per model", links: modelLinks("results") },
-      { label: "Per language", links: languageLinks() },
-    ]}
-  />
+  <NextSteps />
 </Page>
 
 <style>

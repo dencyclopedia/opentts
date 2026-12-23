@@ -264,11 +264,15 @@ test("voices browser filters, sorts, pages and keeps filters in the URL", async 
     .nth(1)
     .getAttribute("data-pitch");
   expect(Number(first)).toBeLessThanOrEqual(Number(second));
-  // A shared link restores the view; the Use link opens the tool on that voice.
+  // A shared link restores the view; the Use button opens the tool on that voice.
   await page.goto("/voices/?lang=de&gender=female");
   await expect(page.locator('[data-f="lang"]')).toHaveValue("de");
-  const use = page.locator("[data-row]:not([hidden]) a.vrow__use").first();
-  await expect(use).toHaveAttribute("href", /^\/\?voice=[a-z0-9-]+:[^&]+$/);
+  const use = page.locator("[data-row]:not([hidden]) .vrow__use").first();
+  const voice = (await use.getAttribute("value"))!;
+  expect(voice).toMatch(/^[a-z0-9-]+:[^&]+$/);
+  await use.click();
+  await page.waitForURL((u) => u.pathname === "/");
+  expect(new URL(page.url()).searchParams.get("voice")).toBe(voice);
 });
 
 test("arena battle needs both voices played, then reveals the models", async ({

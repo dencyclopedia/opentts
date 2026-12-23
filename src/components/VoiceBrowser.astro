@@ -21,7 +21,6 @@ interface Props {
   language?: string;
 }
 const { adId, models, language } = Astro.props;
-const scoped = !!models;
 const rows = allVoices()
   .filter(({ model }) => !models || models.includes(model.id))
   .filter(
@@ -52,10 +51,6 @@ const rows = allVoices()
       sample: sample?.src ?? null,
       pitch: voice.measured?.medianPitchHz ?? null,
       wpm: voice.measured?.wordsPerMinute ?? null,
-      page:
-        !scoped && model.pageSlug
-          ? `/models/${model.pageSlug}/#v-${model.id}-${voice.id}`
-          : null,
     };
   });
 const tally = (xs: string[]) => {
@@ -184,6 +179,8 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     </button>
   </p>
 
+  {/* A form, not a link per voice: up to 200 links to one page would drown the others. */}
+  <form id="use-voice" action="/" method="get" />
   <ul class="vb__list" aria-label="Voices">
     {rows.map((r, i) => (
       <>
@@ -220,7 +217,7 @@ const genders = new Set(rows.map((r) => r.voice.gender));
           )}
           <div class="vrow__main">
             <span class="vrow__name">
-              {r.page ? <a href={r.page}>{r.voice.name}</a> : r.voice.name}
+              {r.voice.name}
               {modelOptions.length > 1 && (
                 <span class="vrow__model">{r.model.name}</span>
               )}
@@ -251,13 +248,16 @@ const genders = new Set(rows.map((r) => r.voice.gender));
             {r.pitch ? <span>{r.pitch} Hz</span> : null}
             {r.wpm ? <span>{r.wpm} wpm</span> : null}
           </div>
-          <a
+          <button
+            type="submit"
+            form="use-voice"
+            name="voice"
+            value={`${r.model.id}:${r.voice.id}`}
             class="btn btn-secondary vrow__use"
-            href={`/?voice=${r.model.id}:${r.voice.id}`}
             aria-label={`Use ${r.voice.name} (${r.model.name}) in the tool`}
           >
             Use
-          </a>
+          </button>
         </li>
         {i === 29 && adId && (
           <li class="vb__ad" data-keep>
@@ -371,15 +371,6 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     gap: 4px 10px;
     font-weight: 600;
   }
-  .vrow__name a {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 3px;
-  }
-  .vrow__name a:hover {
-    text-decoration-color: var(--accent);
-  }
   .vrow__model {
     color: var(--text-muted);
     font-weight: 400;
@@ -458,7 +449,6 @@ const genders = new Set(rows.map((r) => r.voice.gender));
     }
     .vrow__use {
       grid-area: use;
-      min-height: 36px;
       padding: 0 12px;
     }
     .vb__ad .adslot {

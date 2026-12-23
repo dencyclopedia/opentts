@@ -1,0 +1,59 @@
+---
+// "Where next?": the only link block at the end of a page. Sentences per page in
+// src/content/next-steps.ts, rules in docs/SEO.md §10.
+import { NEXT_STEPS, parts } from "../content/next-steps";
+import { PLAN } from "../content/link-plan";
+interface Props {
+  title?: string;
+}
+const { title = "Where next?" } = Astro.props;
+const steps = NEXT_STEPS[Astro.url.pathname] ?? [];
+const LOCALE = /^\/(de|es|pt|fr)\//;
+---
+
+{steps.length > 0 && (
+  <section class="sec next" aria-labelledby="next-h">
+    <h2 id="next-h">{title}</h2>
+    <ul>
+      {steps.map((s) => {
+        const ps = parts(s);
+        const local = ps
+          .map((p) => (typeof p === "string" ? null : LOCALE.exec(p.href)?.[1]))
+          .find(Boolean);
+        return (
+          <li lang={local ?? undefined}>
+            {ps.map((p) =>
+              typeof p === "string" ? (
+                p
+              ) : (
+                <a
+                  href={p.href}
+                  hreflang={local && PLAN[p.href] ? local : undefined}
+                >
+                  {p.text}
+                </a>
+              ),
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+<style>
+  .next ul {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    max-width: 72ch;
+  }
+  .next li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .next li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+</style>

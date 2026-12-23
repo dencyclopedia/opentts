@@ -4,6 +4,7 @@ import { pickInitial } from "../../src/tool/browser";
 import {
   catalogFromRegistry,
   typicalDownloadBytes,
+  voiceWeightUrl,
 } from "../../src/tool/catalog";
 
 const voice = (id: string, languages: string[], tested: string[]) => ({
@@ -121,6 +122,30 @@ describe("typicalDownloadBytes", () => {
       expect(b.min, m.id).toBeGreaterThan(1e6);
       expect(b.max, m.id).toBeGreaterThanOrEqual(b.min);
     }
+  });
+  it("knows the larger graphics-card download, only where there is one", () => {
+    const big = catalogFromRegistry().filter((m) => m.gpuBytes);
+    expect(big.map((m) => m.id)).toEqual(["kokoro-82m"]);
+    expect(big[0]!.gpuBytes! / big[0]!.bytes).toBeGreaterThan(3);
+  });
+  it("finds the file that belongs to one voice, and only for engines that have one", () => {
+    const url = (model: string, voiceId: string) =>
+      voiceWeightUrl(
+        catalogFromRegistry().find((m) => m.id === model)!,
+        voiceId,
+      )
+        ?.split("/")
+        .slice(-2)
+        .join("/");
+    expect(url("piper", "de_DE-thorsten-medium")).toMatch(
+      /\/de_DE-thorsten-medium\.onnx$/,
+    );
+    expect(url("kitten-tts-2-nano", "de-anna")).toMatch(/_nano_de\.onnx$/);
+    expect(url("pocket-tts", "default-de")).toBe("de/flow_lm_main_int8.onnx");
+    expect(url("pocket-tts", "alba")).toMatch(/\/flow_lm_main_int8\.onnx$/);
+    expect(url("pocket-tts", "alba")).not.toMatch(/^(de|it|pt)\//);
+    expect(url("kokoro-82m", "af_heart")).toBeUndefined();
+    expect(url("supertonic-3", "F1")).toBeUndefined();
   });
   it("every shown model has a download size of at least a few MB", () => {
     for (const m of catalogFromRegistry())

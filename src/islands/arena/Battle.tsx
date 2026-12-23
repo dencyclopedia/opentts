@@ -296,10 +296,10 @@ export default function Battle({
     setBusy(true);
     setMsg(`Making both clips on this device…`);
     try {
-      const a = await openSynth(am);
+      const a = await openSynth(am, { voiceId: av });
       const ra = await a.speak(av, text);
       a.close();
-      const b = await openSynth(bm);
+      const b = await openSynth(bm, { voiceId: bv });
       const rb = await b.speak(bv, text);
       b.close();
       resetRound();

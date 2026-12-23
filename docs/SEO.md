@@ -80,7 +80,7 @@ Rules:
 | `/privacy/` | Privacy · {Brand} | What {Brand} stores (very little), what it never stores (your text and audio), and how ads and consent work. | Privacy |
 | `/terms/` | Terms of Use · {Brand} | Terms for using {Brand} and the voices it offers, including model licenses and responsible use. | Terms of use |
 
-The localized titles and descriptions are drafts; a native reviewer must approve them (`docs/BUILD.md`, content step). Do not machine-translate the final versions without review.
+The localized titles and descriptions had an AI review on 2026-12-23, accepted by the owner in place of a native review; no native speaker has read them (`data/i18n-review.json`). Review any new translation the same way before it ships.
 
 ---
 

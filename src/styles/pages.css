@@ -352,10 +352,6 @@ a.card:hover {
   gap: 8px;
   min-height: 44px;
 }
-.tag-draft {
-  display: inline-block;
-  margin-top: 12px;
-}
 .noscript-note {
   color: var(--text-muted);
 }

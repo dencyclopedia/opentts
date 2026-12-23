@@ -1,6 +1,6 @@
 // The Read-PDF-aloud page in German, Spanish, Portuguese and French (SITE-PLAN.md §2: the tool
 // pages with measured demand in those languages; keyword data in STATUS.md, 2026-12-14). The
-// English page is src/pages/read-pdf-aloud.astro. Copy is written by the assistant and is not
+// English page is src/pages/read-pdf-aloud.astro. Copy is AI-reviewed, not
 // reviewed by a native speaker (data/i18n-review.json). Facts only: no invented FAQs or numbers.
 import { SITE_NAME as B } from "../site.config";
 import type { Locale } from "../site.config";
@@ -21,7 +21,6 @@ export interface PdfPageCopy {
     railTitle: string;
     railText: string;
     toolLabel: string;
-    draftNote: string;
   };
   loader: PdfText;
 }
@@ -44,7 +43,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
     steps: [
       "Wählen Sie eine PDF-Datei und die gewünschten Seiten.",
       "Klicken Sie auf Vorlesen: Der aktuelle Satz wird hervorgehoben.",
-      "Lange Dokumente sind kein Problem: Sie werden Stück für Stück auf Ihrem Gerät erzeugt, und das Audio können Sie danach herunterladen.",
+      "Auch lange Dokumente funktionieren: Die Sprache entsteht Stück für Stück auf Ihrem Gerät, und das Audio können Sie danach herunterladen.",
     ],
     faq: [
       {
@@ -52,8 +51,8 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
         a: "Nicht von uns. Die Datei wird in Ihrem Browser geöffnet und gelesen, und die Sprache wird auf Ihrem Gerät erzeugt.",
       },
       {
-        q: "Kann es gescannte PDFs vorlesen?",
-        a: "Nein. Ein Scan ist ein Bild, und der Reader hat keine Texterkennung (OCR): Er liest nur Text, der in der Datei steht.",
+        q: "Lassen sich gescannte PDFs vorlesen?",
+        a: "Nein. Ein Scan ist ein Bild, und eine Texterkennung (OCR) gibt es hier nicht: Vorgelesen wird nur Text, der in der Datei steht.",
       },
     ],
     frame: {
@@ -65,8 +64,6 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       railText:
         "Die Sprache entsteht in Ihrem Browser. Was Sie eingeben oder laden, wird von uns nicht hochgeladen.",
       toolLabel: "Werkzeug zum Vorlesen",
-      draftNote:
-        "Entwurf: Übersetzung noch nicht von einem Muttersprachler geprüft.",
     },
     loader: {
       choose: "PDF auswählen",
@@ -84,7 +81,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
         " · {n} Seite ohne Text (gescannte Seiten können nicht gelesen werden: es gibt keine OCR)",
       blankN:
         " · {n} Seiten ohne Text (gescannte Seiten können nicht gelesen werden: es gibt keine OCR)",
-      scan: "Diese PDF enthält keinen auswählbaren Text. Wahrscheinlich ist sie ein Scan, und der Reader kann keine OCR.",
+      scan: "Diese PDF-Datei enthält keinen auswählbaren Text. Wahrscheinlich ist sie ein Scan, und eine Texterkennung (OCR) gibt es hier nicht.",
       group: "Leseabschnitt",
       section: "Abschnitt {n} von {total}",
       prev: "← Zurück",
@@ -108,7 +105,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
     faq: [
       {
         q: "¿Se sube mi PDF?",
-        a: "No por nosotros. El archivo se abre y se lee en tu navegador, y la voz se genera en tu dispositivo.",
+        a: "Nosotros no lo subimos. El archivo se abre y se lee en tu navegador, y la voz se genera en tu dispositivo.",
       },
       {
         q: "¿Puede leer PDF escaneados?",
@@ -124,7 +121,6 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       railText:
         "La voz se genera en tu navegador. Lo que escribes o cargas no lo subimos nosotros.",
       toolLabel: "Herramienta de texto a voz",
-      draftNote: "Borrador: traducción aún sin revisar por un hablante nativo.",
     },
     loader: {
       choose: "Elegir un PDF",
@@ -166,7 +162,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
     faq: [
       {
         q: "Meu PDF é enviado?",
-        a: "Não por nós. O arquivo é aberto e lido no seu navegador, e a voz é gerada no seu dispositivo.",
+        a: "Nós não o enviamos. O arquivo é aberto e lido no seu navegador, e a voz é gerada no seu dispositivo.",
       },
       {
         q: "Ele lê PDFs escaneados?",
@@ -182,7 +178,6 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       railText:
         "A voz é gerada no seu navegador. O que você digita ou carrega não é enviado por nós.",
       toolLabel: "Ferramenta de texto para voz",
-      draftNote: "Rascunho: tradução ainda não revisada por um falante nativo.",
     },
     loader: {
       choose: "Escolher um PDF",
@@ -212,36 +207,34 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
     meta: {
       title: `PDF en audio – lire un PDF à voix haute, gratuit · ${B}`,
       description:
-        "PDF en audio avec des voix IA naturelles : choisissez les pages, ignorez en-têtes et pieds de page, téléchargez en MP3. Le fichier reste sur votre appareil.",
-      h1: "PDF en audio : lire un PDF à voix haute, gratuit",
+        "PDF en audio avec des voix IA naturelles\u202f: choisissez les pages, ignorez en-têtes et pieds de page, téléchargez en MP3. Le fichier reste sur votre appareil.",
+      h1: "PDF en audio\u202f: lire un PDF à voix haute gratuitement",
     },
     lead: "Ouvrez un PDF, ignorez les en-têtes et pieds de page et écoutez avec la phrase surlignée. Le fichier reste sur votre appareil.",
     steps: [
       "Choisissez un PDF et les pages voulues.",
-      "Cliquez sur Lire : la phrase en cours est surlignée.",
-      "Les longs documents ne posent pas de problème : ils sont générés par morceaux sur votre appareil, et vous pouvez télécharger l’audio à la fin.",
+      "Cliquez sur Lire\u202f: la phrase en cours est surlignée.",
+      "Les longs documents ne posent pas de problème\u202f: ils sont générés par morceaux sur votre appareil, et vous pouvez télécharger l’audio à la fin.",
     ],
     faq: [
       {
-        q: "Mon PDF est-il envoyé ?",
+        q: "Mon PDF est-il envoyé\u202f?",
         a: "Pas par nous. Le fichier est ouvert et lu dans votre navigateur, et la voix est générée sur votre appareil.",
       },
       {
-        q: "Peut-il lire des PDF numérisés ?",
-        a: "Non. Un scan est une image et le lecteur n’a pas d’OCR : il ne lit que le texte présent dans le fichier.",
+        q: "Peut-il lire des PDF numérisés\u202f?",
+        a: "Non. Un scan est une image et le lecteur n’a pas d’OCR\u202f: il ne lit que le texte présent dans le fichier.",
       },
     ],
     frame: {
       how: "Comment ça marche",
       faqTitle: "Questions",
-      more: "Plus d’outils",
+      more: "Autres outils",
       home: "Synthèse vocale",
       railTitle: "Rien ne quitte votre appareil",
       railText:
-        "La voix est générée dans votre navigateur. Ce que vous saisissez ou chargez n’est pas envoyé par nous.",
+        "La voix est générée dans votre navigateur. Nous n’envoyons pas ce que vous saisissez ou chargez.",
       toolLabel: "Outil de synthèse vocale",
-      draftNote:
-        "Brouillon : traduction pas encore relue par un locuteur natif.",
     },
     loader: {
       choose: "Choisir un PDF",
@@ -257,9 +250,9 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       furnitureN:
         " · {n} lignes répétées d’en-tête ou de pied de page retirées",
       blank1:
-        " · {n} page sans texte (les pages numérisées ne peuvent pas être lues : pas d’OCR)",
+        " · {n} page sans texte (les pages numérisées ne peuvent pas être lues\u202f: pas d’OCR)",
       blankN:
-        " · {n} pages sans texte (les pages numérisées ne peuvent pas être lues : pas d’OCR)",
+        " · {n} pages sans texte (les pages numérisées ne peuvent pas être lues\u202f: pas d’OCR)",
       scan: "Ce PDF ne contient pas de texte sélectionnable. C’est probablement un scan, et le lecteur n’a pas d’OCR.",
       group: "Section de lecture",
       section: "Section {n} sur {total}",

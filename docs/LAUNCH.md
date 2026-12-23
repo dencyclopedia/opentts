@@ -33,7 +33,7 @@ One list for `SITE-PLAN.md` §5, `docs/SEO.md` §14, the device matrix (`PLAN.md
 5. **Search Console** (DNS TXT) and **Bing** verification; submit `/sitemap-index.xml`; check `hreflang` with a crawler.
 6. **IndexNow**: choose a key, add `public/<key>.txt`, run `INDEXNOW_KEY=<key> node scripts/indexnow.ts` after the first production deploy.
 7. **Rich Results Test** on one page of each type (home, model, language, arena, licenses): manual, not automatable here.
-8. **Native review** of `/de/ /es/ /pt/ /fr/` (copy and tool strings); record reviewer and date in `data/i18n-review.json`. The tool UI is still English on those pages until strings are translated.
+8. **Review** of `/de/ /es/ /pt/ /fr/` (copy and tool strings): done as an AI review on 2026-12-23, accepted by the owner, and the visible draft notes are gone. A native speaker reading them is still worth having; record reviewer and date in `data/i18n-review.json`.
 9. **Licence check by a person**: read each licence text linked on `/licenses/`; set `humanChecked` once confirmed. Pocket TTS stays hidden until its gate text is approved.
 10. **Seed listener panel** (`SITE-PLAN.md` §5, step 12g) so the arena shows preference data on day one; until then the page says ratings start after 200 votes.
 11. ~~Remove `/api/ingest`~~ done 2026-12-12 (827 files verified in R2).

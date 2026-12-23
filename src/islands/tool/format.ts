@@ -42,9 +42,9 @@ export function statusText(s: ToolState, u: ToolUi = TOOL_UI_EN): string {
     case "downloading":
       return t.gettingReady;
     case "preparing":
-      return t.preparing;
+      return s.cached ? t.preparing : t.gettingReady;
     case "starting":
-      return t.starting;
+      return s.cached ? t.starting : t.gettingReady;
     case "playing":
       return s.chunkTotal > 1
         ? fill(t.playingParts, { i: s.chunkIndex, n: s.chunkTotal })

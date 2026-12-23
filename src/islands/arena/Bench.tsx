@@ -57,7 +57,10 @@ export default function Bench({
       try {
         set(m.id, { state: "load" });
         const t0 = performance.now();
-        const synth = await openSynth(m.id, { signal: ctl.signal });
+        const synth = await openSynth(m.id, {
+          voiceId: m.voice,
+          signal: ctl.signal,
+        });
         const load = (performance.now() - t0) / 1000;
         try {
           set(m.id, { state: "speak" });

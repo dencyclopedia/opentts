@@ -36,6 +36,8 @@ export interface ToolModel {
   name: string;
   /** Download size of the weights in bytes (0 = unknown). */
   bytes: number;
+  /** The same with the larger graphics-card weights, for engines that have a separate file for it. */
+  gpuBytes?: number;
   /** Pinned upstream revision (changes invalidate remembered GPU failures). */
   revision: string;
   /** Weight URLs, used to find out whether the model is cached. */
@@ -51,6 +53,29 @@ export interface ToolModel {
 
 export function settingTier(s: Setting): "main" | "advanced" {
   return s.tier ?? (s.key === "speed" ? "main" : "advanced");
+}
+
+/**
+ * The large file only this voice (or its language) needs, or undefined when every voice shares one
+ * model. Piper has a model per voice, Kitten Nano and Pocket one per language: having another voice
+ * of the same model on the device does not mean this one is there.
+ */
+export function voiceWeightUrl(
+  m: Pick<ToolModel, "weightUrls" | "voices">,
+  voiceId: string,
+): string | undefined {
+  const lang = m.voices
+    .find((v) => v.id === voiceId)
+    ?.languages[0]?.split("-")[0];
+  const end = (re: RegExp) => m.weightUrls.find((u) => re.test(u));
+  const id = voiceId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return (
+    end(new RegExp(`/${id}\\.onnx$`)) ??
+    end(new RegExp(`_nano_${lang}\\.onnx$`)) ??
+    (lang === "en"
+      ? end(/(?<!\/[a-z]{2})\/flow_lm_main_int8\.onnx$/)
+      : end(new RegExp(`/${lang}/flow_lm_main_int8\\.onnx$`)))
+  );
 }
 
 /**
@@ -89,8 +114,18 @@ export function typicalDownloadBytes(m: {
   }
 }
 
+/** `typicalDownloadBytes` when the engine runs on the graphics card; 0 when it uses the same files. */
+export function gpuDownloadBytes(
+  m: Parameters<typeof typicalDownloadBytes>[0],
+): number {
+  const gpu = m.weights.find((x) => x.variant.startsWith("webgpu-"));
+  const cpu = m.weights.find((x) => x.variant === "wasm-int8");
+  return gpu && cpu ? typicalDownloadBytes(m) - cpu.bytes + gpu.bytes : 0;
+}
+
 export function catalogFromRegistry(reg = registry): ToolModel[] {
   return visibleModels(reg).map((m) => {
+    const gpuBytes = gpuDownloadBytes(m);
     const voices = visibleVoices(m).map<ToolVoice>((v) => ({
       id: v.id,
       name: v.name,
@@ -108,6 +143,7 @@ export function catalogFromRegistry(reg = registry): ToolModel[] {
       revision:
         m.source.weightsRepo?.revision ?? m.source.revision ?? "unpinned",
       bytes: typicalDownloadBytes(m),
+      ...(gpuBytes ? { gpuBytes } : {}),
       weightUrls: m.weights.map((w) => w.url),
       settings: m.settings,
       voices,

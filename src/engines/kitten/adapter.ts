@@ -1,6 +1,6 @@
 // KittenTTS 2 adapter. Nano: one small int8 model per language (17 MB). Mini: one 83 MB int8 model for
-// every language plus a voice pack per language. Run with ONNX Runtime on WASM. English loads with the engine; other languages download the first time a voice of that
-// language speaks. Nothing here sends the text anywhere.
+// every language plus a voice pack per language. Run with ONNX Runtime on WASM. The language of the
+// chosen voice loads with the engine; others download the first time a voice of that language speaks. Nothing here sends the text anywhere.
 import type {
   Adapter,
   AudioChunk,
@@ -172,17 +172,23 @@ export class KittenAdapter implements Adapter {
     this.packs.set(lang, parseNpz(pack));
   }
 
-  async load({ device, onProgress, signal }: LoadOptions): Promise<LoadResult> {
+  async load({
+    device,
+    voiceId,
+    onProgress,
+    signal,
+  }: LoadOptions): Promise<LoadResult> {
     if (device !== "wasm")
       return {
         ok: false,
         reason: "unsupported",
         detail: `${device} is not available`,
       };
+    const lang = parseVoice(voiceId ?? "", this.variant)?.lang ?? "en";
     const needed = [
       "vocab.json",
-      this.mini ? MINI_MODEL : "kitten_tts_2_nano_en.onnx",
-      "voices_en.npz",
+      this.mini ? MINI_MODEL : `kitten_tts_2_nano_${lang}.onnx`,
+      `voices_${lang}.npz`,
     ];
     const total = needed.reduce((n, f) => n + this.find(f).bytes, 0);
     let loaded = 0;
@@ -198,7 +204,7 @@ export class KittenAdapter implements Adapter {
       ) as Vocab;
       this.phonemize = await this.deps.loadPhonemizer();
       this.ort = await this.deps.loadRuntime();
-      await this.ensureLanguage("en", signal, bump);
+      await this.ensureLanguage(lang, signal, bump);
       return { ok: true, device };
     } catch (e) {
       if (signal?.aborted) return { ok: false, reason: "cancelled" };

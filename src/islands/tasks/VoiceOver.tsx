@@ -92,8 +92,12 @@ export default function VoiceOver({ voices }: { voices: TaskVoice[] }) {
         setMsg(
           `Loading ${voices.find((v) => v.modelId === modelId)?.modelName}…`,
         );
-        synth = await openSynth(modelId, { signal: ac.signal });
-        for (const l of todo.filter((x) => x.voice.startsWith(modelId + "/"))) {
+        const lines = todo.filter((x) => x.voice.startsWith(modelId + "/"));
+        synth = await openSynth(modelId, {
+          voiceId: lines[0]!.voice.split("/")[1]!,
+          signal: ac.signal,
+        });
+        for (const l of lines) {
           if (ac.signal.aborted) throw new Error("Stopped");
           setMsg(`Line ${++n} of ${todo.length}…`);
           const r = await synth.speak(

@@ -57,7 +57,7 @@ const T: Record<Lab, Strings> = {
     accNote:
       "Fehlerrate je Kategorie, niedriger ist besser. Gemessen am {date}: Jede Stimme liest 20 deutsche Sätze (4 je Kategorie), ein Spracherkenner schreibt mit, und wir vergleichen mit der erwarteten Lesart. Pro Zelle sind es nur 4 Sätze, Unterschiede von wenigen Prozentpunkten sind Rauschen.",
     accCaption: "Fehlerrate bei deutschen Testsätzen",
-    mean: "Mittel",
+    mean: "Mittelwert",
     cats: {
       numbers: "Zahlen",
       dates: "Datum, Uhrzeit",
@@ -66,7 +66,7 @@ const T: Record<Lab, Strings> = {
       abbreviations: "Abkürzungen*",
     },
     accFoot:
-      "Mittel ohne Abkürzungen. *Bei Abkürzungen misst die Zahl vor allem, wie der Spracherkenner schreibt („ca.“ oder „circa“), nicht wie gut die Stimme liest; sie ist nicht belastbar. Spracherkenner: Whisper „small“ (MIT-Lizenz) mit Int8 auf der CPU. Das Erkennungsmodell macht eigene Fehler. Gemessen mit je einer Stimme pro Modell: {voices}.",
+      "Mittelwert ohne Abkürzungen. *Bei Abkürzungen misst die Zahl vor allem, wie der Spracherkenner schreibt („ca.“ oder „circa“), nicht wie gut die Stimme liest; sie ist nicht belastbar. Spracherkenner: Whisper „small“ (MIT-Lizenz) mit Int8 auf der CPU. Das Erkennungsmodell macht eigene Fehler. Gemessen mit je einer Stimme pro Modell: {voices}.",
     capNote:
       "Werte über 100 % (die Stimme sagt zusätzliche Wörter) zeigen wir als 100 %.",
     accFoot2: "Das Verfahren steht auf der",
@@ -142,7 +142,7 @@ const T: Record<Lab, Strings> = {
     accFoot:
       "Média sem abreviaturas. *Nas abreviaturas o número mede sobretudo como o reconhecedor escreve (“aprox.” ou “aproximadamente”), não como a voz lê; não é confiável. Reconhecedor: Whisper “small” (licença MIT), int8 na CPU. O reconhecedor comete erros próprios. Medido com uma voz por modelo: {voices}.",
     capNote:
-      "Valores acima de 100 % (a voz acrescenta palavras) são mostrados como 100 %.",
+      "Valores acima de 100% (a voz acrescenta palavras) são mostrados como 100%.",
     accFoot2: "O método está na",
     methodology: "página de metodologia",
     heardTitle: "Como soou nas frases mais difíceis",
@@ -167,7 +167,7 @@ const T: Record<Lab, Strings> = {
     accTitle:
       "Avec quelle précision les voix lisent-elles des phrases difficiles ?",
     accNote:
-      "Taux d'erreur par catégorie, plus bas c'est mieux. Mesuré le {date} : chaque voix lit 20 phrases en français (4 par catégorie), un outil de reconnaissance vocale les transcrit et nous comparons avec la lecture attendue. Chaque cellule repose sur 4 phrases seulement : des écarts de quelques points sont du bruit.",
+      "Taux d'erreur par catégorie, plus il est bas, mieux c'est. Mesuré le {date} : chaque voix lit 20 phrases en français (4 par catégorie), un outil de reconnaissance vocale les transcrit et nous comparons avec la lecture attendue. Chaque cellule repose sur 4 phrases seulement : des écarts de quelques points sont du bruit.",
     accCaption: "Taux d'erreur sur des phrases de test en français",
     mean: "Moyenne",
     cats: {
@@ -180,7 +180,7 @@ const T: Record<Lab, Strings> = {
     accFoot:
       "Moyenne sans les abréviations. *Pour les abréviations, le chiffre mesure surtout la façon dont l'outil écrit (« env. » ou « environ »), pas la qualité de lecture de la voix ; il n'est pas fiable. Reconnaissance : Whisper « small » (licence MIT), int8 sur CPU. L'outil de reconnaissance fait ses propres erreurs. Mesuré avec une voix par modèle : {voices}.",
     capNote:
-      "Les valeurs supérieures à 100 % (la voix ajoute des mots) sont affichées comme 100 %.",
+      "Les valeurs supérieures à 100\u202f% (la voix ajoute des mots) sont affichées comme 100\u202f%.",
     accFoot2: "La méthode est décrite sur la",
     methodology: "page méthodologie",
     heardTitle: "Ce que cela a donné sur les phrases les plus difficiles",

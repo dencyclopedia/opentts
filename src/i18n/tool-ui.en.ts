@@ -10,6 +10,7 @@ export interface ToolUi {
   /** Short visible label on the voice button. */
   voiceLabel: string;
   offline: string;
+  /** {size}: what the first run downloads. */
   firstUse: string;
   textLabel: string;
   placeholder: string;
@@ -143,7 +144,7 @@ export const TOOL_UI_EN: ToolUi = {
   voiceLabel: "Voice",
   offline: "Offline",
   firstUse:
-    "First time with this voice, it takes a moment to get ready. It stays on your device.",
+    "The first time, this voice downloads about {size}. After that it starts from your device.",
   textLabel: "Text to speak",
   placeholder: "Type or paste the text you want to hear.",
   examples: {

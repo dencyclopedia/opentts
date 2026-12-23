@@ -263,7 +263,7 @@ All 32 pages ship together, with every engine that passed its spike (`PLAN.md` �
 
 - [ ] All 6 model pages: engine working, voices pre-rendered, speed and accuracy labs run on the full device panel.
 - [ ] Seed listener panel done for English, German, Spanish, Portuguese, French, Japanese, Chinese, Hindi, so the leaderboard and language pages have preference data on day one.
-- [ ] Native review of `/de/`, `/es/`, `/pt/`, `/fr/`.
+- [x] Review of `/de/`, `/es/`, `/pt/`, `/fr/` (AI review accepted by the owner, 2026-12-23; not a native speaker).
 - [ ] Backend (votes, opt-in reports) live with publishing thresholds (`PLAN.md` §5.7).
 - [ ] All 5 task tools working end to end on the device panel.
 - [ ] Privacy test passing with ads enabled (`PLAN.md` §9.4, §10).
@@ -300,7 +300,7 @@ All 32 pages ship together, with every engine that passed its spike (`PLAN.md` �
 2. ~~Small backend for votes and device reports?~~ **Decided: build from the start** (`PLAN.md` §5.7).
 3. **eSpeak NG as an engine** (for the robot voice tool and as the labelled fallback for languages with no neural model). GPL-3.0, compatible with our license; tiny; 100+ languages. Recommendation: add to `PLAN.md` §4 Tier B.
 4. **Indic languages beyond Hindi** (Tamil, Telugu, Bengali, Marathi: about 7,000 searches a month combined in India): research a permissively licensed, browser-sized model. Unknown whether one exists.
-5. **Native reviewers** for German, Spanish, Portuguese, French UI and listen tests: who?
+5. ~~Native reviewers for German, Spanish, Portuguese, French UI~~ **Decided 2026-12-23: AI review accepted by the owner.** Listen tests by native speakers: still open.
 6. **Spanish markets:** pull Mexico, Argentina, Colombia and US-Spanish volumes before choosing a Spanish dialect for defaults.
 7. **Not measured yet:** comparison searches ("kokoro vs piper"), developer searches ("kokoro js", "piper wasm"), Japanese and Italian native searches. Pull these before building those pages.
 

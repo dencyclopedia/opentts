@@ -74,6 +74,8 @@ export interface Rig {
   model: ToolModel;
   setOnline(v: boolean): void;
   cache: Set<string>;
+  /** Voices with a file of their own that is not on the device yet. */
+  missingVoices: Set<string>;
   /** End playback: let the clock pass the end of the queued audio and fire onended for each source. */
   finishPlayback(): void;
 }
@@ -92,6 +94,7 @@ export function makeRig(
   const saved: SavedFile[] = [];
   const audio = fakeAudioContext();
   const cache = new Set<string>();
+  const missingVoices = new Set<string>();
   let online = opts.online ?? true;
   let player: StreamingPlayer | null = null;
   const model = fakeModel(40_000_000);
@@ -111,7 +114,8 @@ export function makeRig(
       crossOriginIsolated: false,
     }),
     kv,
-    isCached: async (m) => cache.has(m.id),
+    isCached: async (m, voice) =>
+      cache.has(m.id) && !(voice && missingVoices.has(voice)),
     markCached: async (m) => void cache.add(m.id),
     listDownloaded: async () =>
       [...cache].map((id) => ({ modelId: id, name: id, bytes: 1 })),
@@ -139,6 +143,7 @@ export function makeRig(
     audio,
     model,
     cache,
+    missingVoices,
     setOnline(v) {
       online = v;
       controller.setOnline(v);

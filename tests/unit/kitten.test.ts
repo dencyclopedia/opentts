@@ -205,6 +205,52 @@ describe("invalid samples from the model", () => {
   });
 });
 
+describe("what the engine downloads", () => {
+  const fetched = async (voiceId?: string) => {
+    const names: string[] = [];
+    const adapter = new KittenAdapter({
+      baseUrl: "http://x",
+      loadPhonemizer: async () => async (t) => [t],
+      loadRuntime: async () =>
+        ({
+          InferenceSession: { create: async () => ({}) },
+        }) as unknown as OrtRuntime,
+      store: {
+        fetchModel: async (url: string) => {
+          const f = url.split("/").pop()!;
+          names.push(f);
+          return {
+            data: f.endsWith(".json")
+              ? new TextEncoder().encode("{}").buffer
+              : f.endsWith(".npz")
+                ? zip({ "a.npy": npy([0], [1, 1]) })
+                : new ArrayBuffer(8),
+          };
+        },
+      } as unknown as ModelStore,
+    });
+    const r = await adapter.load({
+      device: "wasm",
+      onProgress: () => undefined,
+      ...(voiceId ? { voiceId } : {}),
+    });
+    expect(r.ok).toBe(true);
+    return names;
+  };
+  it("is only the language of the voice that will speak, English when none is named", async () => {
+    expect(await fetched("de-anna")).toEqual([
+      "vocab.json",
+      "kitten_tts_2_nano_de.onnx",
+      "voices_de.npz",
+    ]);
+    expect(await fetched()).toEqual([
+      "vocab.json",
+      "kitten_tts_2_nano_en.onnx",
+      "voices_en.npz",
+    ]);
+  });
+});
+
 describe("voices and manifest", () => {
   it("parses voice ids", () => {
     expect(parseVoice("de-anna")).toEqual({ lang: "de", key: "anna" });

@@ -23,6 +23,8 @@ export type LoadResult =
 
 export interface LoadOptions {
   device: Device;
+  /** The voice about to speak. Engines with separate files per language fetch only that language. */
+  voiceId?: string;
   /** Called with monotonically non-decreasing `loaded`; the last call has loaded === total. */
   onProgress(loaded: number, total: number): void;
   signal?: AbortSignal;
@@ -73,7 +75,7 @@ export interface Adapter {
 
 export type ClientMessage =
   | { id: number; type: "capabilities" }
-  | { id: number; type: "load"; device: Device }
+  | { id: number; type: "load"; device: Device; voiceId?: string }
   | {
       id: number;
       type: "speak";

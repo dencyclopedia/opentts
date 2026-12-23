@@ -297,6 +297,31 @@ describe("ToolController: voices and settings", () => {
     });
   });
 
+  it("a second voice with its own file counts as not downloaded until it has spoken", async () => {
+    rig = makeRig({ text: "Hello there." });
+    rig.missingVoices.add("fake-b");
+    await rig.controller.init();
+    await rig.controller.speak();
+    await until(() => !rig.controller.state.generating);
+    expect(rig.controller.state.cached).toBe(true);
+    await rig.controller.selectVoice("fake", "fake-b");
+    expect(rig.controller.state.cached).toBe(false);
+    await rig.controller.speak();
+    await until(() => rig.controller.state.hasAudio);
+    expect(rig.controller.state.cached).toBe(true);
+  });
+
+  it("offline, a second voice that is not on the device says so instead of failing", async () => {
+    rig = makeRig({ text: "Hello there.", online: true });
+    rig.missingVoices.add("fake-b");
+    await rig.controller.speak();
+    await until(() => !rig.controller.state.generating);
+    await rig.controller.selectVoice("fake", "fake-b");
+    rig.setOnline(false);
+    await rig.controller.speak();
+    expect(rig.controller.state.error?.kind).toBe("offline");
+  });
+
   it("reset restores defaults", () => {
     rig = makeRig();
     rig.controller.setSetting("speed", 1.7);

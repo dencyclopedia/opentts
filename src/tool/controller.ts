@@ -165,7 +165,8 @@ export interface ControllerDeps {
   createPlayer(events: PlayerEvents): StreamingPlayer;
   probe(): Promise<DeviceInfo>;
   kv: KeyValueStore | null;
-  isCached(model: ToolModel): Promise<boolean>;
+  /** With a voice: is what this voice needs on the device? Without: any file of the model. */
+  isCached(model: ToolModel, voiceId?: string): Promise<boolean>;
   markCached(model: ToolModel): Promise<void>;
   listDownloaded(): Promise<DownloadedModel[]>;
   removeDownloaded(model: ToolModel): Promise<void>;
@@ -346,7 +347,9 @@ export class ToolController {
 
   /** Find out whether the current model is already on this device. */
   async init(): Promise<void> {
-    this.set({ cached: await this.deps.isCached(this.model) });
+    this.set({
+      cached: await this.deps.isCached(this.model, this.state.voiceId),
+    });
     await this.findSaved();
   }
 
@@ -459,7 +462,7 @@ export class ToolController {
       this.set({
         modelId: next.id,
         settings: values,
-        cached: await this.deps.isCached(next),
+        cached: await this.deps.isCached(next, voiceId),
         phase: "idle",
         error: null,
         device: null,
@@ -488,6 +491,11 @@ export class ToolController {
       /* ignore */
     }
     this.set({ voiceId, recent });
+    if (!switching) {
+      const cached = await this.deps.isCached(next, voiceId);
+      if (this.state.modelId === next.id && this.state.voiceId === voiceId)
+        this.set({ cached });
+    }
   }
 
   dismissNotice(): void {
@@ -576,14 +584,14 @@ export class ToolController {
     cursor: number,
   ): Promise<void> {
     const s = this.state;
+    if (!s.cached && !this.deps.isOnline()) {
+      this.set({
+        phase: "error",
+        error: { kind: "offline", code: "E-OFFLINE" },
+      });
+      return;
+    }
     if (this.loadedModelId !== this.model.id) {
-      if (!s.cached && !this.deps.isOnline()) {
-        this.set({
-          phase: "error",
-          error: { kind: "offline", code: "E-OFFLINE" },
-        });
-        return;
-      }
       const ok = await this.ensureLoaded(run);
       if (!ok || run !== this.run) return;
     }
@@ -650,6 +658,7 @@ export class ToolController {
       try {
         result = await client.load({
           device,
+          voiceId: this.state.voiceId,
           signal: this.abort.signal,
           onProgress: (loaded, total) => {
             if (run !== this.run) return;
@@ -675,7 +684,10 @@ export class ToolController {
       if (result.ok) {
         this.loadedModelId = model.id;
         await this.deps.markCached(model);
-        this.set({ cached: true, device: result.device, etaSeconds: null });
+        // Some engines fetch the voice's own file only when it first speaks: not stored yet.
+        const stored = await this.deps.isCached(model, this.state.voiceId);
+        if (run !== this.run) return false;
+        this.set({ cached: stored, device: result.device, etaSeconds: null });
         if (!model.fake)
           this.deps.track?.({ name: "model_loaded", model: model.id });
         return true;
@@ -766,6 +778,7 @@ export class ToolController {
           const done = meta.end - from;
           this.set({
             hasAudio: true,
+            cached: true, // it spoke, so everything this voice needs has arrived
             chunkIndex: i + 1,
             chunkTotal: indexBase + c.total,
             genDone: meta.end,
@@ -1129,7 +1142,7 @@ export class ToolController {
       settings: job.settings,
       pauseMs: job.pauseMs,
       generatedText: job.text,
-      cached: await this.deps.isCached(model),
+      cached: await this.deps.isCached(model, job.voiceId),
       hasAudio: true,
       resumable: null,
       error: null,

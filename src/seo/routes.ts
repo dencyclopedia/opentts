@@ -36,9 +36,10 @@ export const DATA_DATE: string = [...changelog]
   .map((c) => c.date)
   .sort()
   .at(-1)!;
-/** Last edit of the written pages (about, privacy, terms): bump when their copy changes. */
-const COPY_DATE = "2026-12-14";
-const PRIVACY_DATE = "2026-12-22";
+/** Last edit of the written pages: bump when their copy changes. */
+const TERMS_DATE = "2026-12-14";
+const ABOUT_DATE = "2026-12-23";
+const PRIVACY_DATE = "2026-12-23";
 /** Last edit of the task pages whose content does not follow the measured data. */
 const TASK_DATE = "2026-12-14";
 
@@ -145,7 +146,7 @@ export function indexableRoutes(): Route[] {
       "info",
       PAGES.about,
       { value: "GPL-3.0", label: "open source" },
-      COPY_DATE,
+      ABOUT_DATE,
     ),
     make(
       "/privacy/",
@@ -159,7 +160,7 @@ export function indexableRoutes(): Route[] {
       "info",
       PAGES.terms,
       { value: "GPL-3.0", label: "open source" },
-      COPY_DATE,
+      TERMS_DATE,
     ),
   );
   for (const [l, p] of Object.entries(PDF_PAGES))

@@ -14,6 +14,30 @@ let server: ModelServer;
 test.beforeAll(async () => void (server = await startModelServer()));
 test.afterAll(() => server?.close());
 
+test("a voice downloads its own language only, and the note names each size", async ({
+  page,
+}) => {
+  const files: string[] = [];
+  page
+    .context()
+    .on("request", (r) => files.push(r.url().split("/").slice(-1)[0]!));
+  await routeModels(page, server.port);
+  await page.goto("/?voice=kitten-tts-2-nano:de-anna");
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByTestId("first-use-note")).toContainText("19 MB");
+  await page.getByRole("textbox").first().fill("Guten Morgen.");
+  await page.getByTestId("speak").click();
+  await expect(page.getByTestId("tool")).toHaveAttribute("data-phase", "done", {
+    timeout: 200_000,
+  });
+  expect(files).toContain("kitten_tts_2_nano_de.onnx");
+  expect(files).not.toContain("kitten_tts_2_nano_en.onnx");
+  await expect(page.getByTestId("first-use-note")).toHaveCount(0);
+  // Another language of the same model is a download of its own.
+  await page.goto("/?voice=kitten-tts-2-nano:en-eleanor");
+  await expect(page.getByTestId("first-use-note")).toBeVisible();
+});
+
 test("after downloading on the home page, other pages do not ask again", async ({
   page,
 }) => {

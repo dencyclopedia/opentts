@@ -22,6 +22,8 @@ export async function openSynth(
   modelId: string,
   opts: {
     device?: Device;
+    /** The first voice that will speak: only its language is downloaded. */
+    voiceId?: string;
     onProgress?: (loaded: number, total: number) => void;
     signal?: AbortSignal;
   } = {},
@@ -29,6 +31,7 @@ export async function openSynth(
   const client = createEngineById(modelId);
   const r = await client.load({
     device: opts.device ?? "wasm",
+    ...(opts.voiceId ? { voiceId: opts.voiceId } : {}),
     onProgress: opts.onProgress ?? (() => undefined),
     ...(opts.signal ? { signal: opts.signal } : {}),
   });

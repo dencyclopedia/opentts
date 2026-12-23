@@ -1,5 +1,5 @@
-// Tool island text in German, Spanish, Portuguese and French. DRAFTS reviewed by an AI reviewer,
-// not by a native speaker (data/i18n-review.json). Passed to the island as a prop.
+// Tool island text in German, Spanish, Portuguese and French, reviewed by an AI review, not by a
+// native speaker (data/i18n-review.json). Passed to the island as a prop.
 import type { Locale } from "../site.config";
 import { TOOL_UI_EN, type ToolUi } from "./tool-ui.en";
 
@@ -11,11 +11,11 @@ const DE: ToolUi = {
   voiceLabel: "Stimme",
   offline: "Offline",
   firstUse:
-    "Beim ersten Mal mit dieser Stimme dauert die Vorbereitung einen Moment. Sie bleibt auf Ihrem Gerät.",
+    "Beim ersten Mal lädt diese Stimme etwa {size} herunter. Danach startet sie direkt von Ihrem Gerät.",
   textLabel: "Text zum Vorlesen",
   placeholder: "Text eingeben oder einfügen, den Sie hören möchten.",
   examples: {
-    label: "Probieren Sie eines:",
+    label: "Beispiele:",
     items: [
       {
         label: "Eine Begrüßung",
@@ -62,7 +62,7 @@ const DE: ToolUi = {
     },
     download: {
       title: "Der Download wurde nicht abgeschlossen",
-      body: "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Ein halb abgebrochenes Laden wird nicht gespeichert.",
+      body: "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Ein abgebrochener Download wird nicht gespeichert.",
     },
     unsupported: {
       title: "Diese Stimme läuft in diesem Browser nicht",
@@ -70,7 +70,7 @@ const DE: ToolUi = {
     },
     offline: {
       title: "Sie sind offline",
-      body: "Verbinden Sie sich, um diese Stimme einmal zu laden. Danach funktioniert sie ohne Verbindung.",
+      body: "Stellen Sie eine Internetverbindung her, um diese Stimme einmal zu laden. Danach funktioniert sie auch offline.",
     },
     storage: {
       title: "Auf diesem Gerät ist der Speicher voll",
@@ -90,7 +90,7 @@ const DE: ToolUi = {
     progress: "{pct} % erzeugt · {elapsed} bisher · noch etwa {eta}",
     progressNoEta: "{pct} % erzeugt · {elapsed} bisher",
     exporting: "Datei wird vorbereitet… {pct} %",
-    resumeTitle: "Ein langer Durchlauf liegt noch auf diesem Gerät",
+    resumeTitle: "Ein langer Text ist noch auf diesem Gerät gespeichert",
     resumeBody: "{done} von {total} Zeichen wurden vorgelesen.",
     resumeDone:
       "{total} Zeichen, Audio bereit zum Abspielen oder Herunterladen.",
@@ -190,7 +190,7 @@ const ES: ToolUi = {
   voiceLabel: "Voz",
   offline: "Sin conexión",
   firstUse:
-    "La primera vez con esta voz tarda un momento en prepararse. Se queda en tu dispositivo.",
+    "La primera vez, esta voz descarga unos {size}. Después arranca desde tu dispositivo.",
   textLabel: "Texto para leer",
   placeholder: "Escribe o pega el texto que quieres escuchar.",
   examples: {
@@ -248,7 +248,7 @@ const ES: ToolUi = {
     },
     offline: {
       title: "Estás sin conexión",
-      body: "Conéctate para obtener esta voz una vez. Después funciona sin conexión.",
+      body: "Conéctate a internet para descargar esta voz una vez. Después funciona sin conexión.",
     },
     storage: {
       title: "Este dispositivo se quedó sin espacio",
@@ -264,7 +264,7 @@ const ES: ToolUi = {
       "Un texto largo: unos {audio} de audio. Puedes escuchar mientras se genera; mantén esta pestaña abierta hasta que termine.",
     need: " Necesita unos {need} libres en este dispositivo.",
     low: " Necesita unos {need}, pero solo hay {free} libres: libera espacio o acorta el texto.",
-    trimmed: "El texto se cortó en {limit} caracteres.",
+    trimmed: "El texto se cortó a los {limit} caracteres.",
     progress: "{pct} % generado · {elapsed} hasta ahora · faltan unos {eta}",
     progressNoEta: "{pct} % generado · {elapsed} hasta ahora",
     exporting: "Preparando el archivo… {pct} %",
@@ -366,11 +366,11 @@ const PT: ToolUi = {
   voiceLabel: "Voz",
   offline: "Sem conexão",
   firstUse:
-    "Na primeira vez com esta voz, ela leva um instante para ficar pronta. Ela fica no seu dispositivo.",
+    "Na primeira vez, esta voz baixa cerca de {size}. Depois ela inicia direto do seu dispositivo.",
   textLabel: "Texto para ler",
   placeholder: "Digite ou cole o texto que você quer ouvir.",
   examples: {
-    label: "Experimente um:",
+    label: "Exemplos:",
     items: [
       {
         label: "Uma saudação",
@@ -424,7 +424,7 @@ const PT: ToolUi = {
     },
     offline: {
       title: "Você está sem conexão",
-      body: "Conecte-se para obter esta voz uma vez. Depois ela funciona sem conexão.",
+      body: "Conecte-se à internet para baixar esta voz uma vez. Depois ela funciona sem conexão.",
     },
     storage: {
       title: "Este dispositivo ficou sem armazenamento",
@@ -438,8 +438,8 @@ const PT: ToolUi = {
   long: {
     estimate:
       "Um texto longo: cerca de {audio} de áudio. Você pode ouvir enquanto ele é gerado; mantenha esta aba aberta até terminar.",
-    need: " Ele precisa de cerca de {need} livres neste dispositivo.",
-    low: " Ele precisa de cerca de {need}, mas só há {free} livres: libere espaço ou encurte o texto.",
+    need: " É preciso ter cerca de {need} livres neste dispositivo.",
+    low: " É preciso ter cerca de {need}, mas só há {free} livres: libere espaço ou encurte o texto.",
     trimmed: "O texto foi cortado em {limit} caracteres.",
     progress: "{pct}% gerado · {elapsed} até agora · faltam cerca de {eta}",
     progressNoEta: "{pct}% gerado · {elapsed} até agora",
@@ -456,7 +456,7 @@ const PT: ToolUi = {
   useAnother: "Usar outra voz",
   errorCode: "Código do erro: {code}",
   slow: "Esta voz é lenta no seu dispositivo.",
-  slowTry: " Tente {name}, uma versão menor.",
+  slowTry: " Tente {name}, uma voz menor.",
   switchTo: "Trocar para {name}",
   settingDropped: "Não disponível para {model}: {labels}.",
   playback: "Reprodução",
@@ -478,7 +478,7 @@ const PT: ToolUi = {
     forEvery: "Para todas as vozes",
     format: "Formato do download",
     mp3: "MP3 (pequeno)",
-    wav: "WAV (sem perda)",
+    wav: "WAV (sem perdas)",
     pauseBetween: "Pausa entre frases",
     using: "Usando {device}.",
     chosenLater: "O dispositivo é escolhido na primeira leitura.",
@@ -542,15 +542,15 @@ const FR: ToolUi = {
   voiceLabel: "Voix",
   offline: "Hors ligne",
   firstUse:
-    "La première fois avec cette voix, la préparation prend un instant. Elle reste sur votre appareil.",
+    "La première fois, cette voix télécharge environ {size}. Ensuite, elle démarre depuis votre appareil.",
   textLabel: "Texte à lire",
   placeholder: "Saisissez ou collez le texte que vous voulez entendre.",
   examples: {
-    label: "Essayez-en un :",
+    label: "Exemples\u202f:",
     items: [
       {
         label: "Une salutation",
-        text: "Bonjour ! Cette voix fonctionne ici même, dans votre navigateur, et rien de ce que vous saisissez ne quitte votre appareil.",
+        text: "Bonjour\u202f! Cette voix fonctionne ici même, dans votre navigateur, et rien de ce que vous saisissez ne quitte votre appareil.",
       },
       {
         label: "Un début d’histoire",
@@ -558,7 +558,7 @@ const FR: ToolUi = {
       },
       {
         label: "Un virelangue",
-        text: "Les chaussettes de l’archiduchesse sont-elles sèches, archi-sèches ?",
+        text: "Les chaussettes de l’archiduchesse sont-elles sèches, archi-sèches\u202f?",
       },
     ],
   },
@@ -572,7 +572,7 @@ const FR: ToolUi = {
   privateLine: "Fonctionne sur votre appareil",
   readyAria: "Préparation de la voix",
   gpuFallback:
-    "Votre carte graphique a produit du bruit avec ce modèle ; passage au processeur. Plus lent, mais cela fonctionne.",
+    "Votre carte graphique a produit du bruit avec ce modèle\u202f; passage au processeur. Plus lent, mais cela fonctionne.",
   status: {
     gettingReady: "Préparation de la voix pour la première fois…",
     preparing:
@@ -583,7 +583,7 @@ const FR: ToolUi = {
     paused: "En pause",
     generated: "{audio} s d’audio générées en {gen} s ({device})",
     done: "Terminé",
-    liveReady: "Préparation de la voix, {pct} %",
+    liveReady: "Préparation de la voix, {pct}\u202f%",
   },
   device: { webgpu: "WebGPU", cpu: "le processeur", cpuShort: "processeur" },
   errors: {
@@ -601,7 +601,7 @@ const FR: ToolUi = {
     },
     offline: {
       title: "Vous êtes hors ligne",
-      body: "Connectez-vous pour obtenir cette voix une fois. Ensuite, elle fonctionne sans connexion.",
+      body: "Reconnectez-vous à Internet pour télécharger cette voix une fois. Ensuite, elle fonctionne sans connexion.",
     },
     storage: {
       title: "Cet appareil n'a plus de stockage",
@@ -633,7 +633,7 @@ const FR: ToolUi = {
   useAnother: "Choisir une autre voix",
   errorCode: "Code d’erreur : {code}",
   slow: "Cette voix est lente sur votre appareil.",
-  slowTry: " Essayez {name}, plus petite.",
+  slowTry: " Essayez {name}, plus légère.",
   switchTo: "Passer à {name}",
   settingDropped: "Indisponible pour {model} : {labels}.",
   playback: "Lecture",
@@ -659,7 +659,7 @@ const FR: ToolUi = {
     pauseBetween: "Pause entre les phrases",
     using: "Utilisation\u202f: {device}.",
     chosenLater: "L’appareil est choisi à la première lecture.",
-    noWebgpu: "Ce navigateur n’a pas WebGPU.",
+    noWebgpu: "Ce navigateur ne prend pas en charge WebGPU.",
     cpuToggle: "Utiliser le processeur plutôt que la carte graphique",
     downloaded: "Voix enregistrées",
   },
@@ -667,7 +667,7 @@ const FR: ToolUi = {
     speed: { label: "Vitesse" },
     language: {
       label: "Langue",
-      help: "La langue dans laquelle le texte est écrit ; les voix fonctionnent dans toutes.",
+      help: "La langue dans laquelle le texte est écrit\u202f; les voix fonctionnent dans toutes.",
     },
     steps: {
       label: "Étapes de qualité",

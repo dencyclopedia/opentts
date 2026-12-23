@@ -393,10 +393,10 @@ test.describe("interface language", () => {
   }
 
   const CHIPS: [string, string, string][] = [
-    ["/de/", "Probieren Sie eines:", "Hallo! Diese Stimme"],
+    ["/de/", "Beispiele:", "Hallo! Diese Stimme"],
     ["/es/", "Prueba uno:", "¡Hola! Esta voz"],
-    ["/pt/", "Experimente um:", "Olá! Esta voz"],
-    ["/fr/", "Essayez-en un :", "Bonjour ! Cette voix"],
+    ["/pt/", "Exemplos:", "Olá! Esta voz"],
+    ["/fr/", "Exemples\u202f:", "Bonjour\u202f! Cette voix"],
   ];
   for (const [path, label, start] of CHIPS) {
     test(`${path} example chips are in the page language`, async ({ page }) => {

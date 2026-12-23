@@ -54,11 +54,6 @@ const description = locale === "en" ? PAGES.home.description : t.description;
     <noscript>
       <p class="noscript-note">{u.noscript.replace("{label}", t.toolLabel)}</p>
     </noscript>
-    {t.draftNote && (
-      <p class="note tag-draft" lang={locale}>
-        {t.draftNote}
-      </p>
-    )}
   </Fragment>
   <Fragment slot="rail">
     <HousePanel title={t.railTitle}>

@@ -21,7 +21,7 @@ import { ModelStore } from "../core/storage";
 import { IdbAudioStore, storageRoom } from "../core/audio/chunk-store";
 import { createFakeClient } from "../engines/fake";
 import type { FakeOptions } from "../engines/fake/adapter";
-import type { ToolModel } from "./catalog";
+import { voiceWeightUrl, type ToolModel } from "./catalog";
 import {
   ToolController,
   type ControllerDeps,
@@ -113,9 +113,11 @@ function browserDeps({
   // the address that was fetched. Look up the same address, or the model never counts as downloaded.
   const local = (u: string) =>
     u.startsWith(R2_BASE) ? MODELS_BASE() + u.slice(R2_BASE.length) : u;
-  const isCached = async (m: ToolModel): Promise<boolean> => {
+  const isCached = async (m: ToolModel, voiceId?: string): Promise<boolean> => {
     if (m.fake) return kv?.getItem(`cached:${m.id}`) === "1";
     if (m.weightUrls.length === 0) return false;
+    const own = voiceId ? voiceWeightUrl(m, voiceId) : undefined;
+    if (own) return store.has(local(own));
     // An engine fetches only the files for the language or voice in use, so a model counts as
     // downloaded once any of its files is stored; it fetches the rest on demand.
     const has = await Promise.all(m.weightUrls.map((u) => store.has(local(u))));

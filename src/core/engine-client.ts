@@ -13,6 +13,7 @@ import type {
 
 export interface ClientLoadOptions {
   device: Device;
+  voiceId?: string;
   onProgress(loaded: number, total: number): void;
   signal?: AbortSignal;
 }
@@ -113,7 +114,11 @@ export class EngineClient {
 
   load(opts: ClientLoadOptions): Promise<LoadResult> {
     return this.send(
-      { type: "load", device: opts.device },
+      {
+        type: "load",
+        device: opts.device,
+        ...(opts.voiceId ? { voiceId: opts.voiceId } : {}),
+      },
       { onProgress: opts.onProgress },
       opts.signal,
     );

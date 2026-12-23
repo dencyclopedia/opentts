@@ -31,12 +31,18 @@ describe("tool text", () => {
         totalBytes: 82_000_000,
       }),
     ).toBe("Getting the voice ready for the first time…");
-    expect(statusText({ ...base(), phase: "preparing" })).toBe(
+    const stored = { ...base(), cached: true };
+    expect(statusText({ ...stored, phase: "preparing" })).toBe(
       "Loading the voice from this device, nothing is downloaded…",
     );
-    expect(statusText({ ...base(), phase: "starting" })).toBe(
+    expect(statusText({ ...stored, phase: "starting" })).toBe(
       "Making the first words…",
     );
+    // Not stored yet: files may still be arriving, so neither line would be true.
+    for (const phase of ["preparing", "starting"] as const)
+      expect(statusText({ ...base(), cached: false, phase })).toBe(
+        "Getting the voice ready for the first time…",
+      );
     expect(
       statusText({
         ...base(),

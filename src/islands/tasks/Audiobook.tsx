@@ -106,6 +106,7 @@ export default function Audiobook({ voices }: { voices: TaskVoice[] }) {
         synth.current?.close();
         setLoadPct(0);
         synth.current = await openSynth(voice.modelId, {
+          voiceId: voice.voiceId,
           onProgress: (l, t) => setLoadPct(t ? l / t : 0),
           signal: ac.signal,
         });

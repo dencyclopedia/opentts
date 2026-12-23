@@ -198,7 +198,7 @@ While audio plays, the currently spoken word glows in the text area (accent unde
 
 ### 6.2 Download as a show (all tool pages)
 
-First use of a model: a card states the size ("Kokoro · 82 MB · downloads once, then works offline") with a "Download and play" button. During download: the Voice Field assembles (5.1), a slim progress line, MB counter in mono, and an estimated time. Cancel is always visible. On completion, the first audio plays automatically (the user already pressed Play).
+First use of a voice: one quiet line under the text box states the size before anything is fetched ("The first time, this voice downloads about 93 MB. After that it starts from your device."; owner decision 2026-12-23). It is the size for the device in use (graphics-card files can be larger) and appears again for a second voice that has a file of its own (Piper, Kitten Nano, Pocket languages). The button stays "Speak". During download: the Voice Field assembles (5.1) and a slim progress line, without an MB counter. Cancel is always visible. On completion, the first audio plays automatically (the user already pressed Play).
 
 ### 6.3 Voice Galaxy (removed)
 
@@ -315,7 +315,7 @@ Mobile: Voice Field compact above the card; card full width; a **sticky mini-pla
 | State | What the user sees |
 |---|---|
 | Idle, model cached | Play enabled; Voice Field idle |
-| Idle, model not cached | Play shows "Download 82 MB and speak"; size visible before click |
+| Idle, voice not on the device | Button stays "Speak"; one line above it states the download size (§6.2) |
 | Downloading | Field assembles; progress line, MB counter, ETA, Cancel |
 | Preparing (session build, GPU self-check) | "Getting the voice ready…" with indeterminate shimmer; Cancel |
 | Generating, first chunk not yet ready | Pulsing Play ring; "Starting…" |
@@ -354,7 +354,7 @@ Settings use plain-language labels ("Expressiveness"), never raw parameter names
 - Settings are **remembered per model** (`localStorage`, key `settings:<modelId>`), so going back restores them.
 - **Speed carries over** when both models support it (clamped to the new model's range); other settings do not carry over.
 - The "More" panel animates its contents (`layout` transition) to the new model's controls; a small one-line note appears for 3 s if a setting the visitor had changed does not exist in the new model ("Pitch isn't available for Kokoro").
-- If the new model is not downloaded yet, the Speak button shows its size ("Download 82 MB and speak"), see §7.3.
+- If the new voice is not downloaded yet, the line of §6.2 shows its size.
 
 **Tests:** a unit test renders the panel for every model in the registry and checks that every setting key the adapter accepts is in the registry and vice versa (the adapter contract suite rejects unknown keys).
 

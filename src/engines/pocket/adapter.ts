@@ -119,7 +119,12 @@ export class PocketAdapter implements Adapter {
     return r.data;
   }
 
-  async load({ device, onProgress, signal }: LoadOptions): Promise<LoadResult> {
+  async load({
+    device,
+    voiceId,
+    onProgress,
+    signal,
+  }: LoadOptions): Promise<LoadResult> {
     if (device !== "wasm")
       return {
         ok: false,
@@ -128,7 +133,11 @@ export class PocketAdapter implements Adapter {
       };
     try {
       this.ort = await this.deps.loadRuntime();
-      await this.useLanguage("en", signal, onProgress);
+      await this.useLanguage(
+        voiceId ? parseVoiceId(voiceId).language : "en",
+        signal,
+        onProgress,
+      );
       return { ok: true, device };
     } catch (e) {
       if (signal?.aborted) return { ok: false, reason: "cancelled" };

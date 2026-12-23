@@ -108,7 +108,7 @@ const EN: Ui = {
 const DE: Ui = {
   skip: "Zum Inhalt springen",
   menu: "Menü",
-  homeAria: "{brand} Startseite",
+  homeAria: "{brand}, Startseite",
   nav: {
     voices: "Stimmen",
     models: "Modelle",
@@ -160,7 +160,7 @@ const DE: Ui = {
   voice: {
     commercial: "Kommerzielle Nutzung erlaubt",
     nonCommercial: "Nicht kommerziell",
-    noClip: "Kein vorgerendertes Hörbeispiel.",
+    noClip: "Kein Hörbeispiel vorhanden.",
     languages: "{n} Sprachen",
     grade: "Note {grade} (Angabe der Autoren)",
     wpm: "Wörter/Min.",
@@ -174,7 +174,7 @@ const DE: Ui = {
   },
   fastest: {
     title: "Am schnellsten bis zum ersten Ton (gemessen)",
-    note: "Bewertungen starten nach 200 Stimmen pro Modellpaar in einer Sprache. Bis dahin wird nur die gemessene Geschwindigkeit gezeigt.",
+    note: "Die Rangliste startet nach 200 abgegebenen Stimmen pro Modellpaar in einer Sprache. Bis dahin wird nur die gemessene Geschwindigkeit gezeigt.",
     caption: "Schnellste Modelle bis zum ersten Ton, gemessen",
     model: "Modell",
     firstAudio: "Erster Ton (s)",
@@ -228,7 +228,7 @@ const ES: Ui = {
     statementRest:
       "El texto que escribes y el audio que generas nunca los subimos nosotros.",
     legal:
-      "{brand} es software libre bajo la GNU GPL v3. Los modelos y las voces conservan sus propias licencias: consulta {licenses}.",
+      "{brand} es software libre bajo la GNU GPL v3. Los modelos y las voces conservan sus propias licencias: consulta las {licenses}.",
     licenses: "licencias",
   },
   adFallback:
@@ -237,7 +237,7 @@ const ES: Ui = {
   voice: {
     commercial: "Uso comercial permitido",
     nonCommercial: "No comercial",
-    noClip: "Sin clip pregenerado.",
+    noClip: "Sin muestra de audio.",
     languages: "{n} idiomas",
     grade: "nota {grade} (según el autor)",
     wpm: "palabras/min",
@@ -250,8 +250,8 @@ const ES: Ui = {
     },
   },
   fastest: {
-    title: "Más rápidas hasta el primer audio (medido)",
-    note: "Las valoraciones empiezan con 200 votos por par de modelos en un idioma. Hasta entonces solo se muestra la velocidad medida.",
+    title: "Los más rápidos hasta el primer audio (medido)",
+    note: "La clasificación empieza tras 200 votos por par de modelos en un idioma. Hasta entonces solo se muestra la velocidad medida.",
     caption: "Modelos más rápidos hasta el primer audio, medido",
     model: "Modelo",
     firstAudio: "Primer audio (s)",
@@ -305,7 +305,7 @@ const PT: Ui = {
     statementRest:
       "O texto que você digita e o áudio que você gera nunca são enviados por nós.",
     legal:
-      "{brand} é software livre sob a GNU GPL v3. Modelos e vozes mantêm as próprias licenças: veja {licenses}.",
+      "{brand} é software livre sob a GNU GPL v3. Modelos e vozes mantêm as próprias licenças: veja as {licenses}.",
     licenses: "licenças",
   },
   adFallback:
@@ -314,7 +314,7 @@ const PT: Ui = {
   voice: {
     commercial: "Uso comercial permitido",
     nonCommercial: "Não comercial",
-    noClip: "Sem clipe pré-gerado.",
+    noClip: "Sem amostra de áudio.",
     languages: "{n} idiomas",
     grade: "nota {grade} (segundo o autor)",
     wpm: "palavras/min",
@@ -328,7 +328,7 @@ const PT: Ui = {
   },
   fastest: {
     title: "Mais rápidos até o primeiro áudio (medido)",
-    note: "As avaliações começam após 200 votos por par de modelos em um idioma. Até lá, só a velocidade medida é mostrada.",
+    note: "A classificação começa após 200 votos por par de modelos em um idioma. Até lá, só a velocidade medida é mostrada.",
     caption: "Modelos mais rápidos até o primeiro áudio, medido",
     model: "Modelo",
     firstAudio: "Primeiro áudio (s)",
@@ -382,16 +382,16 @@ const FR: Ui = {
     statementRest:
       "Nous n’envoyons jamais le texte que vous saisissez ni l’audio que vous produisez.",
     legal:
-      "{brand} est un logiciel libre sous GNU GPL v3. Les modèles et les voix gardent leurs propres licences : voir {licenses}.",
+      "{brand} est un logiciel libre sous GNU GPL v3. Les modèles et les voix gardent leurs propres licences : voir les {licenses}.",
     licenses: "licences",
   },
   adFallback:
-    "Fonctionne sur votre appareil. Ce que vous saisissez n’est pas envoyé par nous.",
+    "Fonctionne sur votre appareil. Nous n’envoyons pas ce que vous saisissez.",
   noscript: "{label} : JavaScript est requis.",
   voice: {
     commercial: "Usage commercial autorisé",
     nonCommercial: "Non commercial",
-    noClip: "Pas d’extrait pré-généré.",
+    noClip: "Pas d’extrait audio.",
     languages: "{n} langues",
     grade: "note {grade} (selon l’auteur)",
     wpm: "mots/min",

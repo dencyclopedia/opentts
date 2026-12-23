@@ -519,6 +519,10 @@ kbd {
     flex: 1 1 0;
     min-width: 0;
   }
+  /* Next to a language menu the slider has less than its usual 200 px: shrink, do not overlap. */
+  .tool__top .slider {
+    min-width: 0;
+  }
   .tool__top > .btn-ghost {
     flex: 0 0 auto;
     padding-inline: 12px;

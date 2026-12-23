@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ToastProvider, useToast } from "../../components/react/Toast";
 import { Sheet } from "../../components/react/Sheet";
+import { probeDevice } from "../../core/device";
 import { useStore } from "../../core/store-react";
 import { createBrowserController, readUrlParams } from "../../tool/browser";
 import { fakeModel, settingTier, type ToolModel } from "../../tool/catalog";
@@ -89,6 +90,12 @@ function ToolInner({
   const [shortcuts, setShortcuts] = useState(false);
   const [downloaded, setDownloaded] = useState<Set<string>>(new Set());
   const [gpu, setGpu] = useState(true);
+  /** Whether the engine would really get a graphics card (`gpu` only says the API exists). */
+  const [adapter, setAdapter] = useState(false);
+  const firstBytes =
+    adapter && s.devicePreference !== "cpu"
+      ? (model.gpuBytes ?? model.bytes)
+      : model.bytes;
   const area = useRef<HTMLTextAreaElement>(null);
 
   const refreshDownloaded = useCallback(async () => {
@@ -111,6 +118,7 @@ function ToolInner({
     void controller.init();
     void refreshDownloaded();
     setGpu(Boolean((navigator as { gpu?: unknown }).gpu));
+    void probeDevice().then((d) => setAdapter(d.webgpu));
     const on = () => controller.setOnline(true);
     const off = () => controller.setOnline(false);
     window.addEventListener("online", on);
@@ -342,11 +350,13 @@ function ToolInner({
         />
       )}
 
-      {s.phase === "idle" && !s.cached && model.bytes > 0 && (
-        <p className="tool__note" data-testid="first-use-note">
-          {u.firstUse}
-        </p>
-      )}
+      {(s.phase === "idle" || s.phase === "done") &&
+        !s.cached &&
+        firstBytes > 0 && (
+          <p className="tool__note" data-testid="first-use-note">
+            {fill(u.firstUse, { size: bytesText(firstBytes, u.locale) })}
+          </p>
+        )}
 
       <div className="tool__actions">
         <button

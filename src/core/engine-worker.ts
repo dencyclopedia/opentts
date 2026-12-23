@@ -34,6 +34,7 @@ export function serveAdapter(adapter: Adapter, scope: ServerScope): void {
         adapter
           .load({
             device: m.device,
+            ...(m.voiceId ? { voiceId: m.voiceId } : {}),
             signal: ac.signal,
             onProgress: (loaded, total) =>
               reply({ id: m.id, type: "progress", loaded, total }),

@@ -35,13 +35,14 @@ async function axe(page: Page) {
 test.use({ viewport: { width: 1366, height: 900 } });
 
 test.describe("tool states", () => {
-  test("idle, model not cached: a quiet first-time line, no size, no download wording", async ({
+  test("idle, model not cached: one line says how much the first run downloads", async ({
     page,
   }) => {
     await open(page, { modelBytes: 40_000_000 });
     const note = page.getByTestId("first-use-note");
-    await expect(note).toContainText("First time with this voice");
-    await expect(note).not.toContainText(/MB|download/i);
+    await expect(note).toHaveText(
+      "The first time, this voice downloads about 40 MB. After that it starts from your device.",
+    );
     await expect(speak(page)).toHaveText("Speak");
     await axe(page);
   });
@@ -458,4 +459,29 @@ test("a language page opens a Supertonic voice in that language without saving i
       .join(" "),
   );
   expect(stored).not.toContain('"ja"');
+});
+
+test.describe("phone layout of the top row", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  for (const path of ["/", "/japanese-text-to-speech/", "/de/"])
+    test(`${path}: speed, language and More do not overlap`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await expect(page.getByTestId("first-use-note")).toBeVisible();
+      const boxes = await page
+        .locator(
+          ".tool__top input[type=range], .tool__top select, .tool__top > .btn-ghost",
+        )
+        .evaluateAll((els) =>
+          els
+            .map((e) => e.getBoundingClientRect())
+            .map((r) => [r.left, r.right] as const)
+            .sort((a, b) => a[0] - b[0]),
+        );
+      expect(boxes.length).toBeGreaterThanOrEqual(2);
+      for (let i = 1; i < boxes.length; i++)
+        expect(boxes[i]![0]).toBeGreaterThanOrEqual(boxes[i - 1]![1]);
+      expect(boxes.at(-1)![1]).toBeLessThanOrEqual(390);
+    });
 });

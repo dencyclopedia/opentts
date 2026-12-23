@@ -28,7 +28,7 @@ Languages: English, French, German, Portuguese, Italian, Spanish (24-layer varia
 ## Result (2026-12-12): it runs, and a browser port is feasible
 
 Files used (all downloaded with the owner's Hugging Face token; none is committed):
-- Weights: `kyutai/pocket-tts`, English bundle `english_2026-04` (6 layers). The ONNX export is third party: `KevinAHM/pocket-tts-onnx` rev `58a6d00cf13d239b6748cb0769f35c580a8f606c`, CC-BY-4.0, ungated. Int8 sizes: `flow_lm_main` 76.3 MB, `flow_lm_flow` 10.0 MB, `mimi_decoder` 22.7 MB, `text_conditioner` 16.4 MB: **about 125 MB** for a first run. `mimi_encoder` (voice cloning) is not needed and not shipped.
+- Weights: `kyutai/pocket-tts`, English bundle `english_2026-04` (6 layers). The ONNX export is third party: `KevinAHM/pocket-tts-onnx` rev `58a6d00cf13d239b6748cb0769f35c580a8f606c`, CC-BY-4.0, ungated. Int8 sizes: `flow_lm_main` 76.3 MB, `flow_lm_flow` 10.0 MB, `mimi_decoder` 22.7 MB, `text_conditioner` 16.4 MB: **about 125 MB** for a first run upstream. We store the last two with 8-bit weights (10.7 and 4.1 MB, `docs/spikes/8-bit-weights.md`): **about 101 MB**. `mimi_encoder` (voice cloning) is not needed and not shipped.
 - Voices: `kyutai/pocket-tts-without-voice-cloning`, which is **not gated** and is Kyutai's own build without cloning (our policy). `embeddings/<name>.safetensors` hold a 125 x 1024 float32 audio prompt per voice (512 KB).
 - Tokenizer: SentencePiece `tokenizer.model` (59 KB). A TypeScript unigram tokenizer must be written.
 
@@ -47,7 +47,7 @@ Measured on this machine, one CPU thread, int8, English: 3.12 s of audio in 1.47
 - Genders are not published by Kyutai: assigned from the VCTK list or measured pitch [Unverified].
 
 ## Other languages (2026-12-12)
-- Shipped: German, Italian and Portuguese, each as its own 6-layer int8 export (about 125 MB, downloaded on first use of that language; only one language is held in memory). One voice per language: the model's own default voice, built at run time from the language's `bos_before_voice.npy` with no audio prompt.
+- Shipped: German, Italian and Portuguese, each as its own 6-layer int8 export (about 101 MB, downloaded on first use of that language; only one language is held in memory). One voice per language: the model's own default voice, built at run time from the language's `bos_before_voice.npy` with no audio prompt.
 - Latent statistics (`emb_mean`/`emb_std`) differ per language and are read from each language's `model.safetensors` (bf16); with the English ones the output is noise.
 - Kyutai's per-language voice states (`languages/<lang>/embeddings/*.safetensors`) do not match these ONNX exports: with them the model babbles (reproduced with the official loop in Python for German, Italian and Spanish).
 - Prompted voices (the six flat audio embeddings) were tried: German and Portuguese mostly unintelligible (word error 0.4 to 1.0); Italian and Spanish never emit end of speech. Default voice only.

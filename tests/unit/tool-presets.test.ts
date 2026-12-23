@@ -118,17 +118,20 @@ describe("typicalDownloadBytes", () => {
     expect(size("supertonic-3")).toBeLessThan(110);
     expect(size("kitten-tts-2-mini")).toBeGreaterThan(80);
     expect(size("kitten-tts-2-nano")).toBeGreaterThan(18);
-    expect(size("kokoro-82m")).toBeGreaterThan(90);
+    expect(size("kokoro-82m")).toBeGreaterThan(80);
+    expect(size("piper")).toBeLessThan(18);
+    expect(size("pocket-tts")).toBeLessThan(110);
     for (const m of shown) {
       const b = modelBytes(m);
       expect(b.min, m.id).toBeGreaterThan(1e6);
       expect(b.max, m.id).toBeGreaterThanOrEqual(b.min);
     }
   });
-  it("knows the larger graphics-card download, only where there is one", () => {
+  it("knows the graphics-card download, only where it is another file", () => {
     const big = catalogFromRegistry().filter((m) => m.gpuBytes);
     expect(big.map((m) => m.id)).toEqual(["kokoro-82m"]);
-    expect(big[0]!.gpuBytes! / big[0]!.bytes).toBeGreaterThan(3);
+    // All four parts of our 8-bit copy, tokenizer and a voice.
+    expect(big[0]!.gpuBytes! / 1e6).toBeCloseTo(83.4, 0);
   });
   it("finds the file that belongs to one voice, and only for engines that have one", () => {
     const url = (model: string, voiceId: string) =>
@@ -140,7 +143,7 @@ describe("typicalDownloadBytes", () => {
         .slice(-2)
         .join("/");
     expect(url("piper", "de_DE-thorsten-medium")).toMatch(
-      /\/de_DE-thorsten-medium\.onnx$/,
+      /\/de_DE-thorsten-medium\.int8\.onnx$/,
     );
     expect(url("kitten-tts-2-nano", "de-anna")).toMatch(/_nano_de\.onnx$/);
     expect(url("pocket-tts", "default-de")).toBe("de/flow_lm_main_int8.onnx");

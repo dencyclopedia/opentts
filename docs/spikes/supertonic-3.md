@@ -49,7 +49,7 @@ The 16 files (4 models, 2 configs, 10 voice styles) and the ONNX Runtime wasm/mj
 
 ## 8-bit weights (2026-12-23)
 
-Upstream publishes no smaller files, and Arabic, Japanese and Korean had to start with 399 MB. `scripts/quantize-supertonic.py` stores every large weight as 8-bit integers with one scale per channel, plus `Cast` and `Mul` nodes that ONNX Runtime folds back into floats when it opens the file. So the arithmetic, the speed and the memory while speaking stay as before; only the download shrinks: duration predictor 1.2 MB, text encoder 9.7, vector estimator 65.7 (three parts, because one static asset may have at most 25 MiB; the adapter joins them), vocoder 25.8.
+Upstream publishes no smaller files, and Arabic, Japanese and Korean had to start with 399 MB. `scripts/quantize-weights.py` stores every large weight as 8-bit integers with one scale per channel, plus `Cast` and `Mul` nodes that ONNX Runtime folds back into floats when it opens the file. So the arithmetic, the speed and the memory while speaking stay as before; only the download shrinks: duration predictor 1.2 MB, text encoder 9.7, vector estimator 65.7 (three parts, because one static asset may have at most 25 MiB; the adapter joins them), vocoder 25.8.
 
 Compared with the original on the same FLEURS sentences, seeds and voice, heard by the recogniser of the language tests (share misheard, original / 8-bit; characters for Japanese and Korean, words elsewhere):
 

@@ -1,0 +1,4 @@
+# Model weights and clips are binary, also when they look like text.
+*.onnx binary
+*.onnx.[0-9] binary
+*.mp3 binary

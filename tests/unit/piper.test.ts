@@ -26,7 +26,7 @@ describe("manifest", () => {
     for (const v of PIPER_VOICES) {
       expect(v.model.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(v.config.sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(v.model.file).toBe(`${v.id}.onnx`);
+      expect(v.model.file).toBe(`${v.id}.int8.onnx`);
     }
   });
 });
@@ -70,7 +70,9 @@ describe("PiperAdapter", () => {
         }),
       },
     } as unknown as OrtRuntime;
+    const removed: string[] = [];
     const store = {
+      remove: async (url: string) => removed.push(url) > 0,
       fetchModel: async (url: string) => {
         fetched.push(url);
         return {
@@ -136,5 +138,9 @@ describe("PiperAdapter", () => {
     expect(runs[0]!.scales[2]).toBeCloseTo(0.3, 5);
     // the model and its config were fetched once for two calls
     expect(fetched.filter((u) => u.endsWith(".onnx"))).toHaveLength(1);
+    // The full-size file from before leaves the visitor's cache.
+    expect(removed).toEqual([
+      "https://example.test/p/en_US-ljspeech-medium.onnx",
+    ]);
   });
 });

@@ -71,8 +71,8 @@ export const FINDINGS: Record<string, ModelFindings> = {
       },
       {
         kind: "watch",
-        title: "Each voice is its own 63 MB download",
-        what: "A medium voice is 63 MB and is fetched the first time you use it. Only one voice is held in memory at a time.",
+        title: "Each voice is its own 17 MB download",
+        what: "The original file of a medium voice is 63 MB. We store its weights as 8-bit integers, which makes it 17 MB; in a listening test by machine (eight sentences per voice) the recogniser made about as many mistakes with either file. It is fetched the first time you use it. Only one voice is held in memory at a time.",
         means:
           "The first sentence with a new voice waits for the download; after that it is cached on your device.",
       },
@@ -204,7 +204,7 @@ export const FINDINGS: Record<string, ModelFindings> = {
         title: "It speaks English well; other languages are limited",
         what: "German, Italian and Portuguese run with the model's default voice only. Its named voices came out unintelligible in German and Portuguese (word error 0.4 to 1.0), and in Italian and Spanish they never stopped speaking. Spanish is not offered at all: its default voice scored 0.5 to 0.8 word error against 0.05 to 0.12 for every other Spanish model here.",
         means:
-          "For anything other than English, another model will serve you better. Each extra language is another 125 MB.",
+          "For anything other than English, another model will serve you better. Each extra language is another 101 MB.",
       },
       {
         kind: "watch",

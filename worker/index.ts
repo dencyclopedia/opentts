@@ -1,7 +1,7 @@
 // The site's Worker. /models/* serves files from the R2 bucket (same origin, so no CORS and no
 // extra domain is needed for the preview). The files were copied into the bucket once, each
 // checked against its pinned size and SHA-256; the upload route has been removed. Sample clips
-// rendered again since then, the language test clips and our 8-bit Supertonic files ship with the site
+// rendered again since then, the language test clips and our 8-bit model files ship with the site
 // (public/models/, new file names) and are served from the static assets.
 import { handleApi, type ApiEnv } from "./api";
 import { DOMAIN } from "../src/site.config";
@@ -26,9 +26,12 @@ async function serveModel(
   const range = req.headers.get("range");
   const obj = await env.MODELS.get(key, range ? { range: req.headers } : {});
   if (!obj) {
-    const asset = /^(samples|tricky|language-tests|supertonic-3)\//.test(key)
-      ? await env.ASSETS.fetch(req)
-      : null;
+    const asset =
+      /^(samples|tricky|language-tests|supertonic-3|kokoro-82m|piper|pocket-tts)\//.test(
+        key,
+      )
+        ? await env.ASSETS.fetch(req)
+        : null;
     // The assets answer a miss with the site's 404 page.
     if (
       !asset ||
@@ -37,7 +40,7 @@ async function serveModel(
     )
       return new Response("Not found", { status: 404 });
     // Clips keep the short cache of the assets; weights are pinned by name and never change.
-    if (!key.startsWith("supertonic-3/")) return asset;
+    if (/^(samples|tricky|language-tests)\//.test(key)) return asset;
     const out = new Response(asset.body, asset);
     out.headers.set("content-type", "application/octet-stream");
     out.headers.set("cache-control", "public, max-age=31536000, immutable");

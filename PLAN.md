@@ -368,7 +368,7 @@ Message protocol between client and worker follows audiobook-tools (`id`-tagged 
 ### 5.6 Text handling
 
 - Sentence chunker shared by all engines, with per-engine max-token limits supplied by the adapter.
-- Normalization (numbers, dates, abbreviations) is **per language**; start with English, document gaps for other languages.
+- Normalization (numbers, dates, times, prices, units, ordinals, Roman numerals, abbreviations) is **per language**, in `src/core/normalize/`: English by our own rules, the other ten codes with number words from `n2words` (MIT) and our own grammar rules (gender, case, counters). Known gaps are listed in `docs/spikes/number-words.md`.
 - Streaming playback: queue chunks into an `AudioContext`, start playing at the first chunk.
 - Long text: no product limit (a 10,000,000-character guard only). Audio of texts from 5,000 characters is written chunk by chunk to IndexedDB as 16-bit PCM, only about 30 s of audio is queued in the player, exports stream from storage (WAV header known up front, MP3 via a streaming encoder), a run can be resumed after a reload, the screen is kept awake, and the word highlight is off above 60,000 characters. Time and free storage are shown before a long run.
 - Export: WAV (trivial) and MP3, stitched with a short crossfade or silence at chunk joins. The practical browser MP3 encoders all wrap **LAME, which is LGPL**: `wasm-media-encoders` (MIT wrapper) and `@mediabunny/mp3-encoder` (MPL-2.0 wrapper, LAME 3.100) [Search]. LGPL and MPL-2.0 are both compatible with GPL-3.0, so either works. **Decision (step 6): `wasm-media-encoders`**: no peer dependency, about 133 KB of wasm, imported lazily on first MP3 export. LAME is listed in `NOTICE.md`.

@@ -11,6 +11,7 @@ import type {
 } from "../../core/adapter";
 import { prepareChunks, FIRST_CHUNK_CHARS } from "../../core/chunker";
 import { normalize } from "../../core/normalize";
+import { joinParts, partsOf } from "../../core/parts";
 import { selfCheck } from "../../core/selfcheck";
 import { ModelStore, IntegrityError } from "../../core/storage";
 import { SUPERTONIC_FILES, type ManifestFile } from "./manifest";
@@ -62,26 +63,6 @@ const REPLACED_FILES = [
   "onnx/vector_estimator.onnx",
   "onnx/vocoder.onnx",
 ];
-
-/** The manifest entries of a file: itself, or its numbered parts in order. */
-const partsOf = (file: string): string[] => {
-  const parts = SUPERTONIC_FILES.map((f) => f.file).filter((f) =>
-    f.startsWith(`${file}.`),
-  );
-  return parts.length ? parts : [file];
-};
-
-/** Join the parts of a file. */
-export function joinParts(parts: ArrayBuffer[]): Uint8Array {
-  if (parts.length === 1) return new Uint8Array(parts[0]!);
-  const out = new Uint8Array(parts.reduce((n, p) => n + p.byteLength, 0));
-  let at = 0;
-  for (const p of parts) {
-    out.set(new Uint8Array(p), at);
-    at += p.byteLength;
-  }
-  return out;
-}
 
 const find = (file: string): ManifestFile => {
   const f = SUPERTONIC_FILES.find((x) => x.file === file);
@@ -139,7 +120,9 @@ export class SupertonicAdapter implements Adapter {
         detail: `${device} is not available`,
       };
     const needed = [
-      ...Object.values(SESSION_FILES).flatMap(partsOf),
+      ...Object.values(SESSION_FILES).flatMap((f) =>
+        partsOf(SUPERTONIC_FILES, f),
+      ),
       "onnx/tts.json",
       "onnx/unicode_indexer.json",
     ];
@@ -164,7 +147,7 @@ export class SupertonicAdapter implements Adapter {
 
       const ort = await this.deps.loadRuntime(device);
       const make = async (f: string) => {
-        const names = partsOf(f);
+        const names = partsOf(SUPERTONIC_FILES, f);
         const bytes = joinParts(names.map((n) => data.get(n)!));
         for (const n of names) data.delete(n); // the session keeps its own copy
         return ort.InferenceSession.create(bytes, {

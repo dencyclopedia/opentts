@@ -79,13 +79,20 @@ describe("sample clips that ship with the site", () => {
       fetch: async () =>
         new Response("x", { headers: { "content-type": type } }),
     });
-    const w = await call(
-      `https://${DOMAIN}/models/supertonic-3/abc/onnx/vocoder.int8.onnx`,
-      { MODELS: empty, ASSETS: file("text/plain") },
-    );
-    expect(w.status).toBe(200);
-    expect(w.headers.get("content-type")).toBe("application/octet-stream");
-    expect(w.headers.get("cache-control")).toContain("immutable");
+    for (const path of [
+      "supertonic-3/abc/onnx/vocoder.int8.onnx",
+      "kokoro-82m/abc/onnx/model.int8.onnx.1",
+      "piper/abc/de_DE-thorsten-medium.int8.onnx",
+      "pocket-tts/abc/de/mimi_decoder.int8.onnx",
+    ]) {
+      const w = await call(`https://${DOMAIN}/models/${path}`, {
+        MODELS: empty,
+        ASSETS: file("text/plain"),
+      });
+      expect(w.status, path).toBe(200);
+      expect(w.headers.get("content-type")).toBe("application/octet-stream");
+      expect(w.headers.get("cache-control")).toContain("immutable");
+    }
     const c = await call(
       `https://${DOMAIN}/models/language-tests/ja/supertonic-3/date.mp3`,
       { MODELS: empty, ASSETS: file("audio/mpeg") },

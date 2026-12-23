@@ -73,7 +73,7 @@ export function voiceWeightUrl(
     // Supertonic: the 8-bit model, so that a visitor who only has the old full-size files counts
     // as someone who still has to download it.
     end(/vector_estimator\.int8\.onnx\.1$/) ??
-    end(new RegExp(`/${id}\\.onnx$`)) ??
+    end(new RegExp(`/${id}\\.int8\\.onnx$`)) ??
     end(new RegExp(`_nano_${lang}\\.onnx$`)) ??
     (lang === "en"
       ? end(/(?<!\/[a-z]{2})\/flow_lm_main_int8\.onnx$/)
@@ -84,7 +84,7 @@ export function voiceWeightUrl(
 /**
  * What a first run typically downloads: one runtime variant (the CPU one, the smallest of a
  * language or voice family), its config, and one voice. Summing every file would count
- * alternatives (fp32 and int8, eight languages) that nobody downloads together.
+ * alternatives (processor and graphics card, eight languages) that nobody downloads together.
  */
 export function typicalDownloadBytes(m: {
   family: string;
@@ -121,9 +121,10 @@ export function typicalDownloadBytes(m: {
 export function gpuDownloadBytes(
   m: Parameters<typeof typicalDownloadBytes>[0],
 ): number {
-  const gpu = m.weights.find((x) => x.variant.startsWith("webgpu-"));
-  const cpu = m.weights.find((x) => x.variant === "wasm-int8");
-  return gpu && cpu ? typicalDownloadBytes(m) - cpu.bytes + gpu.bytes : 0;
+  const sum = (re: RegExp) =>
+    m.weights.reduce((n, x) => n + (re.test(x.variant) ? x.bytes : 0), 0);
+  const gpu = sum(/^webgpu-/);
+  return gpu && typicalDownloadBytes(m) - sum(/^wasm-int8$/) + gpu;
 }
 
 export function catalogFromRegistry(reg = registry): ToolModel[] {

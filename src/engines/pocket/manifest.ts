@@ -2,6 +2,8 @@
 // (CC-BY-4.0, https://huggingface.co/KevinAHM/pocket-tts-onnx) of Kyutai's Pocket TTS weights
 // (CC-BY-4.0). Voice states come from Kyutai's ungated no-cloning repo. Sizes and hashes are
 // verified on download; `url` is where each file was copied from once (the upload route is gone).
+// The `.int8.onnx` files are our own copies of the file at `url` with 8-bit weights
+// (scripts/quantize-weights.py).
 export const POCKET_REVISION = "58a6d00cf13d239b6748cb0769f35c580a8f606c";
 export interface ManifestFile {
   file: string;
@@ -23,15 +25,15 @@ export const POCKET_FILES: ManifestFile[] = [
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/english_2026-04/flow_lm_flow_int8.onnx",
   },
   {
-    file: "mimi_decoder_int8.onnx",
-    bytes: 22684077,
-    sha256: "3630450a3297a101792a6ac66619ebc70ab916b265e6220c2afaef8b1673f925",
+    file: "mimi_decoder.int8.onnx",
+    bytes: 10684084,
+    sha256: "67fd1912a8de236bf096270260dcb567a1cd779174f0e748246cd910cd1dcf15",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/english_2026-04/mimi_decoder_int8.onnx",
   },
   {
-    file: "text_conditioner.onnx",
-    bytes: 16388344,
-    sha256: "4ecee995fb69f85c7a7493d11f7b5ee15d9950facc7ab3f5c9c49ef1e03847bb",
+    file: "text_conditioner.int8.onnx",
+    bytes: 4113596,
+    sha256: "562d34af603e9b3ba198a0fd6f09f8f3bf70c8ffad8898259e961d26ef2670da",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/english_2026-04/text_conditioner.onnx",
   },
   {

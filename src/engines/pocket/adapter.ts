@@ -1,5 +1,5 @@
 // Pocket TTS adapter (Kyutai, 100M parameters, int8 ONNX). CPU only: it runs on ONNX Runtime Web's
-// WASM backend, single-threaded (no cross-origin isolation). The four models (about 125 MB) are
+// WASM backend, single-threaded (no cross-origin isolation). The four models (about 101 MB) are
 // downloaded once, verified and cached; a voice state (about 6 MB) is fetched on first use.
 import type {
   Adapter,
@@ -54,11 +54,13 @@ export interface PocketDeps {
 }
 
 const MODEL_FILES = {
-  textConditioner: "text_conditioner.onnx",
+  textConditioner: "text_conditioner.int8.onnx",
   main: "flow_lm_main_int8.onnx",
   flow: "flow_lm_flow_int8.onnx",
-  decoder: "mimi_decoder_int8.onnx",
+  decoder: "mimi_decoder.int8.onnx",
 } as const;
+/** The larger files this site used before; a visitor who still has them gets the space back. */
+const REPLACED_FILES = ["text_conditioner.onnx", "mimi_decoder_int8.onnx"];
 const CONFIG_FILES = ["bundle.json", "tokenizer.model"];
 
 const ALL_FILES = [...POCKET_FILES, ...POCKET_LANGUAGE_FILES];
@@ -151,7 +153,7 @@ export class PocketAdapter implements Adapter {
   }
 
   /**
-   * Make one language's four models current (about 125 MB, downloaded once and cached). Another
+   * Make one language's four models current (about 101 MB, downloaded once and cached). Another
    * language is released first, so only one set is in memory.
    */
   private async useLanguage(
@@ -221,6 +223,10 @@ export class PocketAdapter implements Adapter {
       decoder: await make(MODEL_FILES.decoder),
     };
     this.language = language;
+    for (const f of REPLACED_FILES)
+      void this.store
+        .remove(`${this.deps.baseUrl}/${p}${f}`)
+        .catch(() => false);
   }
 
   private async voice(id: string, signal?: AbortSignal): Promise<VoiceState> {

@@ -20,7 +20,7 @@ import samplesManifest from "../../data/samples/manifest.json";
 import sentences from "../../data/samples/sentences.json";
 import devices from "../../data/devices/latest.json";
 import votes from "../../data/votes/latest.json";
-import { typicalDownloadBytes } from "../tool/catalog";
+import { gpuDownloadBytes, typicalDownloadBytes } from "../tool/catalog";
 import {
   baseLanguage,
   computeCounts,
@@ -151,9 +151,10 @@ export function modelBytes(m: Model): { min: number; max: number } {
     m.weights.filter((x) => re.test(x.variant)).map((x) => x.bytes);
   const top = (xs: number[]) => (xs.length ? Math.max(...xs) : 0);
   const min = typicalDownloadBytes(m);
+  const gpu = gpuDownloadBytes(m); // the graphics card uses another file than the processor
   const max =
-    m.family === "kokoro" // WebGPU uses a larger file than the CPU
-      ? top(bytes(/^webgpu-/)) + top(bytes(/^config$/)) + top(bytes(/^voice$/))
+    gpu > 0
+      ? gpu
       : m.family === "kitten"
         ? top(bytes(/^wasm-/)) + top(bytes(/^config$/)) + top(bytes(/^voices-/))
         : m.family === "piper"
@@ -163,10 +164,10 @@ export function modelBytes(m: Model): { min: number; max: number } {
               top(bytes(/^data$/)) +
               top(bytes(/^dict$/))
             : min;
-  return { min, max: Math.max(min, max) };
+  return { min: Math.min(min, max), max: Math.max(min, max) };
 }
 
-/** "65 MB", or "93–326 MB" when it depends on the language or the device. */
+/** "65 MB", or "83–92 MB" when it depends on the language or the device. */
 export const sizeRange = (b: { min: number; max: number }): string =>
   !b.max
     ? "–"

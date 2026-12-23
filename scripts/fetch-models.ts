@@ -54,7 +54,7 @@ const sets = [
 let bad = 0;
 for (const { dir, rev, files } of sets) {
   for (const f of files) {
-    const shipped = `public/models/${dir}/${rev}/${f.file}`;
+    const shipped = `public/models/${dir.split("/")[0]}/${rev}/${f.file}`;
     const path = existsSync(shipped) ? shipped : `.models/${dir}/${f.file}`;
     try {
       const buf = await readFile(path);

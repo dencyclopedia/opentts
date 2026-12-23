@@ -13,12 +13,12 @@ export function localFile(pathname: string): string {
     return `${ORT}/${path.split("/").pop()}`;
   const espeak = /^runtime\/(espeak-ng-[^/]+)\/(.+)$/.exec(path);
   if (espeak) return `.models/espeak-ng/${espeak[1]}/${espeak[2]}`;
+  // Files that ship with the site instead of the bucket.
+  if (existsSync(`public/models/${path}`)) return `public/models/${path}`;
   const piper = /^piper\/[0-9a-f]{40}\/((.+)\.onnx(\.json)?)$/.exec(path);
   if (piper) return `.models/piper/${piper[2]}/${piper[1]}`;
   if (path.startsWith("runtime/phonon-tts-0.8.5/"))
     return `node_modules/phonon-tts/wasm/${path.split("/").pop()}`;
-  // Files that ship with the site instead of the bucket.
-  if (existsSync(`public/models/${path}`)) return `public/models/${path}`;
   return `.models/${path.replace(/^([^/]+)\/[0-9a-f]{40}(-[0-9a-f]{8})?\//, "$1/")}`;
 }
 

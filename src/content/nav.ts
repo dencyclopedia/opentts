@@ -61,4 +61,5 @@ export const ABOUT_LINKS: NavLink[] = [
   { href: "/about/", label: "About" },
   { href: "/privacy/", label: "Privacy" },
   { href: "/terms/", label: "Terms" },
+  { href: "/sponsor/", label: "Sponsor" },
 ];

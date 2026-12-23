@@ -182,6 +182,7 @@ const specs: Spec[] = [
   { path: "/about/", text: "Independence", zones: [] },
   { path: "/privacy/", text: "What our backend stores", zones: [] },
   { path: "/terms/", text: "Responsible use", zones: [] },
+  { path: "/sponsor/", text: "Rules that do not change", zones: [] },
 ];
 
 test.describe("content pages without JavaScript", () => {

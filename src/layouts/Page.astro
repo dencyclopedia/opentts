@@ -9,8 +9,9 @@ interface Props {
   title: string;
   description?: string | undefined;
   noindex?: boolean | undefined;
+  nofollow?: boolean | undefined;
   faq?: { q: string; a: string }[] | undefined;
-  /** Pages with no ad zones at all (about, privacy, terms, 404) set this to false. */
+  /** Pages with no ad zones at all (about, privacy, terms, sponsor, 404) set this to false. */
   rail?: boolean;
   lang?: string;
 }

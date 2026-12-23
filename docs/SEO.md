@@ -79,6 +79,7 @@ Rules:
 | `/about/` | About {Brand} | {Brand} is an open-source (GPL-3.0) site that runs text-to-speech models on your own device. Who builds it and why. | About {Brand} |
 | `/privacy/` | Privacy · {Brand} | What {Brand} stores (very little), what it never stores (your text and audio), and how ads and consent work. | Privacy |
 | `/terms/` | Terms of Use · {Brand} | Terms for using {Brand} and the voices it offers, including model licenses and responsible use. | Terms of use |
+| `/sponsor/` (`noindex, nofollow`; footer link only, not in the sitemap) | Sponsor {Brand} | Sponsor {Brand}: a labelled card on a language page, a sponsored article or affiliate links. What we offer, the rules, and how to start. | Sponsor {Brand} |
 
 The localized titles and descriptions had an AI review on 2026-12-23, accepted by the owner in place of a native review; no native speaker has read them (`data/i18n-review.json`). Review any new translation the same way before it ships.
 

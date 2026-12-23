@@ -99,6 +99,9 @@ def same(ref, hyp, l):
         if l == "fr":
             s = re.sub(r"(\w{4,}?)s\b", r"\1", s)
         return s.replace(" ", "")
+    # "T e a M" is a word read letter by letter, not a word with odd spaces.
+    if l in ("es", "fr", "de", "pt", "it") and re.search(r"\b\w( \w){2,}\b", norm(hyp, l)):
+        return norm(ref, l) == norm(hyp, l)
     return fold(ref) == fold(hyp)
 
 mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None

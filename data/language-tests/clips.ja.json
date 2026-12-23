@@ -1,245 +1,245 @@
 [
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "kanji",
-  "file": "language-tests/ja/supertonic-3/kanji.mp3",
-  "seconds": 4.37,
-  "rtf": 1.23,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "counter",
-  "file": "language-tests/ja/supertonic-3/counter.mp3",
-  "seconds": 3.73,
-  "rtf": 1.37,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "people",
-  "file": "language-tests/ja/supertonic-3/people.mp3",
-  "seconds": 3.07,
-  "rtf": 1,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "length",
-  "file": "language-tests/ja/supertonic-3/length.mp3",
-  "seconds": 4.66,
-  "rtf": 1.31,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "tsu",
-  "file": "language-tests/ja/supertonic-3/tsu.mp3",
-  "seconds": 2.34,
-  "rtf": 1.98,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "time",
-  "file": "language-tests/ja/supertonic-3/time.mp3",
-  "seconds": 2.65,
-  "rtf": 1.87,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "time-fix",
-  "file": "language-tests/ja/supertonic-3/time-fix.mp3",
-  "seconds": 2.57,
-  "rtf": 1.7,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "particle",
-  "file": "language-tests/ja/supertonic-3/particle.mp3",
-  "seconds": 3.04,
-  "rtf": 1.04,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "katakana",
-  "file": "language-tests/ja/supertonic-3/katakana.mp3",
-  "seconds": 3.74,
-  "rtf": 1.05,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "hitoke",
-  "file": "language-tests/ja/supertonic-3/hitoke.mp3",
-  "seconds": 3.47,
-  "rtf": 1.24,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "hitoke-fix",
-  "file": "language-tests/ja/supertonic-3/hitoke-fix.mp3",
-  "seconds": 3.64,
-  "rtf": 1.45,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "english-fix",
-  "file": "language-tests/ja/supertonic-3/english-fix.mp3",
-  "seconds": 3.2,
-  "rtf": 1.08,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "romaji",
-  "file": "language-tests/ja/supertonic-3/romaji.mp3",
-  "seconds": 2.25,
-  "rtf": 1.13,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "romaji-fix",
-  "file": "language-tests/ja/supertonic-3/romaji-fix.mp3",
-  "seconds": 2.01,
-  "rtf": 1.12,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e1",
-  "file": "language-tests/ja/supertonic-3/e1.mp3",
-  "seconds": 8.36,
-  "rtf": 0.9,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e2",
-  "file": "language-tests/ja/supertonic-3/e2.mp3",
-  "seconds": 9.13,
-  "rtf": 0.98,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e3",
-  "file": "language-tests/ja/supertonic-3/e3.mp3",
-  "seconds": 12.3,
-  "rtf": 1.24,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e4",
-  "file": "language-tests/ja/supertonic-3/e4.mp3",
-  "seconds": 6.4,
-  "rtf": 1.54,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e5",
-  "file": "language-tests/ja/supertonic-3/e5.mp3",
-  "seconds": 4.11,
-  "rtf": 0.91,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e6",
-  "file": "language-tests/ja/supertonic-3/e6.mp3",
-  "seconds": 6.11,
-  "rtf": 0.87,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e7",
-  "file": "language-tests/ja/supertonic-3/e7.mp3",
-  "seconds": 11.65,
-  "rtf": 0.9,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e8",
-  "file": "language-tests/ja/supertonic-3/e8.mp3",
-  "seconds": 7.53,
-  "rtf": 0.97,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e9",
-  "file": "language-tests/ja/supertonic-3/e9.mp3",
-  "seconds": 7.47,
-  "rtf": 1.11,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "e10",
-  "file": "language-tests/ja/supertonic-3/e10.mp3",
-  "seconds": 12.24,
-  "rtf": 1.07,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "date",
-  "file": "language-tests/ja/supertonic-3/date.mp3",
-  "seconds": 4.79,
-  "rtf": 1.88,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "yen",
-  "file": "language-tests/ja/supertonic-3/yen.mp3",
-  "seconds": 3,
-  "rtf": 0.98,
-  "selfcheck": true
- },
- {
-  "model": "supertonic-3",
-  "voice": "F1",
-  "line": "english",
-  "file": "language-tests/ja/supertonic-3/english.mp3",
-  "seconds": 3.12,
-  "rtf": 1,
-  "selfcheck": true
- }
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "kanji",
+    "file": "language-tests/ja/supertonic-3/kanji.mp3",
+    "seconds": 4.37,
+    "rtf": 1.23,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "counter",
+    "file": "language-tests/ja/supertonic-3/counter.mp3",
+    "seconds": 3.73,
+    "rtf": 1.37,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "people",
+    "file": "language-tests/ja/supertonic-3/people.mp3",
+    "seconds": 3.07,
+    "rtf": 1,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "length",
+    "file": "language-tests/ja/supertonic-3/length.mp3",
+    "seconds": 4.66,
+    "rtf": 1.31,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "tsu",
+    "file": "language-tests/ja/supertonic-3/tsu.mp3",
+    "seconds": 2.34,
+    "rtf": 1.98,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "time",
+    "file": "language-tests/ja/supertonic-3/time.mp3",
+    "seconds": 2.65,
+    "rtf": 1.87,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "time-fix",
+    "file": "language-tests/ja/supertonic-3/time-fix.mp3",
+    "seconds": 2.57,
+    "rtf": 1.7,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "particle",
+    "file": "language-tests/ja/supertonic-3/particle.mp3",
+    "seconds": 3.04,
+    "rtf": 1.04,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "katakana",
+    "file": "language-tests/ja/supertonic-3/katakana.mp3",
+    "seconds": 3.74,
+    "rtf": 1.05,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "hitoke",
+    "file": "language-tests/ja/supertonic-3/hitoke.mp3",
+    "seconds": 3.47,
+    "rtf": 1.24,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "hitoke-fix",
+    "file": "language-tests/ja/supertonic-3/hitoke-fix.mp3",
+    "seconds": 3.64,
+    "rtf": 1.45,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "english-fix",
+    "file": "language-tests/ja/supertonic-3/english-fix.mp3",
+    "seconds": 3.2,
+    "rtf": 1.08,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "romaji",
+    "file": "language-tests/ja/supertonic-3/romaji.mp3",
+    "seconds": 2.25,
+    "rtf": 1.13,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "romaji-fix",
+    "file": "language-tests/ja/supertonic-3/romaji-fix.mp3",
+    "seconds": 2.01,
+    "rtf": 1.12,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e1",
+    "file": "language-tests/ja/supertonic-3/e1.mp3",
+    "seconds": 8.36,
+    "rtf": 0.9,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e2",
+    "file": "language-tests/ja/supertonic-3/e2.mp3",
+    "seconds": 9.13,
+    "rtf": 0.98,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e3",
+    "file": "language-tests/ja/supertonic-3/e3.mp3",
+    "seconds": 12.3,
+    "rtf": 1.24,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e4",
+    "file": "language-tests/ja/supertonic-3/e4.mp3",
+    "seconds": 6.4,
+    "rtf": 1.54,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e5",
+    "file": "language-tests/ja/supertonic-3/e5.mp3",
+    "seconds": 4.11,
+    "rtf": 0.91,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e6",
+    "file": "language-tests/ja/supertonic-3/e6.mp3",
+    "seconds": 6.11,
+    "rtf": 0.87,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e7",
+    "file": "language-tests/ja/supertonic-3/e7.mp3",
+    "seconds": 11.65,
+    "rtf": 0.9,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e8",
+    "file": "language-tests/ja/supertonic-3/e8.mp3",
+    "seconds": 7.53,
+    "rtf": 0.97,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e9",
+    "file": "language-tests/ja/supertonic-3/e9.mp3",
+    "seconds": 7.47,
+    "rtf": 1.11,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "e10",
+    "file": "language-tests/ja/supertonic-3/e10.mp3",
+    "seconds": 12.24,
+    "rtf": 1.07,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "date",
+    "file": "language-tests/ja/supertonic-3/date.mp3",
+    "seconds": 4.79,
+    "rtf": 1.88,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "yen",
+    "file": "language-tests/ja/supertonic-3/yen.mp3",
+    "seconds": 3,
+    "rtf": 0.98,
+    "selfcheck": true
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "F1",
+    "line": "english",
+    "file": "language-tests/ja/supertonic-3/english.mp3",
+    "seconds": 3.12,
+    "rtf": 1,
+    "selfcheck": true
+  }
 ]

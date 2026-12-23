@@ -20,6 +20,11 @@
     "supertonic-3/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
     "kitten-tts-2-nano/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
     "kitten-tts-2-mini/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
-    "kokoro-82m/abbr": "दिली for दिल्ली is the recogniser's spelling."
+    "kokoro-82m/abbr": "दिली for दिल्ली is the recogniser's spelling.",
+    "kokoro-82m/devdigits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "kokoro-82m/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे)."
+  },
+  "fr": {
+    "supertonic-3/ninety": "soixante d'X-Huit is the recogniser's spelling; it sounds the same as soixante-dix-huit."
   }
 }

@@ -11,54 +11,54 @@
       "model": "supertonic-3",
       "voice": "F1",
       "everyday": 0.013,
-      "right": 6,
+      "right": 11,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 0,
       "rtf": 1.04
     },
     {
       "model": "kokoro-82m",
       "voice": "ef_dora",
       "everyday": 0.013,
-      "right": 5,
+      "right": 10,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 0,
       "rtf": 1.43
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "es-sofia",
       "everyday": 0.013,
-      "right": 5,
+      "right": 10,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 1,
       "rtf": 0.37
     },
     {
       "model": "kitten-tts-2-mini",
       "voice": "es-lucia",
       "everyday": 0.017,
-      "right": 6,
+      "right": 11,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 0,
       "rtf": 2.28
     },
     {
       "model": "piper",
       "voice": "es_ES-davefx-medium",
-      "everyday": 0.03,
-      "right": 6,
+      "everyday": 0.025,
+      "right": 10,
       "judged": 11,
-      "fixed": 2,
+      "fixed": 1,
       "rtf": 0.24
     },
     {
       "model": "espeak-ng",
       "voice": "es",
       "everyday": 0.041,
-      "right": 5,
+      "right": 9,
       "judged": 11,
-      "fixed": 4,
+      "fixed": 0,
       "rtf": 0
     }
   ],
@@ -207,52 +207,34 @@
       "id": "roman",
       "models": {
         "supertonic-3": {
-          "heard": "Felipe B. nació en el siglo Greisi.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Felipe VI nació en el siglo XX.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "Felipe B. nació en el siglo XX.",
-          "err": 0.143,
-          "ok": false,
-          "fixHeard": "Felipe VI nació en el siglo XX.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Felipe V. nació en el siglo XX.",
-          "err": 0.143,
-          "ok": false,
-          "fixHeard": "Felipe VI nació en el siglo XX.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Felipe V. nació en el siglo XX.",
-          "err": 0.143,
-          "ok": false,
-          "fixHeard": "Felipe VI nació en el siglo XX.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Felipe V nació en el siglo XX.",
-          "err": 0.143,
-          "ok": false,
-          "fixHeard": "Felipe VI nació en el siglo XX.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Felipe V. nació en el siglo XX.",
-          "err": 0.143,
-          "ok": false,
-          "fixHeard": "Felipe VI nació en el siglo XX.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -260,52 +242,34 @@
       "id": "ordinal",
       "models": {
         "supertonic-3": {
-          "heard": "Vive en el tercer piso, dos a puerta.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Vive en el tercer piso, segunda puerta.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "Vive en el tres, el piso dos a puerta.",
-          "err": 0.571,
-          "ok": false,
-          "fixHeard": "Vive en el tercer piso, segunda puerta.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Vive en el treser piso dosa puerta.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Vive en el tercer piso, segunda puerta.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Vive en el tercer piso, dos a puerta.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Vive en el tercer piso, segunda puerta.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Vive en el tres punto el piso, dos punto a puerta.",
-          "err": 0.857,
-          "ok": false,
-          "fixHeard": "Ibe en el tercer piso, segunda puerta.",
-          "fixErr": 0.143,
-          "fixOk": false
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Vive en el tres punto del piso, dos punto a puerta.",
-          "err": 0.857,
-          "ok": false,
-          "fixHeard": "Vive en el tercer piso, segunda puerta.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -313,52 +277,34 @@
       "id": "money",
       "models": {
         "supertonic-3": {
-          "heard": "El boleto cuesta uno, dos, si pintan sin pinta pesos.",
-          "err": 0.667,
-          "ok": false,
-          "fixHeard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "El boleto cuesta dólar uno, doscientos cincuenta, cincuenta pesos.",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "El boleto cuesta dólar uno doscientos cincuenta cincuenta pesos.",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "El boleto cuesta dólar uno, doscientos cincuenta cincuenta pesos.",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "El boleto cuesta dólar uno coma doscientos cincuenta cincuenta pesos.",
-          "err": 0.444,
-          "ok": false,
-          "fixHeard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta, entavos.",
-          "fixErr": 0.1,
-          "fixOk": false
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "El boleto cuesta dólar uno coma doscientos cincuenta cincuenta pesos.",
-          "err": 0.444,
-          "ok": false,
-          "fixHeard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -366,47 +312,32 @@
       "id": "money-es",
       "models": {
         "supertonic-3": {
-          "heard": "El billete cuesta un dos doscientos cinta.",
-          "err": 0.667,
-          "ok": false,
-          "fixHeard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "El billete cuesta uno, doscientos cincuenta cincuenta euros.",
-          "err": 0.222,
-          "ok": false,
-          "fixHeard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "El billete cuesta unos doscientos cincuenta cincuenta euros.",
-          "err": 0.222,
-          "ok": false,
-          "fixHeard": "El billete cuesta mil doscientos cincuenta euros con cincuenta. Tentimos.",
-          "fixErr": 0.1,
-          "fixOk": false
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "El billete cuesta uno, doscientos cincuenta cincuenta euros.",
-          "err": 0.222,
-          "ok": false,
-          "fixHeard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "El billete cuesta mil doscientos cincuenta coma cincuenta euro.",
-          "err": 0.111,
-          "ok": false,
-          "fixHeard": "El billete cuesta mil doscientos cincuenta euros con cincuenta. ¡Éntimos!",
-          "fixErr": 0.1,
-          "fixOk": false
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "El billete cuesta mil doscientos cincuenta coma cincuenta euros.",
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
           "err": 0.0,
           "ok": true
         }
@@ -426,12 +357,12 @@
           "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "La tienda cierra a las veinte y treinta.",
+          "heard": "La tienda cierra a las veinte treinta.",
           "err": 0.0,
           "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "La tienda cierra a las veinte treinta.",
+          "heard": "La tienda cierra a las veinte y treinta.",
           "err": 0.0,
           "ok": true
         },
@@ -477,9 +408,12 @@
           "ok": true
         },
         "piper": {
-          "heard": "Viajamos de México a Oaxaca y Xochimilco.",
-          "err": 0.0,
-          "ok": true
+          "heard": "Viajamos de México a Aksaka y Xochimilco.",
+          "err": 0.143,
+          "ok": false,
+          "fixHeard": "Viajamos de México a Oaxaca y Xochimilco.",
+          "fixErr": 0.0,
+          "fixOk": true
         },
         "espeak-ng": {
           "heard": "Viajamos de México a Oaxaca y Xochimilco.",
@@ -492,52 +426,34 @@
       "id": "units",
       "models": {
         "supertonic-3": {
-          "heard": "La maleta pesa veintires que oré y mide serentas y me mere.",
-          "err": 0.778,
-          "ok": false,
-          "fixHeard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "La maleta pesa veintitrés kilogramos y mide setenta cm.",
-          "err": 0.111,
-          "ok": false,
-          "fixHeard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "La maleta pesa veintitrés kilogramos y mide setenta cm.",
-          "err": 0.111,
-          "ok": false,
-          "fixHeard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "La maleta pesa veintitrés kilogramos y mide setenta cm.",
-          "err": 0.111,
-          "ok": false,
-          "fixHeard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "La maleta pesa veintitrés kilogramos y mide setenta cm.",
-          "err": 0.111,
-          "ok": false,
-          "fixHeard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "La maleta pesa veintitrés kilogramos y mide setenta cm.",
-          "err": 0.111,
-          "ok": false,
-          "fixHeard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -565,7 +481,7 @@
           "ok": true
         },
         "piper": {
-          "heard": "Sube el vídeo a Youtube y comparte el link por Whatsapp.",
+          "heard": "Sube el video a Youtube y comparte el link por Whatsapp.",
           "err": 0.0,
           "ok": true
         },

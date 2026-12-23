@@ -11,54 +11,54 @@
       "model": "supertonic-3",
       "voice": "F1",
       "everyday": 0.048,
-      "right": 4,
+      "right": 10,
       "judged": 11,
-      "fixed": 7,
+      "fixed": 0,
       "rtf": 0.95
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "de-anna",
       "everyday": 0.069,
-      "right": 3,
+      "right": 9,
       "judged": 11,
-      "fixed": 8,
+      "fixed": 1,
       "rtf": 0.34
     },
     {
       "model": "kitten-tts-2-mini",
       "voice": "de-lena",
       "everyday": 0.073,
-      "right": 3,
+      "right": 7,
       "judged": 11,
-      "fixed": 7,
+      "fixed": 1,
       "rtf": 2.3
     },
     {
       "model": "piper",
       "voice": "de_DE-thorsten-medium",
-      "everyday": 0.14,
-      "right": 2,
+      "everyday": 0.12,
+      "right": 5,
       "judged": 11,
-      "fixed": 2,
+      "fixed": 1,
       "rtf": 0.22
     },
     {
       "model": "pocket-tts",
       "voice": "default-de",
-      "everyday": 0.121,
-      "right": 3,
+      "everyday": 0.124,
+      "right": 7,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 0,
       "rtf": 1.75
     },
     {
       "model": "espeak-ng",
       "voice": "de",
       "everyday": 0.14,
-      "right": 3,
+      "right": 7,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 1,
       "rtf": 0
     }
   ],
@@ -152,14 +152,14 @@
           "ok": true
         },
         "piper": {
-          "heard": "Die Geschwindigkeitsbegeizung steht im Straßenverkehrsgesetz.",
-          "err": 0.2,
-          "ok": false
-        },
-        "pocket-tts": {
           "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
           "err": 0.0,
           "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Die Schwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.2,
+          "ok": false
         },
         "espeak-ng": {
           "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
@@ -187,13 +187,13 @@
           "ok": false
         },
         "piper": {
-          "heard": "Die Blumentopfhörde liegt neben der Staubbäcke.",
-          "err": 0.333,
+          "heard": "Die Blumentopfhörter liegt neben der Staubecke.",
+          "err": 0.167,
           "ok": false
         },
         "pocket-tts": {
-          "heard": "Problemtopfer, der liegt neben der Staubecke.",
-          "err": 0.333,
+          "heard": "Die Blumentopfer liegt neben der Staubecke.",
+          "err": 0.167,
           "ok": false
         },
         "espeak-ng": {
@@ -207,52 +207,34 @@
       "id": "date",
       "models": {
         "supertonic-3": {
-          "heard": "Am drei Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "err": 0.125,
-          "ok": false,
-          "fixHeard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Am drei Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "err": 0.125,
-          "ok": false,
-          "fixHeard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Am drei Oktober feiern wir den fünfunddreißig Jahrestag.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Under I. Oktober feiern wir den Fünfunddreißig, die Jahrestag.",
-          "err": 0.5,
-          "ok": false,
-          "fixHeard": "Am nächsten Oktober feiern wir den fünfundereistigsten Jahrestag.",
-          "fixErr": 0.25,
-          "fixOk": false
+          "heard": "Am nächsten Oktober feiern wir den fünfundereisigsten Jahrestag.",
+          "err": 0.25,
+          "ok": false
         },
         "pocket-tts": {
-          "heard": "Am dritten Oktober feiern wir den fünftweißig Jahrestar.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Am drei Oktober feiern wir den fünfunddreißig Jahrestag.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -260,52 +242,34 @@
       "id": "roman",
       "models": {
         "supertonic-3": {
-          "heard": "Ludwig Iw baute das Schloss im neunzehn Jahrhundert.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Ludwig Tisley baute das Schloss im neunzehnten Jahrhundert.",
-          "err": 0.125,
-          "ok": false,
-          "fixHeard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Ludwig Römisch II baute das Schloss im neunzehn Jahrhundert.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Ludwig II. baute das Schloss im neunzehn Jahrhundert.",
+          "err": 0.125,
+          "ok": false
         },
         "piper": {
-          "heard": "Uthich Römich II. baute das Schloss im Neunzehn. Jahrhundert.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
         },
         "pocket-tts": {
-          "heard": "Ludwig I. baute das Schloss im neunzehnten Jahrhundert.",
-          "err": 0.125,
-          "ok": false,
-          "fixHeard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Und der zweite baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.111,
+          "ok": false
         },
         "espeak-ng": {
-          "heard": "Ludwig Römisch II. baute das Schloss im neunzehn Jahrhundert.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -313,44 +277,32 @@
       "id": "money",
       "models": {
         "supertonic-3": {
-          "heard": "Das Ticket kostet Rp.",
-          "err": 0.5,
-          "ok": false,
-          "fixHeard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Das Ticket kostet eins und zweihundertfünfzig, fünfzig Euro.",
-          "err": 0.429,
-          "ok": false,
-          "fixHeard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Das Ticket kostet Eintausendzweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Das Ticket kostet eins, zweihundertfünfzig, fünfzig Euro.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Das Ticket kostet Eintausendzweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Das Ticket kostet Eintausend Zweihundertfünfzig Komma fünf null Euro",
+          "heard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
           "err": 0.0,
           "ok": true
         },
         "pocket-tts": {
-          "heard": "Das Ticket kostet eins, zwei und zwei zu sich.",
-          "err": 0.625,
-          "ok": false,
-          "fixHeard": "Deckel kostet ein tausendzweihundertfünfzig Euro und fünfzig Cent.",
-          "fixErr": 0.5,
-          "fixOk": false
+          "heard": "Das Ticket kostet ein tausend zwei hundert fünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Das Ticket kostet ein Tausend Zwei Hundert Fünfzig Komma Fünf Null Euro.",
+          "heard": "Das Ticket kostet ein tausend zwei hundert fünfzig Euro und fünfzig Cent.",
           "err": 0.0,
           "ok": true
         }
@@ -360,52 +312,34 @@
       "id": "time",
       "models": {
         "supertonic-3": {
-          "heard": "Der Zug fährt um vierzehundern um vierzehn Uhr ab.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Der Zug fährt um vierzehn Uhr auf fünfundvierzig Uhr ab.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Der Zug fährt um vierzehn fünfundvierzig Uhr ab.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Der Zug fährt um vierzehn Uhr vierzig ab.",
-          "fixErr": 0.125,
-          "fixOk": false
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundwürzig ab.",
+          "err": 0.125,
+          "ok": false
         },
         "piper": {
-          "heard": "Der Zug fährt um vierzehn Uhr fünf und vierzig Uhr ab.",
-          "err": 0.5,
-          "ok": false,
-          "fixHeard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
         },
         "pocket-tts": {
-          "heard": "Zug fährt um vierte, um vierte, um vierzehn Minuten.",
-          "err": 0.875,
-          "ok": false,
-          "fixHeard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig Uhr ab.",
-          "err": 0.125,
-          "ok": false,
-          "fixHeard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -413,52 +347,34 @@
       "id": "abbr",
       "models": {
         "supertonic-3": {
-          "heard": "Bringt dieses B-Obst-Brot-Ossow mit DH etwas Leichtes.",
-          "err": 0.455,
-          "ok": false,
-          "fixHeard": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Bring Z.B. Obst, Brot aus Weim mit, D.H. etwas Leichtes.",
-          "err": 0.182,
-          "ok": false,
-          "fixHeard": "Bring zum Beispiel Obst, Brot und so weiter mit. Das heißt etwas Leichtes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Bringt zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.077,
+          "ok": false
         },
         "kitten-tts-2-mini": {
-          "heard": "Bring Z.B. Obstbrotusfe mit. D.H. etwas Leichtes.",
-          "err": 0.273,
-          "ok": false,
-          "fixHeard": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Bring zum Beispiel Obst, Brot und so weiter mit. Das heißt etwas Leichtes.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Bring Z. B. Obst bot uns mit D.H. etwas Leichtes.",
-          "err": 0.182,
-          "ok": false,
-          "fixHeard": "Bring zum Beispiel Obst, Brot und so weiter mit. Was heißt etwas Leichtes?",
-          "fixErr": 0.077,
-          "fixOk": false
+          "heard": "Bring zum Beispiel Obst, Boot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.077,
+          "ok": false
         },
         "pocket-tts": {
-          "heard": "Lince.",
-          "err": 1.0,
-          "ok": false,
-          "fixHeard": "Bring zum Beispiel Obst, Brot und so weiter mit. Das heißt etwas Leichtes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Bring Z. B. Opt. Lotus mit D. H. Etwas leichtes.",
-          "err": 0.273,
-          "ok": false,
-          "fixHeard": "Bring zum Beispiel Obst, Blot und so weiter mit, das heißt etwas Leichtes.",
-          "fixErr": 0.077,
-          "fixOk": false
+          "heard": "Bring zum Beispiel Obst, Blot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.077,
+          "ok": false
         }
       }
     },
@@ -466,52 +382,34 @@
       "id": "phone",
       "models": {
         "supertonic-3": {
-          "heard": "Meine Nummer ist Sjörner-Dreizig-Nolten-Akkazizig.",
-          "err": 0.75,
-          "ok": false,
-          "fixHeard": "Meine Nummer ist Null drei null neun null eins acht zwei null",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Meine Nummer ist Null drei Null, neun noll eins acht zwei Null.",
+          "err": 0.083,
+          "ok": false
         },
         "kitten-tts-2-nano": {
-          "heard": "Meine Nummer ist Null dreißig neunhundert eintausend achthundertzwanzig.",
-          "err": 0.667,
-          "ok": false,
-          "fixHeard": "Meine Nummer ist Null drei null neun null eins acht zwei null",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Meine Nummer ist Null drei null neun null eins acht zwei null",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "meine nummer ist null dreißig neunhundert ein tausend acht hundert zwanzig",
-          "err": 0.583,
-          "ok": false,
-          "fixHeard": "meine nummer ist null drei null neun null eins acht zwei null",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Meine Nummer ist neun null eins acht zwei null",
+          "err": 0.25,
+          "ok": false
         },
         "piper": {
-          "heard": "Meine Nummer ist Nulldeissig neunhundert eintausend acht hundert zwanzig.",
-          "err": 0.667,
-          "ok": false,
-          "fixHeard": "Meine Nummer ist Nulltei Null, neun null eins acht zwei null.",
-          "fixErr": 0.167,
-          "fixOk": false
+          "heard": "Meine Nummer ist Null der Ein Null, neun null eins acht zwei null.",
+          "err": 0.167,
+          "ok": false
         },
         "pocket-tts": {
-          "heard": "Meine Nummer ist Nulldreißig neuntreißig neunzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehntzehnt",
-          "err": 0.75,
-          "ok": false,
-          "fixHeard": "meine nummer ist null drei null neun null eins acht zwei null",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Meine Nummer ist Null drei null neun null eins acht zwei null",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Meine Nummer ist Null dreißig neunhundert ein tausend acht hundert zwanzig",
-          "err": 0.583,
-          "ok": false,
-          "fixHeard": "Meine Nummer ist Null-Drei-Null, Null-Null-Eins-Acht-Zwei-Null.",
-          "fixErr": 0.083,
-          "fixOk": false
+          "heard": "Meine Nummer ist Null Drei Null, Null Null Eins Acht Zwei Null.",
+          "err": 0.083,
+          "ok": false
         }
       }
     },
@@ -519,52 +417,34 @@
       "id": "units",
       "models": {
         "supertonic-3": {
-          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig zehn Meter hoch.",
-          "err": 0.2,
-          "ok": false,
-          "fixHeard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter. Hoch.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Der Koffer wiegt dreiundzwanzig KG und ist siebzig zehn im hoch.",
-          "err": 0.3,
-          "ok": false,
-          "fixHeard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Der Koffer wiegt dreiundzwanzig kg und ist siebzig cm hoch.",
-          "err": 0.2,
-          "ok": false,
-          "fixHeard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Der Koffer wiegt der AI und zwanzig kg und ist siebzig cm hoch.",
-          "err": 0.6,
-          "ok": false,
-          "fixHeard": "Der Koffer wiegt die Lücke an und ist siebzig Zentimeter hoch.",
-          "fixErr": 0.3,
-          "fixOk": false
+          "heard": "Der Koffer wiegt einundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.1,
+          "ok": false
         },
         "pocket-tts": {
-          "heard": "Musik",
-          "err": 1.0,
-          "ok": false,
-          "fixHeard": "Der Koffer wiegt dreiundzwanzig Kilogramm, siebzig Zentimeter.",
-          "fixErr": 0.3,
-          "fixOk": false
+          "heard": "Koffer mit dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.2,
+          "ok": false
         },
         "espeak-ng": {
-          "heard": "Der Koffer wiegt rund zwanzig kg und ist siebzig cm hoch.",
-          "err": 0.4,
-          "ok": false,
-          "fixHeard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -593,12 +473,12 @@
           "fixOk": true
         },
         "piper": {
-          "heard": "Das Meeting mit dem TIAM ist gekankelt. Schick mir den Link aufs Handy.",
-          "err": 0.154,
+          "heard": "Das Meeting mit dem TEAM ist gekankelt. Schick mir den Link aufs Handy.",
+          "err": 0.077,
           "ok": false,
-          "fixHeard": "Das mit dem Team ist abgesagt. Schick mir den Link aufs Handy.",
-          "fixErr": 0.077,
-          "fixOk": false
+          "fixHeard": "Das Meeting mit dem Team ist abgesagt. Schick mir den Link aufs Handy.",
+          "fixErr": 0.0,
+          "fixOk": true
         },
         "pocket-tts": {
           "heard": "Das Meeting mit dem Team ist gecancelt. Schick mir den Link aufs Handy.",

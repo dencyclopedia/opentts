@@ -98,15 +98,15 @@ const NOTES: Record<
       title: "Which Spanish voice to start with",
       text: [
         `KittenTTS Nano is selected when the page opens. It is only ${size("kitten-tts-2-nano")}, and on ordinary text it was as easy to understand as the big ones (${pct(of("kitten-tts-2-nano").everyday)} misheard, the same as Kokoro and Supertonic).`,
-        `For a finished recording, switch to Supertonic (${size("supertonic-3")}) or KittenTTS Mini (${size("kitten-tts-2-mini")}): once we wrote the numbers in words, those two read all ${num(of("supertonic-3").judged)} of our lines correctly. Piper swallowed the first sound of centavos and céntimos, so keep it away from price lists.`,
+        `For a finished recording, switch to Supertonic (${size("supertonic-3")}) or KittenTTS Mini (${size("kitten-tts-2-mini")}). Those two read all ${num(of("supertonic-3").judged)} of our lines correctly, exactly as typed. Nano, Kokoro and Piper missed one each, the line with Oaxaca in it.`,
       ],
     },
 
     lines: {
-      title: "Accents are no problem. Prices are.",
+      title: "Accents were never the problem. Prices were.",
       text: [
-        "Papa and papá, perro and pero, the ü in pingüino: every neural voice gets those right without help. Then we typed $1,250.50 and none of them read the amount. One voice said dólar uno, doscientos cincuenta, cincuenta.",
-        "The rule that came out of this: whatever you would not spell out in a text message, spell out here. Sexto instead of VI, tercer instead of 3.er, kilos instead of kg.",
+        "Papa and papá, perro and pero, the ü in pingüino: every neural voice gets those right without help. Prices were another story. When we first typed $1,250.50, in December 2026, no neural voice read the amount. One said dólar uno, doscientos cincuenta, cincuenta.",
+        "So the site now writes such things out before a voice sees them: mil doscientos cincuenta pesos con cincuenta centavos, Felipe sexto, tercer piso. The rewritten text stands under each line below. With it, all six models read both prices.",
       ],
     },
     clarity: {
@@ -122,12 +122,12 @@ const NOTES: Record<
         a: "Mostly Castilian. Kokoro, KittenTTS, Piper and eSpeak turn your text into sounds with the rules of Spain, so the c in gracias is the th of think. Supertonic learned from recordings and has a single Spanish setting. None of the voices has a Mexican or Argentinian switch.",
       },
       {
-        q: "How do I get a price read correctly?",
-        a: "Write it in words: mil doscientos cincuenta pesos con cincuenta centavos. In our test no neural voice read $1,250.50 or 1.250,50 € as typed, and most of them read the written-out version. Clock times such as 20:30 are fine as digits.",
+        q: "Will it read a price correctly?",
+        a: "Yes, in either style: all six models read $1,250.50 pesos and 1.250,50 €. A $ on its own is read as dollars, so add the word pesos when you mean pesos.",
       },
       {
         q: "Will it say México with a j sound?",
-        a: "Yes. All six models said México with the j sound. Two of them stumbled over the start of Oaxaca, which you can hear in the line about the letter x above.",
+        a: "Yes. All six models said México with the j sound. Three of them stumbled over the start of Oaxaca. Typing Oajaca helped two of those; you can hear it in the line about the letter x above.",
       },
     ],
   }),
@@ -136,7 +136,7 @@ const NOTES: Record<
     title: `Japanese Text to Speech: Reads Kanji and Kana, Free`,
     description: `Free Japanese text to speech in your browser: ${V} voices that read kanji, kana and even romaji. Tested on dates, prices and tricky readings. MP3, no sign-up.`,
     h1: "Japanese text to speech that reads kanji",
-    sub: `Paste kanji, kana or romaji and listen. ${V} free voices, and a list of the readings they get wrong with a way round each one.`,
+    sub: `Paste kanji, kana or romaji and listen. ${V} free voices, tested on dates, prices and words that have two readings.`,
     points: [
       `${V} voices for Japanese`,
       "Kanji, kana and romaji",
@@ -146,15 +146,15 @@ const NOTES: Record<
     pick: {
       title: "One Japanese model, and why only one",
       text: [
-        `Japanese here means Supertonic, in ten styles. It read ${num(of("supertonic-3").right)} of our ${of("supertonic-3").judged} test lines right as typed and the other ${num(of("supertonic-3").fixed)} after a small change in spelling.`,
+        `Japanese here means Supertonic, in ten styles. It read ${num(of("supertonic-3").right)} of our ${of("supertonic-3").judged} test lines right as typed, and the last one after we wrote a single word in kana.`,
         `We also tried the five Japanese voices of Kokoro and left them out, because its browser version cannot read kanji reliably. In December 2026 we made Supertonic itself smaller instead: the first visit now loads ${size("supertonic-3")}, a quarter of what it was, with the same reading scores.`,
       ],
     },
     lines: {
-      title: "Which readings go wrong, and the kana that fixes them",
+      title: "The one reading that still goes wrong",
       text: [
-        "大人, 今日 and 一日中 come out right, and so does counting: いっぽん, にほん, さんぼん. That is the hard part for most software. What fails is narrower: the first of the month, a price with a comma in it, and 人気 when it means nobody is around.",
-        "The cure is the one Japanese itself uses. Write the word in kana, as furigana would, and the voice has nothing left to guess.",
+        "大人, 今日 and 一日中 come out right, and so does counting: いっぽん, にほん, さんぼん. The first of the month and a price with a comma in it failed when we started. The site now hands the voice しがつついたち for 4月1日 and 千二百五十円 for 1,250円, and both are right. What is left is 人気 when it means nobody is around.",
+        "For that one the cure is the one Japanese itself uses. Write the word in kana, as furigana would, and the voice has nothing left to guess.",
       ],
     },
     clarity: {
@@ -176,7 +176,7 @@ const NOTES: Record<
       },
       {
         q: "Does it read numbers and dates?",
-        a: "Times such as 9時4分 and small dates such as 5月5日 were right. 4月1日 was not (type しがつついたち), and 1,250円 needs kanji numerals: 千二百五十円.",
+        a: "Yes. 4月1日, 5月5日, 9時4分 and 1,250円 were all read right. Dates and large amounts are rewritten for the voice first; small counts such as 3本 it knows by itself. A date without its month, 1日, can mean the first or one day, so write ついたち or いちにち there.",
       },
       {
         q: "May I use the audio in a video or an app?",
@@ -189,7 +189,7 @@ const NOTES: Record<
     title: `Korean Text to Speech: Free Voices That Read Hangul`,
     description: `Free Korean text to speech online with ${V} voices. We tested ages, prices, hours and sound changes such as 신라 and 같이. Runs in your browser, MP3 download.`,
     h1: "Korean text to speech for real Korean text",
-    sub: `${V} free voices from two models. They know that 같이 is said 가치; they do not all know that 20살 is 스무 살. Here is what to look out for.`,
+    sub: `${V} free voices from two models. They know that 같이 is said 가치, and they are told that 20살 is 스무 살. Here is what we tested and what still slips.`,
     points: [
       `${V} Korean voices`,
       "Sound changes and both number systems tested",
@@ -200,14 +200,14 @@ const NOTES: Record<
       title: "Supertonic or KittenTTS Mini?",
       text: [
         `Supertonic. The two downloads are about the same size, ${size("supertonic-3")} and ${size("kitten-tts-2-mini")}, but Supertonic speaks more than twice as fast on a plain processor and read ${num(of("supertonic-3").right)} of ${num(of("supertonic-3").judged)} lines right against ${num(of("kitten-tts-2-mini").right)}.`,
-        "Mini is worth a click for its sound: Seoyeon, Minjun and Jihoon were made for Korean only. It needs more help with numbers, though: 시월 (October) and kilograms stayed wrong even when written out.",
+        "Mini is worth a click for its sound: Seoyeon, Minjun and Jihoon were made for Korean only. It is less exact, though: October (시월) and the weight of a suitcase came out wrong even though both were written out for it.",
       ],
     },
     lines: {
-      title: "세 시, not 삼 시: where the numbers trip",
+      title: "세 시, not 삼 시: picking the right numbers",
       text: [
         "Both models pass the pronunciation classics. 독립문, 신라, 해돋이 and 꽃이 are all said the way people say them, not letter by letter.",
-        "Counting is another matter. Korean picks between two sets of numbers, and a digit does not say which one is meant. Supertonic reads 3시 30분 properly but not 사과 3개 or 20살. Write the number in Hangul and both are right.",
+        "Counting is harder. Korean picks between two sets of numbers, and a digit does not say which one is meant. In our first run both models missed 사과 3개 and 20살. The site now looks at the word after the number and hands over 세 개 and 스무 살, and both models read them right.",
       ],
     },
     clarity: {
@@ -220,12 +220,12 @@ const NOTES: Record<
       "Ten Supertonic styles and the three Korean KittenTTS Mini voices say the same sentence, so you can switch between them line by line.",
     faq: [
       {
-        q: "Why does it say 이십 살 instead of 스무 살?",
-        a: "Because the text says 20 and the voice has to pick a number system. Ages in everyday speech use native Korean numbers. Type 스무 살 or 열일곱 살 and both models read it right.",
+        q: "How does it choose between 이십 and 스무?",
+        a: "By the word after the number. 살, 시, 개, 명, 잔 and other common counters take native Korean numbers; 년, 월, 분 and 원 take the ones from Chinese. That happens before the voice starts. If a rarer counter comes out wrong, type the number in Hangul.",
       },
       {
         q: "How should I write a phone number?",
-        a: "This is the hardest line on the page: neither voice got through 010-1234-5678. Written digit by digit in Hangul (공일공, 일이삼사, 오육칠팔) Supertonic came close. Listen to the result before you share it.",
+        a: "Any usual way; 010-1234-5678 is read digit by digit. It is still the hardest line on this page: Supertonic lost one digit of it, and our recogniser could not follow Mini at all. Listen to the result before you share it.",
       },
       {
         q: "Can it read Korean written in Latin letters?",
@@ -238,7 +238,7 @@ const NOTES: Record<
     title: `Arabic Text to Speech: Free Voices, No Harakat Needed`,
     description: `Free Arabic text to speech in your browser: ${V} voices for Modern Standard Arabic, with or without harakat. See what we tested, what fails and how to fix it.`,
     h1: "Arabic text to speech, with or without harakat",
-    sub: `Paste ordinary Arabic, no vowel marks needed. ${V} free voices for Modern Standard Arabic, and an honest list of what still goes wrong.`,
+    sub: `Paste ordinary Arabic, no vowel marks needed. ${V} free voices for Modern Standard Arabic, tested on digits, dates and the sounds learners fear.`,
     points: [
       `${V} voices for Standard Arabic`,
       "Works right to left, with or without harakat",
@@ -248,15 +248,15 @@ const NOTES: Record<
     pick: {
       title: "What you get for Arabic, and what you do not",
       text: [
-        `One model here speaks Arabic: Supertonic, in ten styles, ${size("supertonic-3")} on the first visit. It is good with words and poor with digits. As typed it read ${num(of("supertonic-3").right)} of our ${of("supertonic-3").judged} lines right; with the numbers in words, ${num(of("supertonic-3").fixed)} more.`,
-        "Use it for articles, lessons and messages in Standard Arabic. For a dialect, or for a text full of dates and prices, plan some time to rewrite.",
+        `One model here speaks Arabic: Supertonic, in ten styles, ${size("supertonic-3")} on the first visit. It read ${num(of("supertonic-3").right)} of our ${of("supertonic-3").judged} lines right as typed. The two it missed are a greeting in Egyptian dialect and a line about YouTube, in which it shortened a vowel.`,
+        "Use it for articles, lessons and messages in Standard Arabic. For a dialect, listen first: the voice does not know one.",
       ],
     },
     lines: {
-      title: "The sounds are there. The digits are not.",
+      title: "The sounds were there. Now the digits are too.",
       text: [
         "The throat sounds, the emphatic letters and the silent l before sun letters all came through: الشمس is ash-shams, as it should be. Those are what a learner fears most.",
-        "Digits are where it falls apart, and it makes no difference whether you type 25 or ٢٥. What we heard was closer to noise than to a wrong number, so do not leave a digit in a text you want to publish.",
+        "Digits are where it fell apart at first, and it made no difference whether we typed 25 or ٢٥. What we heard was closer to noise than to a wrong number. The site now writes them out as words before the voice starts, and both lines are read right, as are the date, the clock time and د. in front of a name.",
       ],
     },
     clarity: {
@@ -277,8 +277,8 @@ const NOTES: Record<
         a: "No. The voice speaks Standard Arabic. In our Egyptian line it said إزيك and عامل إيه well, but not النهارده.",
       },
       {
-        q: "Why are my numbers read wrong?",
-        a: "The model learned words, not digits. خمسة وعشرون كتابا was read correctly, 25 كتابا was not, and neither was ٢٥ كتابا. The same goes for clock times and for د. in front of a name: write الدكتور.",
+        q: "Does it read numbers and dates?",
+        a: "Yes, because it never sees them. 25 كتابا and ٢٥ كتابا both reach the voice as خمسة وعشرون كتابا, 8:30 as الثامنة والنصف, and د. as الدكتور. The number is matched to the gender of common nouns only, so check it in front of a rare one.",
       },
       {
         q: "Can I use it for the Quran?",
@@ -299,17 +299,17 @@ const NOTES: Record<
     ],
     start: "kitten-tts-2-nano",
     pick: {
-      title: "The small one reads Hindi best",
+      title: "The small one, or the thorough one",
       text: [
-        `KittenTTS Nano surprised us. At ${size("kitten-tts-2-nano")} it is the smallest neural model on this page and it still read ${num(of("kitten-tts-2-nano").right)} of ${of("kitten-tts-2-nano").judged} lines right, more than any other, and the rest after a rewrite. Priya, Ananya, Arjun and Vikram are its four voices.`,
-        "Its bigger sister Mini has the same four names and did worse here. Kokoro's four Hindi voices are a good second opinion on longer texts. We would not use eSpeak for Hindi at all: the recogniser hardly understood a line of it.",
+        `KittenTTS Nano surprised us. At ${size("kitten-tts-2-nano")} it is the smallest neural model on this page and it still read ${num(of("kitten-tts-2-nano").right)} of ${of("kitten-tts-2-nano").judged} lines right. Priya, Ananya, Arjun and Vikram are its four voices. Supertonic managed ${num(of("supertonic-3").right)} and is the one to take for text with English words in it, if ${size("supertonic-3")} is not too much.`,
+        "Nano's bigger sister Mini has the same four names and did worse here. Kokoro's four Hindi voices are a good second opinion on longer texts. We would not use eSpeak for Hindi at all: the recogniser hardly understood a line of it.",
       ],
     },
     lines: {
       title: "लाख, डॉ. and WhatsApp: a real message is harder than a textbook",
       text: [
         "Plain Hindi works. The dropped vowel in कमला, the breath in घोड़ा and घास and the joined letters of विद्यार्थी are read well by at least two voices each.",
-        "Real messages mix in digits, short forms and English. Kokoro and KittenTTS leave English words out without a sound: कल की meeting का link lost both the meeting and the link, and only Supertonic said them. Write मीटिंग and लिंक, and Nano reads them too.",
+        "Real messages mix in digits, short forms and English. The digits are taken care of: ₹12,50,000 defeated every voice at first, and is now written out as बारह लाख पचास हज़ार रुपये before any of them sees it. All four neural models read that. English is still open. Kokoro and KittenTTS leave English words out without a sound: कल की meeting का link lost both the meeting and the link, and only Supertonic said them. Write मीटिंग and लिंक, and Nano reads them too.",
       ],
     },
     clarity: {
@@ -327,11 +327,11 @@ const NOTES: Record<
       },
       {
         q: "Does it read numbers the Indian way, in lakh and crore?",
-        a: "Not from digits. ₹12,50,000 defeated every voice. बारह लाख पचास हज़ार रुपये was read well by Kokoro and by KittenTTS Nano.",
+        a: "Yes. ₹12,50,000 is read बारह लाख पचास हज़ार रुपये, and ₹3,50,00,000 as तीन करोड़ पचास लाख रुपये. The rewriting happens on your device, so it works the same with every voice.",
       },
       {
         q: "Which voice should I use for a YouTube video?",
-        a: "Listen to KittenTTS Nano and Kokoro first; both are under Apache 2.0, which allows monetised videos. Then write the numbers and English words in Devanagari, and listen to the whole file once before you upload.",
+        a: "Listen to KittenTTS Nano and Kokoro first; both are under Apache 2.0, which allows monetised videos. Then write the English words in Devanagari, and listen to the whole file once before you upload.",
       },
     ],
   }),
@@ -340,7 +340,7 @@ const NOTES: Record<
     title: `Russian Text to Speech: ${V} Free Voices Compared`,
     description: `Free Russian text to speech in your browser: ${V} voices compared on stress, ё, numbers and case endings. See which reads your text best and save it as MP3.`,
     h1: "Russian text to speech: stress, ё and case endings",
-    sub: `${V} free voices for Russian text. All of them know that молоко is said malako. Whether 1995 году comes out right is another story.`,
+    sub: `${V} free voices for Russian text. All of them know that молоко is said malako. 1995 году is harder: a digit has no case ending, so we add one.`,
     points: [
       `${V} voices in ${M} models`,
       "Stress, ё and declined numbers tested",
@@ -355,10 +355,10 @@ const NOTES: Record<
       ],
     },
     lines: {
-      title: "Digits do not decline, and it shows",
+      title: "Digits do not decline, so we do it for them",
       text: [
-        "Vowel reduction, soft consonants and ы gave the KittenTTS voices and Supertonic no trouble. Nearly every number did. У меня 1 кошка was read один кошка, because the voice sees a digit and not the noun it belongs to.",
-        "For anything you publish, write the number the way you would say it, ending included: на втором этаже, в пятой квартире, одна кошка, две собаки.",
+        "Vowel reduction, soft consonants and ы gave the KittenTTS voices and Supertonic no trouble. Nearly every number did, when we first ran this test. У меня 1 кошка was read один кошка, because the voice sees a digit and not the noun it belongs to.",
+        "The site now reads the words around the number and writes out the ending: одна кошка, две собаки, на втором этаже, в пятой квартире. Every neural voice got those lines right. The rules go by prepositions and noun endings, so a long or unusual sentence can still get the wrong case. Then write the number in words yourself.",
       ],
     },
     clarity: {
@@ -380,7 +380,7 @@ const NOTES: Record<
       },
       {
         q: "Does it read ул., д. and т. е.?",
-        a: "No voice got through our address line with the abbreviations in it. With улица, дом and то есть written out, all but eSpeak read it right.",
+        a: "Yes. In our address line they are written out as улица, дом and то есть before the voice starts, and every neural voice read it right. Only eSpeak did not.",
       },
     ],
   }),
@@ -398,16 +398,16 @@ const NOTES: Record<
     pick: {
       title: "A good French voice in one short download",
       text: [
-        `The tool opens with KittenTTS Nano. It read ${num(of("kitten-tts-2-nano").right)} of ${num(of("kitten-tts-2-nano").judged)} lines right, as many as any voice here, was misheard least on ordinary text (${pct(of("kitten-tts-2-nano").everyday)}) and needs only ${size("kitten-tts-2-nano")}. Juliette, Gabriel and Nicolas are its voices; KittenTTS Mini adds ${num(n("kitten-tts-2-mini"))} more.`,
-        "Supertonic is better with the English that slips into French: it was the only model to say mail and week-end as words instead of spelling them out. Kokoro has one French voice, Siwis.",
+        `The tool opens with KittenTTS Nano. It read ${num(of("kitten-tts-2-nano").right)} of ${num(of("kitten-tts-2-nano").judged)} lines right, as many as any other voice here, was misheard least on ordinary text (${pct(of("kitten-tts-2-nano").everyday)}) and needs only ${size("kitten-tts-2-nano")}. Juliette, Gabriel and Nicolas are its voices; KittenTTS Mini adds ${num(n("kitten-tts-2-mini"))} more.`,
+        "Supertonic is better with the English that slips into French: it was the only model to say mail and week-end as words instead of spelling them out. It slipped on 18h45 and on a phone number, though. Kokoro has one French voice, Siwis.",
       ],
     },
 
     lines: {
-      title: "Liaison works. 18h45 does not.",
+      title: "Liaison works. Now 18h45 does too.",
       text: [
         "All five neural models linked les amis and États-Unis correctly, and left the gap in les héros. The old complaint that computers cannot do French liaison no longer holds.",
-        "The new weak spot is anything a French reader expands without thinking. XVIIe siècle, 2e étage and 18h45 went wrong with every voice, often as dix-huit h quarante-cinq, with the letter h spoken. Typed as words they are easy.",
+        "The weak spot was anything a French reader expands without thinking. XVIIe siècle, 2e étage and 18h45 went wrong with every voice in our first run, often as dix-huit h quarante-cinq, with the letter h spoken. The site now writes them out first. All five neural models read the century and the floor, and four of them the train times.",
       ],
     },
     clarity: {
@@ -421,11 +421,11 @@ const NOTES: Record<
     faq: [
       {
         q: "Is there a Canadian French voice?",
-        a: "No. Kokoro, KittenTTS, Piper and eSpeak use the pronunciation rules of France, and Supertonic has one French setting without a country. For Belgium and Switzerland, type septante and nonante as words.",
+        a: "No. Kokoro, KittenTTS, Piper and eSpeak use the pronunciation rules of France, and Supertonic has one French setting without a country. For Belgium and Switzerland, type septante and nonante as words, because 70 and 90 are read soixante-dix and quatre-vingt-dix.",
       },
       {
-        q: "How do I write times and ordinals for a voice?",
-        a: "In full: dix-huit heures quarante-cinq, deuxième étage, dix-septième siècle. 1er avril is the exception, most voices read premier. Phone numbers in pairs, 01 42 68, are fine as digits with every model but Supertonic and eSpeak.",
+        q: "How do I write times, dates and ordinals for a voice?",
+        a: "The usual way. 18h45, 2e étage, XVIIe siècle and 1er avril are turned into words before the voice starts. Phone numbers such as 01 42 68 53 00 are read in pairs; only Supertonic and eSpeak slipped on ours.",
       },
       {
         q: "Does it tell fils (sons) from fils (wires)?",
@@ -436,9 +436,9 @@ const NOTES: Record<
 
   de: ({ V, M, of, size, pct, human }) => ({
     title: `German Text to Speech: ${V} Free Voices, Tested`,
-    description: `Free German text to speech in your browser with ${V} voices. Tested on umlauts, long compounds, z. B., 3. Oktober and 14:45 Uhr, with the spelling that works.`,
+    description: `Free German text to speech in your browser with ${V} voices. Tested on umlauts, long compounds, z. B., 3. Oktober and 14:45 Uhr. Play every result, save yours as MP3.`,
     h1: "German text to speech, umlauts and all",
-    sub: `${V} free German voices. Geschwindigkeitsbegrenzung is no trouble for them. The 3. Oktober is.`,
+    sub: `${V} free German voices. Geschwindigkeitsbegrenzung was never much trouble for them. The 3. Oktober was.`,
     points: [
       `${V} voices, ${M} models`,
       "Compounds, ordinals and abbreviations tested",
@@ -448,16 +448,16 @@ const NOTES: Record<
     pick: {
       title: "A quick German voice, and a careful one",
       text: [
-        `The tool opens with KittenTTS Nano, because ${size("kitten-tts-2-nano")} is a small price for four clear voices: Anna, Mia, Lukas and Paul. Once numbers and abbreviations were spelled out it read all ${num(of("kitten-tts-2-nano").judged)} of our lines right.`,
-        `Supertonic is the careful one, at ${size("supertonic-3")}. It also got every line right in the end, was misheard less, and it is the one to use for a text full of English words: das Meeting ist gecancelt was no trouble. Thorsten, an open German voice you may know from home assistants, is here through Piper, but it slurred consonants in several lines.`,
+        `The tool opens with KittenTTS Nano, because ${size("kitten-tts-2-nano")} is a small price for four clear voices: Anna, Mia, Lukas and Paul. It read ${num(of("kitten-tts-2-nano").right)} of our ${num(of("kitten-tts-2-nano").judged)} lines right as typed.`,
+        `Supertonic is the careful one, at ${size("supertonic-3")}. It read ${num(of("supertonic-3").right)} lines right, was misheard less, and it is the one to use for a text full of English words: das Meeting ist gecancelt was no trouble. Its one slip was in a phone number, noll for the digit 0. Thorsten, an open German voice you may know from home assistants, is here through Piper, but it slurred consonants in several lines.`,
       ],
     },
 
     lines: {
-      title: "Compounds pass, ordinals fail",
+      title: "Compounds pass, and now ordinals do too",
       text: [
-        "Am 3. Oktober became am drei Oktober with four of the six models. z. B. was read as two letters. After 14:45 Uhr, three voices said Uhr a second time, because the clock format already includes the word.",
-        "Every one of these has a cheap fix, and we tested it: dritten, zum Beispiel, vierzehn Uhr fünfundvierzig. German long words, on the other hand, you can leave alone.",
+        "In our first run, am 3. Oktober became am drei Oktober with four of the six models. z. B. was read as two letters. After 14:45 Uhr, three voices said Uhr a second time. German long words, on the other hand, were mostly fine.",
+        "The site now writes these out before the voice starts: am dritten Oktober, zum Beispiel, vierzehn Uhr fünfundvierzig. All six models then read the price, five the date and the time. You see the text each voice was given under every line.",
       ],
     },
 
@@ -480,7 +480,7 @@ const NOTES: Record<
       },
       {
         q: "What should I change in a text before I press Speak?",
-        a: "Three things: ordinals (3. to dritten), abbreviations (z. B., usw., d. h.) and euro amounts. In our test only Piper and eSpeak made sense of 1.250,50 €, while eintausendzweihundertfünfzig Euro und fünfzig Cent worked with every KittenTTS and Supertonic voice we tried.",
+        a: "Not much. Ordinals (3.), abbreviations (z. B., usw., d. h.), times and euro amounts are written out for you. English words are what is left: Team or gecancelt came out wrong with four of the six models, and the line was right once we typed Tiem, Miting and abgesagt.",
       },
     ],
   }),
@@ -499,16 +499,16 @@ const NOTES: Record<
     pick: {
       title: "KittenTTS is ahead in Portuguese",
       text: [
-        `Here the choice is easy. KittenTTS Nano and Mini each read ${num(of("kitten-tts-2-nano").right)} of ${num(of("kitten-tts-2-nano").judged)} lines right and were misheard least on normal text (${pct(of("kitten-tts-2-nano").everyday)}). The tool opens with Nano, ${size("kitten-tts-2-nano")}: Juliana, Larissa, Gustavo and Caio.`,
+        `Here the choice is easy. KittenTTS Nano read all ${num(of("kitten-tts-2-nano").judged)} of our lines right, as typed, and Mini ${num(of("kitten-tts-2-mini").right)}. Both were misheard least on normal text (${pct(of("kitten-tts-2-nano").everyday)}). The tool opens with Nano, ${size("kitten-tts-2-nano")}: Juliana, Larissa, Gustavo and Caio.`,
         `The gap to the others is wide. Kokoro blurred short words (Rio, mãe), and Piper's Faber was misheard on ${pct(of("piper").everyday)} of everyday words. If you know those two from English, do not expect the same here.`,
       ],
     },
 
     lines: {
-      title: "They can say xícara, but not R$",
+      title: "From xícara to R$ 1.250,50",
       text: [
-        "Táxi, próximo, exame, caixa and xícara in one breath: the KittenTTS voices and Kokoro got all five sounds of x. Avó and avô stayed apart, and 2º andar was read as segundo by most.",
-        "R$ came out as real dólar, or as rubble. 14h30 was read with a spoken h. Write reais and horas. KittenTTS also handles Dom Pedro II and século XIX on its own, which few voices in other languages manage.",
+        "Táxi, próximo, exame, caixa and xícara in one breath: the KittenTTS voices and Kokoro got all five sounds of x. Avó and avô stayed apart, and every neural voice read 2º andar as segundo.",
+        "R$ was the weak spot. In our first run it came out as real dólar, or as rubble, and 14h30 was read with a spoken h. The site now writes reais and horas before the voice starts. Six of the seven models then read the price right, and five both times.",
       ],
     },
     clarity: {
@@ -522,15 +522,15 @@ const NOTES: Record<
     faq: [
       {
         q: "Is there a European Portuguese voice?",
-        a: "Not a dedicated one. The voices read words such as autocarro, telemóvel and comboio correctly, but most say them with a Brazilian accent. For an audience in Portugal, compare Supertonic and Pocket TTS first.",
+        a: "Not a dedicated one. Four of the seven models read autocarro, telemóvel and comboio correctly, but most say them with a Brazilian accent. For an audience in Portugal, listen to Supertonic first.",
       },
       {
         q: "How do I write prices and times?",
-        a: "R$ 1.250,50 as mil duzentos e cinquenta reais e cinquenta centavos, and 14h30 as catorze horas e trinta minutos. In digits, no voice got the price or both times right.",
+        a: "The way you always do. R$ 1.250,50 is read mil duzentos e cinquenta reais e cinquenta centavos, and 14h30 quatorze horas e trinta minutos. If you prefer catorze, type it as a word.",
       },
       {
-        q: "Why does it read my phone number as thousands?",
-        a: "Because 3456-7890 looks like two large numbers. We heard três mil quatrocentos e cinquenta e seis. Type the digits as words, with a comma after each group.",
+        q: "How are phone numbers read?",
+        a: "Digit by digit, with a pause between the groups. Watch area codes with a double digit: in 11 3456-7890, five of the seven models lost one um or both. Supertonic and KittenTTS Nano said them all.",
       },
     ],
   }),
@@ -550,15 +550,15 @@ const NOTES: Record<
       title: "Start with KittenTTS, step up to Kokoro",
       text: [
         `KittenTTS Nano is the voice you meet first here. It is ${size("kitten-tts-2-nano")}, and on ordinary Italian text it was misheard on only ${pct(of("kitten-tts-2-nano").everyday)} of the words, the lowest figure in this test.`,
-        `Kokoro got further on the hard lines: ${num(of("kokoro-82m").right)} of ${num(of("kokoro-82m").judged)} right as typed, and the rest once we wrote the numbers out. Sara and Nicola are its Italian voices. We would leave Pocket TTS aside for Italian: it got stuck repeating syllables in several of our lines.`,
+        `Kokoro got further on the hard lines: ${num(of("kokoro-82m").right)} of ${num(of("kokoro-82m").judged)} right as typed, the same as KittenTTS Mini and Supertonic. Sara and Nicola are its Italian voices. We would leave Pocket TTS aside for Italian: it dropped or garbled words in most of our lines.`,
       ],
     },
 
     lines: {
-      title: "Giovanni XXIII: right the first time",
+      title: "Giovanni XXIII, 3º piano, 14:45: no trouble",
       text: [
-        "Italian is kind to these voices. Ventitreesimo from XXIII, terzo from 3º, quattordici e quarantacinque from 14:45: at least four of the seven models read each of those straight from the digits and numerals.",
-        "Two things failed across the board. The euro sign was read out as simbolo dell'euro, and phone numbers turned into thousands. Kg and cm are spelled letter by letter, so write chili and centimetri.",
+        "Italian is kind to these voices. Even in our first run, at least four of the seven models read ventitreesimo from XXIII, terzo from 3º and quattordici e quarantacinque from 14:45.",
+        "Two things failed across the board: the euro sign was read out as simbolo dell'euro, and phone numbers turned into thousands. The site now writes both out before the voice starts, and chili and centimetri for kg and cm. Every model reads the floor and the train time, five of the seven the price.",
       ],
     },
     clarity: {
@@ -575,12 +575,12 @@ const NOTES: Record<
         a: "Write the accent: prìncipi for princes, princìpi for principles. Our stress line lets you hear both spellings with every voice. Final accents (città, perché) should always be there.",
       },
       {
-        q: "Why does it say simbolo dell'euro?",
-        a: "The pronunciation rules behind Kokoro, KittenTTS and eSpeak read the sign itself. Put the word euro in place of €, and centesimi for the cents, and the price is read normally.",
+        q: "How are prices and phone numbers read?",
+        a: "€ 1.250,50 becomes milleduecentocinquanta euro e cinquanta centesimi, so you no longer hear simbolo dell'euro. Phone numbers are read digit by digit, with a pause between the groups.",
       },
       {
         q: "Does it cope with English words in Italian text?",
-        a: "Mostly. Download, file, link and weekend were fine. Team tripped four of the seven voices, so squadra is safer.",
+        a: "Mostly. Download, file, link and weekend were fine. Team tripped every voice but Supertonic's, so squadra is safer.",
       },
     ],
   }),

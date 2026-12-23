@@ -10,55 +10,55 @@
     {
       "model": "supertonic-3",
       "voice": "F1",
-      "everyday": 0.033,
-      "right": 5,
+      "everyday": 0.048,
+      "right": 9,
       "judged": 11,
-      "fixed": 4,
+      "fixed": 0,
       "rtf": 0.96
     },
     {
       "model": "kokoro-82m",
       "voice": "ff_siwis",
       "everyday": 0.074,
-      "right": 4,
+      "right": 8,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 1,
       "rtf": 1.33
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "fr-juliette",
-      "everyday": 0.027,
-      "right": 6,
+      "everyday": 0.023,
+      "right": 10,
       "judged": 11,
-      "fixed": 4,
+      "fixed": 1,
       "rtf": 0.4
     },
     {
       "model": "kitten-tts-2-mini",
       "voice": "fr-camille",
-      "everyday": 0.046,
-      "right": 6,
+      "everyday": 0.042,
+      "right": 10,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 1,
       "rtf": 2.19
     },
     {
       "model": "piper",
       "voice": "fr_FR-siwis-medium",
-      "everyday": 0.07,
-      "right": 6,
+      "everyday": 0.035,
+      "right": 9,
       "judged": 11,
-      "fixed": 5,
+      "fixed": 1,
       "rtf": 0.24
     },
     {
       "model": "espeak-ng",
       "voice": "fr",
-      "everyday": 0.213,
+      "everyday": 0.221,
       "right": 2,
       "judged": 11,
-      "fixed": 1,
+      "fixed": 0,
       "rtf": 0
     }
   ],
@@ -157,9 +157,9 @@
           "ok": true
         },
         "piper": {
-          "heard": "Mes fils ont coupé les fils électriques.",
-          "err": 0.0,
-          "ok": true
+          "heard": "B-fils ont coupé les fils électriques.",
+          "err": 0.143,
+          "ok": false
         },
         "espeak-ng": {
           "heard": "Me filmu jupele filmele, c'est vrai qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce",
@@ -207,52 +207,34 @@
       "id": "roman",
       "models": {
         "supertonic-3": {
-          "heard": "Louis Xiver a régné au XVI siècle.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Louis XIV a régné au XVIIe siècle.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "Louis XIV Romain a régné au XVI siècle.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Louis XIV a régné au XVIIe siècle.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Louis XIV Romain a régné au XVI siècle,",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Louis XIV a régné au XVIIe siècle.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Louis XIV Romain a régné au XVI siècle.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Louis XIV a régné au XVIIe siècle.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Louis XIV Romain a régné au XIII siècle.",
-          "err": 0.286,
-          "ok": false,
-          "fixHeard": "Louis XIV a régné au XVIIe siècle.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Lui qu'a ton nom en j'ai eu ex-missé",
-          "err": 1.0,
-          "ok": false,
-          "fixHeard": "Louis XIV a menier au XVIIe siècle.",
-          "fixErr": 0.143,
-          "fixOk": false
+          "heard": "Louis XIV a mené au XVIIe siècle.",
+          "err": 0.143,
+          "ok": false
         }
       }
     },
@@ -260,12 +242,9 @@
       "id": "ninety",
       "models": {
         "supertonic-3": {
-          "heard": "Mamie a fait qu'un essayant, papy en a soixante suite et ma tante quarante-cinq.",
-          "err": 0.444,
-          "ok": false,
-          "fixHeard": "Mamie a quatre-vingt-onze ans. Papy en a soixante dix-suit et ma tante quatre-vingt-cinq.",
-          "fixErr": 0.056,
-          "fixOk": false
+          "heard": "Mamie a quatre-vingt-onze ans, papy en a soixante d'X-Huit et ma tante quatre-vingt-cinq.",
+          "err": 0.111,
+          "ok": true
         },
         "kokoro-82m": {
           "heard": "Mamie a quatre-vingt-onze ans, papy en a soixante-dix-huit et ma tante quatre-vingt-cinq.",
@@ -283,20 +262,14 @@
           "ok": true
         },
         "piper": {
-          "heard": "Mamie a quatre-vingt-on ans, papy en a soixante-dix-huit et matin quatre-vingt-cinq.",
+          "heard": "Mamie l'a quatre-vingt-onze ans, papy en a soixante-dix-huit et Matan quatre-vingt-cinq.",
           "err": 0.167,
-          "ok": false,
-          "fixHeard": "Mamie a quatre-vingt-onze ans, papy en a soixante-dix-huit et ma tante quatre-vingt-cinq.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "ok": false
         },
         "espeak-ng": {
-          "heard": "Mami a quatre vingt ans, papillon a soixante dix-lits et matante quatre vingt-cinq.",
-          "err": 0.389,
-          "ok": false,
-          "fixHeard": "Mami a quatre vingt ou so, papillon a soixot dix litre matot quatre vingt cinq.",
-          "fixErr": 0.556,
-          "fixOk": false
+          "heard": "Mami a quatre vingt ou non, papillon a soixot dix litre matot quatre vingt cinq.",
+          "err": 0.556,
+          "ok": false
         }
       }
     },
@@ -304,52 +277,34 @@
       "id": "time",
       "models": {
         "supertonic-3": {
-          "heard": "Le train part à dix-huit-quatre-mante-cinq et arrive à vingt-quatre.",
-          "err": 0.312,
-          "ok": false,
-          "fixHeard": "Le train part à dix-huit heures quarante-cinq et arrive à vinguer. Une heure.",
-          "fixErr": 0.188,
-          "fixOk": false
+          "heard": "Le train part à dix-suit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.125,
+          "ok": false
         },
         "kokoro-82m": {
-          "heard": "Le train part à dix-huit haches quarante-cinq et arrive à vingt-hien haches.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt-et. Une heure.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt-et-une heures.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "le train part à dix-huit h quarante-cinq et arrive à vingt-et-un h",
-          "err": 0.188,
-          "ok": false,
-          "fixHeard": "le train part à dix-huit heures quarante-cinq et arrive à vingt et",
-          "fixErr": 0.125,
-          "fixOk": false
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Le train part à dix-huit h-quarante-cinq et arrive à vingt-et-un h.",
-          "err": 0.188,
-          "ok": false,
-          "fixHeard": "Le train part à dix-huit heures, quarante-cinq et arrive à vingt et une heures.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "E-train part à dix-huit H-quarante-cinq et arrive à vingt-et-un H.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Je t'en ai pas à la dix-lits, je t'en ai pas à mettre à l'âge.",
-          "err": 1.0,
-          "ok": false,
-          "fixHeard": "Le train par la dix-litres canote cinq heures et arrive à vingt-et-une heure.",
-          "fixErr": 0.438,
-          "fixOk": false
+          "heard": "Je t'en parle à dix litres, quand on s'en arrive à vingt-et-une heure.",
+          "err": 0.625,
+          "ok": false
         }
       }
     },
@@ -357,46 +312,34 @@
       "id": "money",
       "models": {
         "supertonic-3": {
-          "heard": "Le billet coûte un deux cinquante cinquante.",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "Le billet coûte mille deux cent cinquante cinquante euros.",
-          "err": 0.1,
-          "ok": false,
-          "fixHeard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Le billet coûte mille deux cent cinquante et cinquante euros.",
-          "err": 0.1,
-          "ok": false,
-          "fixHeard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Le billet coûte mille deux cent cinquante-cinquante euros.",
-          "err": 0.1,
-          "ok": false,
-          "fixHeard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Le billet coûte mille deux cent cinquante-virgule cinquante euros.",
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
           "err": 0.0,
           "ok": true
         },
         "espeak-ng": {
-          "heard": "Le billet coûte mille deux cent cinquante virgule cinquante euros.",
-          "err": 0.0,
-          "ok": true
+          "heard": "Le billet coûte mil deux cent cinquante euros et cinquante centimes.",
+          "err": 0.091,
+          "ok": false
         }
       }
     },
@@ -404,52 +347,34 @@
       "id": "first",
       "models": {
         "supertonic-3": {
-          "heard": "Le dernier avril, elle habite aux deux étages.",
-          "err": 0.5,
-          "ok": false,
-          "fixHeard": "Le premier avril, elle habite au deuxième étage.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
         },
         "kokoro-82m": {
-          "heard": "Le premier avril, elle habite aux deux étages.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "Le premier avril, elle habite au deuxième étage.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-nano": {
-          "heard": "Le premier avril, elle habite au deux et étage.",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "le premier avril elle habite au deuxième étage",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "le premier avril elle habite au deuxième étage",
+          "err": 0.0,
+          "ok": true
         },
         "kitten-tts-2-mini": {
-          "heard": "Le premier avril, elle habite aux deux étages.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "Le premier avril, elle habite au deuxième étage.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
         },
         "piper": {
-          "heard": "Le premier avril, elle habite aux deux étages.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "Le premier avril, elle habite au deuxième étage.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
         },
         "espeak-ng": {
-          "heard": "Le premier avril, elle habite aux deux étages.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "Le premier avril, elle habite au deuxième étage.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
         }
       }
     },
@@ -457,15 +382,12 @@
       "id": "phone",
       "models": {
         "supertonic-3": {
-          "heard": "Appelez le Zirman-Carman-Dou-Sons-Suit-Saint-Sam-Trois-Nan.",
-          "err": 0.75,
-          "ok": false,
-          "fixHeard": "Appelez le zéro un quarante-deux soixante-huit cinquante-trois zéro zéro.",
-          "fixErr": 0.0,
-          "fixOk": true
+          "heard": "Appelez le zéro un quarante deux, soit cent huit, cinquante trois, zéro zéro.",
+          "err": 0.167,
+          "ok": false
         },
         "kokoro-82m": {
-          "heard": "Appelez le zéro, un quarante-deux, soixante-huit, cinquante-trois, zéro, zéro.",
+          "heard": "Appelez le zéro un quarante-deux soixante-huit cinquante-trois zéro zéro.",
           "err": 0.0,
           "ok": true
         },
@@ -485,12 +407,9 @@
           "ok": true
         },
         "espeak-ng": {
-          "heard": "Appelez-le Néo un quarante-deux-soixante-lix-cinquante-trois Néo Néo.",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "Appelez le NEO, un, quarante-deux, soixante-huit, cinquante-trois, NEO NEO.",
-          "fixErr": 0.25,
-          "fixOk": false
+          "heard": "Appelez le NEO, un, quarante-deux, soixante-huit, cinquante-trois, NEO NEO.",
+          "err": 0.25,
+          "ok": false
         }
       }
     },
@@ -562,8 +481,8 @@
           "fixOk": true
         },
         "piper": {
-          "heard": "Envoie le M à IEL et mets la playlist sur YouTubes W, E de KND.",
-          "err": 0.615,
+          "heard": "Envoie le « M » à « I » et met la playlist sur YouTube ce W « E » de KND.",
+          "err": 0.667,
           "ok": false,
           "fixHeard": "Envoie le mail et mets la liste sur YouTube cette fin de semaine.",
           "fixErr": 0.0,

@@ -125,7 +125,7 @@ def judge(l, model, line, suffix):
     # Japanese has a second opinion in ordinary spelling: kana shows the reading, but the recogniser is
     # less sure of itself in kana. Lines about a reading ("reading": true) trust the kana only.
     if l == "ja" and not line.get("reading") and k + "~" in heard:
-        e = min([e] + [err(r, heard[k + "~"], l) for r in (line["text"], line.get("fix", line["text"]))])
+        e = min([e] + [err(r, heard[k + "~"], l) for r in (line["text"], line.get("fix", line["text"]), *line["say"])])
     return e, e == 0 or f"{model}/{line['id']}{suffix}" in accepted.get(l, {})
 
 for l in langs:

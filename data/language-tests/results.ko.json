@@ -1,268 +1,229 @@
 {
-  "measured": "2026-12-23",
-  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
-  "unit": "characters",
-  "human": {
-    "everyday": 0.003,
-    "sentences": 10
+ "measured": "2026-12-23",
+ "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+ "unit": "characters",
+ "human": {
+  "everyday": 0.003,
+  "sentences": 10
+ },
+ "models": [
+  {
+   "model": "supertonic-3",
+   "voice": "F1",
+   "everyday": 0.007,
+   "right": 11,
+   "judged": 12,
+   "fixed": 0,
+   "rtf": 0.92
   },
-  "models": [
-    {
-      "model": "supertonic-3",
-      "voice": "F1",
-      "everyday": 0.007,
-      "right": 6,
-      "judged": 12,
-      "fixed": 5,
-      "rtf": 0.92
+  {
+   "model": "kitten-tts-2-mini",
+   "voice": "ko-seoyeon",
+   "everyday": 0.016,
+   "right": 7,
+   "judged": 12,
+   "fixed": 1,
+   "rtf": 2.32
+  }
+ ],
+ "lines": [
+  {
+   "id": "linking",
+   "models": {
+    "supertonic-3": {
+     "heard": "꽃이 예쁘고 옷이 많아요.",
+     "err": 0.0,
+     "ok": true
     },
-    {
-      "model": "kitten-tts-2-mini",
-      "voice": "ko-seoyeon",
-      "everyday": 0.016,
-      "right": 3,
-      "judged": 12,
-      "fixed": 5,
-      "rtf": 2.32
+    "kitten-tts-2-mini": {
+     "heard": "꽃이 예쁘고 옷이 많아요.",
+     "err": 0.0,
+     "ok": true
     }
-  ],
-  "lines": [
-    {
-      "id": "linking",
-      "models": {
-        "supertonic-3": {
-          "heard": "꽃이 예쁘고 옷이 많아요.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "꽃이 예쁘고 옷이 많아요.",
-          "err": 0.0,
-          "ok": true
-        }
-      }
+   }
+  },
+  {
+   "id": "assimilation",
+   "models": {
+    "supertonic-3": {
+     "heard": "독립문에서 신라와 한국말을 배웠어요.",
+     "err": 0.0,
+     "ok": true
     },
-    {
-      "id": "assimilation",
-      "models": {
-        "supertonic-3": {
-          "heard": "독립문에서 신라와 한국말을 배웠어요.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "독립문에서 신라와 한국말을 배웠어요.",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "palatal",
-      "models": {
-        "supertonic-3": {
-          "heard": "해돋이를 같이 봐요.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "해돋이를 같이 봐요.",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "triple",
-      "models": {
-        "supertonic-3": {
-          "heard": "달이 밝은 밤에 딸이 탈을 썼어요.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "달이 밝은 밤에 딸이 탈을 서서요.",
-          "err": 0.154,
-          "ok": false
-        }
-      }
-    },
-    {
-      "id": "time",
-      "models": {
-        "supertonic-3": {
-          "heard": "지금 세 시 삼십 분이에요.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "지금 삼시 삼십분이에요.",
-          "err": 0.1,
-          "ok": false,
-          "fixHeard": "지금 세시 삼십분이에요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "count",
-      "models": {
-        "supertonic-3": {
-          "heard": "사과 생계와 커피 유잔, 책 어권 주세요.",
-          "err": 0.312,
-          "ok": false,
-          "fixHeard": "사과 세 개와 커피 두 잔, 책 다섯 권 주세요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "사과 삼계와 커피 이잔 최고권 주세요.",
-          "err": 0.375,
-          "ok": false,
-          "fixHeard": "사과 세 개와 커피 두 잔, 책 다섯 권 주세요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "age",
-      "models": {
-        "supertonic-3": {
-          "heard": "저는 이시살이고 동생은 이켜살이에요.",
-          "err": 0.294,
-          "ok": false,
-          "fixHeard": "저는 스무 살이고 동생은 열일곱 살이에요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "저는 이집살이고 동생은 십칠살이에요.",
-          "err": 0.294,
-          "ok": false,
-          "fixHeard": "저는 스무 살이고 동생은 열일곱 살이에요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "month",
-      "models": {
-        "supertonic-3": {
-          "heard": "유월 십일과 시월 육일에 만나요.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "주꽃십일과 십월축일에 만나요.",
-          "err": 0.308,
-          "ok": false,
-          "fixHeard": "유월 십일과 십월 육일에 만나요.",
-          "fixErr": 0.077,
-          "fixOk": false
-        }
-      }
-    },
-    {
-      "id": "won",
-      "models": {
-        "supertonic-3": {
-          "heard": "이 책은 실천 오백원이에요.",
-          "err": 0.167,
-          "ok": false,
-          "fixHeard": "이 책은 만 이천오백 원이에요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "이 책은 재물백원이에요.",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "이 책은 만 이천오백 원이에요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "phone",
-      "models": {
-        "supertonic-3": {
-          "heard": "전화번호는 엄슌-임이-삼사-사-오-육-칠-팔이에요.",
-          "err": 0.263,
-          "ok": false,
-          "fixHeard": "전화번호는 공 일 공 일 삼 사 오 육 칠 팔 이에요",
-          "fixErr": 0.053,
-          "fixOk": false
-        },
-        "kitten-tts-2-mini": {
-          "heard": "전화번호는 영십천이백삼십사구 천육백칠십팔 이에요.",
-          "err": 0.526,
-          "ok": false,
-          "fixHeard": "전화번호는 고맙습니다.",
-          "fixErr": 0.737,
-          "fixOk": false
-        }
-      }
-    },
-    {
-      "id": "units",
-      "models": {
-        "supertonic-3": {
-          "heard": "가방은 이 여우 오킬이 돼요.",
-          "err": 0.706,
-          "ok": false,
-          "fixHeard": "가방은 오 킬로그램이고 길이는 칠십 센티미터예요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "가방은 오이고 기리는 채집이에요.",
-          "err": 0.529,
-          "ok": false,
-          "fixHeard": "가방은 두 킬로그램이고 길이는 칠십 센티미터예요.",
-          "fixErr": 0.048,
-          "fixOk": false
-        }
-      }
-    },
-    {
-      "id": "question",
-      "models": {
-        "supertonic-3": {
-          "heard": "밥 먹었어? 응 밥 먹었어.",
-          "err": 0.0,
-          "ok": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "밥 먹어서 응 밥 먹어서",
-          "err": 0.444,
-          "ok": false
-        }
-      }
-    },
-    {
-      "id": "english",
-      "models": {
-        "supertonic-3": {
-          "heard": "유튜브에서 에이 영상을 봤어요",
-          "err": 0.133,
-          "ok": false,
-          "fixHeard": "유튜브에서 에이아이 영상을 봤어요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        },
-        "kitten-tts-2-mini": {
-          "heard": "에서 영상을 봐서요.",
-          "err": 0.6,
-          "ok": false,
-          "fixHeard": "유튜브에서 에이아이 영상을 봤어요.",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
+    "kitten-tts-2-mini": {
+     "heard": "독립문에서 신라와 한국말을 배웠어요.",
+     "err": 0.0,
+     "ok": true
     }
-  ]
+   }
+  },
+  {
+   "id": "palatal",
+   "models": {
+    "supertonic-3": {
+     "heard": "해돋이를 같이 봐요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "해돋이를 같이 봐요.",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "triple",
+   "models": {
+    "supertonic-3": {
+     "heard": "달이 밝은 밤에 딸이 탈을 썼어요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "달이 밝은 밤에 딸이 탈을 서서요.",
+     "err": 0.154,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "time",
+   "models": {
+    "supertonic-3": {
+     "heard": "지금 세시 삼십분이에요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "지금 세시 삼십분이에요.",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "count",
+   "models": {
+    "supertonic-3": {
+     "heard": "사과 세 개와 커피 두 잔, 책 다섯 권 주세요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "사과 세 개와 커피 두 잔, 책 다섯 권 주세요.",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "age",
+   "models": {
+    "supertonic-3": {
+     "heard": "저는 스무 살이고 동생은 열일곱 살이에요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "저는 스무살이고 동생은 열일곱 살이에요.",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "month",
+   "models": {
+    "supertonic-3": {
+     "heard": "유월 십일과 시월 육일에 만나요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "유월 십일과 십월 육일에 만나요.",
+     "err": 0.077,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "won",
+   "models": {
+    "supertonic-3": {
+     "heard": "이 책은 만 이천오백 원이에요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "이 책은 만 이천오백 원이에요.",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "phone",
+   "models": {
+    "supertonic-3": {
+     "heard": "전화번호는 공 일 공 일 삼 사 오 육 칠 팔 이에요",
+     "err": 0.053,
+     "ok": false
+    },
+    "kitten-tts-2-mini": {
+     "heard": "전화번호는 고맙습니다.",
+     "err": 0.737,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "units",
+   "models": {
+    "supertonic-3": {
+     "heard": "가방은 오 킬로그램이고 길이는 칠십 센티미터예요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "가방은 두 킬로그램이고 길이는 칠십 센티미터예요.",
+     "err": 0.048,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "question",
+   "models": {
+    "supertonic-3": {
+     "heard": "밥 먹었어? 응 밥 먹었어.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "밥 먹어서 응 밥 먹어서",
+     "err": 0.444,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "english",
+   "models": {
+    "supertonic-3": {
+     "heard": "유튜브에서 에이아이 영상을 봤어요.",
+     "err": 0.0,
+     "ok": true
+    },
+    "kitten-tts-2-mini": {
+     "heard": "에서, 에이아이 영상을 봤어요.",
+     "err": 0.2,
+     "ok": false,
+     "fixHeard": "유튜브에서 에이아이 영상을 봤어요.",
+     "fixErr": 0.0,
+     "fixOk": true
+    }
+   }
+  }
+ ]
 }

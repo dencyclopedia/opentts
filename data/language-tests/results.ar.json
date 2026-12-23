@@ -1,170 +1,155 @@
 {
-  "measured": "2026-12-23",
-  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
-  "unit": "words",
-  "human": {
-    "everyday": 0.088,
-    "sentences": 10
+ "measured": "2026-12-23",
+ "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+ "unit": "words",
+ "human": {
+  "everyday": 0.088,
+  "sentences": 10
+ },
+ "models": [
+  {
+   "model": "supertonic-3",
+   "voice": "F1",
+   "everyday": 0.093,
+   "right": 9,
+   "judged": 11,
+   "fixed": 0,
+   "rtf": 0.92
+  }
+ ],
+ "lines": [
+  {
+   "id": "sun",
+   "models": {
+    "supertonic-3": {
+     "heard": "الشمس والقمر والنجوم في السماء",
+     "err": 0.0,
+     "ok": true
+    }
+   }
   },
-  "models": [
-    {
-      "model": "supertonic-3",
-      "voice": "F1",
-      "everyday": 0.093,
-      "right": 4,
-      "judged": 11,
-      "fixed": 5,
-      "rtf": 0.92
+  {
+   "id": "emphatic",
+   "models": {
+    "supertonic-3": {
+     "heard": "طار الطير فوق الصحراء في الصيف",
+     "err": 0.0,
+     "ok": true
     }
-  ],
-  "lines": [
-    {
-      "id": "sun",
-      "models": {
-        "supertonic-3": {
-          "heard": "الشمس والقمر والنجوم في السماء",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "emphatic",
-      "models": {
-        "supertonic-3": {
-          "heard": "طار الطير فوق الصحراء في الصيف",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "throat",
-      "models": {
-        "supertonic-3": {
-          "heard": "عندي حقيبة خضراء وعطر غالي الثمن",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "ilm",
-      "models": {
-        "supertonic-3": {
-          "heard": "علم المعلم الطالب علم الفلك",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "kutub",
-      "models": {
-        "supertonic-3": {
-          "heard": "كتبوا الطالب ثلاث كتب",
-          "err": 0.5,
-          "ok": false
-        }
-      }
-    },
-    {
-      "id": "tanwin",
-      "models": {
-        "supertonic-3": {
-          "heard": "شكرا جزيلا كان يوما جميلا.",
-          "err": 0.0,
-          "ok": true
-        }
-      }
-    },
-    {
-      "id": "digits",
-      "models": {
-        "supertonic-3": {
-          "heard": "عندي أسير سنينت كتاباً وثي أقلام",
-          "err": 0.5,
-          "ok": false,
-          "fixHeard": "عندي خمسة وعشرون كتابا وثلاثة أقلام",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "indic",
-      "models": {
-        "supertonic-3": {
-          "heard": "عندي حيث كتابا وأقلام",
-          "err": 0.667,
-          "ok": false,
-          "fixHeard": "عندي خمسة وعشرون كتاباً وثلاثة أقلام",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "date",
-      "models": {
-        "supertonic-3": {
-          "heard": "ولد أحمد فيفتاش مايو ياسيا بيستيسي",
-          "err": 0.7,
-          "ok": false,
-          "fixHeard": "ولد أحمد في الخامس عشر من مايو عام الف وتسعمائة وخمسة وتسعين",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "time",
-      "models": {
-        "supertonic-3": {
-          "heard": "يبدأ الدرس في الساعة ويما ثذرين",
-          "err": 0.333,
-          "ok": false,
-          "fixHeard": "يبدأ الدرس في الساعة الثامنة والنصف",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "abbr",
-      "models": {
-        "supertonic-3": {
-          "heard": "وصل الدي أحمد إلى المستشفى",
-          "err": 0.2,
-          "ok": false,
-          "fixHeard": "وصل الدكتور أحمد إلى المستشفى",
-          "fixErr": 0.0,
-          "fixOk": true
-        }
-      }
-    },
-    {
-      "id": "egyptian",
-      "models": {
-        "supertonic-3": {
-          "heard": "إزيك عامل إيه النهار دو",
-          "err": 0.5,
-          "ok": false
-        }
-      }
-    },
-    {
-      "id": "english",
-      "models": {
-        "supertonic-3": {
-          "heard": "شهادة الفيديو على يوتيوب",
-          "err": 0.25,
-          "ok": false,
-          "fixHeard": "شهدت الفيديو على يوتيوب",
-          "fixErr": 0.25,
-          "fixOk": false
-        }
-      }
+   }
+  },
+  {
+   "id": "throat",
+   "models": {
+    "supertonic-3": {
+     "heard": "عندي حقيبة خضراء وعطر غالي الثمن",
+     "err": 0.0,
+     "ok": true
     }
-  ]
+   }
+  },
+  {
+   "id": "ilm",
+   "models": {
+    "supertonic-3": {
+     "heard": "علم المعلم الطالب علم الفلك",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "kutub",
+   "models": {
+    "supertonic-3": {
+     "heard": "كتبوا الطالب ثلاث كتب",
+     "err": 0.5,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "tanwin",
+   "models": {
+    "supertonic-3": {
+     "heard": "شكرا جزيلا كان يوما جميلا.",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "digits",
+   "models": {
+    "supertonic-3": {
+     "heard": "عندي خمسة وعشرون كتاباً وثلاثة أقلام",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "indic",
+   "models": {
+    "supertonic-3": {
+     "heard": "عندي خمسة وعشرون كتاباً وثلاثة أقلام",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "date",
+   "models": {
+    "supertonic-3": {
+     "heard": "ولد أحمد في الخامس عشر من مايو عام ألف وتسعمائة وخمسة وتسعين",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "time",
+   "models": {
+    "supertonic-3": {
+     "heard": "يبدأ الدرس في الساعة الثامنة والنصف",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "abbr",
+   "models": {
+    "supertonic-3": {
+     "heard": "وصل الدكتور أحمد إلى المستشفى",
+     "err": 0.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "egyptian",
+   "models": {
+    "supertonic-3": {
+     "heard": "إزيك عامل إيه النهار دو",
+     "err": 0.5,
+     "ok": false
+    }
+   }
+  },
+  {
+   "id": "english",
+   "models": {
+    "supertonic-3": {
+     "heard": "شهادة الفيديو على يوتيوب",
+     "err": 0.25,
+     "ok": false,
+     "fixHeard": "شهدت الفيديو على يوتيوب",
+     "fixErr": 0.25,
+     "fixOk": false
+    }
+   }
+  }
+ ]
 }

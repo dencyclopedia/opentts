@@ -44,8 +44,9 @@ function half(raw: string): string {
 function clock(h: number, m: number, baje: boolean): string {
   const o = baje ? " बजे" : "";
   if (m === 0) return `${card(h)}${o}`;
+  // Not साढ़े पाँच: in our test every voice slurred साढ़े, and none slurred पाँच तीस.
   if (m === 30 && h <= 12)
-    return `${h === 1 ? "डेढ़" : h === 2 ? "ढाई" : `साढ़े ${card(h)}`}${o}`;
+    return `${h === 1 ? "डेढ़" : h === 2 ? "ढाई" : `${card(h)} तीस`}${o}`;
   if (m === 15 && h <= 12) return `सवा ${card(h)}${o}`;
   if (m === 45 && h <= 12) return `पौने ${card(h === 12 ? 1 : h + 1)}${o}`;
   return `${card(h)} बजकर ${card(m)} मिनट`;

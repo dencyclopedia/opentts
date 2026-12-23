@@ -63,6 +63,57 @@ const genitive = (w: string): string =>
     .map((x) => GENITIVE[x] ?? x.replace(/ь$/, "и"))
     .join(" ");
 
+/** "к пяти книгам", "с пятью книгами": the ending of the noun says which of the two it is. */
+const DATIVE: Record<string, string> = {
+  два: "двум",
+  две: "двум",
+  три: "трём",
+  четыре: "четырём",
+  двести: "двумстам",
+  триста: "трёмстам",
+  четыреста: "четырёмстам",
+  пятьсот: "пятистам",
+  шестьсот: "шестистам",
+  семьсот: "семистам",
+  восемьсот: "восьмистам",
+  девятьсот: "девятистам",
+  тысяча: "тысяче",
+  тысячи: "тысячам",
+  тысяч: "тысячам",
+};
+const INSTRUMENTAL: Record<string, string> = {
+  два: "двумя",
+  две: "двумя",
+  три: "тремя",
+  четыре: "четырьмя",
+  восемь: "восемью",
+  пятьдесят: "пятьюдесятью",
+  шестьдесят: "шестьюдесятью",
+  семьдесят: "семьюдесятью",
+  восемьдесят: "восемьюдесятью",
+  двести: "двумястами",
+  триста: "тремястами",
+  четыреста: "четырьмястами",
+  пятьсот: "пятьюстами",
+  шестьсот: "шестьюстами",
+  семьсот: "семьюстами",
+  восемьсот: "восемьюстами",
+  девятьсот: "девятьюстами",
+  тысяча: "тысячей",
+  тысячи: "тысячами",
+  тысяч: "тысячами",
+};
+const inflect = (w: string, ending: string): string =>
+  w
+    .split(" ")
+    .map((x) =>
+      ending === "ам"
+        ? (DATIVE[x] ?? genitive(x))
+        : (INSTRUMENTAL[x] ??
+          (/ь$/.test(x) ? x.replace(/ь$/, "ью") : genitive(x))),
+    )
+    .join(" ");
+
 /** Prepositions that always take the genitive; "с" and "у" are left to the ending of the noun. */
 const TAKES_GENITIVE =
   /^(?:около|до|после|от|из|без|для|против|среди|более|менее|больше|меньше|свыше|старше|младше|не менее|не более|порядка|кроме)$/iu;
@@ -96,6 +147,12 @@ const cardinal = (n: number, c: Context, g?: Gender): string => {
   let w = plain(n, gender === "f");
   if (gender === "n") w = w.replace(/один$/, "одно");
   const prev = previousWord(c);
+  // Not after a number that ends in one: "к 21 книге" has a singular noun.
+  if (few(n) !== 0 && n < 1_000_000 && !TAKES_GENITIVE.test(prev)) {
+    const plural = /\p{L}{2,}(?:[ая](м)|[аяиы](ми))$/u.exec(noun);
+    if (plural && !/^(?:сам|прям)/u.test(noun))
+      return inflect(w, plural[1] ? "ам" : "ами");
+  }
   if (
     TAKES_GENITIVE.test(prev) ||
     (/^(?:в|во|о|об|на|при)$/iu.test(prev) && /(?:ах|ях)$/u.test(noun)) ||

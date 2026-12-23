@@ -11,7 +11,7 @@ export const ABOUT: Record<string, { title: string; items: Note[] }> = {
     items: [
       {
         title: "12,500.50 and 12.500,50 are the same price",
-        text: "Mexico writes decimals after a point, Spain and Argentina after a comma. The academies accept both and ask for a space between thousands instead, 12 500,50, but most price lists still use the other mark. For a voice that leaves a guess, and a wrong guess changes the price.",
+        text: "Mexico writes decimals after a point, Spain and Argentina after a comma. The academies accept both and ask for a space between thousands instead, 12 500,50, but most price lists still use the other mark. For a voice that leaves a guess, and a wrong guess changes the price. Our rule: three digits after the last mark are thousands, one or two are decimals.",
         source: {
           label: "RAE, Diccionario panhispánico de dudas: números",
           url: "https://www.rae.es/dpd/n%C3%BAmeros",
@@ -65,7 +65,7 @@ export const ABOUT: Record<string, { title: string; items: Note[] }> = {
     items: [
       {
         title: "A full stop that is not the end of the sentence",
-        text: "3. means dritte, dritten or dritter, depending on the words around it, and Ludwig II. is Ludwig der Zweite. A voice that takes the point for a full stop pauses in the wrong place and says drei.",
+        text: "3. means dritte, dritten or dritter, depending on the words around it, and Ludwig II. is Ludwig der Zweite. A voice that takes the point for a full stop pauses in the wrong place and says drei. We look for the noun or the name next to the number and write the ending out before the voice gets it.",
         source: {
           label: "German National Library, rule on ordinal numbers (EH-K-09)",
           url: "https://wiki.dnb.de/download/attachments/90411359/EH-K-09.pdf?api=v2",
@@ -156,7 +156,7 @@ export const ABOUT: Record<string, { title: string; items: Note[] }> = {
       },
       {
         title: "Numbers have cases",
-        text: "5 is пять, пяти or пятью, and 1995 году needs девяносто пятом: a digit in a sentence takes the case of the words next to it. Writing digits out correctly is hard enough that research papers use Russian as their test case.",
+        text: "5 is пять, пяти or пятью, and 1995 году needs девяносто пятом: a digit in a sentence takes the case of the words next to it. Writing digits out correctly is hard enough that research papers use Russian as their test case. Our own rules go by the preposition and the ending of the noun, so к 5 книгам becomes к пяти книгам.",
         source: {
           label: "Zhang and others, Neural Models of Text Normalization",
           url: "https://aclanthology.org/J19-2004/",
@@ -186,7 +186,7 @@ export const ABOUT: Record<string, { title: string; items: Note[] }> = {
       },
       {
         title: "₹12,50,000 is not a typo",
-        text: "India groups digits by lakh and crore: after the last three, the commas come every two digits. ₹12,50,000 is बारह लाख पचास हज़ार. A voice that expects commas every three digits can lose its way here.",
+        text: "India groups digits by lakh and crore: after the last three, the commas come every two digits. ₹12,50,000 is बारह लाख पचास हज़ार. A voice that expects commas every three digits can lose its way here, so the page turns the amount into words first.",
         source: {
           label: "Indian numbering system, Wikipedia",
           url: "https://en.wikipedia.org/wiki/Indian_numbering_system",
@@ -208,7 +208,7 @@ export const ABOUT: Record<string, { title: string; items: Note[] }> = {
       },
       {
         title: "Dates are vocabulary",
-        text: "The first of the month is ついたち, the second ふつか, the twentieth はつか: old native words that have nothing to do with the numbers 1, 2 and 20. But 一日 can also be いちにち, one day. Learners memorise this list, and so must a voice.",
+        text: "The first of the month is ついたち, the second ふつか, the twentieth はつか: old native words that have nothing to do with the numbers 1, 2 and 20. But 一日 can also be いちにち, one day. Learners memorise this list. We gave it to the voice in kana, for dates that name the month.",
         source: {
           label: "Tofugu: counting days in Japanese",
           url: "https://www.tofugu.com/japanese/japanese-counter-ka-nichi/",
@@ -233,7 +233,7 @@ export const ABOUT: Record<string, { title: string; items: Note[] }> = {
       },
       {
         title: "유월 and 시월",
-        text: "June and October drop a consonant: 6월 is 유월, not 육월, and 10월 is 시월, not 십월. The digits give no hint, which makes these two months a quick way to check any Korean voice.",
+        text: "June and October drop a consonant: 6월 is 유월, not 육월, and 10월 is 시월, not 십월. The digits give no hint, which makes these two months a quick way to check any Korean voice. Here they are written out for it.",
       },
       {
         title: "Letters that change their neighbours",

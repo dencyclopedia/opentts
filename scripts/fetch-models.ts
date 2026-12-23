@@ -1,6 +1,7 @@
 // Verify local copies of pinned model files against the manifests (size + SHA-256). Download
 // first (see docs/spikes/<model>.md), then run: node scripts/fetch-models.ts
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import {
   KITTEN_FILES,
@@ -53,7 +54,8 @@ const sets = [
 let bad = 0;
 for (const { dir, rev, files } of sets) {
   for (const f of files) {
-    const path = `.models/${dir}/${f.file}`;
+    const shipped = `public/models/${dir}/${rev}/${f.file}`;
+    const path = existsSync(shipped) ? shipped : `.models/${dir}/${f.file}`;
     try {
       const buf = await readFile(path);
       const ok =

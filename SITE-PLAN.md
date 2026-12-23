@@ -209,9 +209,11 @@ In order:
 
 One page with every voice from every model: filters (language, accent, gender as published, model, commercial use, speaking rate, pitch, download size), play buttons, sort by listener preference (§1.4). Each row links to the voice's anchor on its model page and to "Use this voice" in the tool. Voice names that collide with commercial voices (e.g. "Adam") are shown as "<Voice> (<Model>)", never implying they are the commercial voice.
 
-### 3.5 Language pages (5, in English)
+### 3.5 Language pages (10, in English)
 
-Spanish, Japanese, Chinese, French, Hindi. Each: the tool preset to the language; which models and voices cover it, ranked by our accuracy and listener data; known weaknesses (e.g. "model X reads numbers in English"); tricky-text examples in that language; dialects and accents covered. Only published if at least one model passes the language's listen test; otherwise the page waits.
+Spanish, French, German, Portuguese, Italian, Russian, Hindi, Japanese, Korean, Arabic. (Chinese waits: no voice passes yet.) Rebuilt 2026-12-23: the first version shared 61 to 82% of its text between languages. Now each page is built around our own test of that language (`data/language-tests/`, method in `method.md` there), and the words are written per language in `src/content/language-notes.ts`; numbers come from the data.
+
+Order: the tool preset to the language; which voice to pick and why, with one results table; the language's own hard lines, each with every model's clip, what a recogniser heard, and a tested way to type it so it comes out right; everyday sentences next to recordings of people; three or four notes on the language with sources; all voices; the blind test; questions about this language only. `tests/seo/language-pages.test.ts` fails if two pages share more than a third of their text. Only published if at least one model passes the language's tests; otherwise the page waits.
 
 ### 3.6 Arena and leaderboard (`/arena/`)
 

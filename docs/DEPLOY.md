@@ -7,7 +7,7 @@ The site is one Cloudflare Worker (`worker/index.ts`) with static assets (`dist/
 | Path | Handled by |
 |---|---|
 | `/_astro/*`, `/fonts/*`, `/og/*` | static assets directly (not through the Worker); cache headers from `public/_headers` |
-| `/models/<key>` | Worker, reads R2 with Range support, immutable cache |
+| `/models/<key>` | Worker, reads R2 with Range support, immutable cache. For `samples/`, `tricky/`, `language-tests/` and `supertonic-3/` a file the bucket does not have comes from the static assets (`public/models/`; at most 25 MiB per file) |
 | `/api/*` | Worker (votes, reports, events, stats); `default-src 'none'` CSP, nosniff, no framing |
 | everything else | Worker, then the static assets binding (pages, 404 with status 404) |
 

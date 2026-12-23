@@ -131,6 +131,38 @@ function fakeSessions(log: string[]) {
   };
 }
 
+describe("digits of other scripts", () => {
+  it("are read as 0-9 when the model has no character for them", () => {
+    const ascii = Array.from({ length: 128 }, (_, i) => i);
+    const { ids, unsupported } = encodeText(ascii, "०५९ ۴");
+    expect(unsupported).toEqual([]);
+    expect(ids).toEqual([48, 53, 57, 32, 52]);
+    expect(encodeText(ascii, "क").unsupported).toEqual(["क"]);
+  });
+});
+
+describe("signs the model has no character for", () => {
+  it("become the nearest mark or a word", () => {
+    expect(preprocessText("Sie sagte: „Hallo“", "de")).toBe(
+      '<de>Sie sagte: "Hallo"</de>',
+    );
+    expect(preprocessText("نعم؛ شكرا", "ar")).toContain(";");
+    const ru = (t: string) => preprocessText(t, "ru").slice(4, -6);
+    expect(ru("1 250 ₽")).toBe("1 250 рублей");
+    expect(ru("21₽")).toBe("21 рубль");
+    expect(ru("3 ₽")).toBe("3 рубля");
+    expect(ru("12 ₽")).toBe("12 рублей");
+  });
+  it("are left out when there is no word for them, while a missing letter still stops", () => {
+    const ascii = Array.from({ length: 128 }, (_, i) => i);
+    expect(encodeText(ascii, "a₿b")).toEqual({
+      ids: [97, 98],
+      unsupported: [],
+    });
+    expect(encodeText(ascii, "aж").unsupported).toEqual(["ж"]);
+  });
+});
+
 describe("synthesize", () => {
   const style = styleTensors(ort, {
     style_ttl: {

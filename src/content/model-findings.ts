@@ -137,10 +137,10 @@ export const FINDINGS: Record<string, ModelFindings> = {
       },
       {
         kind: "watch",
-        title: "It is the biggest download of the six",
-        what: "Four ONNX models make about 398 MB on first use, cached afterwards. A Node run held about 1.75 GB of memory.",
+        title: "We made the download four times smaller",
+        what: "The author's files are 398 MB. We rounded the weights to 8 bits, which brings a first use to about 102 MB, and compared both on the same Japanese and Korean sentences: a speech recogniser made as many mistakes with ours as with the original, at the same speed.",
         means:
-          "Fine on a laptop with a good connection; a phone on mobile data may struggle. We have not measured phones yet.",
+          "It loads on an ordinary connection and stays on your device. Memory use on phones is still unmeasured.",
       },
       {
         kind: "good",

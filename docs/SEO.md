@@ -196,7 +196,7 @@ Anchor text describes the target ("Kokoro TTS voices", not "click here"). Every 
 
 - **Tool pages:** tool first. Below: "How it works" (3 steps, with the privacy promise), best voices for this page's language/task (data), a short table of models used, FAQ (§5). 300–700 words total visible text is enough.
 - **Model pages:** spec sheet (size, languages, voices, license, speed on 3 device classes, WER), all voices playable, accuracy by category, "Run it yourself" (code for running locally, links upstream), changelog of the model in our registry.
-- **Language pages:** the best voices for that language ranked by listener votes/accuracy, the tool preset to that language, script/number handling notes measured by the tricky-text test, link to the localized tool.
+- **Language pages:** built around our own test of that language (`SITE-PLAN.md` §3.5): which voice to pick, the lines it gets wrong and how to type them, notes with sources, voices, link to the localized tool. Title, description, headings, notes and questions are written per language (`src/content/language-notes.ts`); no two pages may share more than a third of their text.
 - **Data pages:** every chart has a caption with sample size, date and method link; every table has a CSV download.
 - Text is written by a person or carefully edited; facts from the registry and data files only. Dates shown as "Updated {date}" from data.
 - Images and audio: descriptive `alt`; samples have a visible transcript.

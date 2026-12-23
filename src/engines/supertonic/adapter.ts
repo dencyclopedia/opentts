@@ -49,11 +49,39 @@ export interface SupertonicDeps {
 }
 
 const SESSION_FILES = {
-  durationPredictor: "onnx/duration_predictor.onnx",
-  textEncoder: "onnx/text_encoder.onnx",
-  vectorEstimator: "onnx/vector_estimator.onnx",
-  vocoder: "onnx/vocoder.onnx",
+  durationPredictor: "onnx/duration_predictor.int8.onnx",
+  textEncoder: "onnx/text_encoder.int8.onnx",
+  vectorEstimator: "onnx/vector_estimator.int8.onnx",
+  vocoder: "onnx/vocoder.int8.onnx",
 } as const;
+
+/** The full-size files this site used before; a visitor who still has them gets the space back. */
+const REPLACED_FILES = [
+  "onnx/duration_predictor.onnx",
+  "onnx/text_encoder.onnx",
+  "onnx/vector_estimator.onnx",
+  "onnx/vocoder.onnx",
+];
+
+/** The manifest entries of a file: itself, or its numbered parts in order. */
+const partsOf = (file: string): string[] => {
+  const parts = SUPERTONIC_FILES.map((f) => f.file).filter((f) =>
+    f.startsWith(`${file}.`),
+  );
+  return parts.length ? parts : [file];
+};
+
+/** Join the parts of a file. */
+export function joinParts(parts: ArrayBuffer[]): Uint8Array {
+  if (parts.length === 1) return new Uint8Array(parts[0]!);
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.byteLength, 0));
+  let at = 0;
+  for (const p of parts) {
+    out.set(new Uint8Array(p), at);
+    at += p.byteLength;
+  }
+  return out;
+}
 
 const find = (file: string): ManifestFile => {
   const f = SUPERTONIC_FILES.find((x) => x.file === file);
@@ -111,7 +139,7 @@ export class SupertonicAdapter implements Adapter {
         detail: `${device} is not available`,
       };
     const needed = [
-      ...Object.values(SESSION_FILES),
+      ...Object.values(SESSION_FILES).flatMap(partsOf),
       "onnx/tts.json",
       "onnx/unicode_indexer.json",
     ];
@@ -135,11 +163,15 @@ export class SupertonicAdapter implements Adapter {
       ) as number[];
 
       const ort = await this.deps.loadRuntime(device);
-      const make = async (f: string) =>
-        ort.InferenceSession.create(new Uint8Array(data.get(f)!), {
+      const make = async (f: string) => {
+        const names = partsOf(f);
+        const bytes = joinParts(names.map((n) => data.get(n)!));
+        for (const n of names) data.delete(n); // the session keeps its own copy
+        return ort.InferenceSession.create(bytes, {
           executionProviders: [device],
           graphOptimizationLevel: "all",
         });
+      };
       this.sessions = {
         durationPredictor: await make(SESSION_FILES.durationPredictor),
         textEncoder: await make(SESSION_FILES.textEncoder),
@@ -147,6 +179,8 @@ export class SupertonicAdapter implements Adapter {
         vocoder: await make(SESSION_FILES.vocoder),
       };
       this.ort = ort;
+      for (const f of REPLACED_FILES)
+        void this.store.remove(this.url(f)).catch(() => false);
 
       if (device === "webgpu") {
         const probe = "Hello there, this is a short test.";

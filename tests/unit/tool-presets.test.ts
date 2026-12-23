@@ -113,7 +113,9 @@ describe("typicalDownloadBytes", () => {
     const size = (id: string) =>
       modelBytes(shown.find((m) => m.id === id)!).min / 1e6;
     // Measured in a browser on the live site, 2026-12-22 (MB, model files and voice).
-    expect(size("supertonic-3")).toBeGreaterThan(390);
+    // Supertonic: 8-bit files since 2026-12-23 (398 MB before).
+    expect(size("supertonic-3")).toBeGreaterThan(100);
+    expect(size("supertonic-3")).toBeLessThan(110);
     expect(size("kitten-tts-2-mini")).toBeGreaterThan(80);
     expect(size("kitten-tts-2-nano")).toBeGreaterThan(18);
     expect(size("kokoro-82m")).toBeGreaterThan(90);
@@ -145,7 +147,8 @@ describe("typicalDownloadBytes", () => {
     expect(url("pocket-tts", "alba")).toMatch(/\/flow_lm_main_int8\.onnx$/);
     expect(url("pocket-tts", "alba")).not.toMatch(/^(de|it|pt)\//);
     expect(url("kokoro-82m", "af_heart")).toBeUndefined();
-    expect(url("supertonic-3", "F1")).toBeUndefined();
+    // A visitor who only has the old full-size files still has to download the 8-bit model.
+    expect(url("supertonic-3", "F1")).toBe("onnx/vector_estimator.int8.onnx.1");
   });
   it("every shown model has a download size of at least a few MB", () => {
     for (const m of catalogFromRegistry())

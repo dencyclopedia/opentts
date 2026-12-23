@@ -70,6 +70,9 @@ export function voiceWeightUrl(
   const end = (re: RegExp) => m.weightUrls.find((u) => re.test(u));
   const id = voiceId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return (
+    // Supertonic: the 8-bit model, so that a visitor who only has the old full-size files counts
+    // as someone who still has to download it.
+    end(/vector_estimator\.int8\.onnx\.1$/) ??
     end(new RegExp(`/${id}\\.onnx$`)) ??
     end(new RegExp(`_nano_${lang}\\.onnx$`)) ??
     (lang === "en"

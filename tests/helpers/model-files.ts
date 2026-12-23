@@ -17,6 +17,8 @@ export function localFile(pathname: string): string {
   if (piper) return `.models/piper/${piper[2]}/${piper[1]}`;
   if (path.startsWith("runtime/phonon-tts-0.8.5/"))
     return `node_modules/phonon-tts/wasm/${path.split("/").pop()}`;
+  // Files that ship with the site instead of the bucket.
+  if (existsSync(`public/models/${path}`)) return `public/models/${path}`;
   return `.models/${path.replace(/^([^/]+)\/[0-9a-f]{40}(-[0-9a-f]{8})?\//, "$1/")}`;
 }
 
@@ -29,7 +31,7 @@ export async function startModelServer(): Promise<ModelServer> {
   const server: Server = createServer((req, res) => {
     const file = decodeURIComponent((req.url ?? "").slice(1));
     const ok =
-      /^(\.models|node_modules\/onnxruntime-web\/dist|node_modules\/phonon-tts\/wasm)\//.test(
+      /^(\.models|public\/models|node_modules\/onnxruntime-web\/dist|node_modules\/phonon-tts\/wasm)\//.test(
         file,
       ) &&
       !file.includes("..") &&

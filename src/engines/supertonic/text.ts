@@ -1,6 +1,7 @@
 // Text front end for Supertonic 3: cleaning, language tags and the character indexer. Ported from
 // the sample code that ships with the model (MIT licence, Supertone Inc.; see NOTICE.md). The
-// behaviour is kept identical on purpose: the model was trained on this exact preprocessing.
+// behaviour is kept identical on purpose: the model was trained on this exact preprocessing. Our own
+// additions only touch characters the model has no id for (UNKNOWN, currency, asciiDigit).
 
 export const SUPERTONIC_LANGS = [
   "en",
@@ -60,13 +61,44 @@ const REPLACEMENTS: [string, string][] = [
   ["←", " "],
 ];
 
+/** Ordinary punctuation the model has no id for, as the nearest mark it knows. */
+const UNKNOWN: [string, string][] = [
+  ["„", '"'],
+  ["‚", "'"],
+  ["‹", "'"],
+  ["›", "'"],
+  ["؛", ";"],
+];
+
+/** The Russian word for roubles agrees with the number: 1 рубль, 2 рубля, 5 рублей. */
+function roubles(amount: string): string {
+  const n = Number(amount.replace(/\D/g, "").slice(-2));
+  if (/[.,]\d{1,2}$/.test(amount)) return "рубля";
+  if (n >= 11 && n <= 14) return "рублей";
+  if (n % 10 === 1) return "рубль";
+  return n % 10 >= 2 && n % 10 <= 4 ? "рубля" : "рублей";
+}
+/** Currency signs the model does not know, as words (elsewhere the sign is left out). */
+function currencyWords(text: string, lang: SupertonicLang | null): string {
+  if (lang === "ru")
+    return text.replace(
+      /(\d[\d\s.,]*\d|\d)\s*₽/g,
+      (_, n: string) => `${n} ${roubles(n)}`,
+    );
+  if (lang === "tr") return text.replace(/\s*₺/g, " lira");
+  if (lang === "uk") return text.replace(/\s*₴/g, " гривень");
+  return text;
+}
+
 /** Clean text the way the model expects and wrap it in language tags. */
 export function preprocessText(
   input: string,
   lang: SupertonicLang | null = null,
 ): string {
   let text = input.normalize("NFKD").replace(EMOJI, "");
-  for (const [k, v] of REPLACEMENTS) text = text.replaceAll(k, v);
+  text = currencyWords(text, lang);
+  for (const [k, v] of [...REPLACEMENTS, ...UNKNOWN])
+    text = text.replaceAll(k, v);
   text = text.replace(/[♥☆♡©\\]/g, "");
   for (const [k, v] of [
     ["@", " at "],
@@ -97,11 +129,25 @@ export function preprocessText(
 
 export interface EncodedText {
   ids: number[];
-  /** Characters the model has no id for; they are encoded as 0. */
+  /** Letters and digits the model has no id for; they are encoded as 0. */
   unsupported: string[];
 }
 
-/** Map each UTF-16 unit to the model's character id through `indexer` (index = char code). */
+/** 0-9 for a digit of another script (Devanagari २, Persian ۲ and so on); null for anything else. */
+function asciiDigit(ch: string): string | null {
+  if (!/\p{Nd}/u.test(ch)) return null;
+  // Every script's digits sit in one run of ten, starting at a code point whose value is 0.
+  const cp = ch.codePointAt(0)!;
+  let zero = cp;
+  while (cp - zero < 9 && /\p{Nd}/u.test(String.fromCodePoint(zero - 1)))
+    zero--;
+  return String(cp - zero);
+}
+
+/**
+ * Map each UTF-16 unit to the model's character id through `indexer` (index = char code). A digit
+ * the model does not know (Devanagari, Persian) is read as the same digit in 0-9.
+ */
 export function encodeText(
   indexer: ArrayLike<number | null | undefined>,
   text: string,
@@ -109,8 +155,15 @@ export function encodeText(
   const ids: number[] = [];
   const unsupported = new Set<string>();
   for (const ch of Array.from(text)) {
-    const v = indexer[ch.charCodeAt(0)];
-    if (v === undefined || v === null || v === -1) {
+    const known = (c: string) => {
+      const id = indexer[c.charCodeAt(0)];
+      return id === undefined || id === null || id === -1 ? null : id;
+    };
+    const digit = known(ch) === null ? asciiDigit(ch) : null;
+    const v = known(digit ?? ch);
+    if (v === null) {
+      // A stray sign (₿, ™) is left out; a missing letter would change the words.
+      if (!/[\p{L}\p{N}]/u.test(ch)) continue;
       unsupported.add(ch);
       ids.push(0);
     } else ids.push(v);

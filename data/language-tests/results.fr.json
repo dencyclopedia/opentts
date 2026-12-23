@@ -1,0 +1,502 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "words",
+  "human": {
+    "everyday": 0.091,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.048,
+      "right": 9,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 0.96
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "ff_siwis",
+      "everyday": 0.074,
+      "right": 8,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 1.33
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "fr-juliette",
+      "everyday": 0.023,
+      "right": 10,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0.4
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "fr-camille",
+      "everyday": 0.042,
+      "right": 10,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 2.19
+    },
+    {
+      "model": "piper",
+      "voice": "fr_FR-siwis-medium",
+      "everyday": 0.035,
+      "right": 9,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0.24
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "fr",
+      "everyday": 0.221,
+      "right": 2,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "liaison",
+      "models": {
+        "supertonic-3": {
+          "heard": "Les amis ont un grand appartement aux États-Unis.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Les amis ont un grand appartement aux États-Unis.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Les amis ont un grand appartement aux États-Unis.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Les amis ont un grand appartement aux États-Unis.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Les amis ont un grand appartement aux Etats-Unis.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Les amis ont un grand appartement aux Etats-Unis.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "h",
+      "models": {
+        "supertonic-3": {
+          "heard": "Les héros mangent des haricots dans la halle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Les héros mangent des haricots dans la râle.",
+          "err": 0.125,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "les héros mangent des haricots dans la halle",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Les héros mangent des haricots dans la halle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Les héros mangent des haricots dans la halle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "L'homospérico de la halle.",
+          "err": 0.75,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "homograph",
+      "models": {
+        "supertonic-3": {
+          "heard": "Mes fils ont coupé les fils électriques.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Mes fils ont coupé les fils électriques.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Mes fils ont coupé les fils électriques.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Mes fils ont coupé les fils électriques.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "B-fils ont coupé les fils électriques.",
+          "err": 0.143,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Me filmu jupele filmele, c'est vrai qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce qu'est-ce",
+          "err": 1.0,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "nasal",
+      "models": {
+        "supertonic-3": {
+          "heard": "Un bon vin blanc, un grand pain brun et cinq cents ans.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Un bon vin blanc, un grand pain brun et sec sans an.",
+          "err": 0.25,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "un bon vin blanc un grand pain brun et cinq cents ans",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Un bon vin blanc, un grand pain brun et cinq cents ans.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Un bon vin blanc, un grand pain brun et cinq cents ans.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Un bon pain blanc, un grand pain blanc et cinq cents ans.",
+          "err": 0.167,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "roman",
+      "models": {
+        "supertonic-3": {
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Louis XIV a régné au XVIIe siècle.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Louis XIV a mené au XVIIe siècle.",
+          "err": 0.143,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "ninety",
+      "models": {
+        "supertonic-3": {
+          "heard": "Mamie a quatre-vingt-onze ans, papy en a soixante d'X-Huit et ma tante quatre-vingt-cinq.",
+          "err": 0.111,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Mamie a quatre-vingt-onze ans, papy en a soixante-dix-huit et ma tante quatre-vingt-cinq.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Mamie a quatre-vingt-onze ans, papy en a soixante-dix-huit et ma tante quatre-vingt-cinq.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Mamie a quatre-vingt-onze ans, papy en a soixante-dix-huit et ma tante quatre-vingt-cinq.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Mamie l'a quatre-vingt-onze ans, papy en a soixante-dix-huit et Matan quatre-vingt-cinq.",
+          "err": 0.167,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Mami a quatre vingt ou non, papillon a soixot dix litre matot quatre vingt cinq.",
+          "err": 0.556,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "Le train part à dix-suit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.125,
+          "ok": false
+        },
+        "kokoro-82m": {
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt-et-une heures.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heure.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Je t'en parle à dix litres, quand on s'en arrive à vingt-et-une heure.",
+          "err": 0.625,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "money",
+      "models": {
+        "supertonic-3": {
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Le billet coûte mille deux cent cinquante euros et cinquante centimes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Le billet coûte mil deux cent cinquante euros et cinquante centimes.",
+          "err": 0.091,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "first",
+      "models": {
+        "supertonic-3": {
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "le premier avril elle habite au deuxième étage",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Le premier avril, elle habite au deuxième étage.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "phone",
+      "models": {
+        "supertonic-3": {
+          "heard": "Appelez le zéro un quarante deux, soit cent huit, cinquante trois, zéro zéro.",
+          "err": 0.167,
+          "ok": false
+        },
+        "kokoro-82m": {
+          "heard": "Appelez le zéro un quarante-deux soixante-huit cinquante-trois zéro zéro.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Appelez le zéro un quarante-deux soixante-huit cinquante-trois zéro zéro.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Appelez le zéro un quarante-deux soixante-huit cinquante-trois zéro zéro.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Appelez le zéro un quarante-deux soixante-huit cinquante-trois zéro zéro.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Appelez le NEO, un, quarante-deux, soixante-huit, cinquante-trois, NEO NEO.",
+          "err": 0.25,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "letters",
+      "models": {
+        "supertonic-3": {
+          "heard": "Ils parlent beaucoup trop vite, mais elle comprend tout.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Il parle beaucoup trop vite, mais elle comprend tout.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "il parle beaucoup trop vite mais elle comprend tout",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Il parle beaucoup trop vite, mais elle comprend tout.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Il parle beaucoup trop vite, mais elle comprend tout.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Il parle beaucoup trop vite, mais ne l'écoute pas tout.",
+          "err": 0.444,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "english",
+      "models": {
+        "supertonic-3": {
+          "heard": "Envoie le mail et mets la playlist sur YouTube ce week-end.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Envoie le thème à IL et mets la playlist sur YouTube SWRKND.",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "Envoie le mail et mets la liste sur YouTube cette fin de semaine.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Envoie le MAIL et mets la playlist sur YouTube ce WEEKND.",
+          "err": 0.167,
+          "ok": false,
+          "fixHeard": "Envoie le mail et mets la liste sur YouTube cette fin de semaine.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Envoie le MAIL et mets la playlist sur YouTube ce WEEKND.",
+          "err": 0.167,
+          "ok": false,
+          "fixHeard": "Envoie le mail et mets la liste sur YouTube. Cette fin de semaine...",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "Envoie le « M » à « I » et met la playlist sur YouTube ce W « E » de KND.",
+          "err": 0.667,
+          "ok": false,
+          "fixHeard": "Envoie le mail et mets la liste sur YouTube cette fin de semaine.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "Envoie le M.A.I.L.M.L.A playlist sur YouTube, ce W.E.E.K.E.N.D.",
+          "err": 1.0,
+          "ok": false,
+          "fixHeard": "Envoie le mail et la liste sur YouTube cette fin de semaine.",
+          "fixErr": 0.077,
+          "fixOk": false
+        }
+      }
+    }
+  ]
+}

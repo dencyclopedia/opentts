@@ -31,7 +31,7 @@ Voices: `rhasspy/piper-voices` at `b955d4c0b44d917ff51af8cd5710545f874ccc54` (20
 ## Technical
 
 - Inputs: `input` (int64 ids), `input_lengths`, `scales` = [noise_scale, length_scale, noise_w] (from the voice's `.onnx.json`, length_scale divided by our speed), `sid` only when the model declares it. Ids: `^`, then each phoneme (NFD-normalised, symbols missing from `phoneme_id_map` dropped) followed by `_`, then `$`. Output audio is scaled to peak 0.95 (Piper scales to full scale). A 0.15 s gap is put between sentences in one chunk.
-- Medium voices are 63 MB each (low 63 MB, high 114 MB); one voice is loaded at a time, downloaded on first use (the engine load itself is only the eSpeak data and the runtime). The tool shows no progress during that first voice download yet [Open].
+- Medium voices are 63 MB each upstream (low 63 MB, high 114 MB) and 16.6 to 16.9 MB as we ship them (weights stored as 8-bit integers, `docs/spikes/8-bit-weights.md`); one voice is loaded at a time, downloaded on first use (the engine load itself is only the eSpeak data and the runtime). The tool shows no progress during that first voice download yet [Open].
 - WASM only, single thread. WebGPU for VITS was not tried.
 
 ## Measured (headless Chromium, WASM, 4 shared vCPUs, three workers at once)

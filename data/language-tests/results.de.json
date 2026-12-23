@@ -1,0 +1,499 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "words",
+  "human": {
+    "everyday": 0.054,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.048,
+      "right": 10,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 0.95
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "de-anna",
+      "everyday": 0.069,
+      "right": 9,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0.34
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "de-lena",
+      "everyday": 0.073,
+      "right": 7,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 2.3
+    },
+    {
+      "model": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "everyday": 0.12,
+      "right": 5,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0.22
+    },
+    {
+      "model": "pocket-tts",
+      "voice": "default-de",
+      "everyday": 0.124,
+      "right": 7,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 1.75
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "de",
+      "everyday": 0.14,
+      "right": 7,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "umlaut",
+      "models": {
+        "supertonic-3": {
+          "heard": "Die schöne Größe der Straßen überrascht müde Gäste.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Die schöne Größe der Straßen überrascht müde Gäste.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Die schöne Größe der Straßen überrascht müde. Gäste!",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Die schöne Geöse der Staßen überrascht müde Gäste.",
+          "err": 0.25,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Die schöne Größe der Straßen überrascht müde Gäste.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Die schönen Größe der Strasse überrascht müde Gäste.",
+          "err": 0.25,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "ch",
+      "models": {
+        "supertonic-3": {
+          "heard": "Ich mache nachts auch nichts, aber acht Mädchen lachen.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Ich mache nachts auch nichts, aber acht Mädchen lachen.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Ich mache nachts auch nichts, aber acht Mädchen lachen.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Ich mache nachts auch nichts, aber acht Mädchen lachen.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Ich mach nachts auch nichts, aber acht Mädchen lachen.",
+          "err": 0.111,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Ich mache nachts auch nichts, aber acht Mädchen lachen.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "compound",
+      "models": {
+        "supertonic-3": {
+          "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Die Schwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.2,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Die Geschwindigkeitsbegrenzung steht im Straßenverkehrsgesetz.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "compound-split",
+      "models": {
+        "supertonic-3": {
+          "heard": "Die Blumentopfhörde liegt neben der Staubecke.",
+          "err": 0.167,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Die Blumentopf-Pferde liegt neben der Staubecke.",
+          "err": 0.333,
+          "ok": false
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Die Blumentopfhade liegt neben der Staubecke.",
+          "err": 0.167,
+          "ok": false
+        },
+        "piper": {
+          "heard": "Die Blumentopfhörter liegt neben der Staubecke.",
+          "err": 0.167,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Die Blumentopfer liegt neben der Staubecke.",
+          "err": 0.167,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Die Blumentopfende liegt neben der Staubecke.",
+          "err": 0.167,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "date",
+      "models": {
+        "supertonic-3": {
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Am nächsten Oktober feiern wir den fünfundereisigsten Jahrestag.",
+          "err": 0.25,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "roman",
+      "models": {
+        "supertonic-3": {
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Ludwig II. baute das Schloss im neunzehn Jahrhundert.",
+          "err": 0.125,
+          "ok": false
+        },
+        "piper": {
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Und der zweite baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.111,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Ludwig II. baute das Schloss im neunzehnten Jahrhundert.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "money",
+      "models": {
+        "supertonic-3": {
+          "heard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Das Ticket kostet Eintausendzweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Das Ticket kostet Eintausendzweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Das Ticket kostet Eintausend zweihundertfünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Das Ticket kostet ein tausend zwei hundert fünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Das Ticket kostet ein tausend zwei hundert fünfzig Euro und fünfzig Cent.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundwürzig ab.",
+          "err": 0.125,
+          "ok": false
+        },
+        "piper": {
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
+        },
+        "pocket-tts": {
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "abbr",
+      "models": {
+        "supertonic-3": {
+          "heard": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Bringt zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.077,
+          "ok": false
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Bring zum Beispiel Obst, Brot und so weiter mit. Das heißt etwas Leichtes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Bring zum Beispiel Obst, Boot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.077,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Bring zum Beispiel Obst, Blot und so weiter mit, das heißt etwas Leichtes.",
+          "err": 0.077,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "phone",
+      "models": {
+        "supertonic-3": {
+          "heard": "Meine Nummer ist Null drei Null, neun noll eins acht zwei Null.",
+          "err": 0.083,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Meine Nummer ist Null drei null neun null eins acht zwei null",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Meine Nummer ist neun null eins acht zwei null",
+          "err": 0.25,
+          "ok": false
+        },
+        "piper": {
+          "heard": "Meine Nummer ist Null der Ein Null, neun null eins acht zwei null.",
+          "err": 0.167,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Meine Nummer ist Null drei null neun null eins acht zwei null",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Meine Nummer ist Null Drei Null, Null Null Eins Acht Zwei Null.",
+          "err": 0.083,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "units",
+      "models": {
+        "supertonic-3": {
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Der Koffer wiegt einundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.1,
+          "ok": false
+        },
+        "pocket-tts": {
+          "heard": "Koffer mit dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.2,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "english",
+      "models": {
+        "supertonic-3": {
+          "heard": "Das Meeting mit dem Team ist gecancelt. Schick mir den Link aufs Handy.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Das Meeting mit dem TAM ist gekankelt. Schick mir den Link aufs Handy.",
+          "err": 0.154,
+          "ok": false,
+          "fixHeard": "Das Meeting mit dem Team ist abgesagt, schick mir den Link aufs Handy.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Sir, das Meeting mit dem TERM ist gekankelt. Schick mir den Link aufs Handy.",
+          "err": 0.231,
+          "ok": false,
+          "fixHeard": "Das Meeting mit dem Team ist abgesagt. Schick mir den Link aufs Handy.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "Das Meeting mit dem TEAM ist gekankelt. Schick mir den Link aufs Handy.",
+          "err": 0.077,
+          "ok": false,
+          "fixHeard": "Das Meeting mit dem Team ist abgesagt. Schick mir den Link aufs Handy.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "pocket-tts": {
+          "heard": "Das Meeting mit dem Team ist gecancelt. Schick mir den Link aufs Handy.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Das Meeting mit dem T.E.A.M. ist gekankert. Schick mir den Link aufs Handy.",
+          "err": 0.385,
+          "ok": false,
+          "fixHeard": "Das Meeting mit dem Team ist abgesagt, schick mir den Link aufs Handy.",
+          "fixErr": 0.0,
+          "fixOk": true
+        }
+      }
+    }
+  ]
+}

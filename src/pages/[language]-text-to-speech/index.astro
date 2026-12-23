@@ -1,29 +1,28 @@
 ---
-// The English language pages (docs/SITE-PLAN.md §3.5). A page is built only when a shipped
-// voice has a clip in that language that passed the audio self-check. Every number comes from the
-// registry or data/; nothing is typed in by hand.
+// The English language pages (docs/SITE-PLAN.md §3.5). Each page is built around our own test of that
+// language: what its voices read right, what they get wrong and how to type it so they do not. The
+// words come from src/content/language-notes.ts; every number comes from the registry or data/.
 import ToolFallback from "../../components/ToolFallback.astro";
 import ToolLayout from "../../layouts/Tool.astro";
 import Tool from "../../islands/tool/Tool";
 import AdSlot from "../../components/ads/AdSlot.astro";
 import HousePanel from "../../components/ads/HousePanel.astro";
 import DataTable from "../../components/DataTable.astro";
+import LanguageClarity from "../../components/LanguageClarity.astro";
+import LanguageLines from "../../components/LanguageLines.astro";
 import VoiceBrowser from "../../components/VoiceBrowser.astro";
 import Battle from "../../islands/arena/Battle";
 import { battleData } from "../../content/battle-data";
 import { catalogFromRegistry } from "../../tool/catalog";
-import { languageMeta } from "../../content/seo";
 import { LANGUAGE_PAGES } from "../../content/nav";
 import {
-  counts,
-  langLab,
   languageLabel,
-  mb,
-  modelBytes,
   sentences,
-  speedOf,
+  sizeRange,
   voicesForLanguage,
 } from "../../content/data";
+import { languageNotes, languageFacts } from "../../content/language-notes";
+import { languageTests } from "../../content/language-tests";
 import { espeakVoices } from "../../content/voices";
 import RelatedLinks from "../../components/RelatedLinks.astro";
 import { modelsForLanguage, toolLinks } from "../../content/related";
@@ -35,189 +34,82 @@ export function getStaticPaths() {
   }));
 }
 const { code } = Astro.props as { code: string };
-const meta = languageMeta(code);
+const L = languageLabel(code);
+const t = languageTests(code);
+const facts = languageFacts(code);
+const notes = languageNotes(code);
 const battle = battleData(code);
 const canBattle = new Set(battle.clips.map((c) => c.m)).size >= 2;
-const L = languageLabel(code);
 const voices = voicesForLanguage(code);
-const modelIds = [...new Set(voices.map((v) => v.model.id))];
-const accents = [
-  ...new Set(voices.map(({ voice }) => voice.accent).filter(Boolean)),
-].filter((a) => a !== L) as string[];
 const sample = (sentences.languages as Record<string, string[]>)[code]?.[0];
-const localized: Record<string, string> = {
-  es: "/es/",
-  fr: "/fr/",
-  de: "/de/",
-  pt: "/pt/",
+const localized: Record<string, { href: string; label: string }> = {
+  es: { href: "/es/", label: "Texto a voz en español" },
+  fr: { href: "/fr/", label: "Synthèse vocale en français" },
+  de: { href: "/de/", label: "Text vorlesen lassen auf Deutsch" },
+  pt: { href: "/pt/", label: "Texto em fala em português" },
 };
 const hasPron = espeakVoices().some((v) => v.lang === code);
+const pct = (x: number) => `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
 
-// Word error on our tricky lines exists for German, Spanish, Portuguese and French only.
-type Cell = {
-  model: string;
-  lines: number;
-  meanWer: number;
-  reliable: boolean;
-};
-const lab = (langLab as Record<string, { accuracy: { cells: Cell[] } }>)[code];
-const werOf = (id: string): number | null => {
-  const cells = (lab?.accuracy.cells ?? []).filter(
-    (c) => c.model === id && c.reliable,
-  );
-  const n = cells.reduce((a, c) => a + c.lines, 0);
-  return n ? cells.reduce((a, c) => a + c.meanWer * c.lines, 0) / n : null;
-};
-const sizeOf = (id: string) => {
-  const m = voices.find((v) => v.model.id === id)!.model;
-  if (m.family === "espeak") {
-    // Our eSpeak NG build: the module, the shared data and this language's dictionary.
-    const own = m.weights.filter(
-      (w) =>
-        w.variant === "runtime" ||
-        w.variant === "data" ||
-        w.file === `${code}_dict`,
-    );
-    return own.reduce((a, w) => a + w.bytes, 0);
-  }
-  return modelBytes(m).max;
-};
-const rows = modelIds.map((id) => {
-  const vs = voices.filter((v) => v.model.id === id);
-  const m = vs[0]!.model;
-  const sp = speedOf(id);
-  const neural = m.family !== "espeak";
-  const ids = [...new Set(vs.map((v) => v.voice.license.id))];
-  return {
-    id,
-    m,
-    n: vs.length,
-    neural,
-    rtf: neural && sp ? sp.medianRealTimeFactor : null,
-    bytes: sizeOf(id),
-    wer: werOf(id),
-    commercial: vs.every((v) => v.voice.license.commercialUse),
-    licenses: ids.join(", "),
-  };
-});
-const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
-const tableRows = rows.map((r) => ({
-  model: r.m.name,
-  ...(r.m.pageSlug ? { model__href: `/models/${r.m.pageSlug}/` } : {}),
-  voices: r.n,
-  size: !r.bytes
-    ? "–"
-    : r.neural
-      ? `up to ${mb(r.bytes)}`
-      : `about ${mb(r.bytes)}`,
-  speed: !r.neural
-    ? "instant (rule-based)"
-    : r.rtf == null
-      ? "not measured"
-      : r.rtf.toFixed(2),
-  wer: r.wer == null ? "–" : pct(r.wer),
-  license: r.licenses,
-}));
 const columns = [
   { key: "model", label: "Model" },
-  { key: "voices", label: `${L} voices`, numeric: true },
-  { key: "size", label: "Download", numeric: true },
-  { key: "speed", label: "Seconds per second of speech", numeric: true },
-  ...(lab ? [{ key: "wer", label: "Word error", numeric: true }] : []),
+  { key: "right", label: "Our lines read right", numeric: true },
+  {
+    key: "everyday",
+    label: `${t.unit === "words" ? "Words" : "Characters"} misheard`,
+    numeric: true,
+  },
+  { key: "rtf", label: "Seconds per second of speech", numeric: true },
+  { key: "size", label: "First download", numeric: true },
+  { key: "voices", label: "Voices", numeric: true },
   { key: "license", label: "License" },
 ];
-
-// Picks: only where there is a real difference between models.
-const neural = rows.filter((r) => r.neural);
-const picks: { title: string; text: string }[] = [];
-const byN = [...rows].sort((a, b) => b.n - a.n);
-if (rows.length > 1 && byN[0]!.n > byN[1]!.n)
-  picks.push({
-    title: "Most choice",
-    text: `${byN[0]!.m.name}: ${byN[0]!.n} ${L} voices.`,
-  });
-const fast = neural
-  .filter((r) => r.rtf != null)
-  .sort((a, b) => a.rtf! - b.rtf!);
-if (fast.length > 1)
-  picks.push({
-    title: "Fastest",
-    text: `${fast[0]!.m.name}: ${fast[0]!.rtf!.toFixed(2)} s to make one second of speech on our CPU test (measured on English text).`,
-  });
-const small = neural.filter((r) => r.bytes).sort((a, b) => a.bytes - b.bytes);
-if (small.length > 1)
-  picks.push({
-    title: "Smallest download",
-    text: `${small[0]!.m.name}: up to ${mb(small[0]!.bytes)}.`,
-  });
-const acc = rows.filter((r) => r.wer != null).sort((a, b) => a.wer! - b.wer!);
-if (acc.length > 1)
-  picks.push({
-    title: "Fewest misreadings",
-    text: `${acc[0]!.m.name}: ${pct(acc[0]!.wer!)} word error on our ${L} tricky lines (four lines per category, so small gaps are noise).`,
-  });
-const allCommercial = rows.every((r) => r.commercial);
-const nonCom = voices.filter((v) => !v.voice.license.commercialUse).length;
-const licenseText = allCommercial
-  ? `All ${voices.length} ${L} voices have a license that allows commercial use. Some ask for credit; the licenses page shows the line to copy.`
-  : `${voices.length - nonCom} of ${voices.length} ${L} voices allow commercial use; check the voice you pick on the licenses page.`;
-
-const mNames = rows.map((r) => r.m.name);
-const modelsText =
-  mNames.length === 1
-    ? mNames[0]!
-    : `${mNames.slice(0, -1).join(", ")} and ${mNames.at(-1)}`;
-const faq = [
-  {
-    q: `Is there a free ${L} text to speech?`,
-    a: `Yes. This page runs ${L} text to speech in your browser: ${voices.length} voices from ${rows.length} ${rows.length === 1 ? "model" : "models"} (${modelsText}). There is no sign-up and no limit, and you can download the audio as MP3 or WAV.`,
-  },
-  {
-    q: `Which ${L} voice sounds best?`,
-    a: `We cannot say yet: nobody who speaks ${L} has listened to these voices and rated them, so we do not rank them by ear. Play the clips in the list above: every voice says the same sentence, so they are easy to compare.`,
-  },
-  {
-    q: `Can I use the ${L} voices commercially?`,
-    a: `${licenseText} This is a summary, not legal advice.`,
-  },
-  {
-    q: `Is my text uploaded?`,
-    a: `Not by us. The speech is made in your browser on your device, so the text you type and the audio you make stay with you. The first use of a voice downloads its model files once.`,
-  },
-  {
-    q: `How accurate are the ${L} voices?`,
-    a: lab
-      ? `We measured it: each model reads 20 ${L} test lines (numbers, dates, names, abbreviations and long sentences), a speech recogniser writes down what it heard, and we compare that with the expected text. The word error per model is in the table above; lower is better. It is a proxy, not a listening test.`
-      : `We have not measured ${L} accuracy yet; our accuracy tests cover English, German, Spanish, Portuguese and French. The clips only passed an automatic audio check, which is not proof that they sound right.`,
-  },
-];
+const rows = t.models.map((m) => {
+  const vs = voices.filter((v) => v.model.id === m.model);
+  return {
+    model: m.name,
+    ...(m.slug ? { model__href: `/models/${m.slug}/` } : {}),
+    right: `${m.right} of ${m.judged}`,
+    everyday: pct(m.everyday),
+    rtf:
+      m.rtf == null
+        ? "not measured"
+        : m.rtf < 0.01
+          ? "under 0.01"
+          : m.rtf.toFixed(2),
+    size: sizeRange(facts.bytes(m.model)),
+    voices: vs.length,
+    license: [...new Set(vs.map((v) => v.voice.license.id))].join(", "),
+  };
+});
 const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
 ---
 
-<ToolLayout title={meta.title} description={meta.description} faq={faq}>
+<ToolLayout title={notes.title} description={notes.description} faq={notes.faq}>
   <Fragment slot="head">
     <header class="page-head">
-      <h1>{meta.h1}</h1>
-      <p class="page-head__sub">{meta.sub}</p>
+      <h1>{notes.h1}</h1>
+      <p class="page-head__sub">{notes.sub}</p>
       <ul class="trust-points">
-        <li>
-          {voices.length} {L} voices
-        </li>
-        <li>
-          {rows.length} {rows.length === 1 ? "model" : "models"}
-        </li>
-        <li>MP3 and WAV download</li>
-        <li>Free, no sign-up</li>
+        {notes.points.map((p) => (
+          <li>{p}</li>
+        ))}
       </ul>
     </header>
   </Fragment>
   <Fragment slot="tool">
-    <Tool client:only="react" models={catalogFromRegistry()} language={code}>
+    <Tool
+      client:only="react"
+      models={catalogFromRegistry()}
+      language={code}
+      presetModelId={notes.start}
+    >
       <ToolFallback slot="fallback" label="Text to speech tool" />
     </Tool>
     <noscript>
       <p class="noscript-note">
-        The tool needs JavaScript; the voice list below does not.
+        The tool needs JavaScript; the test results and clips below do not all
+        need it.
       </p>
     </noscript>
   </Fragment>
@@ -232,47 +124,71 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
     </HousePanel>
   </Fragment>
 
-  <section class="sec" aria-labelledby="glance-h">
-    <h2 id="glance-h">{L} TTS at a glance</h2>
-    <p class="lead">
-      {L} text to speech on this site comes from {modelsText}.{" "}
-      {rows.length === 1
-        ? "It is an open model that runs"
-        : "They are open models that run"}
-      on your own device, so there is nothing to install and your text is never
-      uploaded by us.
+  <section class="sec" aria-labelledby="pick-h">
+    <h2 id="pick-h">{notes.pick.title}</h2>
+    {notes.pick.text.map((p) => (
+      <p class="lead">{p}</p>
+    ))}
+    <DataTable
+      caption={`${L} test results by model`}
+      columns={columns}
+      rows={rows}
+    />
+    <p class="note">
+      One voice per model, tested {t.measured}. Seconds per second of speech:
+      below 1 is faster than talking (plain processor, no graphics card).{" "}
+      <a href="/methodology/#language-tests">How we test languages</a> ·{" "}
+      <a href={`/data/language-tests-${code}.json`}>{L} test data (JSON)</a> ·{" "}
+      <a href="/licenses/">What each license allows</a>
     </p>
-    <dl class="kv spec">
-      <dt>Voices</dt>
-      <dd>{voices.length}</dd>
-      <dt>Models</dt>
-      <dd>{modelsText}</dd>
-      {accents.length > 0 && (
-        <>
-          <dt>Accents</dt>
-          <dd>{accents.join(", ")}</dd>
-        </>
-      )}
-      <dt>License</dt>
-      <dd>
-        {allCommercial
-          ? "Commercial use allowed for every voice"
-          : "Varies by voice"}{" "}
-        (<a href="/licenses/">details</a>)
-      </dd>
-      <dt>Other languages</dt>
-      <dd>{counts.n_languages} in total, see the list at the bottom</dd>
-    </dl>
-    {picks.length > 0 && (
-      <div class="card-grid card-grid--why" style="margin-top:20px">
-        {picks.map((p) => (
-          <div class="card">
-            <span class="card__title">{p.title}</span>
-            <p class="card__text">{p.text}</p>
-          </div>
-        ))}
-      </div>
-    )}
+  </section>
+
+  <section class="sec" id="tests" aria-labelledby="lines-h">
+    <h2 id="lines-h">{notes.lines.title}</h2>
+    {notes.lines.text.map((p) => (
+      <p class="lead">{p}</p>
+    ))}
+    <LanguageLines t={t} />
+  </section>
+
+  <AdSlot zone="inline" id={`lang-${code}-inline-1`} class="space-above-lg" />
+
+  <section class="sec" aria-labelledby="clear-h">
+    <h2 id="clear-h">{notes.clarity.title}</h2>
+    {notes.clarity.text.map((p) => (
+      <p class="lead">{p}</p>
+    ))}
+    <LanguageClarity t={t} L={L} />
+    <p class="note">
+      The same {t.human.sentences} sentences for everyone, from the open{" "}
+      <a href="https://huggingface.co/datasets/google/fleurs" rel="noopener">
+        FLEURS
+      </a>{" "}
+      set (CC BY 4.0), written down by a speech recogniser. It makes mistakes of
+      its own, which is why the people are in the chart.
+    </p>
+  </section>
+
+  <section class="sec" aria-labelledby="about-h">
+    <h2 id="about-h">{notes.about.title}</h2>
+    <div class="about">
+      {notes.about.items.map((i) => (
+        <div>
+          <h3>{i.title}</h3>
+          <p>
+            {i.text}
+            {i.source && (
+              <>
+                {" "}
+                <a href={i.source.url} rel="noopener">
+                  {i.source.label}
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+      ))}
+    </div>
   </section>
 
   <section class="sec" id="voices" aria-labelledby="best-h">
@@ -280,27 +196,27 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
       {voices.length} {L} voices you can hear now
     </h2>
     <p class="lead">
-      Press play to hear a voice, or use it in the tool above with one click.
-      {sample ? ` Each clip says the same sentence: “${sample}”` : ""}
+      {notes.voices}
+      {sample && (
+        <>
+          {" "}
+          Every clip says:{" "}
+          <q lang={code} dir={code === "ar" ? "rtl" : undefined}>
+            {sample}
+          </q>
+        </>
+      )}
     </p>
     <VoiceBrowser language={code} />
-    <p class="note">
-      No person who speaks {L} has listened to these yet: a clip that passes the
-      audio check is not proof that it sounds right.
-    </p>
   </section>
-
-  <AdSlot zone="inline" id={`lang-${code}-inline-1`} class="space-above-lg" />
 
   {canBattle && (
     <section class="sec" id="blind" aria-labelledby="blind-h">
-      <h2 id="blind-h">Which sounds better in {L}? Listen blind</h2>
+      <h2 id="blind-h">Do you speak {L}? Be the judge</h2>
       <p class="lead">
-        Two voices read the same {L} sentence and you do not see who is who.
-        Pick the one you prefer, then see which models they were. Your vote is
-        one of the votes that will become the first listener ratings: none are
-        published yet, so yours counts.{" "}
-        <a href="/arena/">Open the full arena</a>.
+        A recogniser can tell us which words came out wrong, not which voice is
+        pleasant. Two voices read one sentence, names hidden; pick the better
+        one. <a href="/arena/">All languages are in the arena</a>.
       </p>
       <Battle
         client:visible
@@ -312,34 +228,9 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
     </section>
   )}
 
-  <section class="sec" aria-labelledby="models-h">
-    <h2 id="models-h">Which models speak {L}</h2>
-    <DataTable
-      caption={`${L} voices by model`}
-      columns={columns}
-      rows={tableRows}
-    />
-    <p class="note">
-      Speed is the time a model needs for one second of speech, in seconds, on
-      one shared cloud CPU: 0.5 means twice as fast as speaking, above 1 means
-      slower than speaking. Measured on English text.
-      {lab
-        ? " Word error is the mean on our tricky-text lines in this language, without abbreviations."
-        : ` We have no ${L} accuracy test yet.`}{" "}
-      Method on <a href="/methodology/">the methodology page</a>.
-    </p>
-    {localized[code] && (
-      <p class="inline-link-row">
-        <a href={localized[code]}>
-          Prefer {L}? Use the {L} version of the tool →
-        </a>
-      </p>
-    )}
-  </section>
-
   <section class="sec faq" aria-labelledby="faq-h">
     <h2 id="faq-h">{L} text to speech questions</h2>
-    {faq.map((f) => (
+    {notes.faq.map((f) => (
       <details>
         <summary>{f.q}</summary>
         <p>{f.a}</p>
@@ -348,18 +239,19 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
   </section>
 
   <section class="sec" aria-labelledby="more-h">
-    <h2 id="more-h">More</h2>
+    <h2 id="more-h">Other languages and tools</h2>
     <div class="inline-link-row">
+      {localized[code] && (
+        <a href={localized[code].href} hreflang={code} lang={code}>
+          {localized[code].label} →
+        </a>
+      )}
       {hasPron && <a href="/pronunciation/">Hear a {L} word with its IPA →</a>}
       <a href={`/voices/?lang=${code}#browse`}>
         {L} voices next to all others →
       </a>
-      <a href="/arena/">Compare the models →</a>
     </div>
-    <h3 style="margin-top:20px;font-weight:600">
-      Text to speech in other languages
-    </h3>
-    <div class="chips" style="margin-top:10px">
+    <div class="chips" style="margin-top:16px">
       <a href="/">English</a>
       {others.map((l) => (
         <a href={l.href}>{l.label}</a>
@@ -381,7 +273,17 @@ const others = LANGUAGE_PAGES.filter((l) => l.code !== code);
     max-width: 68ch;
     margin-bottom: 16px;
   }
-  .spec {
-    max-width: 760px;
+  .about {
+    display: grid;
+    gap: 24px 32px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .about h3 {
+    margin: 0 0 6px;
+    font: 600 17px/1.4 var(--font-sans);
+  }
+  .about p {
+    margin: 0;
+    max-width: 62ch;
   }
 </style>

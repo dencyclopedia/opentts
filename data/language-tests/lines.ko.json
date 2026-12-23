@@ -1,0 +1,167 @@
+{
+  "language": "ko",
+  "source": "google/fleurs test split, CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "lines": [
+    {
+      "id": "linking",
+      "topic": "Final consonants that move",
+      "text": "꽃이 예쁘고 옷이 많아요.",
+      "gloss": "The flowers are pretty and there are many clothes.",
+      "say": ["꽃이 예쁘고 옷이 많아요"]
+    },
+    {
+      "id": "assimilation",
+      "topic": "Consonants that change each other",
+      "text": "독립문에서 신라와 한국말을 배웠어요.",
+      "gloss": "At Independence Gate I learned about Silla and Korean.",
+      "say": ["독립문에서 신라와 한국말을 배웠어요"]
+    },
+    {
+      "id": "palatal",
+      "topic": "ㄷ and ㅌ before 이",
+      "text": "해돋이를 같이 봐요.",
+      "gloss": "Let's watch the sunrise together.",
+      "say": ["해돋이를 같이 봐요"]
+    },
+    {
+      "id": "triple",
+      "topic": "Plain, tense and aspirated",
+      "text": "달이 밝은 밤에 딸이 탈을 썼어요.",
+      "gloss": "On a moonlit night the daughter wore a mask.",
+      "say": ["달이 밝은 밤에 딸이 탈을 썼어요"]
+    },
+    {
+      "id": "time",
+      "topic": "Hours and minutes use two number systems",
+      "text": "지금 3시 30분이에요.",
+      "gloss": "It is 3:30 now.",
+      "say": ["지금 세 시 삼십 분이에요", "지금 세 시 삼십 분이에요."]
+    },
+    {
+      "id": "count",
+      "topic": "Counting things",
+      "text": "사과 3개와 커피 2잔, 책 5권 주세요.",
+      "gloss": "3 apples, 2 coffees and 5 books, please.",
+      "say": [
+        "사과 세 개와 커피 두 잔 책 다섯 권 주세요",
+        "사과 세 개와 커피 두 잔, 책 다섯 권 주세요."
+      ]
+    },
+    {
+      "id": "age",
+      "topic": "Ages",
+      "text": "저는 20살이고 동생은 17살이에요.",
+      "gloss": "I am 20 and my younger sibling is 17.",
+      "say": [
+        "저는 스무 살이고 동생은 열일곱 살이에요",
+        "저는 스무 살이고 동생은 열일곱 살이에요."
+      ]
+    },
+    {
+      "id": "month",
+      "topic": "June and October",
+      "text": "6월 10일과 10월 6일에 만나요.",
+      "gloss": "Let's meet on 10 June and 6 October.",
+      "say": [
+        "유월 십일과 시월 육일에 만나요",
+        "유월 십일과 시월 육일에 만나요."
+      ]
+    },
+    {
+      "id": "won",
+      "topic": "Prices in won",
+      "text": "이 책은 12,500원이에요.",
+      "gloss": "This book costs 12,500 won.",
+      "say": ["이 책은 만 이천오백 원이에요", "이 책은 만 이천오백 원이에요."]
+    },
+    {
+      "id": "phone",
+      "topic": "A phone number",
+      "text": "전화번호는 010-1234-5678이에요.",
+      "gloss": "The phone number is 010-1234-5678.",
+      "say": [
+        "전화번호는 공일공 일이삼사 오육칠팔이에요",
+        "전화번호는 공일공, 일이삼사, 오육칠팔이에요."
+      ]
+    },
+    {
+      "id": "units",
+      "topic": "Units",
+      "text": "가방은 5kg이고 길이는 70cm예요.",
+      "gloss": "The bag weighs 5 kg and is 70 cm long.",
+      "say": [
+        "가방은 오 킬로그램이고 길이는 칠십 센티미터예요",
+        "가방은 오 킬로이고 길이는 칠십 센티예요",
+        "가방은 오 킬로그램이고 길이는 칠십 센티미터예요."
+      ]
+    },
+    {
+      "id": "question",
+      "topic": "Question or statement",
+      "text": "밥 먹었어? 응, 밥 먹었어.",
+      "gloss": "Did you eat? Yes, I ate.",
+      "say": ["밥 먹었어 응 밥 먹었어"],
+      "ear": true
+    },
+    {
+      "id": "english",
+      "topic": "Latin letters in Korean text",
+      "text": "YouTube에서 AI 영상을 봤어요.",
+      "gloss": "I watched an AI video on YouTube.",
+      "say": ["유튜브에서 에이아이 영상을 봤어요"],
+      "fix": "유튜브에서 에이아이 영상을 봤어요."
+    }
+  ],
+  "everyday": [
+    {
+      "id": "e1",
+      "text": "염소 사육은 대략 일만 년 전에 이란의 자그로스산맥에서 시작한 것으로 보입니다.",
+      "recording": 2
+    },
+    {
+      "id": "e2",
+      "text": "겨울에 북발트해를 건널 경우에는 빙판을 통과하면서 꽤 끔찍한 소음이 발생하기 때문에, 객실의 위치를 확인하는 것이 좋다.",
+      "recording": 3
+    },
+    {
+      "id": "e3",
+      "text": "홍콩의 스카이라인을 이루는 빌딩 행렬은 빅토리아 항구의 수면에 선명히 비치는 모습 때문에 반짝이는 막대그래프에 비유된다.",
+      "recording": 4
+    },
+    {
+      "id": "e4",
+      "text": "합금은 기본적으로 금속 두 개 이상의 혼합물이다. 주기율표 상에 원소가 많이 있다는 것을 잊지 마라.",
+      "recording": 5
+    },
+    {
+      "id": "e5",
+      "text": "그래도 관계자의 조언을 듣고 모든 표지판을 지키고, 안전 경고에 세심한 주의를 기울여야 합니다.",
+      "recording": 7
+    },
+    {
+      "id": "e6",
+      "text": "교전이 발발한 직후 영국은 독일에 대한 해상 봉쇄를 시작한다.",
+      "recording": 9
+    },
+    {
+      "id": "e7",
+      "text": "대서양 허리케인의 열 번째 폭풍인 아열대 폭풍 제리가 오늘 대서양에서 생성되었습니다.",
+      "recording": 14
+    },
+    {
+      "id": "e8",
+      "text": "무거운 세금을 물리는 국가의 여행객들은 때때로 상당한 금액을 아낄 수 있다. 특히 주류나 담배를 살 때 그렇다.",
+      "recording": 15
+    },
+    {
+      "id": "e9",
+      "text": "널리 알려진 사파리라는 표현은 특히 사바나의 멋진 아프리카의 야생동물들을 보기위한 육로 여행을 칭한다.",
+      "recording": 16
+    },
+    {
+      "id": "e10",
+      "text": "홍콩 섬은 홍콩 영토에 홍콩이라는 이름을 부여한 곳이자 많은 관광객들이 주안점으로 여기는 곳이다.",
+      "recording": 17
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "words",
+  "human": {
+    "everyday": 0.022,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.043,
+      "right": 8,
+      "judged": 10,
+      "fixed": 1,
+      "rtf": 0.91
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "ru-olga",
+      "everyday": 0.012,
+      "right": 8,
+      "judged": 10,
+      "fixed": 1,
+      "rtf": 0.36
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "ru-anastasia",
+      "everyday": 0.018,
+      "right": 9,
+      "judged": 10,
+      "fixed": 1,
+      "rtf": 2.03
+    },
+    {
+      "model": "piper",
+      "voice": "ru_RU-denis-medium",
+      "everyday": 0.051,
+      "right": 8,
+      "judged": 10,
+      "fixed": 0,
+      "rtf": 0.23
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "ru",
+      "everyday": 0.245,
+      "right": 3,
+      "judged": 10,
+      "fixed": 0,
+      "rtf": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "yo",
+      "models": {
+        "supertonic-3": {
+          "heard": "Она все съела и все ушли домой.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Она все съела и все ушли домой.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Она все съела и все ушли домой.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Она все съела и все ушли домой.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Афсисия, ифсинш его мой.",
+          "err": 1.0,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "stress",
+      "models": {
+        "supertonic-3": {
+          "heard": "Старый замок закрыт на большой замок.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Старый замок закрыт на большой замок.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Старый замок закрыт на большой замок.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Старый замок закрыт на большой замок.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Старый на мок на крыльце байшой на мок",
+          "err": 1.0,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "reduction",
+      "models": {
+        "supertonic-3": {
+          "heard": "Хорошо, что молоко стоит на окне.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Хорошо, что молоко стоит на окне.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Хорошо, что молоко стоит на окне.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Хорошо, что молоко стоит на окне.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Хорошо, что можно просто сделать на окне.",
+          "err": 0.5,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "soft",
+      "models": {
+        "supertonic-3": {
+          "heard": "Мать несёт уголь в угол, а брат хочет брать мел.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Мать несет уголь в угол, а брат хочет брать мел.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Мать несет уголь в угол, а брат хочет брать мел.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Мать несет уголь в угол, а брат хочет брать нерв.",
+          "err": 0.1,
+          "ok": false
+        },
+        "espeak-ng": {
+          "heard": "Матни со Цугайвуга, а брат хочет братмель.",
+          "err": 0.7,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "yery",
+      "models": {
+        "supertonic-3": {
+          "heard": "Мы были дома, а выбили в барабаны.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Мы были дома, а вы били в барабаны.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Мы были дома, а вы били в барабаны.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Мы были дома, а вы били в барабаны.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Мы были дома, вы были в барабане.",
+          "err": 0.375,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "year",
+      "models": {
+        "supertonic-3": {
+          "heard": "В тысяча девятьсот девяносто пятом году он жил в Москве.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "В тысяча девятьсот девяносто пятом году он жил в Москве.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "В тысяча девятьсот девяносто пятом году он жил в Москве.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "В тысяча девятьсот девяносто пятом году он жил в Москве.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "В тысяча девятьсот девяносто пятом году он жил в Москве.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "ordinal",
+      "models": {
+        "supertonic-3": {
+          "heard": "Она живет на втором этаже в пятой квартире.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Она живет на втором этаже, в пятой квартире.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Она живет на втором этаже в пятой квартире.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Она живет на втором этаже в пятой квартире.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "А на юнотно втором этаже, в датайк Мартиби.",
+          "err": 0.625,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "count",
+      "models": {
+        "supertonic-3": {
+          "heard": "У меня одна кошка, две собаки и пять рыб.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "У меня одна кошка, две собаки и пять рыб.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "У меня одна кошка, две собаки и пять рыб.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "У меня одна кошка, две собаки и пять рыб.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "У меня одна кошка, две собаки и пять рыб.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "abbr",
+      "models": {
+        "supertonic-3": {
+          "heard": "Встреча на улице Ленина, дом пять, то есть рядом.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Встреча на улице Ленина, дом пять, то есть рядом.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Встреча на улице Ленина, дом пять, то есть рядом.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Встреча на улице Ленина, дом пять, то есть рядом.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Встреча на улице гендер, дом прад, то есть радом.",
+          "err": 0.333,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "Поезд уходит в четырнадцать сорок пять.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Поезд уходит в четырнадцать сорок пять.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Поезд уходит в четырнадцать сорок пять.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Поезд уходит в четырнадцать сорок пять.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Поезд уходит в четырнадцать сорок пять.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "money",
+      "models": {
+        "supertonic-3": {
+          "heard": "Бильёт стоит тысячу двести пятьдесят рублей.",
+          "err": 0.167,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Билет стоит тысячу двадцать пятьдесят рублей.",
+          "err": 0.167,
+          "ok": false
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Билет стоит тысячу двести пятьдесят рублей.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Билет стоит тысяча двести пятьдесят рублей.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Пилет стоит тысяча двести пятьдесят рублей.",
+          "err": 0.167,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "english",
+      "models": {
+        "supertonic-3": {
+          "heard": "Скачай ап сайта YouTube и отправь link.",
+          "err": 0.25,
+          "ok": false,
+          "fixHeard": "Скачай приложение с сайта YouTube и отправь ссылку.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Скачай с сайта и отправь.",
+          "err": 0.375,
+          "ok": false,
+          "fixHeard": "Скачай приложение с сайта YouTube и отправь ссылку.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Скачай сайта и отправь.",
+          "err": 0.5,
+          "ok": false,
+          "fixHeard": "Скачай приложение с сайта YouTube и отправь ссылку.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "piper": {
+          "heard": "Скачай с сайта и отправь.",
+          "err": 0.375,
+          "ok": false,
+          "fixHeard": "Качай приложение с сайта YouTube и отправь ссылку.",
+          "fixErr": 0.125,
+          "fixOk": false
+        },
+        "espeak-ng": {
+          "heard": "Скачай сайфлот прав.",
+          "err": 0.875,
+          "ok": false,
+          "fixHeard": "Скачай продвижение с сайта Ютуба в прав ссылку.",
+          "fixErr": 0.5,
+          "fixOk": false
+        }
+      }
+    }
+  ]
+}

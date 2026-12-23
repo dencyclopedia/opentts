@@ -1,0 +1,115 @@
+---
+// "How clearly do they speak?" (docs/SITE-PLAN.md §3.5): the share of an ordinary text the speech
+// recogniser misheard, per model, next to the same sentences read by people.
+import type { LanguageTests } from "../content/language-tests";
+
+interface Props {
+  t: LanguageTests;
+  L: string;
+}
+const { t, L } = Astro.props;
+const pct = (x: number) => `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
+const rows = [
+  ...t.models
+    .map((m) => ({
+      name: m.name,
+      sub: m.voiceName,
+      href: m.slug ? `/models/${m.slug}/` : null,
+      v: m.everyday,
+      human: false,
+    }))
+    .sort((a, b) => a.v - b.v),
+  {
+    name: "People",
+    sub: `${t.human.sentences} recorded ${L} speakers`,
+    href: null,
+    v: t.human.everyday,
+    human: true,
+  },
+].sort((a, b) => a.v - b.v);
+const max = Math.max(0.1, ...rows.map((r) => r.v));
+---
+
+<ol
+  class="clarity"
+  aria-label={`${t.unit === "words" ? "Words" : "Characters"} misheard, lower is better`}
+>
+  {rows.map((r) => (
+    <li class:list={["clarity__row", { "clarity__row--human": r.human }]}>
+      <span class="clarity__name">
+        {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+        <span class="clarity__sub">{r.sub}</span>
+      </span>
+      <span class="clarity__bar" aria-hidden="true">
+        <span style={`width:${Math.max(0.6, (r.v / max) * 100).toFixed(1)}%`} />
+      </span>
+      <span class="clarity__v">{pct(r.v)}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .clarity {
+    list-style: none;
+    margin: 16px 0;
+    padding: 0;
+    max-width: 760px;
+    display: grid;
+    gap: 10px;
+  }
+  .clarity__row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 56px;
+    gap: 12px;
+    align-items: center;
+  }
+  .clarity__name {
+    font-weight: 600;
+  }
+  .clarity__name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+  .clarity__sub {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .clarity__bar {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--bg-sunken);
+    overflow: hidden;
+  }
+  .clarity__bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: var(--accent);
+  }
+  .clarity__row--human .clarity__bar > span {
+    background: var(--good);
+  }
+  .clarity__v {
+    text-align: right;
+    font: 500 14px var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 639px) {
+    .clarity__row {
+      grid-template-columns: minmax(0, 1fr) 56px;
+      gap: 4px 12px;
+    }
+    .clarity__bar {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    .clarity__sub {
+      display: inline;
+      margin-left: 6px;
+    }
+  }
+</style>

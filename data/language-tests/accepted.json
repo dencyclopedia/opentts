@@ -1,0 +1,30 @@
+{
+  "ja": {
+    "supertonic-3/kanji": "The kana transcript has じょう for じゅう; in ordinary spelling the same clip is written exactly as typed.",
+    "supertonic-3/time": "The kana transcript has ふん for ぷん, a pair the recogniser also mixes up in clips that are right; くじ is correct.",
+    "supertonic-3/date": "ついたち and いつか are heard; しくじつ for しゅくじつ disappears in ordinary spelling (祝日)."
+  },
+  "hi": {
+    "supertonic-3/mixed": "वाटसाप is another spelling of WhatsApp.",
+    "kitten-tts-2-nano/mixed-fix": "वाटसैप is another spelling of WhatsApp.",
+    "supertonic-3/digits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "kokoro-82m/digits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "kitten-tts-2-mini/digits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "supertonic-3/devdigits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "kitten-tts-2-mini/devdigits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "espeak-ng/devdigits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "supertonic-3/lakh": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "kokoro-82m/lakh": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "kitten-tts-2-nano/lakh": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "kitten-tts-2-mini/lakh": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "supertonic-3/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "kitten-tts-2-nano/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "kitten-tts-2-mini/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे).",
+    "kokoro-82m/abbr": "दिली for दिल्ली is the recogniser's spelling.",
+    "kokoro-82m/devdigits": "Only the last sound of पच्चीस is written ज; the recogniser does this for every voice, also where the voice is told to say s.",
+    "kokoro-82m/date": "Heard word for word; the recogniser spelled a number the way it is said in fast speech (पंद्रा, सो, बारा, अठात्तर, बारे, पंद्रे)."
+  },
+  "fr": {
+    "supertonic-3/ninety": "soixante d'X-Huit is the recogniser's spelling; it sounds the same as soixante-dix-huit."
+  }
+}

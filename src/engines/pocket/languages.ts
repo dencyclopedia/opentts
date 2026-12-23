@@ -1,5 +1,5 @@
 // Pinned files for the other Pocket TTS languages: German, Italian and Portuguese (the 6-layer
-// int8 exports, about 125 MB each). Same sources and licences as the English set in manifest.ts.
+// int8 exports, about 101 MB each). Same sources and licences as the English set in manifest.ts.
 // Spanish is left out: its model does not speak reliably (see docs/spikes/pocket-tts.md), and
 // French only exists as a 24-layer export (305 MB main model, too slow for a phone).
 //
@@ -36,15 +36,15 @@ export const POCKET_LANGUAGE_FILES: ManifestFile[] = [
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/german/flow_lm_flow_int8.onnx",
   },
   {
-    file: "de/mimi_decoder_int8.onnx",
-    bytes: 22684077,
-    sha256: "3fe868810d66fa0c26bb3ae0d5ee65cae83028c0fe83398bcf3d96478f68083b",
+    file: "de/mimi_decoder.int8.onnx",
+    bytes: 10684084,
+    sha256: "342c3d1ee91950fa91359a5d191f4fc45de96a3e456377efd75f91caf2f5a92e",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/german/mimi_decoder_int8.onnx",
   },
   {
-    file: "de/text_conditioner.onnx",
-    bytes: 16388344,
-    sha256: "a004c74047bc1c4208f6ca150c6337fb541ab03e154493f456d43baa0fd469f1",
+    file: "de/text_conditioner.int8.onnx",
+    bytes: 4113596,
+    sha256: "29b0840fee47f94f8ca2afe41fcd06a8673c6764767bf3afa7d06f872e24ab9b",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/german/text_conditioner.onnx",
   },
   {
@@ -78,15 +78,15 @@ export const POCKET_LANGUAGE_FILES: ManifestFile[] = [
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/italian/flow_lm_flow_int8.onnx",
   },
   {
-    file: "it/mimi_decoder_int8.onnx",
-    bytes: 22684077,
-    sha256: "f120bc5cddca9514c511f128786f5d9e6e6893b067faae5e30f5b2bd5643aa03",
+    file: "it/mimi_decoder.int8.onnx",
+    bytes: 10684084,
+    sha256: "7a2412182d97b2e8d12a8020cd272a7950b66011fb572f41f23e8da22d13414e",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/italian/mimi_decoder_int8.onnx",
   },
   {
-    file: "it/text_conditioner.onnx",
-    bytes: 16388344,
-    sha256: "692369f5ac340006fa44252155da77fe6c8a60a859848297777e0caea534068e",
+    file: "it/text_conditioner.int8.onnx",
+    bytes: 4113596,
+    sha256: "51d04efd6221adfe2ed49ecee31a6ba23132b2297d9de8033c06bb0cef859ed7",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/italian/text_conditioner.onnx",
   },
   {
@@ -120,15 +120,15 @@ export const POCKET_LANGUAGE_FILES: ManifestFile[] = [
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/portuguese/flow_lm_flow_int8.onnx",
   },
   {
-    file: "pt/mimi_decoder_int8.onnx",
-    bytes: 22684077,
-    sha256: "691f89f074585c828914cecd5396e30e0e2a14dbfa4890bd1b5806d303daeb4e",
+    file: "pt/mimi_decoder.int8.onnx",
+    bytes: 10684084,
+    sha256: "1991a66a104c0f40dfd417d41ca194e8c8c980f2e27d30ae645c4b54a9240964",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/portuguese/mimi_decoder_int8.onnx",
   },
   {
-    file: "pt/text_conditioner.onnx",
-    bytes: 16388344,
-    sha256: "693523a9b8e8853a7130676fd0e8189939255411700f0207664715226a26c409",
+    file: "pt/text_conditioner.int8.onnx",
+    bytes: 4113596,
+    sha256: "e9cc04c141363a11306d08bd1ab4d21ea39b4f572a30db23516e7b9cc37bc1d7",
     url: "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/portuguese/text_conditioner.onnx",
   },
   {

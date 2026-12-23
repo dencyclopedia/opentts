@@ -1,4 +1,5 @@
-// Kokoro adapter: eSpeak NG phonemes, then the ONNX model on WebGPU (fp32) or WASM (int8).
+// Kokoro adapter: eSpeak NG phonemes, then the ONNX model on WebGPU (our copy with 8-bit weights,
+// expanded to fp32 while it loads) or WASM (int8).
 // Voices are fetched one at a time (0.5 MB each). Nothing here sends the text anywhere.
 import type {
   Adapter,
@@ -10,6 +11,7 @@ import type {
 } from "../../core/adapter";
 import { prepareChunks, FIRST_CHUNK_CHARS } from "../../core/chunker";
 import { normalize } from "../../core/normalize";
+import { joinParts, partsOf } from "../../core/parts";
 import { selfCheck } from "../../core/selfcheck";
 import { IntegrityError, ModelStore } from "../../core/storage";
 import { KOKORO_FILES, type ManifestFile } from "./manifest";
@@ -48,9 +50,11 @@ export interface KokoroDeps {
 }
 
 const MODEL_FILE = {
-  webgpu: "onnx/model.onnx",
+  webgpu: "onnx/model.int8.onnx",
   wasm: "onnx/model_quantized.onnx",
 } as const;
+/** The full-size graphics-card model this site used before; its 326 MB go back to the visitor. */
+const REPLACED_FILE = "onnx/model.onnx";
 
 const find = (file: string): ManifestFile => {
   const f = KOKORO_FILES.find((x) => x.file === file);
@@ -103,8 +107,8 @@ export class KokoroAdapter implements Adapter {
         reason: "unsupported",
         detail: `${device} is not available`,
       };
-    const modelFile = MODEL_FILE[device];
-    const needed = [modelFile, "tokenizer.json"];
+    const modelParts = partsOf(KOKORO_FILES, MODEL_FILE[device]);
+    const needed = [...modelParts, "tokenizer.json"];
     const total = needed.reduce((n, f) => n + find(f).bytes, 0);
     let loaded = 0;
     const bump = (n: number) => {
@@ -126,13 +130,18 @@ export class KokoroAdapter implements Adapter {
       this.phonemize = await this.deps.loadPhonemizer();
       const ort = await this.deps.loadRuntime(device);
       this.session = await ort.InferenceSession.create(
-        new Uint8Array(data.get(modelFile)!),
+        joinParts(modelParts.map((f) => data.get(f)!)),
         {
           executionProviders: [device],
           graphOptimizationLevel: "all",
         },
       );
       this.ort = ort;
+      data.clear(); // the session keeps its own copy
+      if (device === "webgpu")
+        void this.store
+          .remove(`${this.deps.baseUrl}/${REPLACED_FILE}`)
+          .catch(() => false);
 
       if (device === "webgpu") {
         const probe = "Hello there, this is a short test.";

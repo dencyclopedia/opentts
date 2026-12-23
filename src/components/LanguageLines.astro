@@ -1,0 +1,320 @@
+---
+// The language's own test lines (docs/SITE-PLAN.md §3.5): what was typed, what each model said (as our
+// speech recogniser wrote it down), a play button for every clip, and a spelling that more voices read
+// right. The verdicts come from data/language-tests/results.<lang>.json.
+import { mediaUrl } from "../content/data";
+import type { LanguageTests } from "../content/language-tests";
+import { normalize } from "../core/normalize";
+import { SITE_NAME } from "../site.config";
+
+interface Props {
+  t: LanguageTests;
+}
+const { t } = Astro.props;
+const dir = t.code === "ar" ? "rtl" : undefined;
+const src = (model: string, id: string) =>
+  mediaUrl(`language-tests/${t.code}/${model}/${id}.mp3`);
+const lines = t.lines.map((l) => {
+  const cells = t.models.map((m) => ({ m, c: l.cells[m.model] ?? {} }));
+  const wrong = l.ear ? [] : cells.filter(({ c }) => c.ok === false);
+  return {
+    ...l,
+    /** What our own rules hand to the voice, when that differs from what was typed. */
+    spoken:
+      normalize(l.text, t.code) === l.text ? "" : normalize(l.text, t.code),
+    cells,
+    wrong,
+    right: cells.length - wrong.length,
+    // The rewritten line: for the voices that got the first one wrong, or for all where only an ear can tell.
+    fixes: l.fix ? (l.ear ? cells : wrong) : [],
+    fixedRight: wrong.filter(({ c }) => c.fixOk).length,
+  };
+});
+const n = t.models.length;
+/** Models that were heard saying the same words share one row. */
+const heardRows = (wrong: (typeof lines)[number]["wrong"]) => {
+  const rows = new Map<string, { names: string[]; heard: string }>();
+  for (const { m, c } of wrong) {
+    if (!c.heard) continue;
+    const key = c.heard.toLowerCase().replace(/[\p{P}\s]+/gu, "");
+    const row = rows.get(key) ?? { names: [], heard: c.heard.trim() };
+    row.names.push(m.name);
+    rows.set(key, row);
+  }
+  return [...rows.values()];
+};
+const verdict = (right: number) =>
+  n === 1
+    ? right
+      ? "Read right"
+      : "Read wrong"
+    : right === n
+      ? n === 2
+        ? "Both read it right"
+        : `All ${n} read it right`
+      : right === 0
+        ? n === 2
+          ? "Neither read it right"
+          : `None of the ${n} read it right`
+        : `${right} of ${n} read it right`;
+---
+
+<ol class="lines" data-lines>
+  {lines.map((l) => (
+    <li class="line" id={`line-${l.id}`}>
+      <div class="line__head">
+        <h3>{l.topic}</h3>
+        {l.ear ? (
+          <span class="line__v">Listen for yourself</span>
+        ) : (
+          <span
+            class:list={[
+              "line__v",
+              l.right === n ? "is-good" : l.right === 0 ? "is-bad" : "is-warn",
+            ]}
+          >
+            {verdict(l.right)}
+          </span>
+        )}
+      </div>
+      <p class="line__text" lang={t.code} dir={dir}>
+        {l.text}
+      </p>
+      <p class="line__gloss">{l.gloss}</p>
+      {l.spoken && (
+        <p class="line__spoken">
+          {SITE_NAME} hands the voice:{" "}
+          <span lang={t.code} dir={dir}>
+            {l.spoken}
+          </span>
+        </p>
+      )}
+      <div class="line__plays">
+        {l.cells.map(({ m, c }) =>
+          c.heard === null ? (
+            <span class="play is-off">{m.name}: error</span>
+          ) : (
+            <button
+              type="button"
+              class="play"
+              data-src={src(m.model, l.id)}
+              aria-pressed="false"
+              aria-label={`Play ${m.name}: ${l.topic}`}
+            >
+              <span data-icon aria-hidden="true">
+                ▶
+              </span>
+              {m.name}
+              {!l.ear && (
+                <span class={c.ok ? "is-good" : "is-bad"}>
+                  <span aria-hidden="true">{c.ok ? "✓" : "✗"}</span>
+                  <span class="sr-only">
+                    {c.ok ? "read right" : "read wrong"}
+                  </span>
+                </span>
+              )}
+            </button>
+          ),
+        )}
+      </div>
+      {l.wrong.some(({ c }) => c.heard) && (
+        <ul class="line__heard">
+          {heardRows(l.wrong).map((r) => (
+            <li>
+              {r.names.join(", ")}: heard as{" "}
+              <q lang={t.code} dir={dir}>
+                {r.heard}
+              </q>
+            </li>
+          ))}
+        </ul>
+      )}
+      {l.fixes.length > 0 && (
+        <div class="line__fix">
+          <p>
+            <strong>Type this instead</strong>
+            {!l.ear &&
+              (l.fixes.length === 1
+                ? l.fixedRight
+                  ? `: ${l.fixes[0]!.m.name} then reads it right`
+                  : `: it helps, but ${l.fixes[0]!.m.name} still slips`
+                : `: ${l.fixedRight} of these ${l.fixes.length} then read it right`)}
+          </p>
+          <p class="line__text" lang={t.code} dir={dir}>
+            {l.fix}
+          </p>
+          <div class="line__plays">
+            {l.fixes
+              .filter(({ c }) => c.fixHeard !== null)
+              .map(({ m, c }) => (
+                <button
+                  type="button"
+                  class="play"
+                  data-src={src(m.model, `${l.id}-fix`)}
+                  aria-pressed="false"
+                  aria-label={`Play ${m.name}, rewritten: ${l.topic}`}
+                >
+                  <span data-icon aria-hidden="true">
+                    ▶
+                  </span>
+                  {m.name}
+                  {!l.ear && (
+                    <span class={c.fixOk ? "is-good" : "is-bad"}>
+                      <span aria-hidden="true">{c.fixOk ? "✓" : "✗"}</span>
+                      <span class="sr-only">
+                        {c.fixOk ? "read right" : "read wrong"}
+                      </span>
+                    </span>
+                  )}
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
+    </li>
+  ))}
+</ol>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-lines]");
+  if (root) {
+    let audio: HTMLAudioElement | null = null;
+    let btn: HTMLButtonElement | null = null;
+    const icon = (b: HTMLButtonElement | null, s: string) => {
+      const i = b?.querySelector("[data-icon]");
+      if (i) i.textContent = s;
+    };
+    const stop = () => {
+      audio?.pause();
+      btn?.setAttribute("aria-pressed", "false");
+      icon(btn, "▶");
+    };
+    root.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-src]",
+      );
+      if (!b) return;
+      if (btn === b && audio && !audio.paused) return stop();
+      stop();
+      audio = new Audio(b.dataset.src);
+      btn = b;
+      b.setAttribute("aria-pressed", "true");
+      icon(b, "❚❚");
+      audio.addEventListener("ended", stop);
+      void audio.play().catch(stop);
+    });
+  }
+</script>
+
+<style>
+  .lines {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .line {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--bg-raised);
+    padding: 16px 20px;
+  }
+  .line__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  .line__head h3 {
+    margin: 0;
+    font: 600 16px/1.4 var(--font-sans);
+  }
+  .line__v {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .is-good {
+    color: var(--good);
+  }
+  .is-warn {
+    color: var(--warn);
+  }
+  .is-bad {
+    color: var(--bad);
+  }
+  .line__text {
+    margin: 10px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .line__gloss {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .line__spoken {
+    margin: 6px 0 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .line__spoken [dir="rtl"] {
+    display: block;
+    text-align: right;
+  }
+  .line__plays {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .play {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--bg-sunken);
+    color: var(--text);
+    font: 500 14px var(--font-sans);
+    cursor: pointer;
+  }
+  .play:hover,
+  .play[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+  .play.is-off {
+    cursor: default;
+    color: var(--text-muted);
+  }
+  .line__heard {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .line__heard q {
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .line__fix {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .line__fix p:first-child {
+    margin: 0;
+    font-size: 14px;
+  }
+  .line__fix .line__text {
+    margin-top: 6px;
+  }
+</style>

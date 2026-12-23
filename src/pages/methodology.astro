@@ -11,6 +11,7 @@ import {
   accuracy,
   counts,
   licenses,
+  languageLabel,
   samplesManifest,
   speed,
 } from "../content/data";
@@ -20,6 +21,8 @@ import accuracyMd from "../../data/accuracy/method.md?raw";
 import samplesMd from "../../data/samples/method.md?raw";
 import voicesMd from "../../data/voices/method.md?raw";
 import licensesMd from "../../data/licenses/method.md?raw";
+import languageMd from "../../data/language-tests/method.md?raw";
+import { languageTests, testedLanguages } from "../content/language-tests";
 
 const meta = PAGES.methodology;
 const md = (s: string) =>
@@ -31,6 +34,7 @@ const labs = [
     title: "Accuracy lab and tricky text",
     body: md(accuracyMd),
   },
+  { id: "language-tests", title: "Language tests", body: md(languageMd) },
   { id: "samples", title: "Sample clips", body: md(samplesMd) },
   { id: "voices", title: "Voice measurements", body: md(voicesMd) },
   { id: "licenses", title: "License audit", body: md(licensesMd) },
@@ -112,6 +116,17 @@ const groups = [
     ],
   },
   {
+    title: "Language tests: hard lines and everyday sentences",
+    files: testedLanguages.map((l) => {
+      const t = languageTests(l);
+      return [
+        `language-tests-${l}.json`,
+        `${languageLabel(l)} language tests (JSON)`,
+        `${t.lines.length} lines of its own and ${t.human.sentences} everyday sentences, ${t.models.length} ${t.models.length === 1 ? "voice" : "voices"}: what was heard, verdict, rewrite`,
+      ];
+    }),
+  },
+  {
     title: "Voices and licenses",
     files: [
       [
@@ -161,6 +176,14 @@ const glance = [
     anchor: "#accuracy",
   },
   {
+    lab: "Language tests",
+    measures: "Hard lines read right, and everyday words misheard",
+    sample: `${testedLanguages.length} languages, one voice per model`,
+    where: `${languageTests(testedLanguages[0]!).asr}, next to human recordings`,
+    date: languageTests(testedLanguages[0]!).measured,
+    anchor: "#language-tests",
+  },
+  {
     lab: "Voice measurements",
     measures: "Median pitch and words per minute",
     sample: "Our sample clip of each voice",
@@ -202,6 +225,11 @@ const reproduce = [
   ["Run the speed lab", "node scripts/speed-lab.ts"],
   ["Render the tricky-text lines", "node scripts/tricky-lab.ts"],
   ["Score them with the recogniser", "python3 scripts/asr-wer.py"],
+  [
+    "Render the language tests",
+    "node scripts/language-tests.ts --lang=ja,ko,ar,hi",
+  ],
+  ["Score the language tests", "python3 scripts/language-score.py"],
   ["Measure pitch and speaking rate", "node scripts/measure-voices.ts"],
   ["Rebuild the license table", "node scripts/license-audit.ts"],
 ];

@@ -1,5 +1,7 @@
 // Pinned file list for Kokoro 82M v1.0 (ONNX weights repo `onnx-community/Kokoro-82M-v1.0-ONNX`,
 // revision 1939ad2a8e416c0acfeecc08a694d14ef25f2231). Sizes and hashes are verified on download; mirrored in registry/models.json.
+// `model.int8.onnx` (graphics card, in parts) is our own 8-bit copy of the export's full-size model:
+// scripts/quantize-weights.py.
 export const KOKORO_REVISION = "1939ad2a8e416c0acfeecc08a694d14ef25f2231";
 export interface ManifestFile {
   file: string;
@@ -13,9 +15,24 @@ export const KOKORO_FILES: ManifestFile[] = [
     sha256: "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
   },
   {
-    file: "onnx/model.onnx",
-    bytes: 325532232,
-    sha256: "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb",
+    file: "onnx/model.int8.onnx.1",
+    bytes: 26214399,
+    sha256: "5931bcd63f3af9cc737842b7615082d34ef9acb9b39fd54493c59e0d13d3c6e7",
+  },
+  {
+    file: "onnx/model.int8.onnx.2",
+    bytes: 26214399,
+    sha256: "39810349dad0f8b61cd4e183d5050feb8f552f6a757938f1e7dd56c6ea22d4f3",
+  },
+  {
+    file: "onnx/model.int8.onnx.3",
+    bytes: 26214399,
+    sha256: "1097dfd0243a7120a7e6dbc83de5f890ccf2d8217bc0dfefa8837a9b23484eed",
+  },
+  {
+    file: "onnx/model.int8.onnx.4",
+    bytes: 4216839,
+    sha256: "66c276a7070afc8cf029fcc2fd0b192407d4c264ccfea986dc5d2b7236a4976d",
   },
   {
     file: "tokenizer.json",

@@ -28,11 +28,32 @@
           "variant": "wasm-int8"
         },
         {
-          "file": "onnx/model.onnx",
-          "url": "https://models.opentts.app/kokoro-82m/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model.onnx",
-          "bytes": 325532232,
-          "sha256": "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb",
-          "variant": "webgpu-fp32"
+          "file": "onnx/model.int8.onnx.1",
+          "url": "https://models.opentts.app/kokoro-82m/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model.int8.onnx.1",
+          "bytes": 26214399,
+          "sha256": "5931bcd63f3af9cc737842b7615082d34ef9acb9b39fd54493c59e0d13d3c6e7",
+          "variant": "webgpu-int8"
+        },
+        {
+          "file": "onnx/model.int8.onnx.2",
+          "url": "https://models.opentts.app/kokoro-82m/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model.int8.onnx.2",
+          "bytes": 26214399,
+          "sha256": "39810349dad0f8b61cd4e183d5050feb8f552f6a757938f1e7dd56c6ea22d4f3",
+          "variant": "webgpu-int8"
+        },
+        {
+          "file": "onnx/model.int8.onnx.3",
+          "url": "https://models.opentts.app/kokoro-82m/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model.int8.onnx.3",
+          "bytes": 26214399,
+          "sha256": "1097dfd0243a7120a7e6dbc83de5f890ccf2d8217bc0dfefa8837a9b23484eed",
+          "variant": "webgpu-int8"
+        },
+        {
+          "file": "onnx/model.int8.onnx.4",
+          "url": "https://models.opentts.app/kokoro-82m/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model.int8.onnx.4",
+          "bytes": 4216839,
+          "sha256": "66c276a7070afc8cf029fcc2fd0b192407d4c264ccfea986dc5d2b7236a4976d",
+          "variant": "webgpu-int8"
         },
         {
           "file": "tokenizer.json",
@@ -1593,7 +1614,7 @@
           "hidden": true
         }
       ],
-      "notes": "54 voices from the pinned VOICES.md (grades are upstream's estimates of training data quality). ONNX variants (fp32 326 MB, q8 92 MB and others) are in the weights repo; the final sizes, hashes and hosting come from scripts/fetch-models.ts in step 10c. Only the English voices (prefix a and b, 28) are shown for now: the shipped front end is eSpeak NG through the phonemizer package, which bundles English data only. The other 26 voices (e, f, h, i, p, j, z) are hidden until a multilingual eSpeak NG build exists (step 10h; Japanese and Mandarin also need their own G2P). Voices e/f/h/i/p (Spanish, French, Hindi, Italian, Portuguese) use our own eSpeak NG build (step 10h) and pass the audio self-check; [Unverified] by a native listener. Japanese (j) and Mandarin (z) stay hidden: they need a separate G2P."
+      "notes": "54 voices from the pinned VOICES.md (grades are upstream's estimates of training data quality). ONNX variants (fp32 326 MB, q8 92 MB and others) are in the weights repo; the graphics card gets our 8-bit copy of the fp32 file (83 MB, same arithmetic, docs/spikes/8-bit-weights.md); the final sizes, hashes and hosting come from scripts/fetch-models.ts in step 10c. Only the English voices (prefix a and b, 28) are shown for now: the shipped front end is eSpeak NG through the phonemizer package, which bundles English data only. The other 26 voices (e, f, h, i, p, j, z) are hidden until a multilingual eSpeak NG build exists (step 10h; Japanese and Mandarin also need their own G2P). Voices e/f/h/i/p (Spanish, French, Hindi, Italian, Portuguese) use our own eSpeak NG build (step 10h) and pass the audio self-check; [Unverified] by a native listener. Japanese (j) and Mandarin (z) stay hidden: they need a separate G2P."
     },
     {
       "id": "supertonic-3",
@@ -1611,32 +1632,46 @@
       },
       "weights": [
         {
-          "file": "onnx/duration_predictor.onnx",
-          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/duration_predictor.onnx",
-          "bytes": 3700147,
-          "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
-          "variant": "wasm-fp32"
+          "file": "onnx/duration_predictor.int8.onnx",
+          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/duration_predictor.int8.onnx",
+          "bytes": 1189597,
+          "sha256": "629c88e2b024dc864b255b8734cfd91b12cad0d082ff1d541019b9245d00a9fd",
+          "variant": "int8"
         },
         {
-          "file": "onnx/text_encoder.onnx",
-          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/text_encoder.onnx",
-          "bytes": 36416150,
-          "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
-          "variant": "wasm-fp32"
+          "file": "onnx/text_encoder.int8.onnx",
+          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/text_encoder.int8.onnx",
+          "bytes": 9703613,
+          "sha256": "6f55a5d133af2f647c421c9ce1b7856b1a0e89294dac68b27886129aefa4fde1",
+          "variant": "int8"
         },
         {
-          "file": "onnx/vector_estimator.onnx",
-          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/vector_estimator.onnx",
-          "bytes": 256534781,
-          "sha256": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c",
-          "variant": "wasm-fp32"
+          "file": "onnx/vector_estimator.int8.onnx.1",
+          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/vector_estimator.int8.onnx.1",
+          "bytes": 26214399,
+          "sha256": "a487d80fa13737dd8c993b417fbe429184fe40bf9bbe9fceb5bb72cfa1a9a8ab",
+          "variant": "int8"
         },
         {
-          "file": "onnx/vocoder.onnx",
-          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/vocoder.onnx",
-          "bytes": 101424195,
-          "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba",
-          "variant": "wasm-fp32"
+          "file": "onnx/vector_estimator.int8.onnx.2",
+          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/vector_estimator.int8.onnx.2",
+          "bytes": 26214399,
+          "sha256": "289cd8849202e6ba4f66f16266f50f9c4d14f1c2a929ee1d334c71ecd3ee219e",
+          "variant": "int8"
+        },
+        {
+          "file": "onnx/vector_estimator.int8.onnx.3",
+          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/vector_estimator.int8.onnx.3",
+          "bytes": 13245106,
+          "sha256": "b9d847194ba9c2ca47d67eaafa9d2a402d74702fb30e0b0fcdee9e4d37b13da8",
+          "variant": "int8"
+        },
+        {
+          "file": "onnx/vocoder.int8.onnx",
+          "url": "https://models.opentts.app/supertonic-3/3cadd1ee6394adea1bd021217a0e650ede09a323/onnx/vocoder.int8.onnx",
+          "bytes": 25790248,
+          "sha256": "448217d19762222dfd3d8ec0ddef09a64b488003af154b8ecfc303f147ea545c",
+          "variant": "int8"
         },
         {
           "file": "onnx/tts.json",
@@ -6040,17 +6075,17 @@
           "variant": "wasm-int8"
         },
         {
-          "file": "mimi_decoder_int8.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/mimi_decoder_int8.onnx",
-          "bytes": 22684077,
-          "sha256": "3630450a3297a101792a6ac66619ebc70ab916b265e6220c2afaef8b1673f925",
+          "file": "mimi_decoder.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/mimi_decoder.int8.onnx",
+          "bytes": 10684084,
+          "sha256": "67fd1912a8de236bf096270260dcb567a1cd779174f0e748246cd910cd1dcf15",
           "variant": "wasm-int8"
         },
         {
-          "file": "text_conditioner.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/text_conditioner.onnx",
-          "bytes": 16388344,
-          "sha256": "4ecee995fb69f85c7a7493d11f7b5ee15d9950facc7ab3f5c9c49ef1e03847bb",
+          "file": "text_conditioner.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/text_conditioner.int8.onnx",
+          "bytes": 4113596,
+          "sha256": "562d34af603e9b3ba198a0fd6f09f8f3bf70c8ffad8898259e961d26ef2670da",
           "variant": "wasm-int8"
         },
         {
@@ -6215,17 +6250,17 @@
           "variant": "wasm-int8"
         },
         {
-          "file": "de/mimi_decoder_int8.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/de/mimi_decoder_int8.onnx",
-          "bytes": 22684077,
-          "sha256": "3fe868810d66fa0c26bb3ae0d5ee65cae83028c0fe83398bcf3d96478f68083b",
+          "file": "de/mimi_decoder.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/de/mimi_decoder.int8.onnx",
+          "bytes": 10684084,
+          "sha256": "342c3d1ee91950fa91359a5d191f4fc45de96a3e456377efd75f91caf2f5a92e",
           "variant": "wasm-int8"
         },
         {
-          "file": "de/text_conditioner.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/de/text_conditioner.onnx",
-          "bytes": 16388344,
-          "sha256": "a004c74047bc1c4208f6ca150c6337fb541ab03e154493f456d43baa0fd469f1",
+          "file": "de/text_conditioner.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/de/text_conditioner.int8.onnx",
+          "bytes": 4113596,
+          "sha256": "29b0840fee47f94f8ca2afe41fcd06a8673c6764767bf3afa7d06f872e24ab9b",
           "variant": "wasm-int8"
         },
         {
@@ -6264,17 +6299,17 @@
           "variant": "wasm-int8"
         },
         {
-          "file": "it/mimi_decoder_int8.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/it/mimi_decoder_int8.onnx",
-          "bytes": 22684077,
-          "sha256": "f120bc5cddca9514c511f128786f5d9e6e6893b067faae5e30f5b2bd5643aa03",
+          "file": "it/mimi_decoder.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/it/mimi_decoder.int8.onnx",
+          "bytes": 10684084,
+          "sha256": "7a2412182d97b2e8d12a8020cd272a7950b66011fb572f41f23e8da22d13414e",
           "variant": "wasm-int8"
         },
         {
-          "file": "it/text_conditioner.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/it/text_conditioner.onnx",
-          "bytes": 16388344,
-          "sha256": "692369f5ac340006fa44252155da77fe6c8a60a859848297777e0caea534068e",
+          "file": "it/text_conditioner.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/it/text_conditioner.int8.onnx",
+          "bytes": 4113596,
+          "sha256": "51d04efd6221adfe2ed49ecee31a6ba23132b2297d9de8033c06bb0cef859ed7",
           "variant": "wasm-int8"
         },
         {
@@ -6313,17 +6348,17 @@
           "variant": "wasm-int8"
         },
         {
-          "file": "pt/mimi_decoder_int8.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/pt/mimi_decoder_int8.onnx",
-          "bytes": 22684077,
-          "sha256": "691f89f074585c828914cecd5396e30e0e2a14dbfa4890bd1b5806d303daeb4e",
+          "file": "pt/mimi_decoder.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/pt/mimi_decoder.int8.onnx",
+          "bytes": 10684084,
+          "sha256": "1991a66a104c0f40dfd417d41ca194e8c8c980f2e27d30ae645c4b54a9240964",
           "variant": "wasm-int8"
         },
         {
-          "file": "pt/text_conditioner.onnx",
-          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/pt/text_conditioner.onnx",
-          "bytes": 16388344,
-          "sha256": "693523a9b8e8853a7130676fd0e8189939255411700f0207664715226a26c409",
+          "file": "pt/text_conditioner.int8.onnx",
+          "url": "https://models.opentts.app/pocket-tts/58a6d00cf13d239b6748cb0769f35c580a8f606c/pt/text_conditioner.int8.onnx",
+          "bytes": 4113596,
+          "sha256": "e9cc04c141363a11306d08bd1ab4d21ea39b4f572a30db23516e7b9cc37bc1d7",
           "variant": "wasm-int8"
         },
         {
@@ -6838,7 +6873,7 @@
           "hidden": false
         }
       ],
-      "notes": "English, 6-layer model, int8: about 125 MB for the first run, plus about 6 MB per voice on first use. CPU only (ONNX Runtime Web WASM, single thread). 19 voices of kyutai/tts-voices that are CC0 or CC BY; the Expresso (cosette) and EARS (jean) voices are non-commercial and the unmute-prod-website voices have unclear terms, so none of them is offered. Genders are not published by Kyutai: VCTK speakers follow the corpus speaker list and the others the speaker's name plus the measured pitch [Unverified]. No voice cloning. German, Italian and Portuguese run with the model's own default voice only (each language is another 125 MB download on first use, and only one language is kept in memory): Kyutai's named voices came out unintelligible in German and Portuguese and never end in Italian and Spanish when used through these exports. Spanish is not offered: its default voice scored a word error of 0.5 to 0.8 against 0.05 to 0.12 for every other Spanish model here. French only exists as a 24-layer export (305 MB main model) and is not shipped."
+      "notes": "English, 6-layer model, int8: about 101 MB for the first run, plus about 6 MB per voice on first use. CPU only (ONNX Runtime Web WASM, single thread). 19 voices of kyutai/tts-voices that are CC0 or CC BY; the Expresso (cosette) and EARS (jean) voices are non-commercial and the unmute-prod-website voices have unclear terms, so none of them is offered. Genders are not published by Kyutai: VCTK speakers follow the corpus speaker list and the others the speaker's name plus the measured pitch [Unverified]. No voice cloning. German, Italian and Portuguese run with the model's own default voice only (each language is another 125 MB download on first use, and only one language is kept in memory): Kyutai's named voices came out unintelligible in German and Portuguese and never end in Italian and Spanish when used through these exports. Spanish is not offered: its default voice scored a word error of 0.5 to 0.8 against 0.05 to 0.12 for every other Spanish model here. French only exists as a 24-layer export (305 MB main model) and is not shipped."
     },
     {
       "id": "piper",
@@ -6856,10 +6891,10 @@
       },
       "weights": [
         {
-          "file": "en_US-ljspeech-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/en_US-ljspeech-medium.onnx",
-          "bytes": 63531379,
-          "sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+          "file": "en_US-ljspeech-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/en_US-ljspeech-medium.int8.onnx",
+          "bytes": 16926457,
+          "sha256": "b0c08cc6ca74ef172624517d0fd84c2a9135e68a9d6993eb8f4df3e1260b9319",
           "variant": "voice-model"
         },
         {
@@ -6870,10 +6905,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "en_GB-alba-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/en_GB-alba-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "1f9da809b6da1ef4190bb5dd6cce4f4af803274539e9cf9e0693085150bac3d7",
+          "file": "en_GB-alba-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/en_GB-alba-medium.int8.onnx",
+          "bytes": 16617058,
+          "sha256": "5042bc7bc84c86bf2e515e1b3fc8b9da59da499022b9777a75d7a669a16ea17b",
           "variant": "voice-model"
         },
         {
@@ -6884,10 +6919,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "en_GB-cori-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/en_GB-cori-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995",
+          "file": "en_GB-cori-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/en_GB-cori-medium.int8.onnx",
+          "bytes": 16617058,
+          "sha256": "f6eab374b9691a472ac1876a6ae5503ef115eb360857c15e42ba2582232e056d",
           "variant": "voice-model"
         },
         {
@@ -6898,10 +6933,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "de_DE-thorsten-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/de_DE-thorsten-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f",
+          "file": "de_DE-thorsten-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/de_DE-thorsten-medium.int8.onnx",
+          "bytes": 16617062,
+          "sha256": "ebbd3b926487eb5b4dd93ee267aa318db7b2aca12a1ab46aa247a90a593d180d",
           "variant": "voice-model"
         },
         {
@@ -6912,10 +6947,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "es_ES-davefx-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/es_ES-davefx-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+          "file": "es_ES-davefx-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/es_ES-davefx-medium.int8.onnx",
+          "bytes": 16617060,
+          "sha256": "968f4269e53ceccf6dcaae82dac89fa16375824403a3e3a9b10c7e20c087bc27",
           "variant": "voice-model"
         },
         {
@@ -6926,10 +6961,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "fr_FR-siwis-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/fr_FR-siwis-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+          "file": "fr_FR-siwis-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/fr_FR-siwis-medium.int8.onnx",
+          "bytes": 16617059,
+          "sha256": "b3df51d6dbcaa5468314c1dc99c4cc844aaf7fe1947eb5c747af50d3acde0e20",
           "variant": "voice-model"
         },
         {
@@ -6940,10 +6975,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "it_IT-paola-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/it_IT-paola-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20",
+          "file": "it_IT-paola-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/it_IT-paola-medium.int8.onnx",
+          "bytes": 16617059,
+          "sha256": "a4dfceeca3af751ad18798f36cb5b48c705c70e316681fc195f0a62834e5ec6c",
           "variant": "voice-model"
         },
         {
@@ -6954,10 +6989,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "pt_BR-faber-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/pt_BR-faber-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+          "file": "pt_BR-faber-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/pt_BR-faber-medium.int8.onnx",
+          "bytes": 16617059,
+          "sha256": "b7de1485080adff5f59fb84e4c26e7f67e46f9b15c8d82040b27f7a30ceb7a00",
           "variant": "voice-model"
         },
         {
@@ -6968,10 +7003,10 @@
           "variant": "voice-config"
         },
         {
-          "file": "ru_RU-denis-medium.onnx",
-          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/ru_RU-denis-medium.onnx",
-          "bytes": 63221984,
-          "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841",
+          "file": "ru_RU-denis-medium.int8.onnx",
+          "url": "https://models.opentts.app/piper/b955d4c0b44d917ff51af8cd5710545f874ccc54/ru_RU-denis-medium.int8.onnx",
+          "bytes": 16617059,
+          "sha256": "a374778fdccfb232711d04cf1fd52d7a2db9edeb8c43070b0433b14bb1594e63",
           "variant": "voice-model"
         },
         {
@@ -7189,7 +7224,7 @@
           }
         }
       ],
-      "notes": "Own adapter: our eSpeak NG build for phonemes, ONNX Runtime Web (WASM) for the VITS voices; no sherpa-onnx. Only voices whose training data licence allows commercial use are listed (CC0, CC BY, public domain); see docs/spikes/piper.md for the ones left out and why. Each medium voice is a 63 MB download on first use."
+      "notes": "Own adapter: our eSpeak NG build for phonemes, ONNX Runtime Web (WASM) for the VITS voices; no sherpa-onnx. Only voices whose training data licence allows commercial use are listed (CC0, CC BY, public domain); see docs/spikes/piper.md for the ones left out and why. Each medium voice is a 17 MB download on first use (our copy with 8-bit weights, 63 MB upstream)."
     },
     {
       "id": "espeak-ng",

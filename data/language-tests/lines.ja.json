@@ -1,0 +1,164 @@
+{
+  "language": "ja",
+  "source": "google/fleurs test split, CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "lines": [
+    {
+      "id": "kanji",
+      "topic": "Everyday words with special readings",
+      "text": "今日は一日中、大人も子供も家にいました。",
+      "gloss": "Today both adults and children were at home all day.",
+      "say": ["きょうはいちにちじゅうおとなもこどももいえにいました"],
+      "reading": true
+    },
+    {
+      "id": "counter",
+      "topic": "Counting long things",
+      "text": "鉛筆を一本、二本、三本と数えました。",
+      "gloss": "I counted one, two, three pencils.",
+      "say": ["えんぴつをいっぽんにほんさんぼんとかぞえました"]
+    },
+    {
+      "id": "people",
+      "topic": "Counting people",
+      "text": "一人で来ましたが、今は二人です。",
+      "gloss": "I came alone, but now we are two.",
+      "say": ["ひとりできましたがいまはふたりです"],
+      "reading": true
+    },
+    {
+      "id": "length",
+      "topic": "Long and short vowels",
+      "text": "おばさんとおばあさんが病院と美容院に行きました。",
+      "gloss": "The aunt and the grandmother went to the hospital and the hair salon.",
+      "say": ["おばさんとおばあさんがびょういんとびよういんにいきました"]
+    },
+    {
+      "id": "tsu",
+      "topic": "The small っ",
+      "text": "切手を買いに来てください。",
+      "gloss": "Please come and buy stamps.",
+      "say": ["きってをかいにきてください"]
+    },
+    {
+      "id": "date",
+      "topic": "Dates",
+      "text": "4月1日は日曜日で、5月5日は祝日です。",
+      "gloss": "April 1 is a Sunday and May 5 is a holiday.",
+      "say": [
+        "しがつついたちはにちようびでごがついつかはしゅくじつです",
+        "しがつついたちは日曜日で、ごがついつかは祝日です。"
+      ],
+      "reading": true
+    },
+    {
+      "id": "time",
+      "topic": "Clock time",
+      "text": "電車は9時4分に出ます。",
+      "gloss": "The train leaves at 9:04.",
+      "say": ["でんしゃはくじよんぷんにでます"],
+      "fix": "電車はくじよんぷんに出ます。",
+      "reading": true
+    },
+    {
+      "id": "yen",
+      "topic": "Prices in yen",
+      "text": "この本は1,250円です。",
+      "gloss": "This book costs 1,250 yen.",
+      "say": [
+        "このほんはせんにひゃくごじゅうえんです",
+        "この本は千二百五十円です。"
+      ]
+    },
+    {
+      "id": "particle",
+      "topic": "は, へ and を as particles",
+      "text": "母は花を学校へ持って行きました。",
+      "gloss": "Mother took flowers to the school.",
+      "say": ["はははなをがっこうへもっていきました"]
+    },
+    {
+      "id": "katakana",
+      "topic": "Loanwords in katakana",
+      "text": "コンピューターでコーヒーショップのメニューを作りました。",
+      "gloss": "I made the coffee shop menu on the computer.",
+      "say": ["こんぴゅーたーでこーひーしょっぷのめにゅーをつくりました"]
+    },
+    {
+      "id": "hitoke",
+      "topic": "One spelling, two words",
+      "text": "人気の店は、人気のない道にあります。",
+      "gloss": "The popular shop is on a deserted street.",
+      "say": ["にんきのみせはひとけのないみちにあります"],
+      "fix": "人気の店は、ひとけのない道にあります。",
+      "reading": true
+    },
+    {
+      "id": "english",
+      "topic": "Latin letters in Japanese text",
+      "text": "YouTubeの動画をAIで作りました。",
+      "gloss": "I made the YouTube video with AI.",
+      "say": ["ゆーちゅーぶのどうがをえーあいでつくりました"],
+      "fix": "ユーチューブの動画をエーアイで作りました。"
+    },
+    {
+      "id": "romaji",
+      "topic": "Japanese typed in Latin letters",
+      "text": "Konnichiwa, genki desu ka?",
+      "gloss": "Hello, how are you?",
+      "say": ["こんにちはげんきですか"],
+      "fix": "こんにちは、元気ですか？"
+    }
+  ],
+  "everyday": [
+    {
+      "id": "e1",
+      "text": "インターネットで「敵対的環境コース」について検索すると、おそらく現地企業の住所が出てくるでしょう。",
+      "recording": 0
+    },
+    {
+      "id": "e2",
+      "text": "また、北側に行くなら世界的に有名なマリア像の聖地であるファティマの聖母の聖域（神社）を訪れましょう。",
+      "recording": 1
+    },
+    {
+      "id": "e3",
+      "text": "バルセロナの公用語はカタルーニャ語とスペイン語です。約半数がカタルーニャ語を好み、大多数がカタルーニャ語を理解し、ほぼ全員がスペイン語を知っています。",
+      "recording": 2
+    },
+    {
+      "id": "e4",
+      "text": "ロスビー数が小さいほど磁気反転に関して星の活性が低下するわけです。",
+      "recording": 4
+    },
+    {
+      "id": "e5",
+      "text": "群島や湖では、必ずしもヨットは必要ありません。",
+      "recording": 5
+    },
+    {
+      "id": "e6",
+      "text": "パリジャンは、自己中心的で横柄で失礼な人が多いと言われています。",
+      "recording": 6
+    },
+    {
+      "id": "e7",
+      "text": "メインステージの音楽が終わっても、フェスティバルには夜遅くまで演奏を流し続けるセクションがあるかもしれないことを覚えておいてください。",
+      "recording": 7
+    },
+    {
+      "id": "e8",
+      "text": "参列者の数が多すぎて、全員がサンピエトロ広場での葬儀に参加することは不可能でした。",
+      "recording": 8
+    },
+    {
+      "id": "e9",
+      "text": "香港の最高の景色を見るには、島から出て九龍のウォーターフロントに向かいましょう。",
+      "recording": 9
+    },
+    {
+      "id": "e10",
+      "text": "都市はモロッコのスルタンによってダルル・バディアとして再建され、貿易拠点を設立したスペイン人貿易商によってカサブランカと名付けられました。",
+      "recording": 11
+    }
+  ]
+}

@@ -13,6 +13,8 @@ export function localFile(pathname: string): string {
     return `${ORT}/${path.split("/").pop()}`;
   const espeak = /^runtime\/(espeak-ng-[^/]+)\/(.+)$/.exec(path);
   if (espeak) return `.models/espeak-ng/${espeak[1]}/${espeak[2]}`;
+  // Files that ship with the site instead of the bucket.
+  if (existsSync(`public/models/${path}`)) return `public/models/${path}`;
   const piper = /^piper\/[0-9a-f]{40}\/((.+)\.onnx(\.json)?)$/.exec(path);
   if (piper) return `.models/piper/${piper[2]}/${piper[1]}`;
   if (path.startsWith("runtime/phonon-tts-0.8.5/"))
@@ -29,7 +31,7 @@ export async function startModelServer(): Promise<ModelServer> {
   const server: Server = createServer((req, res) => {
     const file = decodeURIComponent((req.url ?? "").slice(1));
     const ok =
-      /^(\.models|node_modules\/onnxruntime-web\/dist|node_modules\/phonon-tts\/wasm)\//.test(
+      /^(\.models|public\/models|node_modules\/onnxruntime-web\/dist|node_modules\/phonon-tts\/wasm)\//.test(
         file,
       ) &&
       !file.includes("..") &&

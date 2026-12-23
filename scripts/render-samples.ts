@@ -43,16 +43,23 @@ const ENGINE: Record<string, string> = {
   "espeak-ng": "espeak",
   "pocket-tts": "pocket",
 };
-/** Supertonic speaks 31 languages with one voice set; previews are rendered in English only. */
+/** Supertonic speaks 31 languages with one voice set; its primary previews are in English. */
 const ENGLISH_ONLY = new Set(["supertonic-3"]);
 /**
- * Extra languages rendered for a few voices of a multilingual model, so a language page can
- * hear them. Clips live at samples/<model>/<voice>/<language>/<n>.mp3 and peaks are stored under
- * "<language>:<n>"; the primary clips keep their old paths and keys.
+ * Extra languages of a multilingual model, so a language page can hear its voices: sentence 1 for
+ * every voice, all three for the two voices of the blind test. Clips live at
+ * samples/<model>/<voice>/<language>/<n>-r2.mp3 under public/models/ (they ship with the site) and
+ * peaks are stored under "<language>:<n>"; the primary clips keep their old paths and keys.
  */
-const EXTRA: Record<string, { languages: string[]; voices: string[] }> = {
-  "supertonic-3": { languages: ["ja", "ko", "ar"], voices: ["F1", "M1"] },
+const EXTRA: Record<string, { languages: string[]; full: string[] }> = {
+  "supertonic-3": {
+    languages: ["es", "fr", "de", "pt", "it", "ru", "hi", "ja", "ko", "ar"],
+    full: ["F1", "M1"],
+  },
 };
+/** The setting a model needs besides the voice (Supertonic reads by language tag). */
+const settingsFor = (model: string, language: string) =>
+  model === "supertonic-3" ? { language, steps: 5 } : {};
 
 const sentences = JSON.parse(
   readFileSync("data/samples/sentences.json", "utf8"),
@@ -84,6 +91,9 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 
+const sentencesOf = (model: string, voice: string, primary: boolean) =>
+  primary || EXTRA[model]?.full.includes(voice) ? [1, 2, 3] : [1];
+
 async function renderModel(model: Model) {
   const engine = ENGINE[model.id];
   if (!engine) return;
@@ -94,7 +104,7 @@ async function renderModel(model: Model) {
         c.model === model.id &&
         c.voice === v &&
         c.n === n &&
-        (primary || c.language === language),
+        (primary || (c.language === language && c.file.endsWith("-r2.mp3"))),
     );
   const jobs: { v: Voice; language: string; primary: boolean }[] = [];
   for (const v of voices) {
@@ -104,9 +114,13 @@ async function renderModel(model: Model) {
     if (![1, 2, 3].every((n) => has(v.id, language, n, true)))
       jobs.push({ v, language, primary: true });
     const extra = EXTRA[model.id];
-    if (extra && extra.voices.includes(v.id))
+    if (extra)
       for (const l of extra.languages)
-        if (![1, 2, 3].every((n) => has(v.id, l, n, false)))
+        if (
+          !sentencesOf(model.id, v.id, false).every((n) =>
+            has(v.id, l, n, false),
+          )
+        )
           jobs.push({ v, language: l, primary: false });
   }
   const todo = jobs;
@@ -139,16 +153,17 @@ async function renderModel(model: Model) {
       console.warn(`${model.id}/${v.id}: no sentences for ${language}`);
       continue;
     }
-    for (let n = 1; n <= 3; n++) {
+    for (const n of sentencesOf(model.id, v.id, primary)) {
       const text = texts[n - 1]!;
       const r = await page.evaluate(
-        ([id, voice, t]) =>
+        ([id, voice, t, settings]) =>
           (
             window as never as {
               speakOn(
                 i: number,
                 v: string,
                 t: string,
+                s: Record<string, unknown>,
               ): Promise<{
                 sampleRate: number;
                 ms: number;
@@ -156,17 +171,27 @@ async function renderModel(model: Model) {
                 pcm16: string;
               }>;
             }
-          ).speakOn(id as number, voice as string, t as string),
-        [opened.id, v.id, text],
+          ).speakOn(
+            id as number,
+            voice as string,
+            t as string,
+            settings as Record<string, unknown>,
+          ),
+        [opened.id, v.id, text, settingsFor(model.id, language)] as const,
       );
       const pcm = new Int16Array(
         Buffer.from(r.pcm16, "base64").buffer.slice(0),
       );
       const f32 = Float32Array.from(pcm, (x) => x / 32767);
-      const mp3 = await encodeMp3(f32, r.sampleRate);
-      const dir = `.models/samples/${model.id}/${v.id}${primary ? "" : `/${language}`}`;
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(`${dir}/${n}.mp3`, mp3);
+      const mp3 = await encodeMp3(
+        f32,
+        r.sampleRate,
+        primary ? {} : { vbrQuality: 4 },
+      );
+      const file = `samples/${model.id}/${v.id}/${primary ? `${n}` : `${language}/${n}-r2`}.mp3`;
+      const path = `${primary ? ".models" : "public/models"}/${file}`;
+      mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });
+      writeFileSync(path, mp3);
       const seconds = pcm.length / r.sampleRate;
       const clip: Clip = {
         model: model.id,
@@ -174,7 +199,7 @@ async function renderModel(model: Model) {
         n,
         language,
         text,
-        file: `samples/${model.id}/${v.id}/${primary ? "" : `${language}/`}${n}.mp3`,
+        file,
         bytes: mp3.length,
         sha256: sha(mp3),
         seconds: Math.round(seconds * 100) / 100,

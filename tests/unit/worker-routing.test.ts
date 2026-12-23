@@ -67,15 +67,47 @@ describe("sample clips that ship with the site", () => {
       fetch: async () =>
         new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
     };
-    const r = await call(`https://${DOMAIN}/models/samples/m/v/1-r2.mp3`, {
-      MODELS: empty,
-      ASSETS: audio,
+    for (const path of ["samples/m/v/1-r2.mp3", "tricky-de/m/num-1-r2.mp3"]) {
+      const r = await call(`https://${DOMAIN}/models/${path}`, {
+        MODELS: empty,
+        ASSETS: audio,
+      });
+      expect(r.status).toBe(200);
+      expect(await r.text()).toBe("mp3");
+    }
+  });
+  it("serves the shipped weights as bytes that never change, and language test clips as they are", async () => {
+    const file = (type: string) => ({
+      fetch: async () =>
+        new Response("x", { headers: { "content-type": type } }),
     });
-    expect(r.status).toBe(200);
-    expect(await r.text()).toBe("mp3");
+    for (const path of [
+      "supertonic-3/abc/onnx/vocoder.int8.onnx",
+      "kokoro-82m/abc/onnx/model.int8.onnx.1",
+      "piper/abc/de_DE-thorsten-medium.int8.onnx",
+      "pocket-tts/abc/de/mimi_decoder.int8.onnx",
+    ]) {
+      const w = await call(`https://${DOMAIN}/models/${path}`, {
+        MODELS: empty,
+        ASSETS: file("text/plain"),
+      });
+      expect(w.status, path).toBe(200);
+      expect(w.headers.get("content-type")).toBe("application/octet-stream");
+      expect(w.headers.get("cache-control")).toContain("immutable");
+    }
+    const c = await call(
+      `https://${DOMAIN}/models/language-tests/ja/supertonic-3/date.mp3`,
+      { MODELS: empty, ASSETS: file("audio/mpeg") },
+    );
+    expect(c.headers.get("content-type")).toBe("audio/mpeg");
   });
   it("answer a real miss with a plain 404, not the site's page", async () => {
-    for (const path of ["samples/m/v/9.mp3", "kokoro-82m/none.onnx"]) {
+    for (const path of [
+      "samples/m/v/9.mp3",
+      "language-tests/ja/x/9.mp3",
+      "supertonic-3/none.onnx",
+      "kokoro-82m/none.onnx",
+    ]) {
       const r = await call(`https://${DOMAIN}/models/${path}`, {
         MODELS: empty,
       });

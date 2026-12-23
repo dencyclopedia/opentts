@@ -150,8 +150,9 @@ describe("normalizeEn", () => {
     );
   });
 
-  it("only English has rules; other languages pass through", () => {
-    expect(normalize("Es kostet 5 Euro", "de")).toBe("Es kostet 5 Euro");
+  it("picks the rules by language; a language without rules passes through", () => {
+    expect(normalize("Es kostet 5 Euro", "de")).toBe("Es kostet fünf Euro");
+    expect(normalize("Stojí to 5 eur", "cs")).toBe("Stojí to 5 eur");
     expect(normalize("It costs $5", "en-GB")).toBe("It costs five dollars");
     expect(normalize("It costs $5")).toBe("It costs five dollars");
   });

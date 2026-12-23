@@ -1,6 +1,8 @@
 // Sentence chunker shared by all engines (PLAN.md §5.6). Every chunk is a contiguous slice of the
 // original text with its offsets, so the UI can highlight words and replay sentences (step 9).
 
+import { ARTICLE, MONTH, NOUN } from "./normalize/de-nouns";
+
 export interface TextChunk {
   /** Exactly text.slice(start, end), trimmed of outer whitespace. */
   text: string;
@@ -54,7 +56,63 @@ const ABBREVIATIONS = new Set([
   "u.k",
   "a.m",
   "p.m",
+  // Spanish, Portuguese, Italian, French
+  "sra",
+  "srta",
+  "dra",
+  "ud",
+  "uds",
+  "núm",
+  "pág",
+  "av",
+  "avda",
+  "aprox",
+  "ej",
+  "ex",
+  "tel",
+  "tél",
+  "mme",
+  "mlle",
+  "env",
+  "sig",
+  "dott",
+  "avv",
+  "ing",
+  "pag",
+  // German
+  "nr",
+  "hr",
+  "ca",
+  "bzw",
+  "ggf",
+  "evtl",
+  "inkl",
+  "vgl",
+  "str",
+  "mio",
+  "mrd",
+  // Russian
+  "ул",
+  "кв",
+  "стр",
+  "им",
+  "пр",
+  "тел",
+  "напр",
+  // Hindi
+  "डॉ",
+  "प्रो",
+  "नं",
 ]);
+/** "3." or "XX." before a German noun, or after an article: an ordinal, not the end. */
+const ORDINAL_BEFORE_NOUN = new RegExp(
+  `(?:^|[\\s(–-])(?:\\d{1,3}|[IVX]+)\\.\\s(?:(?:bis|und|oder)\\s\\d{1,3}\\.\\s)?(?:${MONTH}|${NOUN})(?!\\p{L})`,
+  "u",
+);
+const ORDINAL_AFTER_ARTICLE = new RegExp(
+  `(?:^|\\s)${ARTICLE}\\s(?:\\d{1,3}|[IVX]+)\\.$`,
+  "iu",
+);
 const TERMINATORS = new Set([".", "!", "?", "…", "。", "！", "？", "।", "؟"]);
 const CLOSERS = new Set(['"', "'", ")", "]", "”", "’", "»", "」", "』"]);
 const CJK_TERMINATORS = new Set(["。", "！", "？"]);
@@ -69,17 +127,29 @@ function isBoundary(text: string, i: number): boolean {
   if (/\d/.test(prev) && next !== undefined && /\d/.test(next)) return false;
   // Initialisms like "U.S." and dotted abbreviations are handled via the word before the dot.
   let w = i - 1;
-  while (w >= 0 && /[A-Za-z.]/.test(text[w]!)) w--;
+  while (w >= 0 && /[\p{L}\p{M}.]/u.test(text[w]!)) w--;
   const word = text.slice(w + 1, i).toLowerCase();
   if (ABBREVIATIONS.has(word)) {
     // An abbreviation still ends a sentence if followed by a capitalised word after a line end.
     return false;
   }
-  // Single capital initial: "J. Smith"
-  if (/^[A-Z]$/.test(text.slice(w + 1, i))) return false;
+  const last = text.slice(i - Math.min(i, 14), i + 1);
+  // A single letter: "J. Smith", "z. B.", "т. е.", "د. أحمد" ("я" is a word).
+  if (/^[\p{Script=Latin}\p{Script=Cyrillic}د]$/u.test(word) && word !== "я")
+    return false;
+  if (/\.[^.]$/u.test(word)) return false;
+  // "am 3. Oktober", "im 19. Jahrhundert"
+  if (/(?:\d|[IVX])\.$/.test(last)) {
+    const start = Math.max(last.lastIndexOf(" ", last.length - 2), 0);
+    if (
+      ORDINAL_BEFORE_NOUN.test(last.slice(start) + text.slice(i + 1, i + 40)) ||
+      ORDINAL_AFTER_ARTICLE.test(text.slice(Math.max(0, i - 24), i + 1))
+    )
+      return false;
+  }
   // Followed by a lowercase letter: probably not a sentence end ("e.g. this").
-  const after = text.slice(i + 1).match(/^[\s"'’”)\]]*([^\s"'’”)\]])/);
-  if (after && /[a-z]/.test(after[1]!) && next !== "\n") return false;
+  const after = text.slice(i + 1, i + 40).match(/^[\s"'’”)\]]*([^\s"'’”)\]])/);
+  if (after && /\p{Ll}/u.test(after[1]!) && next !== "\n") return false;
   return true;
 }
 
@@ -128,7 +198,10 @@ export function splitSentences(text: string): TextChunk[] {
   return out;
 }
 
-/** Break a too-long span at clause punctuation, then spaces, then hard cuts (e.g. CJK). */
+const lastMatch = (s: string, re: RegExp): number =>
+  [...s.matchAll(re)].at(-1)?.index ?? -1;
+
+/** Break a too-long span at clause punctuation, then spaces, then hard cuts (e.g. CJK). Never inside 1.250,50. */
 function splitLong(
   text: string,
   from: number,
@@ -139,14 +212,8 @@ function splitLong(
   let s = from;
   while (to - s > max) {
     const window = text.slice(s, s + max);
-    let cut = Math.max(
-      window.lastIndexOf(","),
-      window.lastIndexOf(";"),
-      window.lastIndexOf(":"),
-      window.lastIndexOf("—"),
-      window.lastIndexOf("、"),
-      window.lastIndexOf("，"),
-    );
+    let cut = lastMatch(window, /[;:—、，]|,(?!\d)/g);
+    if (cut < max * 0.3) cut = lastMatch(window, /(?<!\d) | (?!\d)/g);
     if (cut < max * 0.3) cut = window.lastIndexOf(" ");
     cut = cut < max * 0.3 ? max : cut + 1;
     const raw = text.slice(s, s + cut);

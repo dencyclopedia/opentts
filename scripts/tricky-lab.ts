@@ -89,7 +89,8 @@ await Promise.all(
       p.engine,
     );
     if (!o.ok) throw new Error(`${p.model} did not load`);
-    mkdirSync(`.models/${dir}/${p.model}`, { recursive: true });
+    for (const root of [".models", "public/models"])
+      mkdirSync(`${root}/${dir}/${p.model}`, { recursive: true });
     for (const l of lines) {
       const r = await page.evaluate(
         ([id, v, t]) =>
@@ -115,8 +116,10 @@ await Promise.all(
         Float32Array.from(pcm, (x) => x / 32767),
         r.sampleRate,
       );
-      const file = `${dir}/${p.model}/${l.id}.mp3`;
+      // The bucket holds the first recordings (<line>.mp3); newer ones ship with the site.
+      const file = `${dir}/${p.model}/${l.id}-r2.mp3`;
       writeFileSync(`.models/${file}`, mp3);
+      writeFileSync(`public/models/${file}`, mp3);
       clips.push({
         model: p.model,
         voice: p.voice,

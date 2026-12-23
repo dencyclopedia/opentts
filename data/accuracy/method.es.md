@@ -8,3 +8,4 @@ Same round trip as the English lab (see `method.md`): the model reads a fixed Sp
 - **Voices:** one Spanish voice per model that speaks it: KittenTTS 2 Nano `es-sofia`, KittenTTS 2 Mini `es-lucia`, Piper `es_ES-davefx-medium`, Kokoro `ef_dora`, eSpeak NG `es`. WASM, rendered by `node scripts/tricky-lab.ts --lang=es` (clips in `data/tricky/clips.es.json`), scored by `python3 scripts/asr-wer.py --lang=es` (results in `data/accuracy/results.es.json`).
 - **Abbreviations are not a reliable score** (the recogniser may write the short form where a voice says the long one); judge that category by listening.
 - No native Spanish speaker has listened to the clips or checked the references.
+- **Rendered and scored again on 2026-12-23**, because the site now writes Spanish numbers, dates, prices and common short forms out in words before any voice reads them. The lines and references are unchanged.

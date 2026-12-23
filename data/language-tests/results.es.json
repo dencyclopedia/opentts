@@ -1,0 +1,496 @@
+{
+  "measured": "2026-12-23",
+  "asr": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "unit": "words",
+  "human": {
+    "everyday": 0.02,
+    "sentences": 10
+  },
+  "models": [
+    {
+      "model": "supertonic-3",
+      "voice": "F1",
+      "everyday": 0.013,
+      "right": 11,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 1.04
+    },
+    {
+      "model": "kokoro-82m",
+      "voice": "ef_dora",
+      "everyday": 0.013,
+      "right": 10,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 1.43
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "voice": "es-sofia",
+      "everyday": 0.013,
+      "right": 10,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0.37
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "voice": "es-lucia",
+      "everyday": 0.017,
+      "right": 11,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 2.28
+    },
+    {
+      "model": "piper",
+      "voice": "es_ES-davefx-medium",
+      "everyday": 0.025,
+      "right": 10,
+      "judged": 11,
+      "fixed": 1,
+      "rtf": 0.24
+    },
+    {
+      "model": "espeak-ng",
+      "voice": "es",
+      "everyday": 0.041,
+      "right": 9,
+      "judged": 11,
+      "fixed": 0,
+      "rtf": 0
+    }
+  ],
+  "lines": [
+    {
+      "id": "accents",
+      "models": {
+        "supertonic-3": {
+          "heard": "El Papa habló con mi papá y yo hablo con él.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "El Papa habló con mi papá y yo hablo con él.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "El papa habló con mi papá y yo hablo con él.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "El papa habló con mi papá y yo hablo con él.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "El papa habló con mi papá y yo hablo con él.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "El papa hablo con mi papa y yo hablo con él.",
+          "err": 0.182,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "rr",
+      "models": {
+        "supertonic-3": {
+          "heard": "El perro corre por la carretera, pero el carro no arranca.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "El perro corre por la carretera, pero el carro no arranca.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "El perro corre por la carretera, pero el carro no arranca.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "el perro corre por la carretera pero el carro no arranca",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "El perro corre por la carretera, pero el carro no arranca.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "El perro corre por la carretera, pero el carro no arranca.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "dieresis",
+      "models": {
+        "supertonic-3": {
+          "heard": "La cigüeña y el pingüino no sienten vergüenza en la montaña.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "La cigüeña y el pingüino no sienten vergüenza en la montaña.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "La cigüeña y el pingüino no sienten vergüenza en la montaña.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "la cigüeña y el pingüino no sienten vergüenza en la montaña",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "La cigüeña y el pingüino no sienten vergüenza en la montaña.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "La cigüeña y el pingüino no sienten perduenza en la montaña.",
+          "err": 0.091,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "question",
+      "models": {
+        "supertonic-3": {
+          "heard": "¿Cuándo vienes? ¡Qué alegría! ¡No sé cuándo viene!",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Cuando vienes, qué alegría, no sé cuándo viene.",
+          "err": 0.125,
+          "ok": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Cuando vienes, qué alegría, no sé cuándo viene.",
+          "err": 0.125,
+          "ok": false
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Cuando vienes, qué alegría, no sé cuándo viene.",
+          "err": 0.125,
+          "ok": false
+        },
+        "piper": {
+          "heard": "¿Cuándo vienes? ¡Qué alegría! No sé cuándo viene.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "¿Cuándo vienes? ¡Qué alegría! No sé cuándo vienes.",
+          "err": 0.125,
+          "ok": false
+        }
+      }
+    },
+    {
+      "id": "roman",
+      "models": {
+        "supertonic-3": {
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Felipe VI nació en el siglo XX.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "ordinal",
+      "models": {
+        "supertonic-3": {
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Vive en el tercer piso, segunda puerta.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "money",
+      "models": {
+        "supertonic-3": {
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "money-es",
+      "models": {
+        "supertonic-3": {
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "time",
+      "models": {
+        "supertonic-3": {
+          "heard": "La tienda cierra a las veinte y treinta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "La tienda cierra a las veinte y treinta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "La tienda cierra a las veinte treinta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "La tienda cierra a las veinte y treinta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "La tienda cierra a las veinte y treinta.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "La tienda cierra a las veinte treinta.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "x",
+      "models": {
+        "supertonic-3": {
+          "heard": "Viajamos de México a Oaxaca y Xochimilco.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Viajamos de México a Huaxaca y Xochimilco.",
+          "err": 0.143,
+          "ok": false,
+          "fixHeard": "Viajamos de México a Huacaca y Xochimilco.",
+          "fixErr": 0.143,
+          "fixOk": false
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Viajamos de México a Huaxaca y Xochimilco.",
+          "err": 0.143,
+          "ok": false,
+          "fixHeard": "Viajamos de México a Oaxaca y Xochimilco.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Viajamos de México a Oaxaca y Xochimilco.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Viajamos de México a Aksaka y Xochimilco.",
+          "err": 0.143,
+          "ok": false,
+          "fixHeard": "Viajamos de México a Oaxaca y Xochimilco.",
+          "fixErr": 0.0,
+          "fixOk": true
+        },
+        "espeak-ng": {
+          "heard": "Viajamos de México a Oaxaca y Xochimilco.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "units",
+      "models": {
+        "supertonic-3": {
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "La maleta pesa veintitrés kilos y mide setenta centímetros.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    },
+    {
+      "id": "english",
+      "models": {
+        "supertonic-3": {
+          "heard": "Sube el video a YouTube y comparte el link por WhatsApp.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kokoro-82m": {
+          "heard": "Sube el video a YouTube y comparte el link por WhatsApp.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-nano": {
+          "heard": "Sube el video a YouTube y comparte el link por WhatsApp.",
+          "err": 0.0,
+          "ok": true
+        },
+        "kitten-tts-2-mini": {
+          "heard": "Sube el video a Youtube y comparte el link por Whatsapp.",
+          "err": 0.0,
+          "ok": true
+        },
+        "piper": {
+          "heard": "Sube el video a Youtube y comparte el link por Whatsapp.",
+          "err": 0.0,
+          "ok": true
+        },
+        "espeak-ng": {
+          "heard": "Sube el video a Youtube y comparte el link por Whatsapp.",
+          "err": 0.0,
+          "ok": true
+        }
+      }
+    }
+  ]
+}

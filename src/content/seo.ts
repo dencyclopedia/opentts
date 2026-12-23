@@ -1,12 +1,7 @@
 // Titles, descriptions and H1 for every route (docs/SEO.md §3). Counts come from the registry.
+import { languageNotes } from "./language-notes";
 import { SITE_NAME as B } from "../site.config";
-import {
-  counts,
-  shown,
-  languageLabel,
-  visibleVoices,
-  testedLanguagesOf,
-} from "./data";
+import { counts, shown, visibleVoices, testedLanguagesOf } from "./data";
 
 export interface Meta {
   title: string;
@@ -93,26 +88,8 @@ export function modelMeta(slug: string): Meta {
 }
 
 export function languageMeta(lang: string): Meta {
-  const L = languageLabel(lang);
-  const k = voicesN(lang);
-  const m = shown.filter((md) =>
-    visibleVoices(md).some((v) =>
-      testedLanguagesOf(md.id, v.id).includes(lang),
-    ),
-  ).length;
-  const models = `${m} ${m === 1 ? "model" : "models"}`;
-  return {
-    title: `${L} Text to Speech: Free AI Voices Online · ${B}`,
-    description:
-      lang === "hi"
-        ? `Free Hindi text to speech online: ${k} Hindi voices from ${models}, Devanagari input, MP3 download, no sign-up. Runs in your browser.`
-        : `Free ${L} text to speech online: hear and compare ${k} ${L} voices from ${models}, download MP3, no sign-up. Runs in your browser.`,
-    h1: `${L} text to speech: free AI voices online`,
-    sub: `Type or paste text, pick ${/^[AEIOU]/.test(L) ? "an" : "a"} ${L} voice and listen. ${k} voices, MP3 download, and your text is never uploaded by us.`,
-  };
-}
-function voicesN(lang: string): number {
-  return n.perLanguage[lang] ?? 0;
+  const { title, description, h1, sub } = languageNotes(lang);
+  return { title, description, h1, sub };
 }
 
 export const PAGES = {

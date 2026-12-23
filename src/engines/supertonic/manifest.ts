@@ -1,6 +1,10 @@
 // Pinned file list for Supertonic 3 (revision 3cadd1ee6394adea1bd021217a0e650ede09a323). Sizes and
 // hashes are verified on download. Mirrored in registry/models.json; scripts/fetch-models.ts
 // keeps the two in step. Weights are OpenRAIL-M licensed (see NOTICE.md).
+//
+// The four ONNX models are our own 8-bit copies (scripts/quantize-supertonic.py): 103 MB instead of
+// 398 MB, with the same speed and recognition score. They ship with the site (public/models/); a
+// file over the 25 MiB limit for static assets is cut into numbered parts.
 export const SUPERTONIC_REVISION = "3cadd1ee6394adea1bd021217a0e650ede09a323";
 export interface ManifestFile {
   file: string;
@@ -9,24 +13,34 @@ export interface ManifestFile {
 }
 export const SUPERTONIC_FILES: ManifestFile[] = [
   {
-    file: "onnx/duration_predictor.onnx",
-    bytes: 3700147,
-    sha256: "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+    file: "onnx/duration_predictor.int8.onnx",
+    bytes: 1189597,
+    sha256: "629c88e2b024dc864b255b8734cfd91b12cad0d082ff1d541019b9245d00a9fd",
   },
   {
-    file: "onnx/text_encoder.onnx",
-    bytes: 36416150,
-    sha256: "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+    file: "onnx/text_encoder.int8.onnx",
+    bytes: 9703613,
+    sha256: "6f55a5d133af2f647c421c9ce1b7856b1a0e89294dac68b27886129aefa4fde1",
   },
   {
-    file: "onnx/vector_estimator.onnx",
-    bytes: 256534781,
-    sha256: "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c",
+    file: "onnx/vector_estimator.int8.onnx.1",
+    bytes: 26214399,
+    sha256: "a487d80fa13737dd8c993b417fbe429184fe40bf9bbe9fceb5bb72cfa1a9a8ab",
   },
   {
-    file: "onnx/vocoder.onnx",
-    bytes: 101424195,
-    sha256: "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba",
+    file: "onnx/vector_estimator.int8.onnx.2",
+    bytes: 26214399,
+    sha256: "289cd8849202e6ba4f66f16266f50f9c4d14f1c2a929ee1d334c71ecd3ee219e",
+  },
+  {
+    file: "onnx/vector_estimator.int8.onnx.3",
+    bytes: 13245106,
+    sha256: "b9d847194ba9c2ca47d67eaafa9d2a402d74702fb30e0b0fcdee9e4d37b13da8",
+  },
+  {
+    file: "onnx/vocoder.int8.onnx",
+    bytes: 25790248,
+    sha256: "448217d19762222dfd3d8ec0ddef09a64b488003af154b8ecfc303f147ea545c",
   },
   {
     file: "onnx/tts.json",

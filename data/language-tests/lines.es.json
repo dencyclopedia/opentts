@@ -1,0 +1,173 @@
+{
+  "language": "es",
+  "source": "google/fleurs test split, CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "lines": [
+    {
+      "id": "accents",
+      "topic": "Accent marks that change the word",
+      "text": "El papa habló con mi papá y yo hablo con él.",
+      "gloss": "The pope spoke with my dad and I speak with him.",
+      "say": ["el papa habló con mi papá y yo hablo con él"]
+    },
+    {
+      "id": "rr",
+      "topic": "Single r and rolled rr",
+      "text": "El perro corre por la carretera, pero el carro no arranca.",
+      "gloss": "The dog runs along the road, but the car will not start.",
+      "say": ["el perro corre por la carretera pero el carro no arranca"]
+    },
+    {
+      "id": "dieresis",
+      "topic": "ü and ñ",
+      "text": "La cigüeña y el pingüino no sienten vergüenza en la montaña.",
+      "gloss": "The stork and the penguin feel no shame on the mountain.",
+      "say": ["la cigüeña y el pingüino no sienten vergüenza en la montaña"]
+    },
+    {
+      "id": "question",
+      "topic": "¿ ? and ¡ !",
+      "text": "¿Cuándo vienes? ¡Qué alegría! No sé cuándo viene.",
+      "gloss": "When are you coming? What joy! I do not know when they are coming.",
+      "say": ["cuándo vienes qué alegría no sé cuándo viene"],
+      "ear": true
+    },
+    {
+      "id": "roman",
+      "topic": "Roman numerals",
+      "text": "Felipe VI nació en el siglo XX.",
+      "gloss": "Felipe VI was born in the 20th century.",
+      "say": [
+        "felipe sexto nació en el siglo veinte",
+        "Felipe sexto nació en el siglo veinte."
+      ]
+    },
+    {
+      "id": "ordinal",
+      "topic": "Ordinals with a raised letter",
+      "text": "Vive en el 3.er piso, 2.ª puerta.",
+      "gloss": "They live on the 3rd floor, 2nd door.",
+      "say": [
+        "vive en el tercer piso segunda puerta",
+        "Vive en el tercer piso, segunda puerta."
+      ]
+    },
+    {
+      "id": "money",
+      "topic": "Money, Mexican style",
+      "text": "El boleto cuesta $1,250.50 pesos.",
+      "gloss": "The ticket costs 1,250.50 pesos.",
+      "say": [
+        "el boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos",
+        "el boleto cuesta mil doscientos cincuenta punto cincuenta pesos",
+        "el boleto cuesta mil doscientos cincuenta punto cinco pesos",
+        "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos."
+      ]
+    },
+    {
+      "id": "money-es",
+      "topic": "Money, Spanish style",
+      "text": "El billete cuesta 1.250,50 €.",
+      "gloss": "The ticket costs 1,250.50 euros.",
+      "say": [
+        "el billete cuesta mil doscientos cincuenta euros con cincuenta céntimos",
+        "el billete cuesta mil doscientos cincuenta coma cincuenta euros",
+        "el billete cuesta mil doscientos cincuenta coma cinco euros",
+        "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos."
+      ]
+    },
+    {
+      "id": "time",
+      "topic": "24-hour time",
+      "text": "La tienda cierra a las 20:30.",
+      "gloss": "The shop closes at 8:30 pm.",
+      "say": [
+        "la tienda cierra a las veinte treinta",
+        "la tienda cierra a las veinte y treinta",
+        "la tienda cierra a las ocho y media",
+        "La tienda cierra a las ocho y media de la noche."
+      ]
+    },
+    {
+      "id": "x",
+      "topic": "Mexican place names with x",
+      "text": "Viajamos de México a Oaxaca y Xochimilco.",
+      "gloss": "We travel from Mexico City to Oaxaca and Xochimilco.",
+      "say": ["viajamos de méxico a oaxaca y xochimilco"],
+      "fix": "Viajamos de Méjico a Oajaca y Sochimilco."
+    },
+    {
+      "id": "units",
+      "topic": "Units",
+      "text": "La maleta pesa 23 kg y mide 70 cm.",
+      "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
+      "say": [
+        "la maleta pesa veintitrés kilos y mide setenta centímetros",
+        "la maleta pesa veintitrés kilogramos y mide setenta centímetros",
+        "La maleta pesa veintitrés kilos y mide setenta centímetros."
+      ]
+    },
+    {
+      "id": "english",
+      "topic": "English words in Spanish",
+      "text": "Sube el vídeo a YouTube y comparte el link por WhatsApp.",
+      "gloss": "Upload the video to YouTube and share the link on WhatsApp.",
+      "say": [
+        "sube el vídeo a youtube y comparte el link por whatsapp",
+        "sube el video a youtube y comparte el link por whatsapp"
+      ],
+      "fix": "Sube el vídeo a Yutub y comparte el enlace por Guasap."
+    }
+  ],
+  "everyday": [
+    {
+      "id": "e1",
+      "text": "Fue tanta la cantidad de gente que se concentró, que no todos pudieron acceder al funeral en la Plaza de San Pedro.",
+      "recording": 2
+    },
+    {
+      "id": "e2",
+      "text": "Esto parece tener sentido, ya que en la Tierra no se percibe su movimiento, ¿cierto?",
+      "recording": 3
+    },
+    {
+      "id": "e3",
+      "text": "Carpanedo participó en dos carreras individuales del campeonato aparte de la competencia del miércoles.",
+      "recording": 4
+    },
+    {
+      "id": "e4",
+      "text": "Hoy en día, las personas escriben mensajes en las pantallas de sus computadoras. No tienen la necesidad de, siquiera, aproximarse a un sacapuntas.",
+      "recording": 5
+    },
+    {
+      "id": "e5",
+      "text": "Los luchadores compañeros de Luna también le rindieron homenaje.",
+      "recording": 6
+    },
+    {
+      "id": "e6",
+      "text": "Duvall, que está casado y tiene dos hijos adultos, no causó una buena impresión a Miller, que fue a quien le relató la historia.",
+      "recording": 7
+    },
+    {
+      "id": "e7",
+      "text": "Entre los fenómenos climáticos regionales y estacionales extremos encontramos los ventarrones, las tormentas de nieve, hielo o polvo.",
+      "recording": 8
+    },
+    {
+      "id": "e8",
+      "text": "Las playas son casi todas de arena con lugares seguros para nadar y en su mayoría tienen árboles pohutukawa que ofrecen lugares de sombra.",
+      "recording": 10
+    },
+    {
+      "id": "e9",
+      "text": "No ha podido tomarse medicamentos para aliviar el dolor, porque está prohibido su uso en los Juegos.",
+      "recording": 12
+    },
+    {
+      "id": "e10",
+      "text": "Agregó: «Aun así, no es correcto exigirles que asuman obligaciones que sobrepasan su fase de desarrollo, su nivel de responsabilidad y sus capacidades».",
+      "recording": 13
+    }
+  ]
+}

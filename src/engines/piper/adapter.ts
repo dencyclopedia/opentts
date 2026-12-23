@@ -1,6 +1,6 @@
 // Piper voices on ONNX Runtime Web (WASM). Text goes through our eSpeak NG build for phonemes, the
 // phonemes become ids with the voice's own map, and the VITS model returns audio. One voice model
-// (63 MB for a medium voice) is fetched when it is first used and kept in the Cache Storage.
+// (17 MB for a medium voice) is fetched when it is first used and kept in the Cache Storage.
 import type {
   Adapter,
   AudioChunk,
@@ -127,6 +127,10 @@ export class PiperAdapter implements Adapter {
       { executionProviders: ["wasm"], graphOptimizationLevel: "all" },
     );
     this.current = { id, session, config };
+    // The full-size file this site used before; a visitor who still has it gets the 63 MB back.
+    void this.store
+      .remove(`${this.deps.baseUrl}/${id}.onnx`)
+      .catch(() => false);
     return this.current;
   }
 

@@ -23,8 +23,9 @@ If a document is wrong or something cannot be done as written (an API changed, a
   package.json pnpm-lock.yaml astro.config.mjs tsconfig.json wrangler.jsonc
   .github/workflows/      ci.yml, lighthouse.yml, nightly-engines.yml
 registry/                 models.json, schema.json
-data/                     lab results (JSON/CSV), committed: speed/, accuracy/, tricky/, voices/, votes/, devices/
-public/                   robots.txt, ads.txt (later), favicons, site.webmanifest, fonts/, indexnow key
+data/                     lab results (JSON/CSV), committed: speed/, accuracy/, tricky/, language-tests/, voices/, votes/, devices/
+public/                   robots.txt, ads.txt (later), favicons, site.webmanifest, fonts/, indexnow key,
+                          models/ (clips and 8-bit model files that are not in R2)
 samples/                  (not committed; generated, uploaded to R2) pre-rendered audio
 src/
   site.config.ts          SITE_NAME, DOMAIN, ADS_ENABLED, R2_BASE, API_BASE, LOCALES

@@ -1,47 +1,47 @@
 {
-  "measured": "2026-12-14",
+  "measured": "2026-12-23",
   "asr": "small",
   "cells": [
     {
       "model": "espeak-ng",
       "category": "abbreviations",
       "lines": 4,
-      "meanWer": 0.404,
+      "meanWer": 0.207,
       "reliable": false
     },
     {
       "model": "espeak-ng",
       "category": "dates",
       "lines": 4,
-      "meanWer": 0.167,
+      "meanWer": 0.242,
       "reliable": true
     },
     {
       "model": "espeak-ng",
       "category": "long sentences",
       "lines": 4,
-      "meanWer": 0.174,
+      "meanWer": 0.153,
       "reliable": true
     },
     {
       "model": "espeak-ng",
       "category": "names",
       "lines": 4,
-      "meanWer": 0.444,
+      "meanWer": 0.33,
       "reliable": true
     },
     {
       "model": "espeak-ng",
       "category": "numbers",
       "lines": 4,
-      "meanWer": 0.228,
+      "meanWer": 0.278,
       "reliable": true
     },
     {
       "model": "kitten-tts-2-mini",
       "category": "abbreviations",
       "lines": 4,
-      "meanWer": 0.464,
+      "meanWer": 0.146,
       "reliable": false
     },
     {
@@ -69,14 +69,14 @@
       "model": "kitten-tts-2-mini",
       "category": "numbers",
       "lines": 4,
-      "meanWer": 0.113,
+      "meanWer": 0.071,
       "reliable": true
     },
     {
       "model": "kitten-tts-2-nano",
       "category": "abbreviations",
       "lines": 4,
-      "meanWer": 0.343,
+      "meanWer": 0.161,
       "reliable": false
     },
     {
@@ -104,77 +104,77 @@
       "model": "kitten-tts-2-nano",
       "category": "numbers",
       "lines": 4,
-      "meanWer": 0.067,
+      "meanWer": 0.075,
       "reliable": true
     },
     {
       "model": "piper",
       "category": "abbreviations",
       "lines": 4,
-      "meanWer": 0.553,
+      "meanWer": 0.211,
       "reliable": false
     },
     {
       "model": "piper",
       "category": "dates",
       "lines": 4,
-      "meanWer": 0.121,
+      "meanWer": 0.05,
       "reliable": true
     },
     {
       "model": "piper",
       "category": "long sentences",
       "lines": 4,
-      "meanWer": 0.071,
+      "meanWer": 0.083,
       "reliable": true
     },
     {
       "model": "piper",
       "category": "names",
       "lines": 4,
-      "meanWer": 0.222,
+      "meanWer": 0.18,
       "reliable": true
     },
     {
       "model": "piper",
       "category": "numbers",
       "lines": 4,
-      "meanWer": 0.264,
+      "meanWer": 0.2,
       "reliable": true
     },
     {
       "model": "pocket-tts",
       "category": "abbreviations",
       "lines": 4,
-      "meanWer": 0.603,
+      "meanWer": 0.197,
       "reliable": false
     },
     {
       "model": "pocket-tts",
       "category": "dates",
       "lines": 4,
-      "meanWer": 0.175,
+      "meanWer": 0.05,
       "reliable": true
     },
     {
       "model": "pocket-tts",
       "category": "long sentences",
       "lines": 4,
-      "meanWer": 0.123,
+      "meanWer": 0.101,
       "reliable": true
     },
     {
       "model": "pocket-tts",
       "category": "names",
       "lines": 4,
-      "meanWer": 0.113,
+      "meanWer": 0.203,
       "reliable": true
     },
     {
       "model": "pocket-tts",
       "category": "numbers",
       "lines": 4,
-      "meanWer": 0.386,
+      "meanWer": 0.246,
       "reliable": true
     }
   ],
@@ -183,21 +183,21 @@
       "model": "espeak-ng",
       "line": "num-1",
       "category": "numbers",
-      "heard": "Die Echnur beträgt 1.250,75 Euro, völlig in 30 Tagen.",
+      "heard": "Die Techno beträgt 1250 Euro und 75 Cent, völlig in 30 Tagen.",
       "wer": 0.167,
       "flag": false,
-      "file": "tricky-de/espeak-ng/num-1.mp3",
-      "seconds": 5.79
+      "file": "tricky-de/espeak-ng/num-1-r2.mp3",
+      "seconds": 6.13
     },
     {
       "model": "espeak-ng",
       "line": "num-2",
       "category": "numbers",
-      "heard": "Sima 440 liegt im vierten Stock und hat zwölf Metern.",
-      "wer": 0.3,
-      "flag": false,
-      "file": "tricky-de/espeak-ng/num-2.mp3",
-      "seconds": 3.7
+      "heard": "Sima 400 wie liegt im 14 Stock und hat 12 Metern.",
+      "wer": 0.5,
+      "flag": true,
+      "file": "tricky-de/espeak-ng/num-2-r2.mp3",
+      "seconds": 3.57
     },
     {
       "model": "espeak-ng",
@@ -206,8 +206,8 @@
       "heard": "Es war 3,5 Millionen Menschenleben im Umkreis von 20 Kilometern.",
       "wer": 0.333,
       "flag": true,
-      "file": "tricky-de/espeak-ng/num-3.mp3",
-      "seconds": 4.39
+      "file": "tricky-de/espeak-ng/num-3-r2.mp3",
+      "seconds": 4.36
     },
     {
       "model": "espeak-ng",
@@ -216,8 +216,8 @@
       "heard": "Das Spiel endet 98 zu 87 nach zwei Verlängerungen.",
       "wer": 0.111,
       "flag": false,
-      "file": "tricky-de/espeak-ng/num-4.mp3",
-      "seconds": 4.24
+      "file": "tricky-de/espeak-ng/num-4-r2.mp3",
+      "seconds": 4.04
     },
     {
       "model": "espeak-ng",
@@ -226,17 +226,17 @@
       "heard": "Der Termin ist am 15. März um 14.30 Uhr.",
       "wer": 0.3,
       "flag": false,
-      "file": "tricky-de/espeak-ng/date-1.mp3",
-      "seconds": 3.05
+      "file": "tricky-de/espeak-ng/date-1-r2.mp3",
+      "seconds": 2.95
     },
     {
       "model": "espeak-ng",
       "line": "date-2",
       "category": "dates",
-      "heard": "Das Büro ist montags bis freitags von neun bis sieb zehn Uhr geöffnet.",
+      "heard": "Das Büro ist Montags bis Freitags von neun bis sieb zehn Uhr geöffnet.",
       "wer": 0.167,
       "flag": false,
-      "file": "tricky-de/espeak-ng/date-2.mp3",
+      "file": "tricky-de/espeak-ng/date-2-r2.mp3",
       "seconds": 4.16
     },
     {
@@ -246,28 +246,28 @@
       "heard": "Sie wurde 1995 in Hamburg geboren.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/espeak-ng/date-3.mp3",
-      "seconds": 3.78
+      "file": "tricky-de/espeak-ng/date-3-r2.mp3",
+      "seconds": 3.1
     },
     {
       "model": "espeak-ng",
       "line": "date-4",
       "category": "dates",
-      "heard": "Im Jahr 2030 sind es noch drei Monate bis no Jahr.",
-      "wer": 0.2,
-      "flag": false,
-      "file": "tricky-de/espeak-ng/date-4.mp3",
-      "seconds": 3.47
+      "heard": "Im Jahr zweit am Ende sind es noch drei Monate bis no Jahr.",
+      "wer": 0.5,
+      "flag": true,
+      "file": "tricky-de/espeak-ng/date-4-r2.mp3",
+      "seconds": 3.27
     },
     {
       "model": "espeak-ng",
       "line": "name-1",
       "category": "names",
-      "heard": "Falsch mit Driften, will er in Ruthsburg.",
-      "wer": 0.857,
+      "heard": "Auch Schmidt trifft Hemmler in Wilkesburg.",
+      "wer": 0.571,
       "flag": true,
-      "file": "tricky-de/espeak-ng/name-1.mp3",
-      "seconds": 2.15
+      "file": "tricky-de/espeak-ng/name-1-r2.mp3",
+      "seconds": 2.14
     },
     {
       "model": "espeak-ng",
@@ -276,17 +276,17 @@
       "heard": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/espeak-ng/name-2.mp3",
+      "file": "tricky-de/espeak-ng/name-2-r2.mp3",
       "seconds": 3.03
     },
     {
       "model": "espeak-ng",
       "line": "name-3",
       "category": "names",
-      "heard": "Jotten Schiller liebten in meiner...",
-      "wer": 0.667,
+      "heard": "Jotten, Schiller, Liebten in Weimar.",
+      "wer": 0.5,
       "flag": true,
-      "file": "tricky-de/espeak-ng/name-3.mp3",
+      "file": "tricky-de/espeak-ng/name-3-r2.mp3",
       "seconds": 1.73
     },
     {
@@ -296,57 +296,57 @@
       "heard": "Die Bundeskanzlerin besuchte das Bandenburger Zoo in Berlin.",
       "wer": 0.25,
       "flag": false,
-      "file": "tricky-de/espeak-ng/name-4.mp3",
+      "file": "tricky-de/espeak-ng/name-4-r2.mp3",
       "seconds": 3.15
     },
     {
       "model": "espeak-ng",
       "line": "abbr-1",
       "category": "abbreviations",
-      "heard": "Das kostet K. 20 Euro in Gel. Versand.",
-      "wer": 0.429,
-      "flag": true,
-      "file": "tricky-de/espeak-ng/abbr-1.mp3",
-      "seconds": 3.23
+      "heard": "Das kostet 20 Euro inklusive Versand.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-de/espeak-ng/abbr-1-r2.mp3",
+      "seconds": 2.95
     },
     {
       "model": "espeak-ng",
       "line": "abbr-2",
       "category": "abbreviations",
-      "heard": "Wir treffen uns z.B. am Dienstag. D.H. morgen.",
-      "wer": 0.4,
-      "flag": true,
-      "file": "tricky-de/espeak-ng/abbr-2.mp3",
-      "seconds": 3.18
+      "heard": "Wir treffen uns, zum Beispiel am Dienstag, das heißt morgen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/espeak-ng/abbr-2-r2.mp3",
+      "seconds": 3.28
     },
     {
       "model": "espeak-ng",
       "line": "abbr-3",
       "category": "abbreviations",
-      "heard": "der, Mai und Prof. Weber sprechen über die EU.",
-      "wer": 0.5,
+      "heard": "noch zu Meier und Professor Weber sprechen über die EU.",
+      "wer": 0.4,
       "flag": true,
-      "file": "tricky-de/espeak-ng/abbr-3.mp3",
-      "seconds": 3.3
+      "file": "tricky-de/espeak-ng/abbr-3-r2.mp3",
+      "seconds": 3.03
     },
     {
       "model": "espeak-ng",
       "line": "abbr-4",
       "category": "abbreviations",
-      "heard": "Die Bahnhofs liegt auf der U-Bahn.",
+      "heard": "Die Bahnhofstrasse liegt auf der U-Bahn.",
       "wer": 0.286,
       "flag": false,
-      "file": "tricky-de/espeak-ng/abbr-4.mp3",
-      "seconds": 1.99
+      "file": "tricky-de/espeak-ng/abbr-4-r2.mp3",
+      "seconds": 2.25
     },
     {
       "model": "espeak-ng",
       "line": "long-1",
       "category": "long sentences",
-      "heard": "Obwohl es nicht dem Frühenmoggen ägnete, beschlossen die Kinder, trotz dem in den Park zu gehen, um dort mit ihren Freunden Fussball zu spielen.",
-      "wer": 0.292,
+      "heard": "Obwohl es nicht dem frühen Morgen ägnete, beschlossen die Kinder, trotz dem in den Park zu gehen, um dort mit ihren Freunden Fussball zu spielen.",
+      "wer": 0.208,
       "flag": false,
-      "file": "tricky-de/espeak-ng/long-1.mp3",
+      "file": "tricky-de/espeak-ng/long-1-r2.mp3",
       "seconds": 7.76
     },
     {
@@ -356,7 +356,7 @@
       "heard": "Wenn du morgen Zeit hast, könnten wir gemeinsam ins Kino gehen und danach noch etwas essen, falls du wundig bist.",
       "wer": 0.05,
       "flag": false,
-      "file": "tricky-de/espeak-ng/long-2.mp3",
+      "file": "tricky-de/espeak-ng/long-2-r2.mp3",
       "seconds": 6.16
     },
     {
@@ -366,7 +366,7 @@
       "heard": "die Wissenschaftlerinnen erklärte, dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
       "wer": 0.059,
       "flag": false,
-      "file": "tricky-de/espeak-ng/long-3.mp3",
+      "file": "tricky-de/espeak-ng/long-3-r2.mp3",
       "seconds": 7.26
     },
     {
@@ -376,28 +376,28 @@
       "heard": "Der Zug nach Hamburg fährt heute aus Amtsweise von Gleis Neunab, weil auf Gleis Leben gebaut wird.",
       "wer": 0.294,
       "flag": false,
-      "file": "tricky-de/espeak-ng/long-4.mp3",
-      "seconds": 5.67
+      "file": "tricky-de/espeak-ng/long-4-r2.mp3",
+      "seconds": 5.66
     },
     {
       "model": "piper",
       "line": "num-1",
       "category": "numbers",
-      "heard": "Die Rechnung beträgt 1250,75 Euro fällig in 30 Tagen.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/piper/num-1.mp3",
-      "seconds": 5.87
+      "heard": "Die Rechnung betägt 1255,75 Euro fällig in der Eisichtagen.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky-de/piper/num-1-r2.mp3",
+      "seconds": 5.8
     },
     {
       "model": "piper",
       "line": "num-2",
       "category": "numbers",
-      "heard": "Zimmer 404 liegt im vierten Stock und hat zwölf Betten.",
-      "wer": 0.0,
+      "heard": "Simmer 404 liegt im vierten Stock unter zwölf Betten.",
+      "wer": 0.3,
       "flag": false,
-      "file": "tricky-de/piper/num-2.mp3",
-      "seconds": 3.67
+      "file": "tricky-de/piper/num-2-r2.mp3",
+      "seconds": 3.49
     },
     {
       "model": "piper",
@@ -406,58 +406,38 @@
       "heard": "Etwa der 1,5 Millionen Menschen leben im Umkreis von 20 Kilometern.",
       "wer": 0.167,
       "flag": false,
-      "file": "tricky-de/piper/num-3.mp3",
-      "seconds": 4.73
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "num-1",
-      "category": "numbers",
-      "heard": "Die Rechnung beträgt 1,255,75 Euro fällig in 30 Tagen.",
-      "wer": 0.167,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/num-1.mp3",
-      "seconds": 6.23
+      "file": "tricky-de/piper/num-3-r2.mp3",
+      "seconds": 4.82
     },
     {
       "model": "piper",
       "line": "num-4",
       "category": "numbers",
-      "heard": "Das Spiel endete 8,90 zu 7 und hatt sich nach 2 Verlängerungen.",
-      "wer": 0.889,
-      "flag": true,
-      "file": "tricky-de/piper/num-4.mp3",
-      "seconds": 4.35
+      "heard": "Das Spiel endete 98 zu 87 nach 2 Verlängerungen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/piper/num-4-r2.mp3",
+      "seconds": 4.54
     },
     {
       "model": "piper",
       "line": "date-1",
       "category": "dates",
-      "heard": "Der Termin ist am 5. März um 14 Uhr der Eissich Uhr.",
-      "wer": 0.3,
+      "heard": "Der Termin ist am 5. März um 14 Uhr der Eissig.",
+      "wer": 0.2,
       "flag": false,
-      "file": "tricky-de/piper/date-1.mp3",
-      "seconds": 3.46
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "num-2",
-      "category": "numbers",
-      "heard": "Simmer 404 liegt im vierten Stock und hat zwölf Betten.",
-      "wer": 0.1,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/num-2.mp3",
-      "seconds": 4.68
+      "file": "tricky-de/piper/date-1-r2.mp3",
+      "seconds": 3.01
     },
     {
       "model": "piper",
       "line": "date-2",
       "category": "dates",
-      "heard": "Das Büro ist montags bis freitags vor 9 bis 17 Uhr geöffnet.",
-      "wer": 0.083,
+      "heard": "Das Büro ist montags bis freitags von 9 bis 17 Uhr geöffnet.",
+      "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/piper/date-2.mp3",
-      "seconds": 4.3
+      "file": "tricky-de/piper/date-2-r2.mp3",
+      "seconds": 4.19
     },
     {
       "model": "piper",
@@ -466,48 +446,28 @@
       "heard": "Sie wurde 1995 in Hamburg geboren.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/piper/date-3.mp3",
-      "seconds": 4.13
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "num-3",
-      "category": "numbers",
-      "heard": "Etwa 3,5 Millionen Menschen leben im Umkreis von 20 Kilometern.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/num-3.mp3",
-      "seconds": 5.45
+      "file": "tricky-de/piper/date-3-r2.mp3",
+      "seconds": 2.94
     },
     {
       "model": "piper",
       "line": "date-4",
       "category": "dates",
-      "heard": "Im Jahr 2030 sind es noch 1 Monate bis Neujahr.",
-      "wer": 0.1,
+      "heard": "Im Jahr 2030 sind es noch drei Monate bis Neujahr.",
+      "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/piper/date-4.mp3",
-      "seconds": 4.08
+      "file": "tricky-de/piper/date-4-r2.mp3",
+      "seconds": 3.72
     },
     {
       "model": "piper",
       "line": "name-1",
       "category": "names",
-      "heard": "Rausch mithilft Herrn Müller in Würzburg",
+      "heard": "Rauschmitteft, Herrn Müller in Würzburg",
       "wer": 0.429,
       "flag": true,
-      "file": "tricky-de/piper/name-1.mp3",
-      "seconds": 2.19
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "num-4",
-      "category": "numbers",
-      "heard": "Das Spiel endete 98 zu 87 nach zwei Verlängerungen.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/num-4.mp3",
-      "seconds": 5
+      "file": "tricky-de/piper/name-1-r2.mp3",
+      "seconds": 2.15
     },
     {
       "model": "piper",
@@ -516,108 +476,68 @@
       "heard": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/piper/name-2.mp3",
-      "seconds": 3.47
+      "file": "tricky-de/piper/name-2-r2.mp3",
+      "seconds": 3.45
     },
     {
       "model": "piper",
       "line": "name-3",
       "category": "names",
-      "heard": "Götte und Schiller liebten in Weimar.",
-      "wer": 0.333,
-      "flag": true,
-      "file": "tricky-de/piper/name-3.mp3",
-      "seconds": 2.23
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "date-1",
-      "category": "dates",
-      "heard": "Der Termin ist am 5. März um 14.30 Uhr.",
-      "wer": 0.2,
+      "heard": "Götte und Schiller lebten in Weimar.",
+      "wer": 0.167,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/date-1.mp3",
-      "seconds": 4.22
+      "file": "tricky-de/piper/name-3-r2.mp3",
+      "seconds": 2.15
     },
     {
       "model": "piper",
       "line": "name-4",
       "category": "names",
-      "heard": "Die Bundeskanzlerin besuchte das Beamtenburger Tor in Berlin.",
+      "heard": "Die Bundeskanzlerin besuchte das Bandenburger Tor in Berlin.",
       "wer": 0.125,
       "flag": false,
-      "file": "tricky-de/piper/name-4.mp3",
-      "seconds": 3.3
+      "file": "tricky-de/piper/name-4-r2.mp3",
+      "seconds": 3.27
     },
     {
       "model": "piper",
       "line": "abbr-1",
       "category": "abbreviations",
-      "heard": "Das kostet k 20 Euro ink der Sand",
-      "wer": 0.571,
-      "flag": true,
-      "file": "tricky-de/piper/abbr-1.mp3",
-      "seconds": 3.75
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "date-2",
-      "category": "dates",
-      "heard": "Das Büro ist montags bis freitags von 9 bis 17 Uhr geöffnet.",
-      "wer": 0.0,
+      "heard": "Das kostet ca. 20 Euro inklusive Versand.",
+      "wer": 0.143,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/date-2.mp3",
-      "seconds": 4.9
+      "file": "tricky-de/piper/abbr-1-r2.mp3",
+      "seconds": 3.16
     },
     {
       "model": "piper",
       "line": "abbr-2",
       "category": "abbreviations",
-      "heard": "Mit Fn und Zw am Dienstag DH morgen.",
-      "wer": 0.7,
+      "heard": "Bitte effen uns zum Beispiel am Dienstag, d.h. morgen.",
+      "wer": 0.4,
       "flag": true,
-      "file": "tricky-de/piper/abbr-2.mp3",
-      "seconds": 3.45
+      "file": "tricky-de/piper/abbr-2-r2.mp3",
+      "seconds": 3.26
     },
     {
       "model": "piper",
       "line": "abbr-3",
       "category": "abbreviations",
-      "heard": "Die Ja, Maja und Hof. Wir besprechen über die EU.",
-      "wer": 0.8,
-      "flag": true,
-      "file": "tricky-de/piper/abbr-3.mp3",
-      "seconds": 3.83
+      "heard": "Dr. Meier und Professor Weber sprechen über die EU.",
+      "wer": 0.3,
+      "flag": false,
+      "file": "tricky-de/piper/abbr-3-r2.mp3",
+      "seconds": 3.18
     },
     {
       "model": "piper",
       "line": "abbr-4",
       "category": "abbreviations",
-      "heard": "Die Bahnhofste liegt nahe der U-Bahn.",
-      "wer": 0.143,
-      "flag": false,
-      "file": "tricky-de/piper/abbr-4.mp3",
-      "seconds": 2.16
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "date-3",
-      "category": "dates",
-      "heard": "Sie wurde 1995 in Hamburg geboren.",
+      "heard": "Die Bahnhofstraße liegt nahe der U-Bahn.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/date-3.mp3",
-      "seconds": 4.45
-    },
-    {
-      "model": "pocket-tts",
-      "line": "num-1",
-      "category": "numbers",
-      "heard": "Die Lechnung beträgt 1,250 Uhr fällig in 30 Tagen.",
-      "wer": 0.583,
-      "flag": true,
-      "file": "tricky-de/pocket-tts/num-1.mp3",
-      "seconds": 6.72
+      "file": "tricky-de/piper/abbr-4-r2.mp3",
+      "seconds": 2.46
     },
     {
       "model": "piper",
@@ -626,58 +546,18 @@
       "heard": "Wohl es seit dem frühen Morgen regnete, beschlossen die Kinder, dort dem in den Park zu gehen, um dort mit ihren Freunden Fußball zu spielen.",
       "wer": 0.125,
       "flag": false,
-      "file": "tricky-de/piper/long-1.mp3",
-      "seconds": 7.59
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "date-4",
-      "category": "dates",
-      "heard": "Im Jahr 2030 sind es noch drei Monate bis Neu-Jahr.",
-      "wer": 0.2,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/date-4.mp3",
-      "seconds": 4.72
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "name-1",
-      "category": "names",
-      "heard": "Frau Schmidt trifft Herrn Müller in Würzburg.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/name-1.mp3",
-      "seconds": 3.23
+      "file": "tricky-de/piper/long-1-r2.mp3",
+      "seconds": 7.3
     },
     {
       "model": "piper",
       "line": "long-2",
       "category": "long sentences",
-      "heard": "Wenn du morgen Zeit hast, könnten wir gemahlensam ins Tino gehen und danach noch etwas essen, falls du hungrig bist.",
-      "wer": 0.1,
+      "heard": "Wenn du morgen Zeit hast, hörten wir gemahensam ins Tino gehen und danach noch etwas essen, falls du hungrig bist.",
+      "wer": 0.15,
       "flag": false,
-      "file": "tricky-de/piper/long-2.mp3",
-      "seconds": 6.03
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "name-2",
-      "category": "names",
-      "heard": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/name-2.mp3",
-      "seconds": 3.93
-    },
-    {
-      "model": "kitten-tts-2-mini",
-      "line": "num-1",
-      "category": "numbers",
-      "heard": "Die Rechnung beträgt 1,250,75 Euro, fällig in 30 Tagen.",
-      "wer": 0.167,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/num-1.mp3",
-      "seconds": 7.15
+      "file": "tricky-de/piper/long-2-r2.mp3",
+      "seconds": 5.78
     },
     {
       "model": "piper",
@@ -686,28 +566,8 @@
       "heard": "Die Wissenschaftlerin erklärte, dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/piper/long-3.mp3",
-      "seconds": 7.65
-    },
-    {
-      "model": "kitten-tts-2-nano",
-      "line": "name-3",
-      "category": "names",
-      "heard": "Götte und Schiller lebten in Weimar.",
-      "wer": 0.167,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/name-3.mp3",
-      "seconds": 2.88
-    },
-    {
-      "model": "pocket-tts",
-      "line": "num-2",
-      "category": "numbers",
-      "heard": "Zimmer 424 liegt im vierten Stock und hat zwölf Betten.",
-      "wer": 0.1,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/num-2.mp3",
-      "seconds": 3.2
+      "file": "tricky-de/piper/long-3-r2.mp3",
+      "seconds": 7.43
     },
     {
       "model": "piper",
@@ -716,8 +576,118 @@
       "heard": "Der Zug nach Hamburg fährt heute ausnahmsweise von Gleis 9 App, weil auf Gleis 7 gebaut wird.",
       "wer": 0.059,
       "flag": false,
-      "file": "tricky-de/piper/long-4.mp3",
-      "seconds": 5.7
+      "file": "tricky-de/piper/long-4-r2.mp3",
+      "seconds": 5.56
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "Die Rechnung beträgt 1.250,75 Euro fällig in 30 Tagen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/num-1-r2.mp3",
+      "seconds": 6.95
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Simmer 400 Vier liegt im vierten Stock und hat zwölf Betten.",
+      "wer": 0.3,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/num-2-r2.mp3",
+      "seconds": 4.5
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Etwa 3,5 Millionen Menschen leben im Umkreis von 20 Kilometern.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/num-3-r2.mp3",
+      "seconds": 5.75
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "Das Spiel endete 98 zu 87 nach zwei Verlängerungen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/num-4-r2.mp3",
+      "seconds": 5.38
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-1",
+      "category": "dates",
+      "heard": "Der Termin ist am 5. März um 14.30 Uhr.",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/date-1-r2.mp3",
+      "seconds": 4.2
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-2",
+      "category": "dates",
+      "heard": "Das Büro ist montags bis freitags von 9 bis 17 Uhr geöffnet.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/date-2-r2.mp3",
+      "seconds": 4.9
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-3",
+      "category": "dates",
+      "heard": "Sie wurde 1995 in Hamburg geboren.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/date-3-r2.mp3",
+      "seconds": 4.22
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Im Jahr 2030 sind es noch drei Monate bis Neu-Jahr.",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/date-4-r2.mp3",
+      "seconds": 4.47
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-1",
+      "category": "names",
+      "heard": "Frau Schmidt trifft Herrn Müller in Würzburg.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/name-1-r2.mp3",
+      "seconds": 3.23
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/name-2-r2.mp3",
+      "seconds": 3.93
+    },
+    {
+      "model": "kitten-tts-2-nano",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Götte und Schiller lebten in Weimar.",
+      "wer": 0.167,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/name-3-r2.mp3",
+      "seconds": 2.88
     },
     {
       "model": "kitten-tts-2-nano",
@@ -726,58 +696,48 @@
       "heard": "Die Bundeskanzlerin besuchte das Brandenburger Tor in Berlin.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/name-4.mp3",
+      "file": "tricky-de/kitten-tts-2-nano/name-4-r2.mp3",
       "seconds": 4.53
     },
     {
       "model": "kitten-tts-2-nano",
       "line": "abbr-1",
       "category": "abbreviations",
-      "heard": "Das kostet Tage 20 Euro in Kleversand.",
-      "wer": 0.429,
-      "flag": true,
-      "file": "tricky-de/kitten-tts-2-nano/abbr-1.mp3",
-      "seconds": 3.63
+      "heard": "Das kostet Kierker 20 Euro inklusive Versand.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/abbr-1-r2.mp3",
+      "seconds": 4.13
     },
     {
       "model": "kitten-tts-2-nano",
       "line": "abbr-2",
       "category": "abbreviations",
-      "heard": "Wir treffen uns ZB am Dienstag, DH morgen.",
-      "wer": 0.4,
-      "flag": true,
-      "file": "tricky-de/kitten-tts-2-nano/abbr-2.mp3",
-      "seconds": 4.1
+      "heard": "Wir treffen uns zum Beispiel am Dienstag, d.h. morgen.",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/abbr-2-r2.mp3",
+      "seconds": 4.3
     },
     {
       "model": "kitten-tts-2-nano",
       "line": "abbr-3",
       "category": "abbreviations",
-      "heard": "Dr. Meier und Proffe Weber sprechen über die EU.",
-      "wer": 0.4,
-      "flag": true,
-      "file": "tricky-de/kitten-tts-2-nano/abbr-3.mp3",
-      "seconds": 3.9
+      "heard": "Dr. Meier und Professor Weber sprechen über die EU.",
+      "wer": 0.3,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-nano/abbr-3-r2.mp3",
+      "seconds": 3.93
     },
     {
       "model": "kitten-tts-2-nano",
       "line": "abbr-4",
       "category": "abbreviations",
-      "heard": "Die Bahnhofster liegt nahe der U-Bahn.",
-      "wer": 0.143,
+      "heard": "Die Bahnhofstraße liegt nahe der U-Bahn.",
+      "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/abbr-4.mp3",
-      "seconds": 3.18
-    },
-    {
-      "model": "pocket-tts",
-      "line": "num-3",
-      "category": "numbers",
-      "heard": "Über 3,5 Millionen Menschen leben im Umkreis von 20 Kilometern.",
-      "wer": 0.083,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/num-3.mp3",
-      "seconds": 4.24
+      "file": "tricky-de/kitten-tts-2-nano/abbr-4-r2.mp3",
+      "seconds": 3.3
     },
     {
       "model": "kitten-tts-2-nano",
@@ -786,18 +746,8 @@
       "heard": "Obwohl es seit dem frühen Morgen regnete, beschlossen die Kinder, trotzdem in den Park zu gehen, um dort mit ihren Freunden Fußball zu spielen.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/long-1.mp3",
+      "file": "tricky-de/kitten-tts-2-nano/long-1-r2.mp3",
       "seconds": 9.48
-    },
-    {
-      "model": "kitten-tts-2-mini",
-      "line": "num-2",
-      "category": "numbers",
-      "heard": "Bitte. Simmer 404 liegt im vierten Stock und hat zwölf. Betten!",
-      "wer": 0.2,
-      "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/num-2.mp3",
-      "seconds": 5.13
     },
     {
       "model": "kitten-tts-2-nano",
@@ -806,7 +756,7 @@
       "heard": "Wenn du morgen Zeit hast, könnten wir gemeinsam ins Kino gehen und danach noch etwas essen, falls du hungrig bist.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/long-2.mp3",
+      "file": "tricky-de/kitten-tts-2-nano/long-2-r2.mp3",
       "seconds": 7.78
     },
     {
@@ -816,18 +766,8 @@
       "heard": "Die Wissenschaftlerin erklärte, dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/long-3.mp3",
+      "file": "tricky-de/kitten-tts-2-nano/long-3-r2.mp3",
       "seconds": 9.38
-    },
-    {
-      "model": "pocket-tts",
-      "line": "num-4",
-      "category": "numbers",
-      "heard": "Spielendete 98 zu 7 und zu 82 Verlängerungen.",
-      "wer": 0.778,
-      "flag": true,
-      "file": "tricky-de/pocket-tts/num-4.mp3",
-      "seconds": 4.8
     },
     {
       "model": "kitten-tts-2-nano",
@@ -836,28 +776,58 @@
       "heard": "Der Zug nach Hamburg fährt heute ausnahmsweise von Gleis 9 ab, weil auf Gleis 7 gebaut wird.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-nano/long-4.mp3",
+      "file": "tricky-de/kitten-tts-2-nano/long-4-r2.mp3",
       "seconds": 7.18
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "Die Rechnung beträgt 1.250 Euro und 75 Cent fällig in 30 Tagen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/num-1-r2.mp3",
+      "seconds": 5.6
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Sommer 400 wie er liegt im vierten Stock und hat zwölf Betten.",
+      "wer": 0.4,
+      "flag": true,
+      "file": "tricky-de/pocket-tts/num-2-r2.mp3",
+      "seconds": 3.36
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "war 3,5 Millionen Menschenleben im Umkreis von 20 Kilometern.",
+      "wer": 0.25,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/num-3-r2.mp3",
+      "seconds": 4.64
+    },
+    {
+      "model": "pocket-tts",
+      "line": "num-4",
+      "category": "numbers",
+      "heard": "Spielendete 98 zu 87 nach zwei Verlängerungen.",
+      "wer": 0.333,
+      "flag": true,
+      "file": "tricky-de/pocket-tts/num-4-r2.mp3",
+      "seconds": 3.76
     },
     {
       "model": "pocket-tts",
       "line": "date-1",
       "category": "dates",
-      "heard": "Der Termin ist am 5. März um 14. März um 14. Bereisigt.",
-      "wer": 0.5,
-      "flag": true,
-      "file": "tricky-de/pocket-tts/date-1.mp3",
-      "seconds": 3.52
-    },
-    {
-      "model": "kitten-tts-2-mini",
-      "line": "num-3",
-      "category": "numbers",
-      "heard": "Bitte. Etwa 3,5 Millionen Menschen leben im Umkreis von 20 Kilometern.",
-      "wer": 0.083,
+      "heard": "Der Termin ist am 5. März um 14.30 Uhr.",
+      "wer": 0.2,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/num-3.mp3",
-      "seconds": 5.9
+      "file": "tricky-de/pocket-tts/date-1-r2.mp3",
+      "seconds": 2.64
     },
     {
       "model": "pocket-tts",
@@ -866,8 +836,8 @@
       "heard": "Das Büro ist montags bis freitags von 9 bis 17 Uhr geöffnet.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/pocket-tts/date-2.mp3",
-      "seconds": 3.36
+      "file": "tricky-de/pocket-tts/date-2-r2.mp3",
+      "seconds": 3.68
     },
     {
       "model": "pocket-tts",
@@ -876,8 +846,168 @@
       "heard": "Sie wurde 1995 in Hamburg geboren.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/pocket-tts/date-3.mp3",
+      "file": "tricky-de/pocket-tts/date-3-r2.mp3",
+      "seconds": 3.44
+    },
+    {
+      "model": "pocket-tts",
+      "line": "date-4",
+      "category": "dates",
+      "heard": "Im Jahr 2030 sind es noch drei Monate bis Neujahr.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/date-4-r2.mp3",
+      "seconds": 2.8
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-1",
+      "category": "names",
+      "heard": "V. Schmidt trifft Herrn Müller in Würzburg.",
+      "wer": 0.143,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/name-1-r2.mp3",
+      "seconds": 2.16
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-2",
+      "category": "names",
+      "heard": "Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
+      "wer": 0.125,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/name-2-r2.mp3",
+      "seconds": 3.44
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-3",
+      "category": "names",
+      "heard": "Gute und Schiller lebten in Weimar.",
+      "wer": 0.167,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/name-3-r2.mp3",
+      "seconds": 2.24
+    },
+    {
+      "model": "pocket-tts",
+      "line": "name-4",
+      "category": "names",
+      "heard": "Und das Kanzler besuchte das Brandenburger Tor in Berlin.",
+      "wer": 0.375,
+      "flag": true,
+      "file": "tricky-de/pocket-tts/name-4-r2.mp3",
+      "seconds": 2.72
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-1",
+      "category": "abbreviations",
+      "heard": "Es kostet ca. 20 Euro inklusive Versand.",
+      "wer": 0.286,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/abbr-1-r2.mp3",
       "seconds": 3.12
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-2",
+      "category": "abbreviations",
+      "heard": "Wir treffen uns zum Beispiel am Dienstag, das heißt morgen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/abbr-2-r2.mp3",
+      "seconds": 2.56
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-3",
+      "category": "abbreviations",
+      "heard": "Dort Maier und Prof. Weber sprechen über die EU.",
+      "wer": 0.5,
+      "flag": true,
+      "file": "tricky-de/pocket-tts/abbr-3-r2.mp3",
+      "seconds": 2.96
+    },
+    {
+      "model": "pocket-tts",
+      "line": "abbr-4",
+      "category": "abbreviations",
+      "heard": "Die Bahnhofstraße liegt nahe der U-Bahn.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/abbr-4-r2.mp3",
+      "seconds": 2.24
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-1",
+      "category": "long sentences",
+      "heard": "Rolz seit dem frühen Morgenregnette beschlossen die Kinder. Trotzdem in den Park zu gehen, um dort mit ihren Freunden Fußball zu spielen.",
+      "wer": 0.167,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/long-1-r2.mp3",
+      "seconds": 6.8
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-2",
+      "category": "long sentences",
+      "heard": "Wenn du morgen Zeit hast, könnten wir gemeinsam ins Kino gehen und danach noch etwas essen, falls du hungrig bist.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/long-2-r2.mp3",
+      "seconds": 6.24
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-3",
+      "category": "long sentences",
+      "heard": "dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
+      "wer": 0.176,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/long-3-r2.mp3",
+      "seconds": 7.52
+    },
+    {
+      "model": "pocket-tts",
+      "line": "long-4",
+      "category": "long sentences",
+      "heard": "Der Zug nach Hamburg fährt heute ausnahmsweise von Gleis 9 ab. Auf Gleis 7 gebaut wird.",
+      "wer": 0.059,
+      "flag": false,
+      "file": "tricky-de/pocket-tts/long-4-r2.mp3",
+      "seconds": 5.44
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-1",
+      "category": "numbers",
+      "heard": "Die Rechnung beträgt 1250,75 Euro, fällig in 30 Tagen.",
+      "wer": 0.0,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-mini/num-1-r2.mp3",
+      "seconds": 8
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-2",
+      "category": "numbers",
+      "heard": "Zimmer 400, wir liegt im vierten Stock und hat zwölf. Betten!",
+      "wer": 0.2,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-mini/num-2-r2.mp3",
+      "seconds": 5.13
+    },
+    {
+      "model": "kitten-tts-2-mini",
+      "line": "num-3",
+      "category": "numbers",
+      "heard": "Bitte, etwa 3,5 Millionen Menschen leben im Umkreis, von 20 Kilometern.",
+      "wer": 0.083,
+      "flag": false,
+      "file": "tricky-de/kitten-tts-2-mini/num-3-r2.mp3",
+      "seconds": 6.25
     },
     {
       "model": "kitten-tts-2-mini",
@@ -886,68 +1016,18 @@
       "heard": "Das Spiel endete 98 zu 87 nach 2. Verlängerungen.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/num-4.mp3",
-      "seconds": 5.88
-    },
-    {
-      "model": "pocket-tts",
-      "line": "date-4",
-      "category": "dates",
-      "heard": "Im Jahr 2030 sind es noch drei Monate bis neue Jahre.",
-      "wer": 0.2,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/date-4.mp3",
-      "seconds": 3.2
-    },
-    {
-      "model": "pocket-tts",
-      "line": "name-1",
-      "category": "names",
-      "heard": "Hauschmidt trifft Herrn Müller in Würzburg.",
-      "wer": 0.286,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/name-1.mp3",
-      "seconds": 2.24
+      "file": "tricky-de/kitten-tts-2-mini/num-4-r2.mp3",
+      "seconds": 5.98
     },
     {
       "model": "kitten-tts-2-mini",
       "line": "date-1",
       "category": "dates",
-      "heard": "Der Termin ist am 5. März um 14.30 Uhr.",
-      "wer": 0.2,
+      "heard": "Bitte. Der Termin ist am 5. März um 14.30 Uhr.",
+      "wer": 0.3,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/date-1.mp3",
-      "seconds": 4.33
-    },
-    {
-      "model": "pocket-tts",
-      "line": "name-2",
-      "category": "names",
-      "heard": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/name-2.mp3",
-      "seconds": 3.2
-    },
-    {
-      "model": "pocket-tts",
-      "line": "name-3",
-      "category": "names",
-      "heard": "Gurte und Schiller lebten in Weimar.",
-      "wer": 0.167,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/name-3.mp3",
-      "seconds": 2.16
-    },
-    {
-      "model": "pocket-tts",
-      "line": "name-4",
-      "category": "names",
-      "heard": "Die Bundeskanzlerin besuchte das Brandenburger Tor in Berlin.",
-      "wer": 0.0,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/name-4.mp3",
-      "seconds": 2.96
+      "file": "tricky-de/kitten-tts-2-mini/date-1-r2.mp3",
+      "seconds": 4.38
     },
     {
       "model": "kitten-tts-2-mini",
@@ -956,7 +1036,7 @@
       "heard": "Das Büro ist montags bis freitags von 9 bis 17 Uhr geöffnet.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/date-2.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/date-2-r2.mp3",
       "seconds": 5.83
     },
     {
@@ -966,38 +1046,18 @@
       "heard": "Sie wurde 1995 in Hamburg geboren.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/date-3.mp3",
-      "seconds": 5.1
-    },
-    {
-      "model": "pocket-tts",
-      "line": "abbr-1",
-      "category": "abbreviations",
-      "heard": "Das kostet K20 Euro ink.",
-      "wer": 0.571,
-      "flag": true,
-      "file": "tricky-de/pocket-tts/abbr-1.mp3",
-      "seconds": 8.4
+      "file": "tricky-de/kitten-tts-2-mini/date-3-r2.mp3",
+      "seconds": 4.6
     },
     {
       "model": "kitten-tts-2-mini",
       "line": "date-4",
       "category": "dates",
-      "heard": "Bitte. Im Jahr 2030 sind es noch drei Monate bis. Neu Jahr!",
-      "wer": 0.3,
+      "heard": "Im Jahr 2030 sind es noch drei Monate bis. Neu Jahr!",
+      "wer": 0.2,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/date-4.mp3",
-      "seconds": 5.38
-    },
-    {
-      "model": "pocket-tts",
-      "line": "abbr-2",
-      "category": "abbreviations",
-      "heard": "Reffen uns, zählte am Dienstag, äh",
-      "wer": 0.7,
-      "flag": true,
-      "file": "tricky-de/pocket-tts/abbr-2.mp3",
-      "seconds": 9.68
+      "file": "tricky-de/kitten-tts-2-mini/date-4-r2.mp3",
+      "seconds": 5.2
     },
     {
       "model": "kitten-tts-2-mini",
@@ -1006,18 +1066,8 @@
       "heard": "Frau Schmidt trifft Herrn Müller in Würzburg.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/name-1.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/name-1-r2.mp3",
       "seconds": 3.43
-    },
-    {
-      "model": "pocket-tts",
-      "line": "abbr-3",
-      "category": "abbreviations",
-      "heard": "Ich habe da Meier unprofft.",
-      "wer": 1.0,
-      "flag": true,
-      "file": "tricky-de/pocket-tts/abbr-3.mp3",
-      "seconds": 7.68
     },
     {
       "model": "kitten-tts-2-mini",
@@ -1026,18 +1076,8 @@
       "heard": "Die Weihnachtsmärkte in Nürnberg und Köln sind berühmt.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/name-2.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/name-2-r2.mp3",
       "seconds": 4.6
-    },
-    {
-      "model": "pocket-tts",
-      "line": "abbr-4",
-      "category": "abbreviations",
-      "heard": "Die Bahnhochströmung liegt nahe der U-Bahn.",
-      "wer": 0.143,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/abbr-4.mp3",
-      "seconds": 3.04
     },
     {
       "model": "kitten-tts-2-mini",
@@ -1046,18 +1086,8 @@
       "heard": "Götte und Schiller lebten in Weimar.",
       "wer": 0.167,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/name-3.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/name-3-r2.mp3",
       "seconds": 3.28
-    },
-    {
-      "model": "pocket-tts",
-      "line": "long-1",
-      "category": "long sentences",
-      "heard": "Obwohl es seit dem Frühmorgens regnete, schlossen die Kinder. Trotzdem in den Park zu gehen, um dort mit ihren Freunden Fußball zu spielen.",
-      "wer": 0.125,
-      "flag": false,
-      "file": "tricky-de/pocket-tts/long-1.mp3",
-      "seconds": 8.32
     },
     {
       "model": "kitten-tts-2-mini",
@@ -1066,78 +1096,48 @@
       "heard": "Die Bundeskanzlerin besuchte das Brandenburger Tor in Berlin.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/name-4.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/name-4-r2.mp3",
       "seconds": 5.18
     },
     {
       "model": "kitten-tts-2-mini",
       "line": "abbr-1",
       "category": "abbreviations",
-      "heard": "Bitte. Das kostet K20 Euro Inkelversand.",
-      "wer": 0.714,
-      "flag": true,
-      "file": "tricky-de/kitten-tts-2-mini/abbr-1.mp3",
-      "seconds": 3.88
-    },
-    {
-      "model": "pocket-tts",
-      "line": "long-2",
-      "category": "long sentences",
-      "heard": "Könnten wir gemeinsam ins Kino gehen und danach noch etwas essen, falls du hungrig bist?",
-      "wer": 0.25,
+      "heard": "Bitte. Das kostet Kirka 20 Euro inklusive Versand.",
+      "wer": 0.286,
       "flag": false,
-      "file": "tricky-de/pocket-tts/long-2.mp3",
-      "seconds": 9.44
+      "file": "tricky-de/kitten-tts-2-mini/abbr-1-r2.mp3",
+      "seconds": 4.35
     },
     {
       "model": "kitten-tts-2-mini",
       "line": "abbr-2",
       "category": "abbreviations",
-      "heard": "Wir treffen uns ZB am Dienstag, DH Morgen.",
-      "wer": 0.4,
-      "flag": true,
-      "file": "tricky-de/kitten-tts-2-mini/abbr-2.mp3",
-      "seconds": 4.93
-    },
-    {
-      "model": "pocket-tts",
-      "line": "long-3",
-      "category": "long sentences",
-      "heard": "Die Wissenschaftlerin erklärte, dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
+      "heard": "Wir treffen uns zum Beispiel am Dienstag. Das heißt morgen.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/pocket-tts/long-3.mp3",
-      "seconds": 7.6
+      "file": "tricky-de/kitten-tts-2-mini/abbr-2-r2.mp3",
+      "seconds": 4.95
     },
     {
       "model": "kitten-tts-2-mini",
       "line": "abbr-3",
       "category": "abbreviations",
-      "heard": "Was denn? Dr. Meier und Prof. Weber sprechen über die. Oi.",
-      "wer": 0.6,
-      "flag": true,
-      "file": "tricky-de/kitten-tts-2-mini/abbr-3.mp3",
-      "seconds": 4.53
-    },
-    {
-      "model": "pocket-tts",
-      "line": "long-4",
-      "category": "long sentences",
-      "heard": "Ein Zug nach Hamburg fährt heute ausnahmsweise von Gleis 9 ab. Auf Gleis 7 gebaut wird.",
-      "wer": 0.118,
+      "heard": "Dr. Meier und Professor Weber sprechen über die. Oi!",
+      "wer": 0.3,
       "flag": false,
-      "file": "tricky-de/pocket-tts/long-4.mp3",
-      "seconds": 5.44
+      "file": "tricky-de/kitten-tts-2-mini/abbr-3-r2.mp3",
+      "seconds": 4.72
     },
     {
       "model": "kitten-tts-2-mini",
       "line": "abbr-4",
       "category": "abbreviations",
-      "heard": "Die Bahnhofste liegt nahe der U-Bahn.",
-      "wer": 0.143,
+      "heard": "Die Bahnhofstraße liegt nahe der U-Bahn.",
+      "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/abbr-4.mp3",
-      "seconds": 3.38
+      "file": "tricky-de/kitten-tts-2-mini/abbr-4-r2.mp3",
+      "seconds": 3.55
     },
     {
       "model": "kitten-tts-2-mini",
@@ -1146,7 +1146,7 @@
       "heard": "Obwohl es seit dem frühen Morgen regnete, beschlossen die Kinder trotzdem in den Park zu gehen, um dort mit ihren Freunden Fußball zu spielen.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/long-1.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/long-1-r2.mp3",
       "seconds": 9.13
     },
     {
@@ -1156,7 +1156,7 @@
       "heard": "Wenn du morgen Zeit hast, könnten wir gemeinsam ins Kino gehen und danach noch etwas essen, falls du hungrig bist.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/long-2.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/long-2-r2.mp3",
       "seconds": 8.07
     },
     {
@@ -1166,7 +1166,7 @@
       "heard": "Die Wissenschaftlerin erklärte, dass die neuen Messergebnisse ihre ursprüngliche Vermutung zwar bestätigen, aber weitere Untersuchungen nötig sind.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/long-3.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/long-3-r2.mp3",
       "seconds": 10.33
     },
     {
@@ -1176,7 +1176,7 @@
       "heard": "Der Zug nach Hamburg fährt heute, ausnahmsweise von Gleis 9 ab, weil auf Gleis 7 gebaut wird.",
       "wer": 0.0,
       "flag": false,
-      "file": "tricky-de/kitten-tts-2-mini/long-4.mp3",
+      "file": "tricky-de/kitten-tts-2-mini/long-4-r2.mp3",
       "seconds": 7.63
     }
   ]

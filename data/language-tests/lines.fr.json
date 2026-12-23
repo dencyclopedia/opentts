@@ -1,0 +1,171 @@
+{
+  "language": "fr",
+  "source": "google/fleurs test split, CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "lines": [
+    {
+      "id": "liaison",
+      "topic": "Liaison",
+      "text": "Les amis ont un grand appartement aux États-Unis.",
+      "gloss": "The friends have a large apartment in the United States.",
+      "say": ["les amis ont un grand appartement aux états unis"]
+    },
+    {
+      "id": "h",
+      "topic": "The h that blocks liaison",
+      "text": "Les héros mangent des haricots dans la halle.",
+      "gloss": "The heroes eat beans in the market hall.",
+      "say": ["les héros mangent des haricots dans la halle"]
+    },
+    {
+      "id": "homograph",
+      "topic": "Same spelling, two sounds",
+      "text": "Mes fils ont coupé les fils électriques.",
+      "gloss": "My sons cut the electric wires.",
+      "say": ["mes fils ont coupé les fils électriques"],
+      "fix": "Mes garçons ont coupé les câbles électriques.",
+      "ear": true
+    },
+    {
+      "id": "nasal",
+      "topic": "Nasal vowels",
+      "text": "Un bon vin blanc, un grand pain brun et cinq cents ans.",
+      "gloss": "A good white wine, a large brown loaf and five hundred years.",
+      "say": ["un bon vin blanc un grand pain brun et cinq cents ans"]
+    },
+    {
+      "id": "roman",
+      "topic": "Roman numerals",
+      "text": "Louis XIV a régné au XVIIe siècle.",
+      "gloss": "Louis XIV reigned in the 17th century.",
+      "say": [
+        "louis quatorze a régné au dix septième siècle",
+        "Louis quatorze a régné au dix-septième siècle."
+      ]
+    },
+    {
+      "id": "ninety",
+      "topic": "Seventy, eighty and ninety",
+      "text": "Mamie a 91 ans, papi en a 78 et ma tante 85.",
+      "gloss": "Grandma is 91, grandpa is 78 and my aunt 85.",
+      "say": [
+        "mamie a quatre vingt onze ans papi en a soixante dix huit et ma tante quatre vingt cinq",
+        "Mamie a quatre-vingt-onze ans, papi en a soixante-dix-huit et ma tante quatre-vingt-cinq."
+      ]
+    },
+    {
+      "id": "time",
+      "topic": "Time with h",
+      "text": "Le train part à 18h45 et arrive à 21h.",
+      "gloss": "The train leaves at 18:45 and arrives at 21:00.",
+      "say": [
+        "le train part à dix huit heures quarante cinq et arrive à vingt et une heures",
+        "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heures."
+      ]
+    },
+    {
+      "id": "money",
+      "topic": "Money with a decimal comma",
+      "text": "Le billet coûte 1 250,50 €.",
+      "gloss": "The ticket costs 1,250.50 euros.",
+      "say": [
+        "le billet coûte mille deux cent cinquante euros et cinquante centimes",
+        "le billet coûte mille deux cent cinquante euros cinquante",
+        "le billet coûte mille deux cent cinquante virgule cinquante euros",
+        "Le billet coûte mille deux cent cinquante euros et cinquante centimes."
+      ]
+    },
+    {
+      "id": "first",
+      "topic": "1er and other ordinals",
+      "text": "Le 1er avril, elle habite au 2e étage.",
+      "gloss": "On 1 April they live on the 2nd floor.",
+      "say": [
+        "le premier avril elle habite au deuxième étage",
+        "Le premier avril, elle habite au deuxième étage."
+      ]
+    },
+    {
+      "id": "phone",
+      "topic": "A phone number",
+      "text": "Appelez le 01 42 68 53 00.",
+      "gloss": "Call 01 42 68 53 00.",
+      "say": [
+        "appelez le zéro un quarante deux soixante huit cinquante trois zéro zéro",
+        "Appelez le zéro un, quarante-deux, soixante-huit, cinquante-trois, zéro zéro."
+      ]
+    },
+    {
+      "id": "letters",
+      "topic": "Words that end in silent letters",
+      "text": "Ils parlent beaucoup trop vite, mais elle comprend tout.",
+      "gloss": "They talk far too fast, but she understands everything.",
+      "say": [
+        "ils parlent beaucoup trop vite mais elle comprend tout",
+        "il parle beaucoup trop vite mais elle comprend tout"
+      ]
+    },
+    {
+      "id": "english",
+      "topic": "English words in French",
+      "text": "Envoie le mail et mets la playlist sur YouTube ce week-end.",
+      "gloss": "Send the email and put the playlist on YouTube this weekend.",
+      "say": [
+        "envoie le mail et mets la playlist sur youtube ce week end",
+        "envoie le mail et mets la liste sur youtube cette fin de semaine"
+      ],
+      "fix": "Envoie le mél et mets la liste sur Youtoube cette fin de semaine."
+    }
+  ],
+  "everyday": [
+    {
+      "id": "e1",
+      "text": "L’accident a eu lieu en terrain montagneux, et il semblerait que cela ait été causé par un incendie malveillant.",
+      "recording": 0
+    },
+    {
+      "id": "e2",
+      "text": "Il a ajouté qu’« on ne devrait cependant pas leur demander d’assumer des obligations qui dépassent leur stade de développement, leur responsabilité et leurs capacités. »",
+      "recording": 2
+    },
+    {
+      "id": "e3",
+      "text": "Le rugissement du tigre ne ressemble pas au rugissement ample du lion, mais plutôt à une phrase dont les mots seraient des cris et des grondements.",
+      "recording": 3
+    },
+    {
+      "id": "e4",
+      "text": "Le même mois, un autre avion de ligne a fait une sortie de piste à Mashhad et a heurté un mur, tuant ainsi dix-sept personnes.",
+      "recording": 4
+    },
+    {
+      "id": "e5",
+      "text": "Giancarlo Fisichella a perdu le contrôle de sa voiture et a terminé la course peu après le démarrage.",
+      "recording": 5
+    },
+    {
+      "id": "e6",
+      "text": "Malheureusement, il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude.",
+      "recording": 7
+    },
+    {
+      "id": "e7",
+      "text": "Les deux composés réagissent l'un avec l'autre pour former des cristaux qui peuvent bloquer la fonction rénale, ont déclaré des chercheurs de l'université.",
+      "recording": 8
+    },
+    {
+      "id": "e8",
+      "text": "La professeur Pamela Ferguson, de l’université de Dundee, note que « les journalistes semblent suivre une ligne dangereuse s’ils publient des photos, etc. de suspects ».",
+      "recording": 15
+    },
+    {
+      "id": "e9",
+      "text": "La plupart des petites îles sont des nations indépendantes, ou associées à la France, et sont connues pour être des stations balnéaires de luxe.",
+      "recording": 17
+    },
+    {
+      "id": "e10",
+      "text": "L'île de Hong Kong donne son nom au territoire de Hong Kong et représente le principal centre d'intérêt pour de nombreux touristes.",
+      "recording": 19
+    }
+  ]
+}

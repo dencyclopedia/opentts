@@ -35,6 +35,7 @@ Share of words a speech recogniser (Whisper large-v3-turbo) wrote down different
 | Piper ru denis | 8.0 % | 8.0 % |
 | Kokoro en | 6.2 % | 5.2 % |
 | Kokoro es | 2.3 % | 1.6 % |
+| Kokoro fr | 4.4 % | 5.3 % |
 | Kokoro it | 9.8 % | 9.8 % |
 
 The differences are one word up or down, in both directions. With this few sentences the test would catch a clear loss, not a subtle one.

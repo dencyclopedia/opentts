@@ -27,7 +27,7 @@ async function serveModel(
   const obj = await env.MODELS.get(key, range ? { range: req.headers } : {});
   if (!obj) {
     const asset =
-      /^(samples|tricky|language-tests|supertonic-3|kokoro-82m|piper|pocket-tts)\//.test(
+      /^(samples|tricky(?:-(?:de|es|fr|pt))?|language-tests|supertonic-3|kokoro-82m|piper|pocket-tts)\//.test(
         key,
       )
         ? await env.ASSETS.fetch(req)
@@ -40,7 +40,8 @@ async function serveModel(
     )
       return new Response("Not found", { status: 404 });
     // Clips keep the short cache of the assets; weights are pinned by name and never change.
-    if (/^(samples|tricky|language-tests)\//.test(key)) return asset;
+    if (/^(samples|tricky(?:-(?:de|es|fr|pt))?|language-tests)\//.test(key))
+      return asset;
     const out = new Response(asset.body, asset);
     out.headers.set("content-type", "application/octet-stream");
     out.headers.set("cache-control", "public, max-age=31536000, immutable");

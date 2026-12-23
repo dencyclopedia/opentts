@@ -43,5 +43,15 @@
     "date": "2026-12-23",
     "kind": "models",
     "text": "Supertonic 3 no longer stops with an error on the ruble, lira and hryvnia signs, on German quotation marks or on the Arabic semicolon. Its Japanese, Korean and Arabic previews had been made with the English setting; they were rendered again, and Spanish, French, German, Portuguese, Italian, Russian and Hindi previews were added (839 sample clips)."
+  },
+  {
+    "date": "2026-12-23",
+    "kind": "data",
+    "text": "Numbers, prices, dates, clock times, ordinals, units, phone numbers and common short forms are now written out in words in ten more languages before any voice reads them, with the endings the sentence asks for (Russian \"У меня 1 кошка\" becomes \"одна кошка\"). On the lines of our language tests that hold such things, the neural voices went from 45 to 199 of 236 clips read right. All ten languages were scored again, and so were the German, Spanish, French and Portuguese accuracy labs."
+  },
+  {
+    "date": "2026-12-23",
+    "kind": "models",
+    "text": "Smaller downloads: a Piper voice is now 17 MB instead of 63, Kokoro on a graphics card 83 MB instead of 326, and Pocket TTS about 101 MB instead of 125 per language. The weights are stored as 8-bit numbers, as with Supertonic; a speech recogniser made about as many mistakes with the new files as with the old ones."
   }
 ]

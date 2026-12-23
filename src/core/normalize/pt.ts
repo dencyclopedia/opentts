@@ -133,6 +133,7 @@ const ABBR: [RegExp, string][] = [
   [/(?<!\p{L})Dr\.(?=\s)/gu, "Doutor"],
   [/(?<!\p{L})Profa?\.ª?(?=\s)/gu, "Professor"],
   [/(?<!\p{L})p\.\s?ex\./gu, "por exemplo"],
+  [/(?<!\p{L})incl\./gu, "inclusive"],
   [/(?<!\p{L})etc\.(?=\s+\p{Ll}|,)/gu, "etcétera"],
   [/(?<!\p{L})etc\./gu, "etcétera."],
   [/(?<!\p{L})[nN]\.?[º°]\s?(?=\d)/gu, "número "],

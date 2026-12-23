@@ -143,6 +143,7 @@ const ABBR: [RegExp, string][] = [
   [/(?<!\p{L})Ud\./gu, "usted"],
   [/(?<!\p{L})EE\.\s?UU\.?(?!\p{L})/gu, "Estados Unidos"],
   [/(?<!\p{L})p\.\s?ej\./gu, "por ejemplo"],
+  [/(?<!\p{L})incl\./gu, "incluido"],
   [/(?<!\p{L})etc\.(?=\s+\p{Ll}|,)/gu, "etcétera"],
   [/(?<!\p{L})etc\./gu, "etcétera."],
   [/(?<!\p{L})(?:núm\.|n\.\s?º|nº|Nº|N\.º)\s?(?=\d)/gu, "número "],

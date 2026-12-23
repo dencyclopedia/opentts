@@ -38,13 +38,21 @@ Share of words a speech recogniser (Whisper large-v3-turbo) wrote down different
 | Kokoro fr | 4.4 % | 5.3 % |
 | Kokoro it | 9.8 % | 9.8 % |
 
+In the browser, with the ten everyday sentences of the language tests (original files / 8-bit files). Piper and Pocket TTS draw random noise for every run, so no two runs are the same:
+
+| Model | es | fr | de | pt | it |
+| --- | --- | --- | --- | --- | --- |
+| Piper | 3.0 / 2.5 % | 7.0 / 3.5 % | 14.0 / 12.0 % | 17.0 / 16.3 % | 5.8 / 7.9 % |
+| Pocket TTS | – | – | 12.1 / 12.4 % | 11.6 / 11.5 % | 11.8 / 16.4 % |
+
+The Pocket TTS figure for Italian looked worse, so those ten sentences were rendered twice more with the 8-bit files: 10.6 % and 18.0 %. The original falls inside that spread; the voice is unsteady in Italian with either file.
+
 The differences are one word up or down, in both directions. With this few sentences the test would catch a clear loss, not a subtle one.
 
 ## Not verified
 
 - Nobody has compared the two by ear.
-- Pocket TTS: loads, speaks and passes the audio self-check in a browser; no before/after recogniser run.
-- No real graphics card was available. See "Kokoro on a graphics card" in the dated note of `STATUS.md`. The app checks the first audio of every graphics card run and falls back to the processor when it is broken.
+- No real graphics card was available. On Chromium's software graphics card (SwiftShader, very slow) the Kokoro file loads, speaks and passes the audio self-check. The app checks the first audio of every graphics card run and falls back to the processor when it is broken.
 
 ## Hosting
 

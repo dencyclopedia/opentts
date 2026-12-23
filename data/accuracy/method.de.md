@@ -8,3 +8,4 @@ Same round trip as the English lab (see `method.md`): the model reads a fixed Ge
 - **Voices:** one German voice per model that speaks German: KittenTTS 2 Nano `de-anna`, KittenTTS 2 Mini `de-lena`, Piper `de_DE-thorsten-medium`, eSpeak NG `de`, Pocket TTS `default-de`. WASM, rendered by `node scripts/tricky-lab.ts --lang=de` (clips in `data/tricky/clips.de.json`), scored by `python3 scripts/asr-wer.py --lang=de` (results in `data/accuracy/results.de.json`).
 - **Abbreviations are not a reliable score** (the recogniser may write "ca." where a voice says "circa"); judge that category by listening.
 - No native German speaker has listened to the clips or checked the references.
+- **Rendered and scored again on 2026-12-23**, because the site now writes German numbers, dates, prices and common short forms out in words before any voice reads them. The lines and references are unchanged.

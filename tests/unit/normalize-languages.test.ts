@@ -6,6 +6,7 @@ import { normalize } from "../../src/core/normalize";
 
 const CASES: Record<string, [string, string][]> = {
   es: [
+    ["20 € incl. envío", "veinte euros incluido envío"],
     [
       "Quedaron 6-6 y la proporción es 3:2.",
       "Quedaron seis a seis y la proporción es tres a dos.",
@@ -61,6 +62,7 @@ const CASES: Record<string, [string, string][]> = {
     ],
   ],
   fr: [
+    ["20 €, livraison incl.", "vingt euros, livraison incluse."],
     // "cetera" without accents is read "ce tra" by every voice.
     ["des photos, etc. de suspects", "des photos, et cétéra de suspects"],
     [
@@ -177,6 +179,7 @@ const CASES: Record<string, [string, string][]> = {
     ],
   ],
   pt: [
+    ["20 reais, incl. frete", "vinte reais, inclusive frete"],
     [
       "O ônibus 403 viaja no século 3 a.C.",
       "O ônibus quatrocentos e três viaja no século três antes de Cristo",
@@ -422,3 +425,21 @@ for (const [lang, cases] of Object.entries(CASES))
       if (lang !== "ja") expect(left).toEqual([]);
     });
   });
+
+/** The lines of the older accuracy labs, with the reading written down before these rules existed. */
+const LAB = (["de", "es", "fr", "pt"] as const).flatMap((lang) =>
+  (
+    JSON.parse(readFileSync(`data/tricky/lines.${lang}.json`, "utf8")) as {
+      lines: { id: string; text: string; expected: string }[];
+    }
+  ).lines.map((l) => [lang, l.id, l.text, l.expected] as const),
+);
+const bare = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/(?<=\p{L})[-'’](?=\p{L})/gu, " ")
+    .replace(/[^\p{L}\p{N} ]+/gu, "")
+    .replace(/\s+/g, "");
+it.each(LAB)("%s %s: %s", (lang, _id, text, expected) => {
+  expect(bare(normalize(text, lang))).toBe(bare(expected));
+});

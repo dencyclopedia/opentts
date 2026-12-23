@@ -114,6 +114,7 @@ const LANG: Language = {
 };
 
 const ABBR: [RegExp, string][] = [
+  [/(?<!\p{L})av\.(?=\s\p{Lu})/gu, "avenue"],
   [/(?<!\p{L})M\.(?=\s\p{Lu}\p{Ll})/gu, "Monsieur"],
   [/(?<!\p{L})MM\.(?=\s\p{Lu})/gu, "Messieurs"],
   [/(?<!\p{L})Mme\.?(?=\s)/gu, "Madame"],
@@ -121,6 +122,11 @@ const ABBR: [RegExp, string][] = [
   [/(?<!\p{L})Dr\.?(?=\s\p{Lu})/gu, "Docteur"],
   [/(?<!\p{L})p\.\s?ex\./gu, "par exemple"],
   [/(?<!\p{L})c\.?-à-d\./gu, "c'est-à-dire"],
+  // livraison incl. -> incluse, port incl. -> inclus
+  [/(?<=(?:e|[ist]on|té)\s)incl\.(?=\s+\p{Ll}|,|\))/gu, "incluse"],
+  [/(?<=(?:e|[ist]on|té)\s)incl\./gu, "incluse."],
+  [/(?<!\p{L})incl\.(?=\s+\p{Ll}|,|\))/gu, "inclus"],
+  [/(?<!\p{L})incl\./gu, "inclus."],
   [/(?<!\p{L})etc\.(?=\s+\p{Ll}|,)/gu, "et cétéra"],
   [/(?<!\p{L})etc\./gu, "et cétéra."],
   [/(?<!\p{L})[nN][°º]\s?(?=\d)/gu, "numéro "],

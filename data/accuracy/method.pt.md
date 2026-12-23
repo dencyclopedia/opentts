@@ -8,3 +8,4 @@ Same round trip as the English lab (see `method.md`): the model reads a fixed Po
 - **Voices:** one Portuguese voice per model that speaks it: KittenTTS 2 Nano `pt-juliana`, KittenTTS 2 Mini `pt-beatriz`, Piper `pt_BR-faber-medium`, Kokoro `pf_dora`, Pocket TTS `default-pt`, eSpeak NG `pt-br`. WASM, rendered by `node scripts/tricky-lab.ts --lang=pt` (clips in `data/tricky/clips.pt.json`), scored by `python3 scripts/asr-wer.py --lang=pt` (results in `data/accuracy/results.pt.json`).
 - **Abbreviations are not a reliable score** (the recogniser may write the short form where a voice says the long one); judge that category by listening.
 - No native Portuguese speaker has listened to the clips or checked the references.
+- **Rendered and scored again on 2026-12-23**, because the site now writes Portuguese numbers, dates, prices and common short forms out in words before any voice reads them. The lines and references are unchanged.

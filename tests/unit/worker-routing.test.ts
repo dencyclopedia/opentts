@@ -67,12 +67,14 @@ describe("sample clips that ship with the site", () => {
       fetch: async () =>
         new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
     };
-    const r = await call(`https://${DOMAIN}/models/samples/m/v/1-r2.mp3`, {
-      MODELS: empty,
-      ASSETS: audio,
-    });
-    expect(r.status).toBe(200);
-    expect(await r.text()).toBe("mp3");
+    for (const path of ["samples/m/v/1-r2.mp3", "tricky-de/m/num-1-r2.mp3"]) {
+      const r = await call(`https://${DOMAIN}/models/${path}`, {
+        MODELS: empty,
+        ASSETS: audio,
+      });
+      expect(r.status).toBe(200);
+      expect(await r.text()).toBe("mp3");
+    }
   });
   it("serves the shipped weights as bytes that never change, and language test clips as they are", async () => {
     const file = (type: string) => ({

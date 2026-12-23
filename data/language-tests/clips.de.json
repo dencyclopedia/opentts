@@ -594,6 +594,60 @@
   "selfcheck": true
  },
  {
+  "model": "kitten-tts-2-mini",
+  "voice": "de-lena",
+  "line": "roman",
+  "file": "language-tests/de/kitten-tts-2-mini/roman.mp3",
+  "seconds": 5.13,
+  "rtf": 4.96,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "de-lena",
+  "line": "money",
+  "file": "language-tests/de/kitten-tts-2-mini/money.mp3",
+  "seconds": 5.4,
+  "rtf": 2.32,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "de-lena",
+  "line": "time",
+  "file": "language-tests/de/kitten-tts-2-mini/time.mp3",
+  "seconds": 4,
+  "rtf": 2.15,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "de-lena",
+  "line": "abbr",
+  "file": "language-tests/de/kitten-tts-2-mini/abbr.mp3",
+  "seconds": 6,
+  "rtf": 3.82,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "de-lena",
+  "line": "phone",
+  "file": "language-tests/de/kitten-tts-2-mini/phone.mp3",
+  "seconds": 4.55,
+  "rtf": 2.73,
+  "selfcheck": true
+ },
+ {
+  "model": "kitten-tts-2-mini",
+  "voice": "de-lena",
+  "line": "units",
+  "file": "language-tests/de/kitten-tts-2-mini/units.mp3",
+  "seconds": 5.35,
+  "rtf": 2.65,
+  "selfcheck": true
+ },
+ {
   "model": "piper",
   "voice": "de_DE-thorsten-medium",
   "line": "umlaut",

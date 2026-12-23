@@ -36,25 +36,29 @@
       "text": "O ingresso custa R$ 1.250,50.",
       "gloss": "The ticket costs R$1,250.50.",
       "say": [
-        "o ingresso custa mil duzentos e cinquenta reais e cinquenta centavos"
-      ],
-      "fix": "O ingresso custa mil duzentos e cinquenta reais e cinquenta centavos."
+        "o ingresso custa mil duzentos e cinquenta reais e cinquenta centavos",
+        "O ingresso custa mil duzentos e cinquenta reais e cinquenta centavos."
+      ]
     },
     {
       "id": "ordinal",
       "topic": "Ordinals with a raised letter",
       "text": "Ela mora no 2º andar, na 3ª porta.",
       "gloss": "She lives on the 2nd floor, at the 3rd door.",
-      "say": ["ela mora no segundo andar na terceira porta"],
-      "fix": "Ela mora no segundo andar, na terceira porta."
+      "say": [
+        "ela mora no segundo andar na terceira porta",
+        "Ela mora no segundo andar, na terceira porta."
+      ]
     },
     {
       "id": "roman",
       "topic": "Roman numerals",
       "text": "Dom Pedro II viveu no século XIX.",
       "gloss": "Dom Pedro II lived in the 19th century.",
-      "say": ["dom pedro segundo viveu no século dezenove"],
-      "fix": "Dom Pedro segundo viveu no século dezenove."
+      "say": [
+        "dom pedro segundo viveu no século dezenove",
+        "Dom Pedro segundo viveu no século dezenove."
+      ]
     },
     {
       "id": "time",
@@ -66,9 +70,9 @@
         "o voo sai às catorze horas e trinta minutos e chega às dezoito horas",
         "o voo sai às quatorze horas e trinta minutos e chega às dezoito horas",
         "o voo sai às catorze horas e trinta e chega às dezoito horas",
-        "o voo sai às quatorze horas e trinta e chega às dezoito horas"
-      ],
-      "fix": "O voo sai às catorze horas e trinta minutos e chega às dezoito horas."
+        "o voo sai às quatorze horas e trinta e chega às dezoito horas",
+        "O voo sai às catorze horas e trinta minutos e chega às dezoito horas."
+      ]
     },
     {
       "id": "european",
@@ -84,9 +88,9 @@
       "gloss": "Call 11 3456-7890.",
       "say": [
         "ligue para um um três quatro cinco seis sete oito nove zero",
-        "ligue para onze trinta e quatro cinquenta e seis setenta e oito noventa"
-      ],
-      "fix": "Ligue para um um, três quatro cinco seis, sete oito nove zero."
+        "ligue para onze trinta e quatro cinquenta e seis setenta e oito noventa",
+        "Ligue para um um, três quatro cinco seis, sete oito nove zero."
+      ]
     },
     {
       "id": "units",
@@ -95,9 +99,9 @@
       "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
       "say": [
         "a mala pesa vinte e três quilos e mede setenta centímetros",
-        "a mala pesa vinte e três quilogramas e mede setenta centímetros"
-      ],
-      "fix": "A mala pesa vinte e três quilos e mede setenta centímetros."
+        "a mala pesa vinte e três quilogramas e mede setenta centímetros",
+        "A mala pesa vinte e três quilos e mede setenta centímetros."
+      ]
     },
     {
       "id": "english",

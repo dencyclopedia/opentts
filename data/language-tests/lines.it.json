@@ -44,16 +44,20 @@
       "topic": "Roman numerals",
       "text": "Papa Giovanni XXIII visse nel XX secolo.",
       "gloss": "Pope John XXIII lived in the 20th century.",
-      "say": ["papa giovanni ventitreesimo visse nel ventesimo secolo"],
-      "fix": "Papa Giovanni ventitreesimo visse nel ventesimo secolo."
+      "say": [
+        "papa giovanni ventitreesimo visse nel ventesimo secolo",
+        "Papa Giovanni ventitreesimo visse nel ventesimo secolo."
+      ]
     },
     {
       "id": "ordinal",
       "topic": "Ordinals with a raised letter",
       "text": "Abita al 3º piano, 2ª porta.",
       "gloss": "They live on the 3rd floor, 2nd door.",
-      "say": ["abita al terzo piano seconda porta"],
-      "fix": "Abita al terzo piano, seconda porta."
+      "say": [
+        "abita al terzo piano seconda porta",
+        "Abita al terzo piano, seconda porta."
+      ]
     },
     {
       "id": "money",
@@ -63,9 +67,9 @@
       "say": [
         "il biglietto costa milleduecentocinquanta euro e cinquanta centesimi",
         "il biglietto costa milleduecentocinquanta euro e cinquanta",
-        "il biglietto costa milleduecentocinquanta virgola cinquanta euro"
-      ],
-      "fix": "Il biglietto costa milleduecentocinquanta euro e cinquanta centesimi."
+        "il biglietto costa milleduecentocinquanta virgola cinquanta euro",
+        "Il biglietto costa milleduecentocinquanta euro e cinquanta centesimi."
+      ]
     },
     {
       "id": "time",
@@ -74,17 +78,19 @@
       "gloss": "The train leaves at 14:45.",
       "say": [
         "il treno parte alle quattordici e quarantacinque",
-        "il treno parte alle quattordici quarantacinque"
-      ],
-      "fix": "Il treno parte alle quattordici e quarantacinque."
+        "il treno parte alle quattordici quarantacinque",
+        "Il treno parte alle quattordici e quarantacinque."
+      ]
     },
     {
       "id": "phone",
       "topic": "A phone number",
       "text": "Chiama lo 06 6982 3114.",
       "gloss": "Call 06 6982 3114.",
-      "say": ["chiama lo zero sei sei nove otto due tre uno uno quattro"],
-      "fix": "Chiama lo zero sei, sei nove otto due, tre uno uno quattro."
+      "say": [
+        "chiama lo zero sei sei nove otto due tre uno uno quattro",
+        "Chiama lo zero sei, sei nove otto due, tre uno uno quattro."
+      ]
     },
     {
       "id": "units",
@@ -93,9 +99,9 @@
       "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
       "say": [
         "la valigia pesa ventitré chilogrammi ed è alta settanta centimetri",
-        "la valigia pesa ventitré chili ed è alta settanta centimetri"
-      ],
-      "fix": "La valigia pesa ventitré chili ed è alta settanta centimetri."
+        "la valigia pesa ventitré chili ed è alta settanta centimetri",
+        "La valigia pesa ventitré chili ed è alta settanta centimetri."
+      ]
     },
     {
       "id": "english",

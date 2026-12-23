@@ -36,16 +36,20 @@
       "topic": "Roman numerals",
       "text": "Felipe VI nació en el siglo XX.",
       "gloss": "Felipe VI was born in the 20th century.",
-      "say": ["felipe sexto nació en el siglo veinte"],
-      "fix": "Felipe sexto nació en el siglo veinte."
+      "say": [
+        "felipe sexto nació en el siglo veinte",
+        "Felipe sexto nació en el siglo veinte."
+      ]
     },
     {
       "id": "ordinal",
       "topic": "Ordinals with a raised letter",
       "text": "Vive en el 3.er piso, 2.ª puerta.",
       "gloss": "They live on the 3rd floor, 2nd door.",
-      "say": ["vive en el tercer piso segunda puerta"],
-      "fix": "Vive en el tercer piso, segunda puerta."
+      "say": [
+        "vive en el tercer piso segunda puerta",
+        "Vive en el tercer piso, segunda puerta."
+      ]
     },
     {
       "id": "money",
@@ -55,9 +59,9 @@
       "say": [
         "el boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos",
         "el boleto cuesta mil doscientos cincuenta punto cincuenta pesos",
-        "el boleto cuesta mil doscientos cincuenta punto cinco pesos"
-      ],
-      "fix": "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos."
+        "el boleto cuesta mil doscientos cincuenta punto cinco pesos",
+        "El boleto cuesta mil doscientos cincuenta pesos con cincuenta centavos."
+      ]
     },
     {
       "id": "money-es",
@@ -67,9 +71,9 @@
       "say": [
         "el billete cuesta mil doscientos cincuenta euros con cincuenta céntimos",
         "el billete cuesta mil doscientos cincuenta coma cincuenta euros",
-        "el billete cuesta mil doscientos cincuenta coma cinco euros"
-      ],
-      "fix": "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos."
+        "el billete cuesta mil doscientos cincuenta coma cinco euros",
+        "El billete cuesta mil doscientos cincuenta euros con cincuenta céntimos."
+      ]
     },
     {
       "id": "time",
@@ -79,9 +83,9 @@
       "say": [
         "la tienda cierra a las veinte treinta",
         "la tienda cierra a las veinte y treinta",
-        "la tienda cierra a las ocho y media"
-      ],
-      "fix": "La tienda cierra a las ocho y media de la noche."
+        "la tienda cierra a las ocho y media",
+        "La tienda cierra a las ocho y media de la noche."
+      ]
     },
     {
       "id": "x",
@@ -98,9 +102,9 @@
       "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
       "say": [
         "la maleta pesa veintitrés kilos y mide setenta centímetros",
-        "la maleta pesa veintitrés kilogramos y mide setenta centímetros"
-      ],
-      "fix": "La maleta pesa veintitrés kilos y mide setenta centímetros."
+        "la maleta pesa veintitrés kilogramos y mide setenta centímetros",
+        "La maleta pesa veintitrés kilos y mide setenta centímetros."
+      ]
     },
     {
       "id": "english",

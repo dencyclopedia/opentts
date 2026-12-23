@@ -56,15 +56,6 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "date-fix",
-    "file": "language-tests/ja/supertonic-3/date-fix.mp3",
-    "seconds": 4.79,
-    "rtf": 1.46,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "time",
     "file": "language-tests/ja/supertonic-3/time.mp3",
     "seconds": 2.65,
@@ -87,15 +78,6 @@
     "file": "language-tests/ja/supertonic-3/yen.mp3",
     "seconds": 2.76,
     "rtf": 1.14,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
-    "line": "yen-fix",
-    "file": "language-tests/ja/supertonic-3/yen-fix.mp3",
-    "seconds": 3,
-    "rtf": 0.91,
     "selfcheck": true
   },
   {

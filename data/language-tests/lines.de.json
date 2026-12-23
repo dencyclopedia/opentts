@@ -37,8 +37,10 @@
       "topic": "Dates written with a full stop",
       "text": "Am 3. Oktober feiern wir den 35. Jahrestag.",
       "gloss": "On 3 October we celebrate the 35th anniversary.",
-      "say": ["am dritten oktober feiern wir den fünfunddreißigsten jahrestag"],
-      "fix": "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag."
+      "say": [
+        "am dritten oktober feiern wir den fünfunddreißigsten jahrestag",
+        "Am dritten Oktober feiern wir den fünfunddreißigsten Jahrestag."
+      ]
     },
     {
       "id": "roman",
@@ -47,9 +49,9 @@
       "gloss": "Ludwig II built the castle in the 19th century.",
       "say": [
         "ludwig der zweite baute das schloss im neunzehnten jahrhundert",
-        "ludwig ii baute das schloss im neunzehnten jahrhundert"
-      ],
-      "fix": "Ludwig der Zweite baute das Schloss im neunzehnten Jahrhundert."
+        "ludwig ii baute das schloss im neunzehnten jahrhundert",
+        "Ludwig der Zweite baute das Schloss im neunzehnten Jahrhundert."
+      ]
     },
     {
       "id": "money",
@@ -61,17 +63,19 @@
         "das ticket kostet tausendzweihundertfünfzig euro fünfzig",
         "das ticket kostet eintausendzweihundertfünfzig euro fünfzig",
         "das ticket kostet eintausendzweihundertfünfzig komma fünf null euro",
-        "das ticket kostet eintausendzweihundertfünfzig komma fünfzig euro"
-      ],
-      "fix": "Das Ticket kostet eintausendzweihundertfünfzig Euro und fünfzig Cent."
+        "das ticket kostet eintausendzweihundertfünfzig komma fünfzig euro",
+        "Das Ticket kostet eintausendzweihundertfünfzig Euro und fünfzig Cent."
+      ]
     },
     {
       "id": "time",
       "topic": "24-hour time",
       "text": "Der Zug fährt um 14:45 Uhr ab.",
       "gloss": "The train leaves at 14:45.",
-      "say": ["der zug fährt um vierzehn uhr fünfundvierzig ab"],
-      "fix": "Der Zug fährt um vierzehn Uhr fünfundvierzig ab."
+      "say": [
+        "der zug fährt um vierzehn uhr fünfundvierzig ab",
+        "Der Zug fährt um vierzehn Uhr fünfundvierzig ab."
+      ]
     },
     {
       "id": "abbr",
@@ -79,17 +83,19 @@
       "text": "Bring z. B. Obst, Brot usw. mit, d. h. etwas Leichtes.",
       "gloss": "Bring e.g. fruit, bread etc., i.e. something light.",
       "say": [
-        "bring zum beispiel obst brot und so weiter mit das heißt etwas leichtes"
-      ],
-      "fix": "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes."
+        "bring zum beispiel obst brot und so weiter mit das heißt etwas leichtes",
+        "Bring zum Beispiel Obst, Brot und so weiter mit, das heißt etwas Leichtes."
+      ]
     },
     {
       "id": "phone",
       "topic": "A phone number",
       "text": "Meine Nummer ist 030 901820.",
       "gloss": "My number is 030 901820.",
-      "say": ["meine nummer ist null drei null neun null eins acht zwei null"],
-      "fix": "Meine Nummer ist null drei null, neun null eins acht zwei null."
+      "say": [
+        "meine nummer ist null drei null neun null eins acht zwei null",
+        "Meine Nummer ist null drei null, neun null eins acht zwei null."
+      ]
     },
     {
       "id": "units",
@@ -98,9 +104,9 @@
       "gloss": "The suitcase weighs 23 kg and is 70 cm tall.",
       "say": [
         "der koffer wiegt dreiundzwanzig kilogramm und ist siebzig zentimeter hoch",
-        "der koffer wiegt dreiundzwanzig kilo und ist siebzig zentimeter hoch"
-      ],
-      "fix": "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch."
+        "der koffer wiegt dreiundzwanzig kilo und ist siebzig zentimeter hoch",
+        "Der Koffer wiegt dreiundzwanzig Kilogramm und ist siebzig Zentimeter hoch."
+      ]
     },
     {
       "id": "english",

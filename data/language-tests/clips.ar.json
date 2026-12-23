@@ -83,28 +83,10 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "digits-fix",
-    "file": "language-tests/ar/supertonic-3/digits-fix.mp3",
-    "seconds": 4,
-    "rtf": 1.23,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "indic",
     "file": "language-tests/ar/supertonic-3/indic.mp3",
     "seconds": 2.53,
     "rtf": 1.19,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
-    "line": "indic-fix",
-    "file": "language-tests/ar/supertonic-3/indic-fix.mp3",
-    "seconds": 4,
-    "rtf": 1.6,
     "selfcheck": true
   },
   {
@@ -119,15 +101,6 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "date-fix",
-    "file": "language-tests/ar/supertonic-3/date-fix.mp3",
-    "seconds": 6.88,
-    "rtf": 1.03,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "time",
     "file": "language-tests/ar/supertonic-3/time.mp3",
     "seconds": 3.43,
@@ -137,28 +110,10 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "time-fix",
-    "file": "language-tests/ar/supertonic-3/time-fix.mp3",
-    "seconds": 3.76,
-    "rtf": 1.13,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "abbr",
     "file": "language-tests/ar/supertonic-3/abbr.mp3",
     "seconds": 3.11,
     "rtf": 0.99,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
-    "line": "abbr-fix",
-    "file": "language-tests/ar/supertonic-3/abbr-fix.mp3",
-    "seconds": 3.49,
-    "rtf": 1.12,
     "selfcheck": true
   },
   {

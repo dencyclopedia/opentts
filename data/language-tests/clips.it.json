@@ -65,28 +65,10 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "roman-fix",
-    "file": "language-tests/it/supertonic-3/roman-fix.mp3",
-    "seconds": 4.67,
-    "rtf": 4.24,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "ordinal",
     "file": "language-tests/it/supertonic-3/ordinal.mp3",
     "seconds": 3.21,
     "rtf": 3.73,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/supertonic-3/ordinal-fix.mp3",
-    "seconds": 3.36,
-    "rtf": 3.58,
     "selfcheck": true
   },
   {
@@ -101,28 +83,10 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "money-fix",
-    "file": "language-tests/it/supertonic-3/money-fix.mp3",
-    "seconds": 5.15,
-    "rtf": 2.63,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "time",
     "file": "language-tests/it/supertonic-3/time.mp3",
     "seconds": 3.87,
     "rtf": 3.68,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
-    "line": "time-fix",
-    "file": "language-tests/it/supertonic-3/time-fix.mp3",
-    "seconds": 3.56,
-    "rtf": 3.39,
     "selfcheck": true
   },
   {
@@ -137,28 +101,10 @@
   {
     "model": "supertonic-3",
     "voice": "F1",
-    "line": "phone-fix",
-    "file": "language-tests/it/supertonic-3/phone-fix.mp3",
-    "seconds": 4.61,
-    "rtf": 2.7,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
     "line": "units",
     "file": "language-tests/it/supertonic-3/units.mp3",
     "seconds": 4.32,
     "rtf": 2.64,
-    "selfcheck": true
-  },
-  {
-    "model": "supertonic-3",
-    "voice": "F1",
-    "line": "units-fix",
-    "file": "language-tests/it/supertonic-3/units-fix.mp3",
-    "seconds": 5,
-    "rtf": 1.84,
     "selfcheck": true
   },
   {
@@ -335,28 +281,10 @@
   {
     "model": "kokoro-82m",
     "voice": "if_sara",
-    "line": "roman-fix",
-    "file": "language-tests/it/kokoro-82m/roman-fix.mp3",
-    "seconds": 4.05,
-    "rtf": 4.09,
-    "selfcheck": true
-  },
-  {
-    "model": "kokoro-82m",
-    "voice": "if_sara",
     "line": "ordinal",
     "file": "language-tests/it/kokoro-82m/ordinal.mp3",
     "seconds": 3.03,
     "rtf": 2.66,
-    "selfcheck": true
-  },
-  {
-    "model": "kokoro-82m",
-    "voice": "if_sara",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/kokoro-82m/ordinal-fix.mp3",
-    "seconds": 3.03,
-    "rtf": 3.71,
     "selfcheck": true
   },
   {
@@ -371,28 +299,10 @@
   {
     "model": "kokoro-82m",
     "voice": "if_sara",
-    "line": "money-fix",
-    "file": "language-tests/it/kokoro-82m/money-fix.mp3",
-    "seconds": 4.85,
-    "rtf": 2.9,
-    "selfcheck": true
-  },
-  {
-    "model": "kokoro-82m",
-    "voice": "if_sara",
     "line": "time",
     "file": "language-tests/it/kokoro-82m/time.mp3",
     "seconds": 3.58,
     "rtf": 4.48,
-    "selfcheck": true
-  },
-  {
-    "model": "kokoro-82m",
-    "voice": "if_sara",
-    "line": "time-fix",
-    "file": "language-tests/it/kokoro-82m/time-fix.mp3",
-    "seconds": 3.6,
-    "rtf": 3.18,
     "selfcheck": true
   },
   {
@@ -407,28 +317,10 @@
   {
     "model": "kokoro-82m",
     "voice": "if_sara",
-    "line": "phone-fix",
-    "file": "language-tests/it/kokoro-82m/phone-fix.mp3",
-    "seconds": 3.85,
-    "rtf": 2.94,
-    "selfcheck": true
-  },
-  {
-    "model": "kokoro-82m",
-    "voice": "if_sara",
     "line": "units",
     "file": "language-tests/it/kokoro-82m/units.mp3",
     "seconds": 4.28,
     "rtf": 4.2,
-    "selfcheck": true
-  },
-  {
-    "model": "kokoro-82m",
-    "voice": "if_sara",
-    "line": "units-fix",
-    "file": "language-tests/it/kokoro-82m/units-fix.mp3",
-    "seconds": 4.38,
-    "rtf": 3.27,
     "selfcheck": true
   },
   {
@@ -605,28 +497,10 @@
   {
     "model": "kitten-tts-2-nano",
     "voice": "it-francesca",
-    "line": "roman-fix",
-    "file": "language-tests/it/kitten-tts-2-nano/roman-fix.mp3",
-    "seconds": 4.58,
-    "rtf": 0.81,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-nano",
-    "voice": "it-francesca",
     "line": "ordinal",
     "file": "language-tests/it/kitten-tts-2-nano/ordinal.mp3",
     "seconds": 3.48,
     "rtf": 1.37,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-nano",
-    "voice": "it-francesca",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/kitten-tts-2-nano/ordinal-fix.mp3",
-    "seconds": 3.48,
-    "rtf": 1.5,
     "selfcheck": true
   },
   {
@@ -641,28 +515,10 @@
   {
     "model": "kitten-tts-2-nano",
     "voice": "it-francesca",
-    "line": "money-fix",
-    "file": "language-tests/it/kitten-tts-2-nano/money-fix.mp3",
-    "seconds": 5.45,
-    "rtf": 1.27,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-nano",
-    "voice": "it-francesca",
     "line": "time",
     "file": "language-tests/it/kitten-tts-2-nano/time.mp3",
     "seconds": 4.13,
     "rtf": 1.29,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-nano",
-    "voice": "it-francesca",
-    "line": "time-fix",
-    "file": "language-tests/it/kitten-tts-2-nano/time-fix.mp3",
-    "seconds": 4.25,
-    "rtf": 1.19,
     "selfcheck": true
   },
   {
@@ -677,28 +533,10 @@
   {
     "model": "kitten-tts-2-nano",
     "voice": "it-francesca",
-    "line": "phone-fix",
-    "file": "language-tests/it/kitten-tts-2-nano/phone-fix.mp3",
-    "seconds": 5.1,
-    "rtf": 0.72,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-nano",
-    "voice": "it-francesca",
     "line": "units",
     "file": "language-tests/it/kitten-tts-2-nano/units.mp3",
     "seconds": 4.95,
     "rtf": 0.87,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-nano",
-    "voice": "it-francesca",
-    "line": "units-fix",
-    "file": "language-tests/it/kitten-tts-2-nano/units-fix.mp3",
-    "seconds": 4.9,
-    "rtf": 1.21,
     "selfcheck": true
   },
   {
@@ -875,28 +713,10 @@
   {
     "model": "kitten-tts-2-mini",
     "voice": "it-giulia",
-    "line": "roman-fix",
-    "file": "language-tests/it/kitten-tts-2-mini/roman-fix.mp3",
-    "seconds": 4.95,
-    "rtf": 5.54,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-mini",
-    "voice": "it-giulia",
     "line": "ordinal",
     "file": "language-tests/it/kitten-tts-2-mini/ordinal.mp3",
     "seconds": 3.4,
     "rtf": 4.03,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-mini",
-    "voice": "it-giulia",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/kitten-tts-2-mini/ordinal-fix.mp3",
-    "seconds": 3.4,
-    "rtf": 3.89,
     "selfcheck": true
   },
   {
@@ -911,28 +731,10 @@
   {
     "model": "kitten-tts-2-mini",
     "voice": "it-giulia",
-    "line": "money-fix",
-    "file": "language-tests/it/kitten-tts-2-mini/money-fix.mp3",
-    "seconds": 5.73,
-    "rtf": 3.99,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-mini",
-    "voice": "it-giulia",
     "line": "time",
     "file": "language-tests/it/kitten-tts-2-mini/time.mp3",
     "seconds": 4.13,
     "rtf": 4.39,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-mini",
-    "voice": "it-giulia",
-    "line": "time-fix",
-    "file": "language-tests/it/kitten-tts-2-mini/time-fix.mp3",
-    "seconds": 4.68,
-    "rtf": 4.12,
     "selfcheck": true
   },
   {
@@ -947,28 +749,10 @@
   {
     "model": "kitten-tts-2-mini",
     "voice": "it-giulia",
-    "line": "phone-fix",
-    "file": "language-tests/it/kitten-tts-2-mini/phone-fix.mp3",
-    "seconds": 5.2,
-    "rtf": 3.61,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-mini",
-    "voice": "it-giulia",
     "line": "units",
     "file": "language-tests/it/kitten-tts-2-mini/units.mp3",
     "seconds": 5.05,
     "rtf": 4.39,
-    "selfcheck": true
-  },
-  {
-    "model": "kitten-tts-2-mini",
-    "voice": "it-giulia",
-    "line": "units-fix",
-    "file": "language-tests/it/kitten-tts-2-mini/units-fix.mp3",
-    "seconds": 5.35,
-    "rtf": 4.33,
     "selfcheck": true
   },
   {
@@ -1145,28 +929,10 @@
   {
     "model": "piper",
     "voice": "it_IT-paola-medium",
-    "line": "roman-fix",
-    "file": "language-tests/it/piper/roman-fix.mp3",
-    "seconds": 2.93,
-    "rtf": 0.54,
-    "selfcheck": true
-  },
-  {
-    "model": "piper",
-    "voice": "it_IT-paola-medium",
     "line": "ordinal",
     "file": "language-tests/it/piper/ordinal.mp3",
     "seconds": 2.19,
     "rtf": 0.45,
-    "selfcheck": true
-  },
-  {
-    "model": "piper",
-    "voice": "it_IT-paola-medium",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/piper/ordinal-fix.mp3",
-    "seconds": 2.1,
-    "rtf": 0.49,
     "selfcheck": true
   },
   {
@@ -1181,28 +947,10 @@
   {
     "model": "piper",
     "voice": "it_IT-paola-medium",
-    "line": "money-fix",
-    "file": "language-tests/it/piper/money-fix.mp3",
-    "seconds": 3.41,
-    "rtf": 0.34,
-    "selfcheck": true
-  },
-  {
-    "model": "piper",
-    "voice": "it_IT-paola-medium",
     "line": "time",
     "file": "language-tests/it/piper/time.mp3",
     "seconds": 2.36,
     "rtf": 0.35,
-    "selfcheck": true
-  },
-  {
-    "model": "piper",
-    "voice": "it_IT-paola-medium",
-    "line": "time-fix",
-    "file": "language-tests/it/piper/time-fix.mp3",
-    "seconds": 2.36,
-    "rtf": 0.57,
     "selfcheck": true
   },
   {
@@ -1217,28 +965,10 @@
   {
     "model": "piper",
     "voice": "it_IT-paola-medium",
-    "line": "phone-fix",
-    "file": "language-tests/it/piper/phone-fix.mp3",
-    "seconds": 3.11,
-    "rtf": 0.42,
-    "selfcheck": true
-  },
-  {
-    "model": "piper",
-    "voice": "it_IT-paola-medium",
     "line": "units",
     "file": "language-tests/it/piper/units.mp3",
     "seconds": 3.31,
     "rtf": 0.39,
-    "selfcheck": true
-  },
-  {
-    "model": "piper",
-    "voice": "it_IT-paola-medium",
-    "line": "units-fix",
-    "file": "language-tests/it/piper/units-fix.mp3",
-    "seconds": 3.3,
-    "rtf": 0.34,
     "selfcheck": true
   },
   {
@@ -1415,15 +1145,6 @@
   {
     "model": "pocket-tts",
     "voice": "default-it",
-    "line": "roman-fix",
-    "file": "language-tests/it/pocket-tts/roman-fix.mp3",
-    "seconds": 2.96,
-    "rtf": 3.03,
-    "selfcheck": true
-  },
-  {
-    "model": "pocket-tts",
-    "voice": "default-it",
     "line": "ordinal",
     "file": "language-tests/it/pocket-tts/ordinal.mp3",
     "seconds": 2.72,
@@ -1433,27 +1154,9 @@
   {
     "model": "pocket-tts",
     "voice": "default-it",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/pocket-tts/ordinal-fix.mp3",
-    "seconds": 2.32,
-    "rtf": 2.29,
-    "selfcheck": true
-  },
-  {
-    "model": "pocket-tts",
-    "voice": "default-it",
     "line": "money",
     "file": "language-tests/it/pocket-tts/money.mp3",
     "seconds": 3.12,
-    "rtf": 2.22,
-    "selfcheck": true
-  },
-  {
-    "model": "pocket-tts",
-    "voice": "default-it",
-    "line": "money-fix",
-    "file": "language-tests/it/pocket-tts/money-fix.mp3",
-    "seconds": 3.76,
     "rtf": 2.22,
     "selfcheck": true
   },
@@ -1469,15 +1172,6 @@
   {
     "model": "pocket-tts",
     "voice": "default-it",
-    "line": "time-fix",
-    "file": "language-tests/it/pocket-tts/time-fix.mp3",
-    "seconds": 2.72,
-    "rtf": 3.03,
-    "selfcheck": true
-  },
-  {
-    "model": "pocket-tts",
-    "voice": "default-it",
     "line": "phone",
     "file": "language-tests/it/pocket-tts/phone.mp3",
     "seconds": 3.52,
@@ -1487,28 +1181,10 @@
   {
     "model": "pocket-tts",
     "voice": "default-it",
-    "line": "phone-fix",
-    "file": "language-tests/it/pocket-tts/phone-fix.mp3",
-    "seconds": 3.2,
-    "rtf": 2.45,
-    "selfcheck": true
-  },
-  {
-    "model": "pocket-tts",
-    "voice": "default-it",
     "line": "units",
     "file": "language-tests/it/pocket-tts/units.mp3",
     "seconds": 2.96,
     "rtf": 2.34,
-    "selfcheck": true
-  },
-  {
-    "model": "pocket-tts",
-    "voice": "default-it",
-    "line": "units-fix",
-    "file": "language-tests/it/pocket-tts/units-fix.mp3",
-    "seconds": 3.68,
-    "rtf": 2.3,
     "selfcheck": true
   },
   {
@@ -1685,26 +1361,8 @@
   {
     "model": "espeak-ng",
     "voice": "it",
-    "line": "roman-fix",
-    "file": "language-tests/it/espeak-ng/roman-fix.mp3",
-    "seconds": 3.01,
-    "rtf": 0.01,
-    "selfcheck": true
-  },
-  {
-    "model": "espeak-ng",
-    "voice": "it",
     "line": "ordinal",
     "file": "language-tests/it/espeak-ng/ordinal.mp3",
-    "seconds": 2.28,
-    "rtf": 0,
-    "selfcheck": true
-  },
-  {
-    "model": "espeak-ng",
-    "voice": "it",
-    "line": "ordinal-fix",
-    "file": "language-tests/it/espeak-ng/ordinal-fix.mp3",
     "seconds": 2.28,
     "rtf": 0,
     "selfcheck": true
@@ -1721,28 +1379,10 @@
   {
     "model": "espeak-ng",
     "voice": "it",
-    "line": "money-fix",
-    "file": "language-tests/it/espeak-ng/money-fix.mp3",
-    "seconds": 3.87,
-    "rtf": 0,
-    "selfcheck": true
-  },
-  {
-    "model": "espeak-ng",
-    "voice": "it",
     "line": "time",
     "file": "language-tests/it/espeak-ng/time.mp3",
     "seconds": 2.89,
     "rtf": 0,
-    "selfcheck": true
-  },
-  {
-    "model": "espeak-ng",
-    "voice": "it",
-    "line": "time-fix",
-    "file": "language-tests/it/espeak-ng/time-fix.mp3",
-    "seconds": 2.83,
-    "rtf": 0.01,
     "selfcheck": true
   },
   {
@@ -1757,28 +1397,10 @@
   {
     "model": "espeak-ng",
     "voice": "it",
-    "line": "phone-fix",
-    "file": "language-tests/it/espeak-ng/phone-fix.mp3",
-    "seconds": 3.55,
-    "rtf": 0,
-    "selfcheck": true
-  },
-  {
-    "model": "espeak-ng",
-    "voice": "it",
     "line": "units",
     "file": "language-tests/it/espeak-ng/units.mp3",
     "seconds": 3.26,
     "rtf": 0,
-    "selfcheck": true
-  },
-  {
-    "model": "espeak-ng",
-    "voice": "it",
-    "line": "units-fix",
-    "file": "language-tests/it/espeak-ng/units-fix.mp3",
-    "seconds": 3.22,
-    "rtf": 0.01,
     "selfcheck": true
   },
   {

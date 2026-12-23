@@ -37,8 +37,10 @@
       "topic": "Roman numerals",
       "text": "Louis XIV a régné au XVIIe siècle.",
       "gloss": "Louis XIV reigned in the 17th century.",
-      "say": ["louis quatorze a régné au dix septième siècle"],
-      "fix": "Louis quatorze a régné au dix-septième siècle."
+      "say": [
+        "louis quatorze a régné au dix septième siècle",
+        "Louis quatorze a régné au dix-septième siècle."
+      ]
     },
     {
       "id": "ninety",
@@ -46,9 +48,9 @@
       "text": "Mamie a 91 ans, papi en a 78 et ma tante 85.",
       "gloss": "Grandma is 91, grandpa is 78 and my aunt 85.",
       "say": [
-        "mamie a quatre vingt onze ans papi en a soixante dix huit et ma tante quatre vingt cinq"
-      ],
-      "fix": "Mamie a quatre-vingt-onze ans, papi en a soixante-dix-huit et ma tante quatre-vingt-cinq."
+        "mamie a quatre vingt onze ans papi en a soixante dix huit et ma tante quatre vingt cinq",
+        "Mamie a quatre-vingt-onze ans, papi en a soixante-dix-huit et ma tante quatre-vingt-cinq."
+      ]
     },
     {
       "id": "time",
@@ -56,9 +58,9 @@
       "text": "Le train part à 18h45 et arrive à 21h.",
       "gloss": "The train leaves at 18:45 and arrives at 21:00.",
       "say": [
-        "le train part à dix huit heures quarante cinq et arrive à vingt et une heures"
-      ],
-      "fix": "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heures."
+        "le train part à dix huit heures quarante cinq et arrive à vingt et une heures",
+        "Le train part à dix-huit heures quarante-cinq et arrive à vingt et une heures."
+      ]
     },
     {
       "id": "money",
@@ -68,17 +70,19 @@
       "say": [
         "le billet coûte mille deux cent cinquante euros et cinquante centimes",
         "le billet coûte mille deux cent cinquante euros cinquante",
-        "le billet coûte mille deux cent cinquante virgule cinquante euros"
-      ],
-      "fix": "Le billet coûte mille deux cent cinquante euros et cinquante centimes."
+        "le billet coûte mille deux cent cinquante virgule cinquante euros",
+        "Le billet coûte mille deux cent cinquante euros et cinquante centimes."
+      ]
     },
     {
       "id": "first",
       "topic": "1er and other ordinals",
       "text": "Le 1er avril, elle habite au 2e étage.",
       "gloss": "On 1 April they live on the 2nd floor.",
-      "say": ["le premier avril elle habite au deuxième étage"],
-      "fix": "Le premier avril, elle habite au deuxième étage."
+      "say": [
+        "le premier avril elle habite au deuxième étage",
+        "Le premier avril, elle habite au deuxième étage."
+      ]
     },
     {
       "id": "phone",
@@ -86,9 +90,9 @@
       "text": "Appelez le 01 42 68 53 00.",
       "gloss": "Call 01 42 68 53 00.",
       "say": [
-        "appelez le zéro un quarante deux soixante huit cinquante trois zéro zéro"
-      ],
-      "fix": "Appelez le zéro un, quarante-deux, soixante-huit, cinquante-trois, zéro zéro."
+        "appelez le zéro un quarante deux soixante huit cinquante trois zéro zéro",
+        "Appelez le zéro un, quarante-deux, soixante-huit, cinquante-trois, zéro zéro."
+      ]
     },
     {
       "id": "letters",

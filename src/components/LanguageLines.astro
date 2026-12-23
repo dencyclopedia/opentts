@@ -4,6 +4,8 @@
 // right. The verdicts come from data/language-tests/results.<lang>.json.
 import { mediaUrl } from "../content/data";
 import type { LanguageTests } from "../content/language-tests";
+import { normalize } from "../core/normalize";
+import { SITE_NAME } from "../site.config";
 
 interface Props {
   t: LanguageTests;
@@ -17,6 +19,9 @@ const lines = t.lines.map((l) => {
   const wrong = l.ear ? [] : cells.filter(({ c }) => c.ok === false);
   return {
     ...l,
+    /** What our own rules hand to the voice, when that differs from what was typed. */
+    spoken:
+      normalize(l.text, t.code) === l.text ? "" : normalize(l.text, t.code),
     cells,
     wrong,
     right: cells.length - wrong.length,
@@ -76,6 +81,14 @@ const verdict = (right: number) =>
         {l.text}
       </p>
       <p class="line__gloss">{l.gloss}</p>
+      {l.spoken && (
+        <p class="line__spoken">
+          {SITE_NAME} hands the voice:{" "}
+          <span lang={t.code} dir={dir}>
+            {l.spoken}
+          </span>
+        </p>
+      )}
       <div class="line__plays">
         {l.cells.map(({ m, c }) =>
           c.heard === null ? (
@@ -242,6 +255,11 @@ const verdict = (right: number) =>
     margin: 2px 0 0;
     color: var(--text-muted);
     font-size: 14px;
+  }
+  .line__spoken {
+    margin: 6px 0 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
   }
   .line__plays {
     display: flex;

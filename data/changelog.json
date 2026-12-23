@@ -8,5 +8,25 @@
     "date": "2026-12-11",
     "kind": "models",
     "text": "Added Kokoro, Supertonic 3, KittenTTS 2 nano, Phonon 31M, Piper and eSpeak NG. All are marked experimental until a person has listened and the browser matrix is run."
+  },
+  {
+    "date": "2026-12-14",
+    "kind": "data",
+    "text": "Accuracy labs for German, Spanish, Portuguese and French (20 lines each). KittenTTS 2 Mini and Pocket TTS added: 233 voices, 717 sample clips."
+  },
+  {
+    "date": "2026-12-22",
+    "kind": "data",
+    "text": "Correction: download sizes now add up every file a first run needs. Before, some pages showed the size of a single file (Supertonic 3 was listed as 4 to 257 MB and needs about 400 MB; KittenTTS 2 Mini as 1 MB and needs about 84 MB)."
+  },
+  {
+    "date": "2026-12-23",
+    "kind": "models",
+    "text": "KittenTTS 2 Nano in English fixed: it was given phoneme symbols it was not trained on and mispronounced common words. Its word error on our 20 English lines fell from 49% to 23%. All 30 English preview clips were rendered again."
+  },
+  {
+    "date": "2026-12-23",
+    "kind": "data",
+    "text": "English dates, clock times, ranges, phone numbers, decades and \"St.\" are now written out in words before any model reads them (\"Mon–Fri from 8:00 to 17:30\" is read as \"Monday to Friday from eight o'clock to seventeen thirty\"). The English accuracy lab was rendered and scored again for all seven models."
   }
 ]

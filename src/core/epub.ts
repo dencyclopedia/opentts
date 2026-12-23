@@ -27,6 +27,18 @@ const ENTITIES: Record<string, string> = {
   ldquo: "“",
   rdquo: "”",
 };
+/** The accented letters and signs of Latin-1 (U+00A0 to U+00FF), in code order: EPUB 2 files use them. */
+const LATIN1 =
+  "nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml".split(
+    " ",
+  );
+const named = (e: string): string | undefined => {
+  const i = LATIN1.indexOf(e);
+  return (
+    ENTITIES[e] ??
+    (i >= 0 ? String.fromCharCode(160 + i) : ENTITIES[e.toLowerCase()])
+  );
+};
 const decode = (s: string) =>
   s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
     if (e[0] === "#") {
@@ -38,7 +50,7 @@ const decode = (s: string) =>
         ? String.fromCodePoint(code)
         : m;
     }
-    return ENTITIES[e.toLowerCase()] ?? m;
+    return named(e) ?? m;
   });
 
 /** Readable text from (X)HTML: block tags become paragraph breaks, scripts and styles are dropped. */
@@ -97,14 +109,16 @@ export function parseEpub(bytes: Uint8Array, minChars = 200): Book {
     const id = attr(m[0], "id");
     const href = attr(m[0], "href");
     const type = attr(m[0], "media-type") ?? "";
-    if (id && href && /x?html/i.test(type)) manifest.set(id, href);
+    // The navigation document is a list of links, not something to read aloud.
+    const nav = /(^|\s)nav(\s|$)/.test(attr(m[0], "properties") ?? "");
+    if (id && href && !nav && /x?html/i.test(type)) manifest.set(id, href);
   }
   const bookTitle = decode(
     /<dc:title[^>]*>([\s\S]*?)<\/dc:title>/i.exec(opf)?.[1]?.trim() ??
       "Untitled",
   );
 
-  const chapters: Chapter[] = [];
+  const pages: Chapter[] = [];
   for (const ref of opf.matchAll(/<itemref\b[^>]*>/gi)) {
     const idref = attr(ref[0], "idref");
     const href = idref && manifest.get(idref);
@@ -112,15 +126,17 @@ export function parseEpub(bytes: Uint8Array, minChars = 200): Book {
     const html = text(resolve(dir, href));
     if (!html) continue;
     const body = htmlToText(html);
-    if (body.length < minChars) continue; // cover pages, tables of contents, blank pages
+    if (!body) continue;
     const heading = /<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i.exec(html)?.[1];
     const title = heading ? htmlToText(heading).replace(/\s+/g, " ") : "";
-    chapters.push({
-      id: idref!,
-      title: title || `Section ${chapters.length + 1}`,
-      text: body,
-    });
+    pages.push({ id: idref!, title, text: body });
   }
+  // Very short pages are covers and blanks, unless the whole book is made of them (poems, picture books).
+  const long = pages.filter((p) => p.text.length >= minChars);
+  const chapters = (long.length ? long : pages).map((p, i) => ({
+    ...p,
+    title: p.title || `Section ${i + 1}`,
+  }));
   if (!chapters.length)
     throw new EpubError("No readable text was found in this EPUB.");
   return { title: bookTitle, chapters };

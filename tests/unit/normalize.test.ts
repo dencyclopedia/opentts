@@ -92,13 +92,50 @@ describe("normalizeEn", () => {
     ["No. 5 wins", "number five wins"],
     ["Tom & Jerry", "Tom and Jerry"],
     ["Room 007", "Room zero zero seven"],
+    ["Call 555-1234", "Call five five five, one two three four"],
     [
-      "Call 555-1234",
-      "Call five hundred fifty-five-one thousand two hundred thirty-four",
+      "Call (555) 123-4567.",
+      "Call five five five, one two three, four five six seven.",
+    ],
+    [
+      "The shop opens Mon–Fri from 8:00 to 17:30.",
+      "The shop opens Monday to Friday from eight o'clock to seventeen thirty.",
+    ],
+    ["Open 9:00-17:05", "Open nine o'clock to seventeen oh five"],
+    ["Open 9am-5pm", "Open nine a m to five p m"],
+    [
+      "The launch is on 03/14/2027",
+      "The launch is on March fourteenth, twenty twenty-seven",
+    ],
+    ["On 25/12/2026", "On December twenty-fifth, twenty twenty-six"],
+    ["In the 1980s and '90s", "In the nineteen eighties and nineties"],
+    ["the 1900s, the 2020s", "the nineteen hundreds, the twenty twenties"],
+    ["2-3 days", "two to three days"],
+    ["pages 10–12", "pages ten to twelve"],
+    ["from 2019-2024", "from twenty nineteen to twenty twenty-four"],
+    ["They won 3-2", "They won three-two"],
+    ["$5-$10", "five dollars to ten dollars"],
+    ["1/2 cup, 3/4 full", "one half cup, three quarters full"],
+    ["Version 2.0.1", "Version two point zero point one"],
+    ["We are #1", "We are number one"],
+    ["-5°C outside", "minus five degrees Celsius outside"],
+    [
+      "It is 2 mi. from here, 20min, 6 ft",
+      "It is two miles from here, twenty minutes, six feet",
+    ],
+    ["80 km/h", "eighty kilometers per hour"],
+    [
+      "St. James St. is near Baker St.",
+      "Saint James Street is near Baker Street.",
+    ],
+    ["Send it by Fri.", "Send it by Friday."],
+    ["The sun sat on Mon ami", "The sun sat on Mon ami"],
+    [
+      "A 16:9 screen, 1:23:45",
+      "A sixteen:nine screen, one:twenty-three:forty-five",
     ],
   ];
   it.each(cases)("%s", (input, expected) => {
-    // Phone-number style input is a documented gap: it is read as numbers, not digits.
     expect(normalizeEn(input)).toBe(expected);
   });
 
@@ -107,9 +144,9 @@ describe("normalizeEn", () => {
     expect(normalizeEn(t)).toBe(t);
   });
 
-  it("leaves ambiguous slash dates alone (documented gap)", () => {
+  it("reads a slash date whose day and month cannot be told apart as written", () => {
     expect(normalizeEn("on 11/12/2026")).toBe(
-      "on eleven/twelve/two thousand twenty-six",
+      "on eleven twelve twenty twenty-six",
     );
   });
 

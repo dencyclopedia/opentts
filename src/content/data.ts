@@ -20,6 +20,7 @@ import samplesManifest from "../../data/samples/manifest.json";
 import sentences from "../../data/samples/sentences.json";
 import devices from "../../data/devices/latest.json";
 import votes from "../../data/votes/latest.json";
+import { typicalDownloadBytes } from "../tool/catalog";
 import {
   baseLanguage,
   computeCounts,
@@ -140,22 +141,38 @@ export const mb = (bytes: number): string =>
     ? `${(bytes / 1e9).toFixed(1)} GB`
     : `${Math.round(bytes / 1e6)} MB`;
 
+/**
+ * What a visitor downloads on a first run, smallest and largest case: every file one run needs added
+ * up (Supertonic needs four ONNX files, KittenTTS the model plus one language's voices), never the
+ * size of a single file.
+ */
 export function modelBytes(m: Model): { min: number; max: number } {
-  if (m.family === "pocket") {
-    // One language is one download: the English files (no folder in the path) together.
-    const n = m.weights
-      .filter((x) => x.variant !== "voice" && !x.file.includes("/"))
-      .reduce((a, x) => a + x.bytes, 0);
-    return { min: n, max: n };
-  }
-  const w = m.weights.filter(
-    (x) => x.variant !== "voice" && x.variant !== "config",
-  );
-  const sizes = w.map((x) => x.bytes);
-  return sizes.length
-    ? { min: Math.min(...sizes), max: Math.max(...sizes) }
-    : { min: 0, max: 0 };
+  const bytes = (re: RegExp) =>
+    m.weights.filter((x) => re.test(x.variant)).map((x) => x.bytes);
+  const top = (xs: number[]) => (xs.length ? Math.max(...xs) : 0);
+  const min = typicalDownloadBytes(m);
+  const max =
+    m.family === "kokoro" // WebGPU uses a larger file than the CPU
+      ? top(bytes(/^webgpu-/)) + top(bytes(/^config$/)) + top(bytes(/^voice$/))
+      : m.family === "kitten"
+        ? top(bytes(/^wasm-/)) + top(bytes(/^config$/)) + top(bytes(/^voices-/))
+        : m.family === "piper"
+          ? top(bytes(/^voice-model$/)) + top(bytes(/^voice-config$/))
+          : m.family === "espeak"
+            ? top(bytes(/^runtime$/)) +
+              top(bytes(/^data$/)) +
+              top(bytes(/^dict$/))
+            : min;
+  return { min, max: Math.max(min, max) };
 }
+
+/** "65 MB", or "93–326 MB" when it depends on the language or the device. */
+export const sizeRange = (b: { min: number; max: number }): string =>
+  !b.max
+    ? "–"
+    : mb(b.min) === mb(b.max)
+      ? mb(b.max)
+      : `${mb(b.min)}–${mb(b.max)}`;
 
 export const shown = visibleModels();
 export const modelsOfSlug = (slug: string): Model[] =>

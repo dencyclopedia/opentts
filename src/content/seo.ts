@@ -108,7 +108,7 @@ export function languageMeta(lang: string): Meta {
         ? `Free Hindi text to speech online: ${k} Hindi voices from ${models}, Devanagari input, MP3 download, no sign-up. Runs in your browser.`
         : `Free ${L} text to speech online: hear and compare ${k} ${L} voices from ${models}, download MP3, no sign-up. Runs in your browser.`,
     h1: `${L} text to speech: free AI voices online`,
-    sub: `Type or paste text, pick a ${L} voice and listen. ${k} voices, MP3 download, and your text is never uploaded by us.`,
+    sub: `Type or paste text, pick ${/^[AEIOU]/.test(L) ? "an" : "a"} ${L} voice and listen. ${k} voices, MP3 download, and your text is never uploaded by us.`,
   };
 }
 function voicesN(lang: string): number {

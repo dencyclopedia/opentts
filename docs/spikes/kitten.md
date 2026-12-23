@@ -28,9 +28,15 @@ Weights: `KittenML/kitten-tts-2-nano` at `0843ae614780b04e4260c91b601e374c4b8125
 
 `tests/e2e/kitten.spec.ts`: English, voice `en-eleanor`: model, voices and phonemizer load in 2.3 s from local files; 5.1 s of audio generated in 1.7 s (real-time factor 0.34). Self-check passes (also in a Node run, flatness 0.004). Every request in the run was a same-origin GET without the text.
 
+## Fixed 2026-12-22: Nano English phonemes
+
+Published Nano English clips were transcribed with Whisper small.en: every voice mispronounced plain words ("fox", "lazy", "down"). Cause: Nano's English model was trained on misaki's notation (A I O W Y for diphthongs, ʧ ʤ, əɹ, ɜɹ, T for the flap, no length marks) and we fed it eSpeak's. `toMisaki()` in `src/engines/kitten/text.ts` rewrites the eSpeak output. 25 lines, three voices, word error without number normalisation of the transcript: 0.51 before, 0.18 after (diphthongs and affricates alone: 0.25). The other Nano languages and all of Mini were trained on eSpeak's symbols and transcribe cleanly as they are (Mini English with the same rewrite is no better: 0.245 against 0.253), so they are unchanged. The audio self-check cannot find this kind of fault: it only tells speech from noise and silence.
+
+A second fault found while re-rendering: about one run in a few hundred returns non-finite samples from some point on, heard as silence. It is random (the model draws noise on every run), so the adapter checks each chunk and runs it again, at most three times.
+
 ## Not yet verified [Unverified]
 
-- Listening check; English G2P difference; the other seven languages (need the multilingual eSpeak NG build).
+- Listening check; names and rare words in English (no vendor dictionary); the other seven languages (need the multilingual eSpeak NG build).
 - Safari, Firefox, phones, low-end CPUs, memory with several languages loaded.
 - WebGPU: not applicable for the shipped ONNX graphs (CPU build; `device.webgpu` is `unsupported`).
 

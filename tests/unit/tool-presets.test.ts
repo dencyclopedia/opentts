@@ -1,3 +1,4 @@
+import { modelBytes, shown } from "../../src/content/data";
 import { describe, expect, it } from "vitest";
 import { pickInitial } from "../../src/tool/browser";
 import {
@@ -106,6 +107,20 @@ describe("typicalDownloadBytes", () => {
         ],
       }),
     ).toBe(61);
+  });
+  it("adds up every file a first run needs, for the pages too", () => {
+    const size = (id: string) =>
+      modelBytes(shown.find((m) => m.id === id)!).min / 1e6;
+    // Measured in a browser on the live site, 2026-12-22 (MB, model files and voice).
+    expect(size("supertonic-3")).toBeGreaterThan(390);
+    expect(size("kitten-tts-2-mini")).toBeGreaterThan(80);
+    expect(size("kitten-tts-2-nano")).toBeGreaterThan(18);
+    expect(size("kokoro-82m")).toBeGreaterThan(90);
+    for (const m of shown) {
+      const b = modelBytes(m);
+      expect(b.min, m.id).toBeGreaterThan(1e6);
+      expect(b.max, m.id).toBeGreaterThanOrEqual(b.min);
+    }
   });
   it("every shown model has a download size of at least a few MB", () => {
     for (const m of catalogFromRegistry())

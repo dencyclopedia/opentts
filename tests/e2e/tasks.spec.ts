@@ -330,6 +330,27 @@ test("read PDF aloud: extracts text without headers and footers, fills the tool,
   expect(bad).toEqual([]);
 });
 
+test("read PDF aloud: a file without text says so and does not leave the last file's text in the box", async ({
+  page,
+}) => {
+  await routeModels(page, server.port);
+  await page.goto("/read-pdf-aloud/");
+  await page.waitForLoadState("networkidle");
+  const choose = (name: string, pages: string[][]) =>
+    page.locator('input[type="file"]').setInputFiles({
+      name,
+      mimeType: "application/pdf",
+      buffer: pdf(pages),
+    });
+  const box = page.getByLabel("Text to speak");
+  await choose("first.pdf", [["Only the first file says this."]]);
+  await expect(page.getByText(/^1 page ·/)).toBeVisible({ timeout: 30_000 });
+  await expect(box).toHaveValue(/Only the first file/);
+  await choose("scan.pdf", [[], []]);
+  await expect(page.getByText(/no OCR/).first()).toBeVisible();
+  await expect(box).toHaveValue("");
+});
+
 for (const [path, label, pagesText, skip] of [
   [
     "/de/pdf-vorlesen-lassen/",

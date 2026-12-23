@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { parseNpy, parseNpz } from "../../src/engines/kitten/npz";
-import { parseVoice } from "../../src/engines/kitten/adapter";
+import {
+  KittenAdapter,
+  parseVoice,
+  type OrtRuntime,
+} from "../../src/engines/kitten/adapter";
+import type { ModelStore } from "../../src/core/storage";
 import {
   phonemizeKitten,
   shape,
+  toMisaki,
   tokenizeKitten,
   trimFor,
 } from "../../src/engines/kitten/text";
@@ -109,6 +115,93 @@ describe("text", () => {
     });
     expect(calls).toEqual(["Hallo|de", "Welt|de"]);
     expect(ph).toBe("Hallo, Welt");
+  });
+});
+
+describe("English phonemes", () => {
+  it("writes diphthongs, affricates, r-vowels and flaps the way Nano was trained", () => {
+    expect(toMisaki("kwˈɪk bɹˈaʊn fˈɑːks dʒˈʌmps ˌoʊvɚ ðə lˈeɪzi")).toBe(
+      "kwˈɪk bɹˈWn fˈɑks ʤˈʌmps ˌOvəɹ ðə lˈAzi",
+    );
+    expect(toMisaki("nˈɜːs wˈɔːɾɚ bˈɑːɾəl bˈʌʔn̩ kwˈaɪɚɹ bˈɔɪ")).toBe(
+      "nˈɜɹs wˈɔTəɹ bˈɑTᵊl bˈʌtᵊn kwˈIəɹ bˈY",
+    );
+    expect(toMisaki("fˈoːɹ tʃˈɪldɹən")).toBe("fˈɔɹ ʧˈɪldɹən");
+  });
+  it("only does so for Nano: Mini was trained on eSpeak's symbols", async () => {
+    const say = async () => ["lˈeɪzi"];
+    expect(await phonemizeKitten("lazy", "en", say)).toBe("lˈAzi");
+    expect(await phonemizeKitten("lazy", "en", say, "mini")).toBe("lˈeɪzi");
+  });
+});
+
+describe("invalid samples from the model", () => {
+  /** An engine whose first `bad` runs contain NaN. */
+  const engine = async (bad: number) => {
+    let runs = 0;
+    const files: Record<string, ArrayBuffer> = {
+      "vocab.json": new TextEncoder().encode('{"a":1,"b":2}')
+        .buffer as ArrayBuffer,
+      "kitten_tts_2_nano_en.onnx": new ArrayBuffer(8),
+      "voices_en.npz": zip({
+        "eleanor.npy": npy(new Array<number>(512).fill(0), [2, 256]),
+      }),
+    };
+    const adapter = new KittenAdapter({
+      baseUrl: "http://x",
+      loadPhonemizer: async () => async (t) => [t],
+      loadRuntime: async () =>
+        ({
+          Tensor: class {
+            constructor(
+              readonly type: string,
+              readonly data: unknown,
+              readonly dims: number[],
+            ) {}
+          },
+          InferenceSession: {
+            create: async () => ({
+              run: async () => {
+                const wav = new Float32Array(4000).fill(0.5);
+                if (++runs <= bad) wav.fill(NaN, 2000);
+                return {
+                  waveform: { data: wav },
+                  durations: { data: [1, 8, 1] },
+                };
+              },
+            }),
+          },
+        }) as unknown as OrtRuntime,
+      store: {
+        fetchModel: async (url: string) => ({
+          data: files[url.split("/").pop()!]!,
+        }),
+      } as unknown as ModelStore,
+    });
+    const signal = new AbortController().signal;
+    const r = await adapter.load({
+      device: "wasm",
+      onProgress: () => undefined,
+      signal,
+    });
+    expect(r.ok).toBe(true);
+    let audio = new Float32Array(0);
+    await adapter.speak(
+      { text: "ab", voiceId: "en-eleanor", settings: {}, signal },
+      (c) => void (audio = c.audio as Float32Array<ArrayBuffer>),
+    );
+    return { runs, audio };
+  };
+  it("runs the chunk again instead of going silent", async () => {
+    const { runs, audio } = await engine(1);
+    expect(runs).toBe(2);
+    expect(audio[3000]).toBe(0.5);
+  });
+  it("gives up after three runs and never returns NaN", async () => {
+    const { runs, audio } = await engine(99);
+    expect(runs).toBe(3);
+    expect(audio.every(Number.isFinite)).toBe(true);
+    expect(audio[1000]).toBe(0.5);
   });
 });
 

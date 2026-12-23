@@ -22,6 +22,16 @@ const votes = [
     "A random code made for one visit, kept in memory only. It limits one vote per pair and lets us drop visits that always pick position A. It is not stored in your browser and is not linked to you",
   ],
 ];
+const usage = [
+  ["day", "The UTC date"],
+  ["name", "Model loaded, audio generated, download or vote"],
+  ["model, voice", "Which model and voice were used"],
+  [
+    "detail",
+    "A size class of the text (xs to xl), never the text, or the file format (MP3 or WAV)",
+  ],
+  ["n", "How many times that day, for all visitors together"],
+];
 const reports = [
   ["day", "The UTC date"],
   ["model, revision", "Which model and version ran"],
@@ -45,7 +55,9 @@ const reports = [
       The text you type, the files you open (PDF, EPUB, text) and the audio you
       generate are processed in your browser and are never uploaded by us. You
       can check this: open your browser's network panel while you use the tool.
-      The only requests are for the page, the model files and the sample clips.
+      The requests are for the page, the model files, the sample clips and the
+      usage counts and visit statistics described below. None of them carries
+      your text, files or audio.
     </p>
     <p>
       You do not need developer tools for a quick check: every tool page has a
@@ -53,9 +65,8 @@ const reports = [
       where your browser sent requests, grouped by address. Your browser does
       not show what a request carried, so that list shows where requests went,
       not what they held. What they held is covered by an automated test in our
-      code: it runs real speech in a real browser and fails if the page makes
-      any request that is not a plain download, or if the typed sentence appears
-      in an address.
+      code: it runs real speech in a real browser and fails if the typed
+      sentence appears in any request.
     </p>
     <h2>What your browser stores</h2>
     <ul>
@@ -79,11 +90,35 @@ const reports = [
         it.
       </li>
     </ul>
-    <p>None of this is sent to us.</p>
+    <p>None of the above is sent to us.</p>
+    <p>
+      Cookies: Google Analytics sets two cookies, <b>_ga</b> and one that starts
+      with <b>_ga_</b>. They hold a random number that lets Google Analytics
+      recognise a returning browser, and they last up to two years. You can
+      delete or block them in your browser; every tool here works without them.
+    </p>
 
     <h2>What our backend stores</h2>
-    <p>Only when you vote in the arena. Every field is listed here:</p>
+    <p>
+      Daily usage counts, and your vote if you vote in the arena. Every field is
+      listed here:
+    </p>
+    <h3>Usage counts</h3>
+    <p>
+      When a model has loaded, speech has been made, a file has been saved or a
+      vote has been cast, your browser sends one count. We add it to a daily
+      total and keep no row per visitor. Nothing is sent if your browser has Do
+      Not Track or Global Privacy Control switched on.
+    </p>
+    <ul>
+      {usage.map(([k, v]) => (
+        <li>
+          <b>{k}</b>: {v}
+        </li>
+      ))}
+    </ul>
     <h3>Votes</h3>
+    <p>Only when you vote in the arena:</p>
     <ul>
       {votes.map(([k, v]) => (
         <li>
@@ -104,9 +139,9 @@ const reports = [
       ))}
     </ul>
     <p>
-      We do not store your text, audio, IP address, full browser identity (user
-      agent) or any account or persistent identifier. Requests are limited per
-      visit in memory; those counters are not written anywhere.
+      Our backend does not store your text, audio, IP address, full browser
+      identity (user agent) or any account or persistent identifier. Requests
+      are limited per visit in memory; those counters are not written anywhere.
     </p>
 
     <h2>Third parties</h2>
@@ -120,10 +155,15 @@ const reports = [
         automated votes out. It loads only there.
       </li>
       <li>
-        Analytics: Google Tag Manager is loaded on every page to measure visits.
-        Google receives the page address and standard browser details. It never
+        Analytics: Google Tag Manager and Google Analytics are loaded on every
+        page to measure visits. Google receives the page address, standard
+        browser details and the random number from the cookies above. It never
         receives the text you type, files you open or audio you generate; those
         are not uploaded by us.
+      </li>
+      <li>
+        Speed and visit counts: Cloudflare Web Analytics is loaded on every page
+        and measures page views and loading speed without cookies.
       </li>
       <li>
         Ads: none at the moment. If ads are added, this page and a consent

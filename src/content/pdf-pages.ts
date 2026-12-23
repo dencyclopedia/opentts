@@ -77,6 +77,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       to: "Bis Seite",
       skip: "Kopf- und Fußzeilen und Seitenzahlen überspringen",
       summary: "{pages} Seiten · {chars} Zeichen ausgewählt",
+      summaryOne: "1 Seite · {chars} Zeichen ausgewählt",
       furniture1: " · {n} wiederholte Kopf- oder Fußzeile entfernt",
       furnitureN: " · {n} wiederholte Kopf- oder Fußzeilen entfernt",
       blank1:
@@ -134,6 +135,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       to: "Hasta la página",
       skip: "Omitir encabezados, pies de página y números de página",
       summary: "{pages} páginas · {chars} caracteres seleccionados",
+      summaryOne: "1 página · {chars} caracteres seleccionados",
       furniture1: " · {n} línea repetida de encabezado o pie eliminada",
       furnitureN: " · {n} líneas repetidas de encabezado o pie eliminadas",
       blank1:
@@ -191,6 +193,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       to: "Até a página",
       skip: "Pular cabeçalhos, rodapés e números de página",
       summary: "{pages} páginas · {chars} caracteres selecionados",
+      summaryOne: "1 página · {chars} caracteres selecionados",
       furniture1: " · {n} linha repetida de cabeçalho ou rodapé removida",
       furnitureN: " · {n} linhas repetidas de cabeçalho ou rodapé removidas",
       blank1:
@@ -249,6 +252,7 @@ export const PDF_PAGES: Record<PdfLocale, PdfPageCopy> = {
       to: "À la page",
       skip: "Ignorer en-têtes, pieds de page et numéros de page",
       summary: "{pages} pages · {chars} caractères sélectionnés",
+      summaryOne: "1 page · {chars} caractères sélectionnés",
       furniture1: " · {n} ligne répétée d’en-tête ou de pied de page retirée",
       furnitureN:
         " · {n} lignes répétées d’en-tête ou de pied de page retirées",

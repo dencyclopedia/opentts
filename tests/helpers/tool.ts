@@ -120,6 +120,7 @@ export function makeRig(
       rate,
       encode: () => new Uint8Array([0xff, 0xfb, 1]),
       finish: () => new Uint8Array([2, 3]),
+      header: () => new Uint8Array([4]),
     }),
     save: (f) => void saved.push(f),
     isOnline: () => online,

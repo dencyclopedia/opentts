@@ -2,9 +2,10 @@
 // rendered samples. Pitch is the median of per-frame autocorrelation peaks over voiced frames
 // (75 to 400 Hz, 16 kHz audio, 40 ms frames every 20 ms); words per minute is words in the three
 // sentences over their total audio time. Output: data/voices/measurements.json and method.md,
-// and the registry `measured` fields. Run after scripts/render-samples.ts.
+// and the registry `measured` fields. Run after scripts/render-samples.ts. A voice whose clips are
+// not all in .models/ keeps its last numbers, so a partial re-render can be measured alone.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 interface Clip {
   model: string;
@@ -71,15 +72,35 @@ for (const c of clips)
     ...(byVoice.get(`${c.model}|${c.voice}`) ?? []),
     c,
   ]);
-const rows: {
+interface Row {
   model: string;
   voice: string;
   medianPitchHz: number;
   wordsPerMinute: number;
   voicedFrames: number;
-}[] = [];
+}
+const outFile = "data/voices/measurements.json";
+const last = existsSync(outFile)
+  ? (JSON.parse(readFileSync(outFile, "utf8")) as {
+      measured: string;
+      voices: Row[];
+    })
+  : null;
+/** The date of the oldest number in the file. */
+let measured = new Date().toISOString().slice(0, 10);
+const rows: Row[] = [];
 for (const [key, list] of byVoice) {
   const [model, voice] = key.split("|") as [string, string];
+  if (!list.every((c) => existsSync(`.models/${c.file}`))) {
+    const kept = last?.voices.find(
+      (r) => r.model === model && r.voice === voice,
+    );
+    if (last && kept) {
+      rows.push(kept);
+      measured = last.measured;
+    }
+    continue;
+  }
   const all = list.flatMap((c) => pitches(decode(`.models/${c.file}`)));
   const words = list.reduce(
     (n, c) => n + c.text.split(/\s+/).filter(Boolean).length,
@@ -100,12 +121,8 @@ for (const [key, list] of byVoice) {
 }
 mkdirSync("data/voices", { recursive: true });
 writeFileSync(
-  "data/voices/measurements.json",
-  JSON.stringify(
-    { measured: new Date().toISOString().slice(0, 10), voices: rows },
-    null,
-    1,
-  ) + "\n",
+  outFile,
+  JSON.stringify({ measured, voices: rows }, null, 1) + "\n",
 );
 writeFileSync(
   "data/voices/method.md",

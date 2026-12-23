@@ -67,9 +67,9 @@
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-eleanor",
-      "medianPitchHz": 211,
-      "wordsPerMinute": 152,
-      "voicedFrames": 593
+      "medianPitchHz": 213,
+      "wordsPerMinute": 164,
+      "voicedFrames": 502
     },
     {
       "model": "kokoro-82m",
@@ -81,9 +81,9 @@
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-martha",
-      "medianPitchHz": 155,
-      "wordsPerMinute": 163,
-      "voicedFrames": 631
+      "medianPitchHz": 157,
+      "wordsPerMinute": 182,
+      "voicedFrames": 519
     },
     {
       "model": "supertonic-3",
@@ -96,22 +96,22 @@
       "model": "kitten-tts-2-nano",
       "voice": "en-serena",
       "medianPitchHz": 267,
-      "wordsPerMinute": 157,
-      "voicedFrames": 598
+      "wordsPerMinute": 176,
+      "voicedFrames": 531
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-iris",
-      "medianPitchHz": 180,
-      "wordsPerMinute": 151,
-      "voicedFrames": 521
+      "medianPitchHz": 184,
+      "wordsPerMinute": 172,
+      "voicedFrames": 415
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-grace",
-      "medianPitchHz": 203,
-      "wordsPerMinute": 162,
-      "voicedFrames": 541
+      "medianPitchHz": 198,
+      "wordsPerMinute": 175,
+      "voicedFrames": 478
     },
     {
       "model": "kokoro-82m",
@@ -123,9 +123,9 @@
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-edith",
-      "medianPitchHz": 165,
-      "wordsPerMinute": 151,
-      "voicedFrames": 549
+      "medianPitchHz": 167,
+      "wordsPerMinute": 170,
+      "voicedFrames": 474
     },
     {
       "model": "supertonic-3",
@@ -137,23 +137,23 @@
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-otis",
-      "medianPitchHz": 94,
-      "wordsPerMinute": 149,
-      "voicedFrames": 401
+      "medianPitchHz": 96,
+      "wordsPerMinute": 170,
+      "voicedFrames": 306
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-vincent",
-      "medianPitchHz": 136,
-      "wordsPerMinute": 157,
-      "voicedFrames": 620
+      "medianPitchHz": 128,
+      "wordsPerMinute": 176,
+      "voicedFrames": 389
     },
     {
       "model": "kitten-tts-2-nano",
       "voice": "en-max",
-      "medianPitchHz": 134,
-      "wordsPerMinute": 139,
-      "voicedFrames": 564
+      "medianPitchHz": 128,
+      "wordsPerMinute": 151,
+      "voicedFrames": 473
     },
     {
       "model": "kokoro-82m",
@@ -166,8 +166,8 @@
       "model": "kitten-tts-2-nano",
       "voice": "en-danny",
       "medianPitchHz": 136,
-      "wordsPerMinute": 147,
-      "voicedFrames": 673
+      "wordsPerMinute": 168,
+      "voicedFrames": 598
     },
     {
       "model": "supertonic-3",

@@ -65,8 +65,8 @@
   font-size: 14px;
 }
 .tool__main-setting {
-  flex: 0 1 160px;
-  min-width: 140px;
+  flex: 0 1 220px;
+  min-width: 200px;
 }
 .tool__actions {
   display: flex;

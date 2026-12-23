@@ -10,6 +10,8 @@ export interface PdfText {
   to: string;
   skip: string;
   summary: string;
+  /** The same for a file with one page. */
+  summaryOne: string;
   furniture1: string;
   furnitureN: string;
   blank1: string;
@@ -30,6 +32,7 @@ export const PDF_TEXT_EN: PdfText = {
   to: "To page",
   skip: "Skip headers, footers and page numbers",
   summary: "{pages} pages · {chars} characters selected",
+  summaryOne: "1 page · {chars} characters selected",
   furniture1: " · {n} repeated header or footer line removed",
   furnitureN: " · {n} repeated header or footer lines removed",
   blank1:

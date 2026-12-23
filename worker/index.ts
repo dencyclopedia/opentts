@@ -1,6 +1,8 @@
 // The site's Worker. /models/* serves files from the R2 bucket (same origin, so no CORS and no
 // extra domain is needed for the preview). The files were copied into the bucket once, each
-// checked against its pinned size and SHA-256; the upload route has been removed.
+// checked against its pinned size and SHA-256; the upload route has been removed. Sample clips
+// rendered again since then ship with the site (public/models/, new file names) and are served from
+// the static assets.
 import { handleApi, type ApiEnv } from "./api";
 import { DOMAIN } from "../src/site.config";
 
@@ -23,7 +25,15 @@ async function serveModel(
 ): Promise<Response> {
   const range = req.headers.get("range");
   const obj = await env.MODELS.get(key, range ? { range: req.headers } : {});
-  if (!obj) return new Response("Not found", { status: 404 });
+  if (!obj) {
+    const asset = /^(samples|tricky)\//.test(key)
+      ? await env.ASSETS.fetch(req)
+      : null;
+    // The assets answer a miss with the site's 404 page.
+    return asset?.headers.get("content-type")?.startsWith("audio/")
+      ? asset
+      : new Response("Not found", { status: 404 });
+  }
   const h = new Headers();
   obj.writeHttpMetadata(h);
   h.set("etag", obj.httpEtag);
@@ -75,8 +85,20 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (api) return api;
     if (url.pathname.startsWith("/api/"))
       return json({ error: "not_implemented" }, 501);
+    // The developer pages exist for tests and local work only.
+    if (isProduction(url.hostname) && url.pathname.startsWith("/_dev"))
+      return new Response("Not found", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
     // Everything else is the static site.
-    return env.ASSETS.fetch(req);
+    const res = await env.ASSETS.fetch(req);
+    // The assets add a missing slash with a temporary 307; the address change is permanent.
+    if (res.status === 307 && res.headers.get("location")?.endsWith("/")) {
+      const h = new Headers(res.headers);
+      return new Response(null, { status: 301, headers: h });
+    }
+    return res;
   }
 }
 

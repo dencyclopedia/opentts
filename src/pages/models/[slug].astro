@@ -45,13 +45,10 @@ const NAMES: Record<string, string> = {
   phonon: "Phonon",
   "pocket-tts": "Pocket TTS",
 };
-// All variants of a page together; files under 1 MB are phonemizer data, not the model.
+// All variants of a page together.
 const slugSize = (ms: Model[]) => {
   const all = ms.map(modelBytes).flatMap((b) => [b.min, b.max]);
-  const big = all.filter((b) => b >= 1e6);
-  return big.length
-    ? { min: Math.min(...big), max: Math.max(...big) }
-    : { min: 0, max: 0 };
+  return { min: Math.min(...all), max: Math.max(...all) };
 };
 
 export function getStaticPaths() {

@@ -104,11 +104,10 @@ export const FINDINGS: Record<string, ModelFindings> = {
       },
       {
         kind: "watch",
-        title:
-          "English words may be pronounced differently from how it was trained",
-        what: "The vendor turns English into sounds with its own dictionary and a small neural model. We use eSpeak NG for English as well, so some words are phonemized differently from the training data.",
+        title: "Our first version mispronounced Nano's English; it is fixed",
+        what: 'Nano\'s English model expects one symbol for sounds such as the vowels in "day", "my" and "now". Until late December 2026 we sent it two, and words like "fox" and "lazy" came out wrong. With the right symbols its word error in our English test fell from 49% to 23%.',
         means:
-          "Unusual words and names are where you may hear a difference. It also has the highest word error in our English test (see the table above); we have not shown that the front end is the cause.",
+          "If you tried Nano in English before that date, try it again. Unusual names can still differ from the vendor's own version, which uses a dictionary we do not have.",
       },
       {
         kind: "good",

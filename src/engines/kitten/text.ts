@@ -1,8 +1,9 @@
-// KittenTTS 2 front end. The models were trained on misaki English phonemes and eSpeak NG phonemes
-// for the other languages, with a 114-symbol vocabulary (the same IPA set Kokoro uses). Here every
+// KittenTTS 2 front end. Nano's English model was trained on misaki phonemes; the other Nano languages
+// and Mini on eSpeak NG phonemes, with a 114-symbol vocabulary (the same IPA set Kokoro uses). Here every
 // language goes through eSpeak NG (our own build, src/engines/espeak); English reuses the Kokoro clean-up and
-// fix-ups. This is simpler than the vendor's English path (misaki lexicon, CMUdict and a small BART
-// G2P for unknown words), so English phonemes can differ for some words: see docs/spikes/kitten.md.
+// fix-ups, and for Nano is then rewritten in misaki's symbols (toMisaki). This is simpler than the
+// vendor's English path (misaki lexicon, CMUdict and a small BART G2P for unknown words), so English
+// phonemes can still differ for some words: see docs/spikes/kitten.md.
 import {
   fixPhonemes,
   splitPunctuation,
@@ -74,6 +75,36 @@ function hindiAfter(ph: string, source: string): string {
   return s;
 }
 
+/**
+ * American English in misaki's notation: one symbol per diphthong and affricate, no length marks,
+ * T for the flap. Nano's English model reads the eSpeak spelling of these sounds as separate vowels
+ * ("fox" and "lazy" came out as other words), so this step is required, not cosmetic. Order matters.
+ */
+const MISAKI: [RegExp, string][] = [
+  [/eɪ/g, "A"],
+  [/aɪ/g, "I"],
+  [/aʊ/g, "W"],
+  [/oʊ/g, "O"],
+  [/ɔɪ/g, "Y"],
+  [/tʃ/g, "ʧ"],
+  [/dʒ/g, "ʤ"],
+  [/(\S)\u0329/g, "ᵊ$1"],
+  [/ɚɹ?/g, "əɹ"],
+  [/əl/g, "ᵊl"],
+  [/ɐ/g, "ə"],
+  [/ʔ/g, "t"],
+  [/ɜːɹ?/g, "ɜɹ"],
+  [/ɪə/g, "iə"],
+  [/ː/g, ""],
+  [/ɾ/g, "T"],
+  [/o/g, "ɔ"],
+];
+export function toMisaki(phonemes: string): string {
+  let s = phonemes;
+  for (const [from, to] of MISAKI) s = s.replace(from, to);
+  return s;
+}
+
 export async function phonemizeKitten(
   text: string,
   lang: KittenLang,
@@ -95,7 +126,10 @@ export async function phonemizeKitten(
     ),
   );
   let s = out.join("");
-  if (lang === "en") return fixPhonemes(s, false);
+  if (lang === "en") {
+    const ph = fixPhonemes(s, false);
+    return mini ? ph : toMisaki(ph);
+  }
   for (const [a, b] of FOLD) s = s.replaceAll(a, b);
   if (mini) {
     for (const [a, b] of FOLD_MINI_AFTER) s = s.replaceAll(a, b);

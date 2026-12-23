@@ -82,8 +82,10 @@ export function typicalDownloadBytes(m: {
         sum(w.filter((x) => x.variant !== "voice" && !x.file?.includes("/"))) +
         min(by(/^voice$/))
       );
+    case "espeak":
+      return sum(by(/^(runtime|data)$/)) + min(by(/^dict$/));
     default:
-      return sum(w.filter((x) => x.variant !== "voice"));
+      return sum(w.filter((x) => x.variant !== "voice")) + min(by(/^voice$/));
   }
 }
 

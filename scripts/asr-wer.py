@@ -1,6 +1,7 @@
 """Accuracy lab (BUILD.md step 12c): transcribe the tricky-text clips with an open ASR model and
 score word error rate against the expected spoken form. Usage:
-    python3 scripts/asr-wer.py [--lang=de|es|pt|fr]   # needs: pip install faster-whisper jiwer
+    python3 scripts/asr-wer.py [--lang=de|es|pt|fr] [modelId ...]   # needs: pip install faster-whisper jiwer num2words
+With model ids, only those are scored and the other models' rows are kept.
 Output: data/accuracy/results.json, data/accuracy/method.md, and transcripts in data/tricky/."""
 import json, re, datetime, sys
 from num2words import num2words
@@ -13,6 +14,11 @@ SUF = f".{LANG}" if DE else ""
 MODEL = "small" if DE else "small.en"  # Systran/faster-whisper-small(.en), MIT; int8 on CPU. See method.md.
 lines = {l["id"]: l for l in json.load(open(f"data/tricky/lines{SUF}.json"))["lines"]}
 clips = json.load(open(f"data/tricky/clips{SUF}.json"))
+ONLY = [a for a in sys.argv[1:] if not a.startswith("--")]
+last = json.load(open(f"data/accuracy/results{SUF}.json")) if ONLY else {"measured": datetime.date.today().isoformat(), "lines": []}
+kept = [r for r in last["lines"] if r["model"] not in ONLY]
+if ONLY:
+    clips = [c for c in clips if c["model"] in ONLY]
 asr = WhisperModel(MODEL, device="cpu", compute_type="int8")
 
 def digits_to_words(s: str) -> str:
@@ -74,6 +80,8 @@ for c in clips:
                  "heard": heard, "wer": round(wer, 3), "flag": wer > 0.3, "file": c["file"], "seconds": c["seconds"]})
     print(c["model"], c["line"], round(wer, 3), file=sys.stderr)
 
+order = [c["model"] for c in json.load(open(f"data/tricky/clips{SUF}.json"))]
+rows = sorted(kept + rows, key=lambda r: order.index(r["model"]))
 cats = sorted({r["category"] for r in rows}); models = sorted({r["model"] for r in rows})
 table = []
 for m in models:
@@ -82,7 +90,8 @@ for m in models:
         table.append({"model": m, "category": cat, "lines": len(sel), "meanWer": round(sum(r["wer"] for r in sel) / len(sel), 3), "reliable": cat != "abbreviations"})
 import os
 os.makedirs("data/accuracy", exist_ok=True)
-json.dump({"measured": datetime.date.today().isoformat(), "asr": MODEL, "cells": table, "lines": rows},
+json.dump({"measured": last["measured"],  # the oldest number in the file
+            "asr": MODEL, "cells": table, "lines": rows},
           open(f"data/accuracy/results{SUF}.json", "w"), indent=1, ensure_ascii=False)
 if DE:
     print("done", len(rows))
@@ -97,6 +106,7 @@ Round trip: the model reads a fixed English line, an open speech recogniser tran
 - **Voices:** one English voice per model (see `data/tricky/clips.json`), WASM, rendered by `scripts/tricky-lab.ts`.
 - **Abbreviations are not a reliable score here** (`reliable: false` in the results): the recogniser writes "FDA" or "a.m." as one token while a model that reads letter by letter produces separate letters, so WER mostly measures the transcript format. Judge that category by listening to the flagged clips.
 - **Flag:** a line with WER above 0.3 is flagged for a human to listen to.
-- English only. Other languages need their own lines and references.
+- **Dates:** the file's date is that of its oldest rows. All models were rendered and scored again on 2026-12-23 after two corrections: English numbers, dates, times and ranges are now written out before any model reads them, and KittenTTS 2 Nano gets the phoneme symbols it was trained on (that change alone took its mean over all lines from 0.488 to 0.227).
+- This file covers English. German, Spanish, Portuguese and French have their own lines, references and method files (`method.<language>.md`); other languages are not measured.
 """)
 print("done", len(rows))

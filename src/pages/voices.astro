@@ -10,8 +10,8 @@ import {
   allVoices,
   counts,
   languageLabel,
-  mb,
   modelBytes,
+  sizeRange,
   shown,
   testedLanguagesOf,
 } from "../content/data";
@@ -70,11 +70,7 @@ const models = shown.map((m) => {
     n: voices.length,
     langs: new Set(voices.flatMap((v) => testedLanguagesOf(m.id, v.voice.id)))
       .size,
-    size: b.max
-      ? b.min === b.max
-        ? mb(b.max)
-        : `${mb(b.min)}–${mb(b.max)}`
-      : "–",
+    size: sizeRange(b),
     license: m.license.id,
   };
 });

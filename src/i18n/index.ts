@@ -120,7 +120,7 @@ export const STRINGS: Record<Locale, Strings> = {
     toolsTitle: "Need something specific?",
     tools: TOOLS_EN,
     languagesTitle: "Text to speech in {languages} languages",
-    languagesText: "Languages with voices in the registry:",
+    languagesText: "Voices you can use, by language:",
     coverageTitle: "",
     coverageText: "",
     noVoices: "",

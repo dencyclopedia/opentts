@@ -42,13 +42,14 @@ export default function PdfLoader({ text = PDF_TEXT_EN }: { text?: PdfText }) {
   const blank = texts.filter((t) => !t.trim()).length;
 
   useEffect(() => {
-    if (!parts.length) return;
+    if (!name) return;
+    // An unreadable or scanned file clears the box: it must not read the previous document.
     window.dispatchEvent(
       new CustomEvent("tts:set-text", {
         detail: parts[Math.min(at, parts.length - 1)] ?? "",
       }),
     );
-  }, [parts, at]);
+  }, [parts, at, name]);
 
   const open = async (file: File) => {
     setError("");
@@ -188,7 +189,7 @@ export default function PdfLoader({ text = PDF_TEXT_EN }: { text?: PdfText }) {
             </label>
           </div>
           <p className="note" role="status">
-            {fill(text.summary, {
+            {fill(pages.length === 1 ? text.summaryOne : text.summary, {
               pages: pages.length,
               chars: full.length.toLocaleString(),
             })}

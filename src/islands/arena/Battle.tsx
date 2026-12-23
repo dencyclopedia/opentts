@@ -512,7 +512,9 @@ export default function Battle({
           </button>
         )}
         <p className="note" style={{ margin: 0 }} aria-live="polite">
-          {total === null ? "" : `${total.toLocaleString("en")} votes so far`}
+          {total === null
+            ? ""
+            : `${total.toLocaleString("en")} ${total === 1 ? "vote" : "votes"} so far`}
         </p>
       </div>
 

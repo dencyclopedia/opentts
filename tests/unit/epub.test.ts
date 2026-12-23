@@ -54,6 +54,46 @@ describe("parseEpub", () => {
   });
 });
 
+describe("parseEpub, small and older books", () => {
+  const book = (manifest: string, files: Record<string, string>) =>
+    zipSync({
+      "META-INF/container.xml": strToU8(
+        `<container><rootfile full-path="c.opf"/></container>`,
+      ),
+      "c.opf": strToU8(
+        `<package><manifest>${manifest}</manifest><spine><itemref idref="nav"/><itemref idref="a"/><itemref idref="b"/></spine></package>`,
+      ),
+      ...Object.fromEntries(
+        Object.entries(files).map(([k, v]) => [k, strToU8(v)]),
+      ),
+    });
+  const item = (id: string, extra = "") =>
+    `<item id="${id}" href="${id}.xhtml" media-type="application/xhtml+xml"${extra}/>`;
+  it("reads a book made only of short chapters", () => {
+    const b = parseEpub(
+      book(item("a") + item("b"), {
+        "a.xhtml": "<body><h1>One</h1><p>A short poem.</p></body>",
+        "b.xhtml": "<body><p>Another.</p></body>",
+      }),
+    );
+    expect(b.chapters.map((c) => c.title)).toEqual(["One", "Section 2"]);
+  });
+  it("never reads the navigation document aloud", () => {
+    const b = parseEpub(
+      book(item("nav", ' properties="nav"') + item("a"), {
+        "nav.xhtml": `<body>${long("Chapter link")}</body>`,
+        "a.xhtml": `<body>${long("The story.")}</body>`,
+      }),
+    );
+    expect(b.chapters.map((c) => c.id)).toEqual(["a"]);
+  });
+  it("decodes the named accents of EPUB 2 files, keeping their case", () => {
+    expect(htmlToText("<p>&Eacute;t&eacute; &szlig; &ntilde; &foo;</p>")).toBe(
+      "Été ß ñ &foo;",
+    );
+  });
+});
+
 describe("htmlToText", () => {
   it("breaks paragraphs and drops scripts and styles", () => {
     expect(

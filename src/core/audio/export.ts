@@ -82,5 +82,6 @@ export async function exportAudio(o: ExportOptions): Promise<Blob> {
     await yieldToBrowser();
   }
   parts.push(enc.finish() as BlobPart);
+  parts.unshift(enc.header() as BlobPart); // known only once every frame is written
   return new Blob(parts, { type: "audio/mpeg" });
 }

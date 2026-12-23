@@ -22,6 +22,7 @@ import {
   languageLabel,
   mb,
   modelBytes,
+  sizeRange,
   sentences,
   shown,
   speed,
@@ -86,11 +87,7 @@ const rows = shown.map((m) => {
         .filter((v) => v.model.id === m.id)
         .flatMap((v) => testedLanguagesOf(m.id, v.voice.id)),
     ).size,
-    size: b.max
-      ? b.min === b.max
-        ? mb(b.max)
-        : `${mb(b.min)}–${mb(b.max)}`
-      : "–",
+    size: sizeRange(b),
     ttfa: sp ? (sp.medianTimeToFirstAudioMs / 1000).toFixed(1) : "–",
     rtf: sp ? sp.medianRealTimeFactor.toFixed(2) : "–",
     wer: wer === null ? "–" : `${(wer * 100).toFixed(1)}%`,
@@ -122,9 +119,7 @@ const best = <T extends keyof (typeof stat)[number]>(
   k: T,
   dir: "min" | "max",
 ) => {
-  const xs = stat.filter(
-    (x) => typeof x[k] === "number" && (k !== "minBytes" || x.minBytes! >= 1e6),
-  );
+  const xs = stat.filter((x) => typeof x[k] === "number");
   return xs.sort((a, b) =>
     dir === "min"
       ? (a[k] as number) - (b[k] as number)
@@ -167,7 +162,7 @@ const picks = [
     model: bSize.m.name,
     href: link(bSize.m),
     fig: sizeText(bSize.minBytes!),
-    stat: "smallest download",
+    stat: "downloaded once, on first use",
   },
   {
     title: "Most languages",

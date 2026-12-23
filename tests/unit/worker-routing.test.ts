@@ -40,6 +40,51 @@ describe("canonical redirects", () => {
   });
 });
 
+describe("addresses that are not public pages", () => {
+  it("hides the developer pages on the production host only", async () => {
+    expect((await call(`https://${DOMAIN}/_dev/tool/`)).status).toBe(404);
+    expect((await call("http://localhost:8787/_dev/tool/")).status).toBe(200);
+  });
+  it("turns the assets' temporary slash redirect into a permanent one", async () => {
+    const r = await call(`https://${DOMAIN}/voices`, {
+      ASSETS: {
+        fetch: async () =>
+          new Response(null, {
+            status: 307,
+            headers: { location: "/voices/" },
+          }),
+      },
+    });
+    expect(r.status).toBe(301);
+    expect(r.headers.get("location")).toBe("/voices/");
+  });
+});
+
+describe("sample clips that ship with the site", () => {
+  const empty = { get: async () => null };
+  it("come from the static assets when the bucket has no such clip", async () => {
+    const audio = {
+      fetch: async () =>
+        new Response("mp3", { headers: { "content-type": "audio/mpeg" } }),
+    };
+    const r = await call(`https://${DOMAIN}/models/samples/m/v/1-r2.mp3`, {
+      MODELS: empty,
+      ASSETS: audio,
+    });
+    expect(r.status).toBe(200);
+    expect(await r.text()).toBe("mp3");
+  });
+  it("answer a real miss with a plain 404, not the site's page", async () => {
+    for (const path of ["samples/m/v/9.mp3", "kokoro-82m/none.onnx"]) {
+      const r = await call(`https://${DOMAIN}/models/${path}`, {
+        MODELS: empty,
+      });
+      expect(r.status).toBe(404);
+      expect(await r.text()).toBe("Not found");
+    }
+  });
+});
+
 describe("noindex off production", () => {
   it("marks workers.dev previews noindex", async () => {
     const r = await call("https://opentts.example.workers.dev/");

@@ -141,4 +141,28 @@ describe("MP3 writer (LAME via wasm-media-encoders)", () => {
     const mp3 = await encodeMp3(sine(220, 0.5, 20000), 20000);
     expect(mp3.length).toBeGreaterThan(200);
   });
+
+  // Without this header players guess the length from the first frames; some stop early.
+  it.each([24000, 44100, 22050, 16000, 8000])(
+    "starts with a Xing header that states the real length and size (%i Hz)",
+    async (rate) => {
+      const quietThenLoud = Float32Array.from({ length: rate * 3 }, (_, i) =>
+        i < rate ? 0 : 0.5 * Math.sin((2 * Math.PI * 330 * i) / rate),
+      );
+      const mp3 = await encodeMp3(quietThenLoud, rate);
+      const text = new TextDecoder("latin1").decode(mp3.subarray(0, 64));
+      const at = text.indexOf("Xing");
+      expect(at).toBe(rate >= 32000 ? 21 : 13);
+      const v = new DataView(mp3.buffer, mp3.byteOffset);
+      expect(v.getUint32(at + 4)).toBe(7);
+      const seconds =
+        (v.getUint32(at + 8) * (rate >= 32000 ? 1152 : 576)) / rate;
+      expect(seconds).toBeGreaterThanOrEqual(3);
+      expect(seconds).toBeLessThan(3.25);
+      expect(v.getUint32(at + 12)).toBe(mp3.length);
+      const seek = [...mp3.subarray(at + 16, at + 116)];
+      expect(seek).toEqual([...seek].sort((a, b) => a - b));
+      expect(seek[99]).toBeGreaterThan(200);
+    },
+  );
 });

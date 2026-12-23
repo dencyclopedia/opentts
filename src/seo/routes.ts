@@ -37,7 +37,10 @@ export const DATA_DATE: string = [...changelog]
   .sort()
   .at(-1)!;
 /** Last edit of the written pages (about, privacy, terms): bump when their copy changes. */
-const COPY_DATE = "2026-12-11";
+const COPY_DATE = "2026-12-14";
+const PRIVACY_DATE = "2026-12-22";
+/** Last edit of the task pages whose content does not follow the measured data. */
+const TASK_DATE = "2026-12-14";
 
 const slugOf = (path: string) =>
   path === "/" ? "home" : path.replace(/^\/|\/$/g, "").replaceAll("/", "-");
@@ -119,17 +122,17 @@ export function indexableRoutes(): Route[] {
       { value: String(counts.n_models), label: "licences checked" },
       DATA_DATE,
     ),
-    make("/robot-voice-generator/", "tool", PAGES.robot, voices, DATA_DATE),
+    make("/robot-voice-generator/", "tool", PAGES.robot, voices, TASK_DATE),
     make(PDF_EN_PATH, "tool", PAGES.pdf, voices, DATA_DATE),
     make(
       "/pronunciation/",
       "tool",
       PAGES.pronunciation,
       { value: String(counts.n_languages), label: "languages" },
-      DATA_DATE,
+      TASK_DATE,
     ),
     make("/audiobook-maker/", "tool", PAGES.audiobook, voices, DATA_DATE),
-    make("/voice-over-generator/", "tool", PAGES.voiceover, voices, DATA_DATE),
+    make("/voice-over-generator/", "tool", PAGES.voiceover, voices, TASK_DATE),
     make(
       "/methodology/",
       "data",
@@ -149,7 +152,7 @@ export function indexableRoutes(): Route[] {
       "info",
       PAGES.privacy,
       { value: "0", label: "texts uploaded by us" },
-      COPY_DATE,
+      PRIVACY_DATE,
     ),
     make(
       "/terms/",

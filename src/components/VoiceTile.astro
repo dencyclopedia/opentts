@@ -51,7 +51,7 @@ const meta = [
     ? u.voice.languages.replace("{n}", String(langs.length))
     : langs.join(", "),
   voice.accent ? accentLabel(voice.accent) : null,
-  gender && lang !== "en" ? genderLabel(u, gender) : gender,
+  gender ? genderLabel(u, gender) : null,
 ].filter(Boolean);
 ---
 

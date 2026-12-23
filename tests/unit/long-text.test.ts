@@ -273,6 +273,7 @@ describe("exportAudio", () => {
     rate,
     encode: (a: Float32Array) => new Uint8Array(a.length > 0 ? 4 : 0),
     finish: () => new Uint8Array([9]),
+    header: () => new Uint8Array([7, 7]),
   });
 
   it("WAV equals the old stitched result: header, chunks, silence between", async () => {
@@ -344,8 +345,11 @@ describe("exportAudio", () => {
       gapMs: 50,
       createMp3: mp3,
     });
-    // 2 chunks + 1 gap of silence + the final byte.
-    expect(blob.size).toBe(4 + 4 + 4 + 1);
+    // The header first, then 2 chunks + 1 gap of silence + the final byte.
+    expect(blob.size).toBe(2 + 4 + 4 + 4 + 1);
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    expect([...bytes.subarray(0, 3)]).toEqual([7, 7, 0]);
+    expect(bytes.at(-1)).toBe(9);
     expect(blob.type).toBe("audio/mpeg");
   });
 });

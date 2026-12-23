@@ -63,6 +63,8 @@ export interface KittenDeps {
 }
 
 const KITTEN_SAMPLE_RATE = 24000;
+/** Runs per chunk before invalid samples are accepted as silence. */
+const MAX_ATTEMPTS = 3;
 
 const MINI_MODEL = "kitten_tts_2_mini.onnx";
 
@@ -222,19 +224,31 @@ export class KittenAdapter implements Adapter {
     if (!pack) throw new Error(`Unknown voice ${lang}-${key}`);
     const row = Math.min(ids.length - 1, pack.shape[0]! - 1) * 256;
     const o = this.ort!;
-    const out = await (
-      this.mini ? this.miniSession! : this.sessions.get(lang)!
-    ).run({
-      input_ids: new o.Tensor(
-        "int64",
-        BigInt64Array.from(ids, (x) => BigInt(x)),
-        [1, ids.length],
-      ),
-      style: new o.Tensor("float32", pack.data.slice(row, row + 256), [1, 256]),
-      speed: new o.Tensor("float32", Float32Array.of(speed), [1]),
-    });
-    const wav = out["waveform"]!.data as Float32Array;
-    return shape(wav, trimFor(wav.length, out["durations"]!.data, first));
+    const session = this.mini ? this.miniSession! : this.sessions.get(lang)!;
+    // The model draws noise on every run and about one run in a few hundred contains invalid
+    // samples (heard as silence for the rest of the sentence). A new run is a new draw.
+    for (let attempt = 1; ; attempt++) {
+      const out = await session.run({
+        input_ids: new o.Tensor(
+          "int64",
+          BigInt64Array.from(ids, (x) => BigInt(x)),
+          [1, ids.length],
+        ),
+        style: new o.Tensor(
+          "float32",
+          pack.data.slice(row, row + 256),
+          [1, 256],
+        ),
+        speed: new o.Tensor("float32", Float32Array.of(speed), [1]),
+      });
+      const wav = out["waveform"]!.data as Float32Array;
+      const valid = wav.every(Number.isFinite);
+      if (valid || attempt === MAX_ATTEMPTS)
+        return shape(
+          valid ? wav : wav.map((x) => (Number.isFinite(x) ? x : 0)),
+          trimFor(wav.length, out["durations"]!.data, first),
+        );
+    }
   }
 
   async speak(

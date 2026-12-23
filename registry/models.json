@@ -2667,11 +2667,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-eleanor/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-eleanor/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 211,
-            "wordsPerMinute": 152
+            "medianPitchHz": 213,
+            "wordsPerMinute": 164
           }
         },
         {
@@ -2687,11 +2687,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-martha/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-martha/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 155,
-            "wordsPerMinute": 163
+            "medianPitchHz": 157,
+            "wordsPerMinute": 182
           }
         },
         {
@@ -2707,11 +2707,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-serena/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-serena/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
             "medianPitchHz": 267,
-            "wordsPerMinute": 157
+            "wordsPerMinute": 176
           }
         },
         {
@@ -2727,11 +2727,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-iris/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-iris/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 180,
-            "wordsPerMinute": 151
+            "medianPitchHz": 184,
+            "wordsPerMinute": 172
           }
         },
         {
@@ -2747,11 +2747,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-grace/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-grace/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 203,
-            "wordsPerMinute": 162
+            "medianPitchHz": 198,
+            "wordsPerMinute": 175
           }
         },
         {
@@ -2767,11 +2767,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-edith/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-edith/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 165,
-            "wordsPerMinute": 151
+            "medianPitchHz": 167,
+            "wordsPerMinute": 170
           }
         },
         {
@@ -2787,11 +2787,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-otis/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-otis/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 94,
-            "wordsPerMinute": 149
+            "medianPitchHz": 96,
+            "wordsPerMinute": 170
           }
         },
         {
@@ -2807,11 +2807,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-vincent/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-vincent/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 136,
-            "wordsPerMinute": 157
+            "medianPitchHz": 128,
+            "wordsPerMinute": 176
           }
         },
         {
@@ -2827,11 +2827,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-max/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-max/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
-            "medianPitchHz": 134,
-            "wordsPerMinute": 139
+            "medianPitchHz": 128,
+            "wordsPerMinute": 151
           }
         },
         {
@@ -2847,11 +2847,11 @@
             "commercialUse": true,
             "attribution": "KittenTTS 2 Nano by KittenML (Stellon Labs), Apache-2.0"
           },
-          "sample": "samples/kitten-tts-2-nano/en-danny/1.mp3",
+          "sample": "samples/kitten-tts-2-nano/en-danny/1-r2.mp3",
           "sampleText": "The quick brown fox jumps over the lazy dog, then sits down to read the morning news.",
           "measured": {
             "medianPitchHz": 136,
-            "wordsPerMinute": 147
+            "wordsPerMinute": 168
           }
         },
         {

@@ -44,9 +44,13 @@ const verdict = (right: number) =>
       ? "Read right"
       : "Read wrong"
     : right === n
-      ? `All ${n} read it right`
+      ? n === 2
+        ? "Both read it right"
+        : `All ${n} read it right`
       : right === 0
-        ? `None of the ${n} read it right`
+        ? n === 2
+          ? "Neither read it right"
+          : `None of the ${n} read it right`
         : `${right} of ${n} read it right`;
 ---
 

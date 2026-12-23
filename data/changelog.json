@@ -37,7 +37,7 @@
   {
     "date": "2026-12-23",
     "kind": "models",
-    "text": "Supertonic 3 needs about 103 MB for its first use instead of about 400 MB. We stored its weights as 8-bit numbers and compared both versions on the same sentences: same speed, same reading scores."
+    "text": "Supertonic 3 needs about 103 MB for its first use instead of about 400 MB. We stored its weights as 8-bit numbers and compared both versions on the same sentences: same speed, and about the same reading scores in ten languages."
   },
   {
     "date": "2026-12-23",

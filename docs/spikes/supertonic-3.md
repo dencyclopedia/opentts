@@ -49,9 +49,24 @@ The 16 files (4 models, 2 configs, 10 voice styles) and the ONNX Runtime wasm/mj
 
 ## 8-bit weights (2026-12-23)
 
-Upstream publishes no smaller files, and Arabic, Japanese and Korean had to start with 398 MB. `scripts/quantize-supertonic.py` stores every large weight as 8-bit integers with one scale per channel, plus `Cast` and `Mul` nodes that ONNX Runtime folds back into floats when it opens the file. So the arithmetic, the speed and the memory while speaking stay as before; only the download shrinks: duration predictor 1.2 MB, text encoder 9.7, vector estimator 65.7 (three parts, because one static asset may have at most 25 MiB; the adapter joins them), vocoder 25.8.
+Upstream publishes no smaller files, and Arabic, Japanese and Korean had to start with 399 MB. `scripts/quantize-supertonic.py` stores every large weight as 8-bit integers with one scale per channel, plus `Cast` and `Mul` nodes that ONNX Runtime folds back into floats when it opens the file. So the arithmetic, the speed and the memory while speaking stay as before; only the download shrinks: duration predictor 1.2 MB, text encoder 9.7, vector estimator 65.7 (three parts, because one static asset may have at most 25 MiB; the adapter joins them), vocoder 25.8.
 
-Compared with the original on the same sentences, seeds and voice ({AB_SUMMARY})
+Compared with the original on the same FLEURS sentences, seeds and voice, heard by the recogniser of the language tests (share misheard, original / 8-bit; characters for Japanese and Korean, words elsewhere):
+
+| Language | Sentences | Original | 8-bit |
+| --- | --- | --- | --- |
+| Japanese | 10 | 3.5% | 3.4% |
+| Korean | 10 | 1.7% | 1.3% |
+| Arabic | 10 | 9.3% | 6.9% |
+| Spanish | 4 | 0% | 0% |
+| French | 4 | 3.8% | 2.9% |
+| German | 4 | 0% | 0% |
+| Portuguese | 4 | 5.4% | 8.0% |
+| Italian | 4 | 1.0% | 0% |
+| Russian | 4 | 0% | 0% |
+| Hindi | 4 | 18.0% | 16.6% |
+
+The differences go both ways and are too small for this many sentences to mean anything. Clip length differs by about 0.4%. Time to speak 931 s of audio on the processor: 194.3 s and 193.9 s.
 
 The files are in `public/models/supertonic-3/` and ship with the site; the Worker serves them when the bucket has no such file. After loading them the adapter removes the old 398 MB from the visitor's cache.
 

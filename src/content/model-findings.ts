@@ -138,7 +138,7 @@ export const FINDINGS: Record<string, ModelFindings> = {
       {
         kind: "watch",
         title: "We made the download four times smaller",
-        what: "The author's files are 398 MB. We rounded the weights to 8 bits, which brings a first use to about 103 MB, and compared both on the same Japanese and Korean sentences: a speech recogniser made as many mistakes with ours as with the original, at the same speed.",
+        what: "The author's files are 398 MB. We rounded the weights to 8 bits, which brings a first use to about 103 MB, and compared both on 58 sentences in ten languages: a speech recogniser made about as many mistakes with ours as with the original, at the same speed.",
         means:
           "It loads on an ordinary connection and stays on your device. Memory use on phones is still unmeasured.",
       },

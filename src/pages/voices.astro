@@ -1,7 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import RelatedLinks from "../components/RelatedLinks.astro";
-import { modelLinks, toolLinks } from "../content/related";
+import NextSteps from "../components/NextSteps.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import VoiceBrowser from "../components/VoiceBrowser.astro";
 import VoiceMap from "../components/VoiceMap.astro";
@@ -234,8 +233,8 @@ const faq = [
     </p>
   </section>
 
-  <section class="sec" aria-labelledby="lang-h">
-    <h2 id="lang-h">Voices by language</h2>
+  <section class="sec" aria-labelledby="languages">
+    <h2 id="languages">Voices by language</h2>
     <div class="chips">
       {langRows.map(([c, n]) => (
         <a href={`/voices/?lang=${c}#browse`}>
@@ -244,15 +243,15 @@ const faq = [
       ))}
     </div>
     <p class="note">
-      Counts are voices that passed our listening check in that language. Longer
-      guides:{" "}
-      {LANGUAGE_PAGES.slice(0, 6).map((l, i) => (
+      Counts are voices that passed our listening check in that language. The
+      languages we tested in depth:{" "}
+      {LANGUAGE_PAGES.map((l, i) => (
         <>
           {i > 0 ? ", " : ""}
-          <a href={l.href}>{l.label}</a>
+          <a href={l.href}>{l.label} text to speech</a>
         </>
       ))}
-      , and more in the Languages menu.
+      .
     </p>
   </section>
 
@@ -265,18 +264,5 @@ const faq = [
       </details>
     ))}
   </section>
-  <RelatedLinks
-    groups={[
-      { label: "Models", links: modelLinks() },
-      { label: "Tools", links: toolLinks() },
-      {
-        label: "Rankings and licenses",
-        links: [
-          { href: "/arena/", label: "Model arena and leaderboard" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-          { href: "/methodology/", label: "How we test" },
-        ],
-      },
-    ]}
-  />
+  <NextSteps />
 </Page>

@@ -1,7 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import RelatedLinks from "../components/RelatedLinks.astro";
-import { toolLinks } from "../content/related";
+import NextSteps from "../components/NextSteps.astro";
 import { PAGES } from "../content/seo";
 import { CONTACT_EMAIL, SITE_NAME } from "../site.config";
 
@@ -176,21 +175,5 @@ const reports = [
       write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
     </p>
   </div>
-  <RelatedLinks
-    groups={[
-      {
-        label: "The rules and the sources",
-        links: [
-          { href: "/terms/", label: "Terms of use" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-          { href: "/methodology/", label: "How we test and what we publish" },
-          { href: "/about/", label: "About this project" },
-        ],
-      },
-      {
-        label: "Tools that keep your text on your device",
-        links: [{ href: "/", label: "Text to speech" }, ...toolLinks()],
-      },
-    ]}
-  />
+  <NextSteps />
 </Page>

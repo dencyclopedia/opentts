@@ -9,10 +9,8 @@ import PdfLoader from "../islands/tasks/PdfLoader";
 import Tool from "../islands/tool/Tool";
 import { catalogFromRegistry } from "../tool/catalog";
 import { PDF_PAGES, PDF_EN_PATH, type PdfLocale } from "../content/pdf-pages";
-import { TOOLS } from "../content/nav";
 import { ui, linkLabel } from "../i18n/ui";
 import { toolUi } from "../i18n/tool-ui";
-import { pageHref } from "../seo/routes";
 
 interface Props {
   locale: PdfLocale;
@@ -20,7 +18,6 @@ interface Props {
 const { locale } = Astro.props;
 const p = PDF_PAGES[locale];
 const u = ui(locale);
-const related = TOOLS.filter((t) => t.href !== PDF_EN_PATH);
 const others = (
   Object.entries(PDF_PAGES) as [PdfLocale, (typeof PDF_PAGES)[PdfLocale]][]
 )
@@ -95,10 +92,6 @@ const others = (
     <div class="chips">
       <a href={`/${locale}/`}>{p.frame.home}</a>
       <a href="/voices/">{u.nav.voices}</a>
-      <a href="/arena/">{u.nav.arena}</a>
-      {related.map((t) => (
-        <a href={pageHref(t.href, locale)}>{linkLabel(u, t.href, t.label)}</a>
-      ))}
     </div>
     <h3 class="note" style="margin-top:16px">
       {u.nav.language}

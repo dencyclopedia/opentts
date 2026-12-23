@@ -33,8 +33,7 @@ import {
   type Model,
 } from "../../content/data";
 import { REPO_URL } from "../../site.config";
-import RelatedLinks from "../../components/RelatedLinks.astro";
-import { languagesOfModel, toolLinks } from "../../content/related";
+import NextSteps from "../../components/NextSteps.astro";
 import { FINDINGS, KIND_LABEL, NOT_TESTED } from "../../content/model-findings";
 
 const NAMES: Record<string, string> = {
@@ -223,7 +222,6 @@ if (main.device.webgpu === "unsupported" || main.device.webgpu === "unknown")
   limits.push("CPU (WASM) only on this site; no GPU speed-up.");
 const peerRows = peers.map((p) => ({
   model: p.slug === slug ? `${p.name} (this page)` : p.name,
-  model__href: `/models/${p.slug}/`,
   voices: p.voices,
   langs: p.languages,
   size: p.sizeText,
@@ -561,7 +559,7 @@ const faq = [
     </p>
     <div class="chips" style="margin-top:12px">
       {langs.map((l) => (
-        <a href={`/voices/?lang=${l}#browse`}>{languageLabel(l)}</a>
+        <span>{languageLabel(l)}</span>
       ))}
     </div>
     <DataTable
@@ -699,21 +697,7 @@ const faq = [
     ))}
   </section>
 
-  <RelatedLinks
-    title={`More from ${name}`}
-    groups={[
-      { label: `Languages ${name} speaks`, links: languagesOfModel(slug!) },
-      { label: `Tools to use ${name} with`, links: toolLinks() },
-      {
-        label: "Data and licensing",
-        links: [
-          { href: "/arena/", label: "Model arena and leaderboard" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-          { href: "/methodology/", label: "How we test" },
-        ],
-      },
-    ]}
-  />
+  <NextSteps />
 </ToolLayout>
 
 <style>

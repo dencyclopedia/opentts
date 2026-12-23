@@ -1,14 +1,12 @@
 ---
 // Shared frame of the five task pages (docs/DESIGN.md §8.8): header with trust points, the tool in the
 // `tool` slot, what it does, how it works, what it is good for, an optional speed table, a fact-only FAQ
-// and related tools. Copy lives in src/content/task-pages.ts. Ad zones per docs/ADS.md §2.
+// and where to go next (NextSteps). Copy lives in src/content/task-pages.ts. Ad zones per docs/ADS.md §2.
 import ToolLayout from "../layouts/Tool.astro";
 import AdSlot from "./ads/AdSlot.astro";
 import HousePanel from "./ads/HousePanel.astro";
 import DataTable from "./DataTable.astro";
-import { TOOLS } from "../content/nav";
-import RelatedLinks from "./RelatedLinks.astro";
-import { modelLinks, languageLinks } from "../content/related";
+import NextSteps from "./NextSteps.astro";
 import { PDF_EN_PATH, PDF_PAGES, type PdfLocale } from "../content/pdf-pages";
 import { ui, linkLabel } from "../i18n/ui";
 import { shown, speed } from "../content/data";
@@ -18,21 +16,13 @@ import type { TaskCopy } from "../content/task-pages";
 interface Props {
   meta: Meta;
   copy: TaskCopy;
-  /** Path of this page, to leave it out of the related list. */
+  /** Path of this page, (the PDF page also links its translations). */
   path: string;
   adId: string;
   /** False on the pages where the user works with a file (no anchor ad while working). */
   anchor?: boolean;
 }
 const { meta, copy, path, adId, anchor = true } = Astro.props;
-const related = TOOLS.filter((t) => t.href !== path);
-const WHAT: Record<string, string> = {
-  "/robot-voice-generator/": "Text to a robot voice, with effects",
-  "/read-pdf-aloud/": "Listen to a PDF, or save it as MP3",
-  "/pronunciation/": "Hear a word and see its IPA",
-  "/audiobook-maker/": "EPUB or text to one MP3 per chapter",
-  "/voice-over-generator/": "Lines, voices and a timeline for video",
-};
 const speedRows = copy.speed
   ? speed.results
       .map((r) => {
@@ -40,7 +30,6 @@ const speedRows = copy.speed
         return m && m.family !== "espeak"
           ? {
               model: m.name,
-              model__href: m.pageSlug ? `/models/${m.pageSlug}/` : undefined,
               rtf: r.medianRealTimeFactor,
               first: r.medianTimeToFirstAudioMs / 1000,
             }
@@ -50,7 +39,6 @@ const speedRows = copy.speed
       .sort((a, b) => a.rtf - b.rtf)
       .map((r) => ({
         model: r.model,
-        ...(r.model__href ? { model__href: r.model__href } : {}),
         rtf: r.rtf.toFixed(2),
         first: r.first.toFixed(1),
       }))
@@ -138,8 +126,8 @@ const speedRows = copy.speed
         rows={speedRows}
       />
       <p class="note">
-        One shared cloud CPU, not a phone or laptop; see the{" "}
-        <a href="/arena/">arena</a> and <a href="/methodology/">method</a>.
+        One shared cloud CPU, not a phone or laptop (
+        <a href="/methodology/#speed">how we measure speed</a>).
       </p>
     </section>
   )}
@@ -166,53 +154,19 @@ const speedRows = copy.speed
     ))}
   </section>
 
-  <section class="sec" aria-labelledby="rel-h">
-    <h2 id="rel-h">More free tools</h2>
-    <div class="card-grid">
-      <a class="card" href="/">
-        <span class="card__title">Text to speech</span>
-        <p class="card__text">Any text, any of the voices</p>
-      </a>
-      {related.map((t) => (
-        <a class="card" href={t.href}>
-          <span class="card__title">{t.label}</span>
-          <p class="card__text">{WHAT[t.href] ?? ""}</p>
+  <NextSteps />
+  {path === PDF_EN_PATH && (
+    <div class="chips space-above-lg">
+      {(
+        Object.entries(PDF_PAGES) as [
+          PdfLocale,
+          (typeof PDF_PAGES)[PdfLocale],
+        ][]
+      ).map(([l, pg]) => (
+        <a href={pg.path} hreflang={l} lang={l}>
+          {linkLabel(ui(l), PDF_EN_PATH, pg.meta.h1)}
         </a>
       ))}
     </div>
-  </section>
-
-  <RelatedLinks
-    groups={[
-      {
-        label: "Models and voices",
-        links: [...modelLinks(), { href: "/voices/", label: "All voices" }],
-      },
-      { label: "Text to speech by language", links: languageLinks() },
-      {
-        label: "Data and licensing",
-        links: [
-          { href: "/arena/", label: "Model arena and leaderboard" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-          { href: "/methodology/", label: "How we test" },
-        ],
-      },
-      ...(path === PDF_EN_PATH
-        ? [
-            {
-              label: "Read PDFs aloud in your language",
-              links: (
-                Object.entries(PDF_PAGES) as [
-                  PdfLocale,
-                  (typeof PDF_PAGES)[PdfLocale],
-                ][]
-              ).map(([l, pg]) => ({
-                href: pg.path,
-                label: linkLabel(ui(l), PDF_EN_PATH, pg.meta.h1),
-              })),
-            },
-          ]
-        : []),
-    ]}
-  />
+  )}
 </ToolLayout>

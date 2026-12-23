@@ -111,7 +111,7 @@ Revenue per visit = pages per visit × viewable ad impressions per page × price
 
 - **Price (RPM) depends on visitor country.** German, French and US visitors earn roughly 2–6× Indian visitors (CPC data: DE about $1.40, FR $1.20, ES $0.80, BR $0.50, IN $0.25; `SITE-PLAN.md` §3.2). The localized pages for Germany and France are therefore worth extra care.
 - **Viewability:** the sticky rail and mobile anchor are visible for most of a session; tools keep people on the page for minutes. These two zones should carry most revenue.
-- **Pages per visit:** strong internal links (every model page → voices, leaderboard, related tools; tools → best voices) and the arena ("New battle") raise pages per visit naturally.
+- **Pages per visit:** internal links to the likely next step (`docs/SEO.md` §10) and the arena ("New battle") raise pages per visit naturally.
 - **Do not chase density.** More slots lower each slot's viewability and price, and hurt Core Web Vitals. Add a slot only if data shows the page's viewability stays above about 70%.
 - **Measure per zone and page type** once live: RPM, viewability, CLS from field data. Remove any zone with low viewability rather than adding more.
 

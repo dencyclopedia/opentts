@@ -15,6 +15,9 @@ export interface Ui {
     tools: string;
     languages: string;
     language: string;
+    /** Last item of the two shortened menus. */
+    allModels: string;
+    allLanguages: string;
   };
   /** Link labels by target path (the targets are the same English pages in every language). */
   links: Record<string, string>;
@@ -62,6 +65,8 @@ const EN: Ui = {
   homeAria: "{brand} home",
   nav: {
     voices: "Voices",
+    allModels: "All models compared",
+    allLanguages: "All languages",
     models: "Models",
     arena: "Arena",
     tools: "Tools",
@@ -111,6 +116,8 @@ const DE: Ui = {
   homeAria: "{brand}, Startseite",
   nav: {
     voices: "Stimmen",
+    allModels: "Alle Modelle im Vergleich",
+    allLanguages: "Alle Sprachen",
     models: "Modelle",
     arena: "Arena",
     tools: "Werkzeuge",
@@ -189,6 +196,8 @@ const ES: Ui = {
   homeAria: "{brand}, inicio",
   nav: {
     voices: "Voces",
+    allModels: "Comparar todos los modelos",
+    allLanguages: "Todos los idiomas",
     models: "Modelos",
     arena: "Arena",
     tools: "Herramientas",
@@ -267,6 +276,8 @@ const PT: Ui = {
   homeAria: "{brand}, página inicial",
   nav: {
     voices: "Vozes",
+    allModels: "Comparar todos os modelos",
+    allLanguages: "Todos os idiomas",
     models: "Modelos",
     arena: "Arena",
     tools: "Ferramentas",
@@ -345,6 +356,8 @@ const FR: Ui = {
   homeAria: "{brand}, accueil",
   nav: {
     voices: "Voix",
+    allModels: "Comparer tous les modèles",
+    allLanguages: "Toutes les langues",
     models: "Modèles",
     arena: "Arène",
     tools: "Outils",

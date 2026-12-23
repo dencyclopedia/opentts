@@ -14,7 +14,6 @@ const rows = [
     .map((m) => ({
       name: m.name,
       sub: m.voiceName,
-      href: m.slug ? `/models/${m.slug}/` : null,
       v: m.everyday,
       human: false,
     }))
@@ -22,7 +21,6 @@ const rows = [
   {
     name: "People",
     sub: `${t.human.sentences} recorded ${L} speakers`,
-    href: null,
     v: t.human.everyday,
     human: true,
   },
@@ -37,7 +35,7 @@ const max = Math.max(0.1, ...rows.map((r) => r.v));
   {rows.map((r) => (
     <li class:list={["clarity__row", { "clarity__row--human": r.human }]}>
       <span class="clarity__name">
-        {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+        {r.name}
         <span class="clarity__sub">{r.sub}</span>
       </span>
       <span class="clarity__bar" aria-hidden="true">

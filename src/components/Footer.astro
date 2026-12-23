@@ -2,13 +2,7 @@
 import { SITE_NAME, REPO_URL } from "../site.config";
 import { ui, linkLabel } from "../i18n/ui";
 import { pageHref } from "../seo/routes";
-import {
-  MODELS,
-  TOOLS,
-  LANGUAGE_PAGES,
-  DATA_LINKS,
-  ABOUT_LINKS,
-} from "../content/nav";
+import { DATA_LINKS, ABOUT_LINKS } from "../content/nav";
 
 interface Props {
   lang?: string;
@@ -20,6 +14,8 @@ const loc = (l: { href: string; label: string }) => ({
   href: pageHref(l.href, lang),
   label: linkLabel(u, l.href, l.label),
 });
+// Hubs, evidence and legal only. Single tools, models and languages are in the menu of the same page;
+// repeating them here gave every page the same weight (docs/SEO.md §10).
 const columns = [
   {
     title: u.footer.product,
@@ -29,9 +25,6 @@ const columns = [
       { href: "/arena/", label: u.nav.arena },
     ],
   },
-  { title: u.nav.models, links: MODELS },
-  { title: u.nav.tools, links: TOOLS.map(loc) },
-  { title: u.nav.languages, links: LANGUAGE_PAGES.map(loc) },
   {
     title: u.footer.data,
     links: DATA_LINKS.filter((l) => l.href !== "/arena/").map(loc),

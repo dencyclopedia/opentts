@@ -1,6 +1,7 @@
 ---
 import { SITE_NAME } from "../site.config";
 import { MODELS, TOOLS, LANGUAGE_PAGES, LOCALE_LINKS } from "../content/nav";
+import { inMenu } from "../content/link-plan";
 import ThemeToggle from "./ThemeToggle.astro";
 import { ui, linkLabel } from "../i18n/ui";
 import { alternatesOf, pageHref } from "../seo/routes";
@@ -28,10 +29,25 @@ const localeLinks = LOCALE_LINKS.map((l) => ({
   ...l,
   href: equivalents.find((a) => a.lang === l.lang)?.path ?? l.href,
 }));
+// Pages with little search demand are one click further, behind the last item (docs/SEO.md §10).
 const groups = [
-  { id: "models", label: u.nav.models, links: MODELS.map(loc) },
+  {
+    id: "models",
+    label: u.nav.models,
+    links: [
+      ...MODELS.filter(inMenu).map(loc),
+      { href: "/arena/", label: u.nav.allModels },
+    ],
+  },
   { id: "tools", label: u.nav.tools, links: TOOLS.map(loc) },
-  { id: "languages", label: u.nav.languages, links: LANGUAGE_PAGES.map(loc) },
+  {
+    id: "languages",
+    label: u.nav.languages,
+    links: [
+      ...LANGUAGE_PAGES.filter(inMenu).map(loc),
+      { href: "/voices/#languages", label: u.nav.allLanguages },
+    ],
+  },
 ];
 ---
 

@@ -1,7 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import RelatedLinks from "../components/RelatedLinks.astro";
-import { modelLinks, languageLinks, toolLinks } from "../content/related";
+import NextSteps from "../components/NextSteps.astro";
 import AdSlot from "../components/ads/AdSlot.astro";
 import HousePanel from "../components/ads/HousePanel.astro";
 import DataTable from "../components/DataTable.astro";
@@ -80,7 +79,10 @@ const rows = shown.map((m) => {
   const wer = werOf(m.id);
   return {
     model: m.name,
-    ...(m.pageSlug ? { model__href: `/models/${m.pageSlug}/` } : {}),
+    // eSpeak NG has no model page: the robot voice generator is its page.
+    model__href: m.pageSlug
+      ? `/models/${m.pageSlug}/`
+      : "/robot-voice-generator/",
     voices: allVoices().filter((v) => v.model.id === m.id).length,
     langs: new Set(
       allVoices()
@@ -517,18 +519,5 @@ const speedDevice = `${speed.environment.device}, WASM`;
       <a href="/methodology/#data">methodology and data</a>.
     </p>
   </section>
-  <RelatedLinks
-    groups={[
-      { label: "Models", links: modelLinks() },
-      { label: "Text to speech by language", links: languageLinks() },
-      { label: "Tools", links: toolLinks() },
-      {
-        label: "Voices and licenses",
-        links: [
-          { href: "/voices/", label: "All voices" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-        ],
-      },
-    ]}
-  />
+  <NextSteps />
 </Page>

@@ -173,23 +173,44 @@ Field data: Cloudflare Web Analytics shows Core Web Vitals; Search Console's Cor
 
 ---
 
-## 10. Internal linking (build into templates, not by hand)
+## 10. Internal linking: by intent and search volume
 
-| From | Links to |
-|---|---|
-| Header (all pages) | Voices, Models (6), Leaderboard, Tools (5), Languages (5 + localized) |
-| Footer (all pages) | Every page except privacy/terms duplicates; GitHub repo |
-| Home / localized tool | Top voices (anchors on model pages), `/arena/`, each task tool, each language page, `/licenses/` |
-| Model page | Its voices' anchors, `/voices/?model=x`, its leaderboard row (`/arena/#model-x`), language pages it speaks, `/licenses/#model-x`, 2 related models ("Compared with…"), tools it suits best |
-| Voice row (anywhere) | Its model page anchor; "Use this voice" → home with `?voice=` (not indexed) |
-| Language page | Models that speak it, the best voices (anchors), the localized tool if any, `/pronunciation/?lang=` |
-| Leaderboard | Every model page, `/methodology/#speed` etc. for each metric, `/licenses/` |
-| Task tools | Best voices for the job (from data), the language pages, `/licenses/` (voice-over especially) |
-| Methodology | Leaderboard sections, data downloads, GitHub |
+Reworked 2026-12-23 (owner's request). Before, every page linked to almost every other one: 37 of 38 crawled pages linked to the typical page, and Portuguese (40 searches a month) got as many content links as Spanish (1,300). A link that is everywhere says nothing. Now two inputs decide, both in one file, `src/content/link-plan.ts`:
 
-Contextual layer (`RelatedLinks`, `src/content/related.ts`): every page ends with a "Keep exploring" block built from the registry, so a link exists exactly when its target page does. The graph must not depend on the header and footer: `tests/seo/links.test.ts` checks that every indexable page is within two clicks of `/` using content links only, receives at least three contextual links from other pages, links onward to at least three pages, has no vague anchors ("here", "how"), and that equivalent pages in other languages (the PDF tool) link to each other and from their localized home.
+1. **Search volume decides how many links a page gets.** Tiers from the page's main search (`SITE-PLAN.md` §2.2):
 
-Anchor text describes the target ("Kokoro TTS voices", not "click here"). Every indexable page must be reachable within 2 clicks of `/`; a build test crawls `dist/` and checks this and that there are no broken internal links (also no links to `/api/` in content).
+| Tier | Monthly searches | Recommended by (hubs and language switch not counted) | In the header menus |
+|---|---|---|---|
+| High | 1,000 or more | at least 4 pages | yes |
+| Mid | 300 to 999 | 2 to 10 pages   | yes |
+| Low | under 300 or not measured | at most 3 pages | no; behind "All languages" / "All models compared" |
+| Support | none (licences, method, about, privacy, terms) | only where a claim needs backing | no; footer |
+
+2. **Search intent decides from where.** A page is linked only as the likely next step of someone who came for the first page.
+
+| Visitor came to… (results page, looked at 2026-12-23) | Sent on to | Not sent to |
+|---|---|---|
+| do a job: robot voice, voice-over, audiobook, PDF (tool pages rank) | the neighbouring job, a voice for it, licences when publishing | model pages in general, all languages |
+| hear one language (tools and landing pages rank) | the model behind our pick, the same tool in that language, one job | other languages |
+| judge a model: Kokoro, Piper (GitHub, Hugging Face, package pages rank) | one or two rivals, the arena, the languages it is good at | all tools, all languages |
+| learn a pronunciation (IPA and learner tools rank) | whole-sentence speech in Spanish, French, Japanese | models |
+| browse voices (voice catalogues rank) | the tools to use the voice in | |
+| compare open models (lists and comparisons rank) | the models, the voices | tools |
+
+The results pages were read through a web search tool, not measured positions; read them again before changing an intent.
+
+**Hubs** (`/`, `/voices/`, `/arena/`) list everything in their field, most wanted first; that is their job. Every page with demand stays within two clicks of `/` through content links.
+
+**Where links live**
+- Header: Voices, Arena, tools (all five have demand), and the models and languages of the high and mid tiers, ordered by volume. Language switch: the same page in another language, else that language's tool.
+- Footer: hubs, evidence, legal, source code. No single tool, model or language.
+- `NextSteps.astro` ("Where next?"), sentences in `src/content/next-steps.ts`: at most six links, each inside a sentence, in the words people search for the target. A different text on every page, never one text for two targets, nothing the target page does not back up.
+- Tables, charts and voice rows carry no links to models, except on the hubs. "Use" next to a voice is a form button: as a link it put up to 200 links to `/` on one page.
+- Localized pages link what works in their language: their PDF tool, models with voices in it, the English tools of the high tier.
+
+**Changing it:** new volumes go into `PLAN`; the menus reorder themselves and `tests/seo/links.test.ts` names every page that now has too many or too few links. A new page needs a row in `PLAN` (the test fails without one). The test also checks the two-click rule, vague and repeated link texts, and that equivalent pages in different languages link to each other.
+
+**Do not expect:** quick ranking gains. The site is new and ranks beyond position 60 for most searches; links share out trust, they do not create it. Compare Search Console after eight weeks.
 
 ---
 

@@ -1,7 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import RelatedLinks from "../components/RelatedLinks.astro";
-import { modelLinks } from "../content/related";
+import NextSteps from "../components/NextSteps.astro";
 import { PAGES } from "../content/seo";
 import { CONTACT_EMAIL, REPO_URL, SITE_NAME } from "../site.config";
 import { counts } from "../content/data";
@@ -48,20 +47,5 @@ const meta = PAGES.about;
     </p>
     <p>We are not affiliated with any other text-to-speech website.</p>
   </div>
-  <RelatedLinks
-    groups={[
-      {
-        label: "How the site works",
-        links: [
-          { href: "/methodology/", label: "Methodology and open data" },
-          { href: "/arena/", label: "Model arena and leaderboard" },
-          { href: "/voices/", label: "All voices" },
-          { href: "/licenses/", label: "Voice and model licenses" },
-          { href: "/privacy/", label: "Privacy" },
-          { href: "/terms/", label: "Terms of use" },
-        ],
-      },
-      { label: "Models", links: modelLinks() },
-    ]}
-  />
+  <NextSteps />
 </Page>

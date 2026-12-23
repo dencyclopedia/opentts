@@ -112,6 +112,7 @@ const CASES: Record<string, [string, string][]> = {
     ],
   ],
   de: [
+    ["Stufe 0. Ende", "Stufe null. Ende"],
     [
       "Das 11., 12. und 13. Jahrhundert (1000–1300 n. Chr.)",
       "Das elfte, zwölfte und dreizehnte Jahrhundert (eintausend bis dreizehnhundert nach Christus)",
@@ -692,6 +693,10 @@ const CASES: Record<string, [string, string][]> = {
       "Лев Толстой (тысяча восемьсот двадцать восемь — тысяча девятьсот десять).",
     ],
     ["0-й этаж, 0 % жира.", "нулевой этаж, ноль процентов жира."],
+    [
+      "К 1990-му всё изменилось.",
+      "К тысяча девятьсот девяностому всё изменилось.",
+    ],
     [
       "Сезон 2012/13 был лучшим.",
       "Сезон две тысячи двенадцать — тринадцать был лучшим.",
